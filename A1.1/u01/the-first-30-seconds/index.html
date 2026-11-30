@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A1.1-U01-L04 · The First 30 Seconds | English Hub · L&amp;D Studio</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="../../../assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-950: #071527; --navy-900: #001F54; --navy-800: #0B2545; --navy-700: #133E68;
+      --teal-800: #0F766E; --teal-700: #007A87; --teal-500: #14B8A6; --teal-300: #4DD0E1; --teal-50: #F0FDFA;
+      --gold-600: #B57C00; --gold-500: #D4A843; --gold-400: #E5A922; --gold-100: #FEF8EB; --gold-border: rgba(212, 168, 67, 0.35);
+      --white: #FFFFFF; --slate-50: #F8FAFC; --slate-100: #F1F5F9; --slate-200: #E2E8F0; --slate-300: #CBD5E1;
+      --slate-400: #94A3B8; --slate-500: #64748B; --slate-600: #475569; --slate-700: #334155; --slate-800: #1E293B; --slate-900: #0A192F;
+      --danger-600: #DC2626; --danger-50: #FEF2F2;
+      --radius-sm: 8px; --radius-md: 12px; --radius-lg: 18px; --radius-full: 9999px;
+      --shadow-sm: 0 2px 6px rgba(10, 25, 47, 0.05); --shadow-md: 0 10px 26px -6px rgba(10, 25, 47, 0.09);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; background: var(--slate-50); color: var(--slate-900); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    .font-mono { font-family: 'IBM Plex Mono', monospace; }
+
+    /* === HEADER === */
+    .site-header { background: var(--navy-950); border-bottom: 1px solid rgba(212, 168, 67, 0.25); color: var(--white); position: sticky; top: 0; z-index: 100; }
+    .header-inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; height: 68px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .brand-lockup { display: inline-flex; align-items: center; gap: 14px; text-decoration: none; color: inherit; min-width: 0; }
+    .brand-logo-wrap { display: inline-flex; align-items: center; height: 46px; overflow: hidden; flex-shrink: 0; }
+    .brand-logo-white { height: 84px; width: auto; object-fit: contain; margin: -19px 0; display: block; }
+    .brand-divider { width: 1px; height: 20px; background: rgba(255, 255, 255, 0.18); flex-shrink: 0; }
+    .brand-course-label { font-size: 13px; font-weight: 600; color: var(--slate-200); white-space: nowrap; }
+    .header-actions { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .header-student-btn, .header-teacher-link { background: none; border: none; font-family: inherit; font-size: 13px; cursor: pointer; padding: 4px 0; transition: color 0.15s; }
+    .header-student-btn { color: var(--slate-200); font-weight: 500; }
+    .header-student-btn:hover { color: var(--white); }
+    .header-teacher-link { color: var(--gold-500); font-weight: 700; }
+    .header-teacher-link:hover { color: var(--gold-400); }
+    .header-teacher-link.is-active { color: var(--teal-300); }
+    .header-back-link { color: var(--slate-200); text-decoration: none; font-size: 13px; font-weight: 600; white-space: nowrap; }
+    .header-back-link:hover { color: var(--white); }
+
+    .page-container { max-width: 1120px; margin: 0 auto; padding: 28px 24px 64px; }
+
+    /* === HERO === */
+    .workspace-hero-banner {
+      position: relative; border-radius: var(--radius-lg); overflow: hidden; min-height: 215px;
+      display: flex; align-items: flex-end; padding: 36px 40px; margin-bottom: 24px;
+      background-color: var(--navy-900);
+      background-image:
+        linear-gradient(120deg, rgba(7, 21, 39, 0.92) 0%, rgba(0, 31, 84, 0.80) 55%, rgba(19, 62, 104, 0.68) 100%),
+        url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1400&q=80');
+      background-size: cover; background-position: center; border: 1px solid rgba(212, 168, 67, 0.24);
+      box-shadow: var(--shadow-md); color: var(--white);
+    }
+    .hero-content { max-width: 720px; position: relative; z-index: 2; }
+    .hero-title { font-size: clamp(1.75rem, 3.2vw, 2.45rem); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 10px; }
+    .hero-title span { color: var(--gold-500); }
+    .hero-subtitle { font-size: 0.98rem; color: var(--slate-200); max-width: 60ch; }
+
+    /* === SEGMENTED NAV === */
+    .module-nav-grid { display: flex; gap: 4px; background: var(--slate-100); border: 1px solid var(--slate-200); padding: 5px; border-radius: var(--radius-md); margin-bottom: 28px; overflow-x: auto; scrollbar-width: thin; }
+    .module-tab { flex: 1 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: transparent; border: 1px solid transparent; border-radius: var(--radius-sm); padding: 10px 14px; font-family: inherit; font-size: 0.85rem; font-weight: 600; color: var(--slate-600); cursor: pointer; transition: all 0.18s ease; white-space: nowrap; }
+    .module-tab:hover { color: var(--navy-900); background: rgba(255, 255, 255, 0.55); }
+    .module-tab .tab-num { font-family: 'IBM Plex Mono', monospace; font-size: 0.76rem; font-weight: 700; color: var(--slate-500); }
+    .module-tab.active { background: var(--white); color: var(--navy-900); box-shadow: var(--shadow-sm); border-color: var(--slate-200); font-weight: 700; }
+    .module-tab.active .tab-num { color: var(--teal-700); }
+
+    .module-panel { display: none; }
+    .module-panel.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .section-card { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-lg); padding: 32px; box-shadow: var(--shadow-sm); margin-bottom: 22px; }
+    .section-header { margin-bottom: 22px; }
+    .section-kicker { font-family: 'IBM Plex Mono', monospace; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal-700); margin-bottom: 6px; }
+    .section-title { font-size: 1.45rem; font-weight: 800; color: var(--navy-900); line-height: 1.25; margin-bottom: 6px; }
+    .section-lead { font-size: 0.95rem; color: var(--slate-600); }
+
+    /* === TEACHER NOTE BOX === */
+    .teacher-note-box { display: none; background: var(--gold-100); border: 1px solid var(--gold-border); border-radius: var(--radius-md); margin-bottom: 18px; overflow: hidden; }
+    body.teacher-mode .teacher-note-box { display: block; }
+    .teacher-note-box summary { padding: 12px 16px; font-size: 0.85rem; font-weight: 700; color: var(--navy-900); cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .teacher-note-box summary::-webkit-details-marker { display: none; }
+    .teacher-note-badge { font-family: 'IBM Plex Mono', monospace; font-size: 0.71rem; font-weight: 700; text-transform: uppercase; color: var(--gold-600); background: var(--white); border: 1px solid var(--gold-border); padding: 2px 9px; border-radius: var(--radius-full); }
+    .teacher-note-body { padding: 12px 16px 16px; font-size: 0.84rem; color: var(--slate-800); border-top: 1px solid rgba(212, 168, 67, 0.24); }
+    .teacher-meta-line { font-size: 0.82rem; color: var(--navy-900); margin-bottom: 10px; background: var(--white); border: 1px solid rgba(212, 168, 67, 0.28); border-radius: var(--radius-sm); padding: 8px 12px; }
+    .teacher-steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+    .teacher-step-item { background: var(--white); border: 1px solid rgba(212, 168, 67, 0.28); border-radius: var(--radius-sm); padding: 10px 12px; line-height: 1.5; }
+    .teacher-step-item strong { display: block; font-size: 0.75rem; font-family: 'IBM Plex Mono', monospace; color: var(--gold-600); margin-bottom: 4px; text-transform: uppercase; }
+
+    /* === BUTTONS & AUDIO === */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-family: inherit; font-size: 0.86rem; font-weight: 700; padding: 10px 18px; border-radius: var(--radius-sm); border: 1px solid transparent; cursor: pointer; transition: all 0.16s ease; text-decoration: none; }
+    .btn-primary { background: var(--navy-900); color: var(--white); }
+    .btn-primary:hover { background: var(--navy-700); }
+    .btn-teal { background: var(--teal-700); color: var(--white); }
+    .btn-teal:hover { background: var(--teal-800); }
+    .btn-outline { background: var(--white); color: var(--navy-900); border-color: var(--slate-300); }
+    .btn-outline:hover { border-color: var(--navy-900); background: var(--slate-50); }
+    .btn-sm { padding: 6px 12px; font-size: 0.78rem; }
+
+    .audio-btn { display: inline-flex; align-items: center; gap: 6px; background: var(--teal-50); color: var(--teal-800); border: 1px solid rgba(15, 118, 110, 0.25); border-radius: var(--radius-full); padding: 5px 12px; font-family: inherit; font-size: 0.76rem; font-weight: 700; cursor: pointer; transition: all 0.15s; }
+    .audio-btn:hover { background: var(--teal-700); color: var(--white); border-color: var(--teal-700); }
+    .audio-status-note { font-size: 0.78rem; color: var(--slate-500); margin-top: 8px; min-height: 18px; }
+
+    .poll-opt-btn { background: var(--white); border: 1px solid var(--slate-300); border-radius: var(--radius-full); padding: 6px 14px; font-family: inherit; font-size: 0.82rem; font-weight: 600; color: var(--slate-700); cursor: pointer; transition: all 0.15s; }
+    .poll-opt-btn:hover { border-color: var(--teal-700); color: var(--teal-800); }
+    .poll-opt-btn.selected { background: var(--navy-900); color: var(--white); border-color: var(--navy-900); }
+
+    /* === 01 WARM-UP: PROFILE IMPRESSIONS === */
+    .impression-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr)); gap: 18px; margin-bottom: 24px; }
+    .impression-card { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); overflow: hidden; display: flex; flex-direction: column; }
+    .impression-photo { width: 100%; height: 225px; object-fit: cover; object-position: center top; display: block; }
+    .impression-body { padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+    .impression-reply { font-size: 0.84rem; font-weight: 700; color: var(--teal-800); min-height: 20px; }
+    .fair-box { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
+
+    /* === 02 & 03 FLIP CARDS === */
+    .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; margin-bottom: 26px; }
+    .flip-card { perspective: 1000px; height: 235px; cursor: pointer; }
+    .flip-card-inner { position: relative; width: 100%; height: 100%; transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1); transform-style: preserve-3d; }
+    .flip-card.is-flipped .flip-card-inner { transform: rotateY(180deg); }
+    .flip-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: var(--radius-md); border: 1px solid var(--slate-200); padding: 18px 20px; display: flex; flex-direction: column; justify-content: space-between; align-items: stretch; text-align: center; background: var(--white); box-shadow: var(--shadow-sm); }
+    .flip-front-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; text-align: left; }
+    .flip-word-group { flex: 1; min-width: 0; padding-right: 6px; }
+    .flip-back { transform: rotateY(180deg); background: var(--navy-950); color: var(--white); border-color: var(--navy-800); justify-content: center; align-items: center; gap: 12px; }
+    .flip-pos { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; font-weight: 700; text-transform: lowercase; color: var(--teal-700); background: var(--teal-50); padding: 3px 10px; border-radius: var(--radius-full); flex-shrink: 0; margin-top: 2px; }
+    .flip-word { font-size: 1.55rem; font-weight: 800; color: var(--navy-900); line-height: 1.18; letter-spacing: -0.015em; }
+    .flip-word-chunk { font-size: 1.2rem; font-weight: 800; color: var(--navy-900); line-height: 1.25; }
+    .flip-ipa { font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem; color: var(--slate-500); margin-top: 4px; }
+    .flip-example { font-size: 0.9rem; color: var(--slate-700); font-weight: 500; text-align: center; }
+    .flip-audio-row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+    .flip-back-word { font-size: 1.4rem; font-weight: 800; color: var(--gold-400); }
+    .flip-back-meaning { font-size: 0.94rem; color: var(--slate-100); max-width: 28ch; }
+    .flip-hint { font-size: 0.72rem; color: var(--slate-400); }
+
+    .pron-contrast-box, .activity-box { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 22px; margin-bottom: 22px; }
+    .pron-contrast-box h3, .activity-box h3 { font-size: 1.02rem; font-weight: 800; color: var(--navy-900); margin-bottom: 6px; }
+    .pron-pairs { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 14px; }
+    .pron-pair-card { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-sm); padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+    .pron-pair-label { font-weight: 700; color: var(--navy-900); font-size: 0.95rem; }
+
+    /* === PAIRS ACTIVITY === */
+    .pair-list { display: grid; gap: 12px; margin-top: 14px; }
+    .pair-row { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-sm); padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .select-input, .text-input { border: 1px solid var(--slate-300); border-radius: var(--radius-sm); padding: 8px 12px; font-family: inherit; font-size: 0.88rem; color: var(--navy-900); background: var(--white); }
+    .status-pill { font-size: 0.76rem; font-weight: 700; padding: 4px 10px; border-radius: var(--radius-full); display: inline-block; }
+    .status-ok { background: var(--teal-50); color: var(--teal-800); }
+    .status-err { background: var(--danger-50); color: var(--danger-600); }
+
+    /* === SCENE BANNER === */
+    .scene-banner { display: grid; grid-template-columns: 280px 1fr; gap: 22px; align-items: center; background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); overflow: hidden; margin-bottom: 24px; }
+    .scene-banner-photo { width: 100%; height: 185px; object-fit: cover; display: block; }
+    .scene-banner-body { padding: 18px 22px 18px 0; }
+    .scene-banner-body h3 { font-size: 1.05rem; font-weight: 800; color: var(--navy-900); margin-bottom: 6px; }
+    .scene-banner-body p { font-size: 0.9rem; color: var(--slate-600); }
+
+    /* === 04 READING INTERVIEWS === */
+    .interview-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; margin-bottom: 22px; }
+    .interview-card { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+    .interview-head { display: flex; align-items: center; gap: 14px; }
+    .interview-avatar { width: 66px; height: 66px; border-radius: 50%; object-fit: cover; object-position: center top; flex-shrink: 0; }
+    .qa-line { font-size: 0.91rem; color: var(--slate-800); }
+    .comp-list { display: grid; gap: 12px; }
+    .comp-item { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-sm); padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .comp-q { font-weight: 600; color: var(--navy-900); font-size: 0.94rem; }
+    .comp-btns { display: flex; gap: 8px; align-items: center; }
+
+    /* === 05 GRAMMAR WH- MAP === */
+    .wh-map-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 22px; }
+    .wh-map-card { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 16px; }
+    .wh-word { font-size: 1.35rem; font-weight: 800; color: var(--teal-700); margin-bottom: 2px; }
+    .wh-target { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; color: var(--slate-500); margin-bottom: 6px; }
+    .grammar-table-wrap { overflow-x: auto; margin-bottom: 24px; border: 1px solid var(--slate-200); border-radius: var(--radius-md); }
+    .grammar-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; text-align: left; }
+    .grammar-table th { background: var(--navy-900); color: var(--white); padding: 12px 16px; font-weight: 700; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .grammar-table td { padding: 12px 16px; border-top: 1px solid var(--slate-200); color: var(--slate-800); background: var(--white); }
+    .grammar-table tr:nth-child(even) td { background: var(--slate-50); }
+    .grammar-highlight { font-weight: 700; color: var(--teal-800); }
+
+    .build-row { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-sm); padding: 14px 16px; display: grid; grid-template-columns: 1fr 1fr auto; gap: 12px; align-items: center; }
+
+    /* === 06 SPEAKING: QUESTION DECK + PROFILES === */
+    .deck-stage { background: var(--navy-950); color: var(--white); border-radius: var(--radius-md); padding: 24px; margin-bottom: 22px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; border: 1px solid rgba(212, 168, 67, 0.28); }
+    .deck-prompt { font-size: 1.25rem; font-weight: 800; color: var(--gold-400); margin-top: 4px; }
+    .speed-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(245px, 1fr)); gap: 16px; margin-bottom: 22px; }
+    .speed-card { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); overflow: hidden; cursor: pointer; transition: all 0.16s; }
+    .speed-card:hover { border-color: var(--teal-700); }
+    .speed-card.selected { background: var(--white); border-color: var(--navy-900); box-shadow: var(--shadow-md); }
+    .speed-photo { width: 100%; height: 225px; object-fit: cover; object-position: center top; display: block; }
+    .speed-body { padding: 16px; font-size: 0.9rem; }
+    .speed-tag { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; font-weight: 700; color: var(--teal-700); margin-bottom: 6px; }
+
+    .checklist-box { background: var(--teal-50); border: 1px solid rgba(15, 118, 110, 0.22); border-radius: var(--radius-md); padding: 20px; }
+    .checklist-box h3 { font-size: 0.98rem; font-weight: 800; color: var(--navy-900); margin-bottom: 10px; }
+    .checklist-items { display: grid; gap: 8px; font-size: 0.9rem; color: var(--slate-800); }
+
+    /* === 07 EXIT TICKET === */
+    .exit-textarea { width: 100%; min-height: 130px; border: 1px solid var(--slate-300); border-radius: var(--radius-md); padding: 14px; font-family: inherit; font-size: 0.95rem; color: var(--navy-900); resize: vertical; margin-bottom: 14px; }
+    .cando-list { display: grid; gap: 10px; margin-top: 18px; }
+    .cando-item { display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-sm); font-size: 0.9rem; color: var(--slate-800); cursor: pointer; }
+    .cando-item input { margin-top: 4px; accent-color: var(--teal-700); }
+
+    .module-footer-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--slate-200); }
+
+    /* === FOOTER === */
+    .studio-site-footer { background: var(--navy-950); border-top: 1px solid rgba(212, 168, 67, 0.28); color: var(--slate-200); padding: 28px 24px; margin-top: 24px; }
+    .footer-inner { max-width: 1120px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; font-size: 0.84rem; }
+    .footer-brand-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .footer-logo-wrap { display: inline-flex; align-items: center; height: 36px; overflow: hidden; }
+    .footer-logo-white { height: 68px; width: auto; object-fit: contain; margin: -16px 0; display: block; }
+    .footer-teacher-portal { color: var(--gold-400); font-weight: 700; text-decoration: none; padding: 7px 14px; border-radius: var(--radius-full); border: 1px solid rgba(212, 168, 67, 0.4); transition: all 0.16s; }
+    .footer-teacher-portal:hover { background: rgba(212, 168, 67, 0.14); color: var(--white); }
+
+    /* === PIN MODAL === */
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(7, 21, 39, 0.65); z-index: 300; align-items: center; justify-content: center; padding: 20px; }
+    .modal-backdrop.is-open { display: flex; }
+    .modal-card { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-lg); padding: 26px; width: 100%; max-width: 380px; box-shadow: var(--shadow-md); }
+    .modal-card h3 { font-size: 1.1rem; font-weight: 800; color: var(--navy-900); margin-bottom: 6px; }
+    .modal-card p { font-size: 0.86rem; color: var(--slate-600); margin-bottom: 14px; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
+
+    @media (max-width: 780px) {
+      .workspace-hero-banner { padding: 26px 22px; min-height: 180px; }
+      .section-card { padding: 22px 18px; }
+      .scene-banner, .wh-map-grid, .build-row { grid-template-columns: 1fr; }
+      .scene-banner-body { padding: 0 18px 18px; }
+      .header-inner { height: auto; padding: 12px 16px; flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../index.html" class="brand-lockup">
+        <span class="brand-logo-wrap">
+          <img src="../../../assets/logo-white-lockup.webp" onerror="this.onerror=null;this.src='https://learning-development-studio.github.io/english-hub/assets/logo-white-lockup.webp';" alt="Learning &amp; Development Studio" class="brand-logo-white">
+        </span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-course-label">English Hub &middot; A1.1</span>
+      </a>
+      <div class="header-actions">
+        <button type="button" class="header-student-btn" id="studentNameBtn" onclick="editStudentName()">Student &middot; Guest</button>
+        <button type="button" class="header-teacher-link" id="teacherToggleBtn" onclick="openTeacherModal()">Teacher's Version &#8599;</button>
+        <a href="../index.html" class="header-back-link">&larr; Back to Menu</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <header class="workspace-hero-banner">
+      <div class="hero-content">
+        <h1 class="hero-title">The First <span>30 Seconds</span></h1>
+        <p class="hero-subtitle">A profile photo, a warm handshake, and the first few questions that shape how people see you.</p>
+      </div>
+    </header>
+
+    <nav class="module-nav-grid" role="tablist" aria-label="Lesson Modules">
+      <button type="button" class="module-tab active" data-tab="m1" role="tab" aria-selected="true"><span class="tab-num">01</span> Warm-Up</button>
+      <button type="button" class="module-tab" data-tab="m2" role="tab" aria-selected="false"><span class="tab-num">02</span> Vocabulary</button>
+      <button type="button" class="module-tab" data-tab="m3" role="tab" aria-selected="false"><span class="tab-num">03</span> Everyday Expressions</button>
+      <button type="button" class="module-tab" data-tab="m4" role="tab" aria-selected="false"><span class="tab-num">04</span> Reading</button>
+      <button type="button" class="module-tab" data-tab="m5" role="tab" aria-selected="false"><span class="tab-num">05</span> Grammar</button>
+      <button type="button" class="module-tab" data-tab="m6" role="tab" aria-selected="false"><span class="tab-num">06</span> Speaking</button>
+      <button type="button" class="module-tab" data-tab="m7" role="tab" aria-selected="false"><span class="tab-num">07</span> Exit Ticket</button>
+    </nav>
+
+    <!-- ==================== 01 WARM-UP ==================== -->
+    <section class="module-panel active" id="m1">
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-kicker">01 &middot; Engage</div>
+          <h2 class="section-title">3 Seconds to Decide: Profile Photo Check</h2>
+          <p class="section-lead">Look at each profile photo for 3 seconds. Click your first impression!</p>
+        </div>
+
+        <details class="teacher-note-box">
+          <summary>Teacher Sequence &middot; Activity 1A: 3-Second Profile Photo Poll <span class="teacher-note-badge">Strict [P] &middot; Schema</span></summary>
+          <div class="teacher-note-body">
+            <div class="teacher-meta-line"><strong>Prop&oacute;sito pedag&oacute;gico:</strong> Activar el tema de las primeras impresiones (fotos de perfil y trato inicial) usando exclusivamente adjetivos ya aprendidos [P] (<em>friendly, quiet, creative, happy</em>) sin adelantar preguntas <em>Wh-</em> [N].</div>
+            <div class="teacher-steps-grid">
+              <div class="teacher-step-item"><strong>1. Modelado r&aacute;pido</strong>Di: <em>"Look at Photo 1: friendly or quiet? For me: friendly and warm!"</em></div>
+              <div class="teacher-step-item"><strong>2. Reacci&oacute;n del alumno</strong>Pide al alumno elegir un adjetivo por cada retrato y explicar en 1 frase corta con [P]: <em>"She's friendly!"</em> / <em>"He's creative!"</em></div>
+            </div>
+          </div>
+        </details>
+
+        <div class="impression-grid">
+          <article class="impression-card">
+            <img class="impression-photo" src="https://images.unsplash.com/photo-1589156280159-27698a70f29e?auto=format&fit=crop&crop=faces,top&w=600&h=480&q=80" alt="Profile photo 1">
+            <div class="impression-body">
+              <div style="font-weight:800; color:var(--navy-900);">Profile Photo 1</div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="poll-opt-btn" onclick="pickImpression(this, 'Warm and friendly energy!')">Friendly</button>
+                <button type="button" class="poll-opt-btn" onclick="pickImpression(this, 'Calm and quiet impression!')">Quiet</button>
+                <button type="button" class="poll-opt-btn" onclick="pickImpression(this, 'Creative and original vibe!')">Creative</button>
+              </div>
+              <div class="impression-reply"></div>
+            </div>
+          </article>
+
+          <article class="impression-card">
+            <img class="impression-photo" src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?auto=format&fit=crop&crop=faces,top&w=600&h=480&q=80" alt="Profile photo 2">
+            <div class="impression-body">
+              <div style="font-weight:800; color:var(--navy-900);">Profile Photo 2</div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="poll-opt-btn" onclick="pickImpression(this, 'Friendly and approachable!')">Friendly</button>
+                <button type="button" class="poll-opt-btn" onclick="pickImpression(this, 'Calm and focused!')">Quiet</button>
+                <button type="button" class="poll-opt-btn" onclick="pickImpression(this, 'Happy and welcoming!')">Happy</button>
+              </div>
+              <div class="impression-reply"></div>
+            </div>
+          </article>
+
+          <article class="impression-card">
+            <img class="impression-photo" src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&crop=faces,top&w=600&h=480&q=80" alt="Profile photo 3">
+            <div class="impression-body">
+              <div style="font-weight:800; color:var(--navy-900);">Profile Photo 3</div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="poll-opt-btn" onclick="pickImpression(this, 'Creative and expressive!')">Creative</button>
+                <button type="button" class="poll-opt-btn" onclick="pickImpression(this, 'Warm and happy!')">Happy</button>
+                <button type="button" class="poll-opt-btn" onclick="pickImpression(this, 'Calm and quiet!')">Quiet</button>
+              </div>
+              <div class="impression-reply"></div>
+            </div>
+          </article>
+        </div>
+
+        <details class="teacher-note-box">
+          <summary>Teacher Sequence &middot; Activity 1B: First Impressions Poll <span class="teacher-note-badge">Recycled [P]</span></summary>
+          <div class="teacher-note-body">
+            <div class="teacher-steps-grid">
+              <div class="teacher-step-item"><strong>1. Pregunta detonadora</strong>Pregunta: <em>"Are first impressions always right? Yes or No?"</em></div>
+              <div class="teacher-step-item"><strong>2. Transici&oacute;n</strong>Conecta directo con el M&oacute;dulo 02: <em>"Let's learn 9 words for those first 30 seconds!"</em></div>
+            </div>
+          </div>
+        </details>
+
+        <div class="fair-box">
+          <div>
+            <div style="font-weight:800; color:var(--navy-900);">Quick Poll: Are first impressions always right?</div>
+            <div style="font-size:0.86rem; color:var(--slate-600);" id="fairPollReply">Click your answer.</div>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="poll-opt-btn" onclick="pickFair(this, 'Interesting! Sometimes 30 seconds tells a lot.')">Yes</button>
+            <button type="button" class="poll-opt-btn" onclick="pickFair(this, 'Good point! Real people are deeper than one photo.')">No</button>
+          </div>
+        </div>
+        <div class="audio-status-note" id="audioStatusGlobal"></div>
+
+        <div class="module-footer-nav">
+          <span></span>
+          <button type="button" class="btn btn-primary" onclick="goToTab('m2')">Next: Vocabulary &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 02 VOCABULARY ==================== -->
+    <section class="module-panel" id="m2">
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-kicker">02 &middot; Build</div>
+          <h2 class="section-title">First Impressions Vocabulary</h2>
+          <p class="section-lead">Click each card to see the meaning and listen to the pronunciation.</p>
+        </div>
+
+        <details class="teacher-note-box">
+          <summary>Teacher Sequence &middot; Activity 2A: 9 Flip Cards (First 30 Seconds) <span class="teacher-note-badge">MFP Sequence</span></summary>
+          <div class="teacher-note-body">
+            <div class="teacher-meta-line"><strong>Prop&oacute;sito pedag&oacute;gico:</strong> Presentar 4 sustantivos de primer encuentro (<em>smile, handshake, profile photo, age</em>) y 5 adjetivos de impresi&oacute;n (<em>serious, polite, confident, shy, fair</em>).</div>
+            <div class="teacher-steps-grid">
+              <div class="teacher-step-item"><strong>1. Pronunciaci&oacute;n cr&iacute;tica</strong>Vigila <em>smile</em> (sin "e" inicial: /smaɪl/, no "es-mail"), <em>shy</em> (/ʃaɪ/) y <em>age</em> (/eɪdʒ/).</div>
+              <div class="teacher-step-item"><strong>2. Contrastes gestuales</strong>Usa postura corporal para contrastar <em>shy</em> vs. <em>confident</em> y <em>serious</em> vs. <em>smile</em>.</div>
+            </div>
+          </div>
+        </details>
+
+        <div class="flip-grid">
+          <div class="flip-card" onclick="this.classList.toggle('is-flipped')">
+            <div class="flip-card-inner">
+              <div class="flip-face">
+                <div class="flip-front-top">
+                  <div class="flip-word-group"><div class="flip-word">smile</div><div class="flip-ipa">/smaɪl/</div></div>
+                  <span class="flip-pos">noun</span>
+                </div>
+                <div class="flip-example">"A warm smile is nice."</div>
+                <div class="flip-audio-row" onclick="event.stopPropagation()">
+                  <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/vocab-smile.mp3', this)">&#9654; Word</button>
+                  <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/vocab-smile-ex.mp3', this)">&#9654; Example</button>
+                </div>
+              </div>
+              <div class="flip-face flip-back"><div class="flip-back-word">smile</div><div class="flip-back-meaning">A happy, friendly expression on your face.</div><div class="flip-hint">Click to flip back</div></div>
+            </div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('is-flipped')">
+            <div class="flip-card-inner">
+              <div class="flip-face">
+                <div class="flip-front-top">
+                  <div class="flip-word-group"><div class="flip-word">handshake</div><div class="flip-ipa">/ˈhændʃeɪk/</div></div>
+                  <span class="flip-pos">noun</span>
+                </div>
+                <div class="flip-example">"A good handshake is polite."</div>
+                <div class="flip-audio-row" onclick="event.stopPropagation()">
+                  <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/vocab-handshake.mp3', this)">&#9654; Word</button>
+                  <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/vocab-handshake-ex.mp3', this)">&#9654; Example</button>
+                </div>
+              </div>
+              <div class="flip-face flip-back"><div class="flip-back-word">handshake</div><div class="flip-back-meaning">Greeting someone with your hand when you meet.</div><div class="flip-hint">Click to flip back</div></div>
+            </div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('is-flipped')">
+            <div class="flip-card-inner">
+              <div class="flip-face">
+                <div class="flip-front-top">
+                  <div class="flip-word-group"><div class="flip-word">profile photo</div><div class="flip-ipa">/ˈproʊfaɪl ˈfoʊtoʊ/</div></div>
+                  <span class="flip-pos">noun</span>
+                </div>
+                <div class="flip-example">"My profile photo is new."</div>
+                <div class="flip-audio-row" onclick="event.stopPropagation()">
+                  <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/vocab-profile-photo.mp3', this)">&#9654; Word</button>
+                  <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/vocab-profile-photo-ex.mp3', this)">&#9654; Example</button>
+                </div>
+              </div>
+              <div class="flip-face flip-back"><div class="flip-back-word">profile photo</div><div class="flip-back-meaning">Your main picture on WhatsApp, email, or social media.</div><div class="flip-hint">Click to flip back</div></div>
+            </div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('is-flipped')">
+            <div class="flip-card-inner">
+              <div class="flip-face">
+                <div class="flip-front-top">
+                  <div class="flip-word-group"><div class="flip-word">serious</div><div class="flip-ipa">/ˈsɪriəs/</div></div>
+                  <span class="flip-pos">adjective</span>
+                </div>
+                <div class="flip-example">"He is serious at first."</div>
+                <div class="flip-audio-row" onclick="event.stopPropagation()">
+                  <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/vocab-serious.mp3', this)">&#9654; Word</button>
+                  <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/vocab-serious-ex.mp3', this)">&#9654; Example</button>
+                </div>
+              </div>
+              <div class="flip-face flip-back"><div class="flip-back-word">serious</div><div class="flip-back-meaning">Calm, focused, not joking or smiling much.</div><div class="flip-hint">Click to flip back</div></div>
+            </div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('is-flipped')">
+            <div class="flip-card-inner">
+              <div class="flip-face">
+                <div class="flip-front-top">
+                  <div class="flip-word-group"><div class="flip-word">polite</div><div class="flip-ipa">/pəˈlaɪt/</div></div>
+                  <span class="flip-pos">adjective</span>
+                </div>
+                <div class="flip-example">"She is very polite."</div>
+                <div class="flip-audio-row" onclick="event.stopPropagation()">
+                  <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/vocab-polite.mp3', this)">&#9654; Word</button>
+                  <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/vocab-polite-ex.mp3', this)">&#9654; Example</button>
+                </div>
+              </div>
+              <div class="flip-face flip-back"><div class="flip-back-word">polite</div><div class="flip-back-meaning">Respectful and kind with good manners.</div><div class="flip-hint">Click to flip back</div></div>
+            </div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('is-flipped')">
+            <div class="flip-card-inner">
+              <div class="flip-face">
+                <div class="flip-front-top">
+                  <div class="flip-word-group"><div class="flip-word">confident</div><div class="flip-ipa">/ˈkɑːnfɪdənt/</div></div>
+                  <span class="flip-pos">adjective</span>
+                </div>
+                <div class="flip-example">"I'm confident today!"</div>
+                <div class="flip-audio-row" onclick="event.stopPropagation()">
+                  <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/vocab-confident.mp3', this)">&#9654; Word</button>
+                  <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/vocab-confident-ex.mp3', this)">&#9654; Example</button>
+                </div>
+              </div>
+              <div class="flip-face flip-back"><div class="flip-back-word">confident</div><div class="flip-back-meaning">Sure of yourself and comfortable with people.</div><div class="flip-hint">Click to flip back</div></div>
+            </div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('is-flipped')">
+            <div class="flip-card-inner">
+              <div class="flip-face">
+                <div class="flip-front-top">
+                  <div class="flip-word-group"><div class="flip-word">shy</div><div class="flip-ipa">/ʃaɪ/</div></div>
+                  <span class="flip-pos">adjective</span>
+                </div>
+                <div class="flip-example">"He is shy with new people."</div>
+                <div class="flip-audio-row" onclick="event.stopPropagation()">
+                  <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/vocab-shy.mp3', this)">&#9654; Word</button>
+                  <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/vocab-shy-ex.mp3', this)">&#9654; Example</button>
+                </div>
+              </div>
+              <div class="flip-face flip-back"><div class="flip-back-word">shy</div><div class="flip-back-meaning">Quiet or nervous when meeting new people.</div><div class="flip-hint">Click to flip back</div></div>
+            </div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('is-flipped')">
+            <div class="flip-card-inner">
+              <div class="flip-face">
+                <div class="flip-front-top">
+                  <div class="flip-word-group"><div class="flip-word">fair</div><div class="flip-ipa">/fer/</div></div>
+                  <span class="flip-pos">adjective</span>
+                </div>
+                <div class="flip-example">"First impressions are not always fair."</div>
+                <div class="flip-audio-row" onclick="event.stopPropagation()">
+                  <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/vocab-fair.mp3', this)">&#9654; Word</button>
+                  <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/vocab-fair-ex.mp3', this)">&#9654; Example</button>
+                </div>
+              </div>
+              <div class="flip-face flip-back"><div class="flip-back-word">fair</div><div class="flip-back-meaning">Just, balanced, and right.</div><div class="flip-hint">Click to flip back</div></div>
+            </div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('is-flipped')">
+            <div class="flip-card-inner">
+              <div class="flip-face">
+                <div class="flip-front-top">
+                  <div class="flip-word-group"><div class="flip-word">age</div><div class="flip-ipa">/eɪdʒ/</div></div>
+                  <span class="flip-pos">noun</span>
+                </div>
+                <div class="flip-example">"Age is just a number!"</div>
+                <div class="flip-audio-row" onclick="event.stopPropagation()">
+                  <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/vocab-age.mp3', this)">&#9654; Word</button>
+                  <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/vocab-age-ex.mp3', this)">&#9654; Example</button>
+                </div>
+              </div>
+              <div class="flip-face flip-back"><div class="flip-back-word">age</div><div class="flip-back-meaning">How many years old a person is.</div><div class="flip-hint">Click to flip back</div></div>
+            </div>
+          </div>
+        </div>
+
+        <details class="teacher-note-box">
+          <summary>Teacher Sequence &middot; Activity 2B: Question Intonation (Wh- &searr; vs. Yes/No &nearr;) <span class="teacher-note-badge">Prosody Drill</span></summary>
+          <div class="teacher-note-body">
+            <div class="teacher-meta-line"><strong>Prop&oacute;sito pedag&oacute;gico:</strong> Entrenar el contraste mel&oacute;dico real: entonaci&oacute;n <strong>descendente (&searr;)</strong> en preguntas <em>Wh-</em> frente a <strong>ascendente (&nearr;)</strong> en preguntas <em>Yes/No</em>.</div>
+            <div class="teacher-steps-grid">
+              <div class="teacher-step-item"><strong>1. Gesto de mano</strong>Baja la mano al final de <em>"WHERE are you from? &searr;"</em> y s&uacute;bela al final de <em>"Are you shy? &nearr;"</em></div>
+            </div>
+          </div>
+        </details>
+
+        <div class="pron-contrast-box">
+          <h3>Sound Focus: Question Intonation</h3>
+          <p class="section-lead">Listen: <strong>Wh- questions</strong> go down (&searr;) at the end; <strong>Yes/No questions</strong> go up (&nearr;).</p>
+          <div class="pron-pairs">
+            <div class="pron-pair-card">
+              <div class="pron-pair-label">Where are you from? (&searr;) &nbsp;/&nbsp; How old is she? (&searr;)</div>
+              <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pron-wh-falling.mp3', this)">&#9654; Listen &amp; Repeat</button>
+            </div>
+            <div class="pron-pair-card">
+              <div class="pron-pair-label">Are you shy? (&nearr;) &nbsp;/&nbsp; Is he polite? (&nearr;)</div>
+              <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pron-yn-rising.mp3', this)">&#9654; Listen &amp; Repeat</button>
+            </div>
+          </div>
+        </div>
+
+        <details class="teacher-note-box">
+          <summary>Teacher Sequence &middot; Activity 2C: Opposites &amp; Associations <span class="teacher-note-badge">Meaning Check &middot; Keys</span></summary>
+          <div class="teacher-note-body">
+            <div class="teacher-steps-grid">
+              <div class="teacher-step-item"><strong>1. Answer Keys</strong>1. confident &middot; 2. smile &middot; 3. polite &middot; 4. profile photo &middot; 5. handshake &middot; 6. fair.</div>
+            </div>
+          </div>
+        </details>
+
+        <div class="activity-box">
+          <h3>Vocabulary Activity: Opposites &amp; Connections</h3>
+          <p class="section-lead">Choose the word that completes each opposite or connection.</p>
+          <div class="pair-list" id="vocabPairList"></div>
+          <div style="margin-top: 14px;">
+            <button type="button" class="btn btn-teal btn-sm" onclick="checkVocabPairs()">Check Answers</button>
+          </div>
+        </div>
+
+        <div class="module-footer-nav">
+          <button type="button" class="btn btn-outline" onclick="goToTab('m1')">&larr; Previous</button>
+          <button type="button" class="btn btn-primary" onclick="goToTab('m3')">Next: Everyday Expressions &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 03 EVERYDAY EXPRESSIONS ==================== -->
+    <section class="module-panel" id="m3">
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-kicker">03 &middot; Notice</div>
+          <h2 class="section-title">Everyday Expressions</h2>
+          <p class="section-lead">Learn each phrase as one complete block. Click a card to see when to use it.</p>
+        </div>
+
+        <details class="teacher-note-box">
+          <summary>Teacher Sequence &middot; Activity 3A: Pragmatic Chunks for First Impressions <span class="teacher-note-badge">Whole-Block Drilling</span></summary>
+          <div class="teacher-note-body">
+            <div class="teacher-meta-line"><strong>Prop&oacute;sito pedag&oacute;gico:</strong> Presentar 4 bloques naturales sin analizar imperativos (<em>Don't judge / Tell me</em>) ni Present Simple (<em>matter</em>).</div>
+            <div class="teacher-steps-grid">
+              <div class="teacher-step-item"><strong>1. Uso en conversaci&oacute;n</strong>Pide al alumno reaccionar con <em>"Tell me more!"</em> cuando le des un dato curioso, y con <em>"Age is just a number!"</em> cuando menciones una edad.</div>
+            </div>
+          </div>
+        </details>
+
+        <div class="scene-banner">
+          <img class="scene-banner-photo" src="https://images.unsplash.com/photo-1515169067868-5387ec356754?auto=format&fit=crop&w=800&q=80" alt="People greeting warmly with a handshake">
+          <div class="scene-banner-body">
+            <h3>The Power of the First 30 Seconds</h3>
+            <p>A warm smile, a polite question, and an open mind change everything when you meet someone new.</p>
+          </div>
+        </div>
+
+        <div class="flip-grid">
+          <div class="flip-card" onclick="this.classList.toggle('is-flipped')">
+            <div class="flip-card-inner">
+              <div class="flip-face">
+                <div class="flip-front-top"><div class="flip-word-group"><div class="flip-word-chunk">First impressions matter.</div></div><span class="flip-pos">opinion</span></div>
+                <div class="flip-example">"A warm smile is good&mdash;first impressions matter!"</div>
+                <div class="flip-audio-row" onclick="event.stopPropagation()"><button type="button" class="audio-btn" onclick="playLessonAudio('./audio/chunk-first-impressions.mp3', this)">&#9654; Listen</button></div>
+              </div>
+              <div class="flip-face flip-back"><div class="flip-back-word">First impressions matter.</div><div class="flip-back-meaning">The first moment you meet someone is important.</div><div class="flip-hint">Click to flip back</div></div>
+            </div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('is-flipped')">
+            <div class="flip-card-inner">
+              <div class="flip-face">
+                <div class="flip-front-top"><div class="flip-word-group"><div class="flip-word-chunk">Don't judge too fast.</div></div><span class="flip-pos">advice</span></div>
+                <div class="flip-example">"He's shy at first. Don't judge too fast!"</div>
+                <div class="flip-audio-row" onclick="event.stopPropagation()"><button type="button" class="audio-btn" onclick="playLessonAudio('./audio/chunk-dont-judge.mp3', this)">&#9654; Listen</button></div>
+              </div>
+              <div class="flip-face flip-back"><div class="flip-back-word">Don't judge too fast.</div><div class="flip-back-meaning">Take time to know a person before you decide.</div><div class="flip-hint">Click to flip back</div></div>
+            </div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('is-flipped')">
+            <div class="flip-card-inner">
+              <div class="flip-face">
+                <div class="flip-front-top"><div class="flip-word-group"><div class="flip-word-chunk">Age is just a number.</div></div><span class="flip-pos">reaction</span></div>
+                <div class="flip-example">"She's 58 and a new artist! Age is just a number."</div>
+                <div class="flip-audio-row" onclick="event.stopPropagation()"><button type="button" class="audio-btn" onclick="playLessonAudio('./audio/chunk-age-number.mp3', this)">&#9654; Listen</button></div>
+              </div>
+              <div class="flip-face flip-back"><div class="flip-back-word">Age is just a number.</div><div class="flip-back-meaning">Your age does not limit your energy or dreams.</div><div class="flip-hint">Click to flip back</div></div>
+            </div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('is-flipped')">
+            <div class="flip-card-inner">
+              <div class="flip-face">
+                <div class="flip-front-top"><div class="flip-word-group"><div class="flip-word-chunk">Tell me more!</div></div><span class="flip-pos">interest</span></div>
+                <div class="flip-example">"You're from M&eacute;rida? Tell me more!"</div>
+                <div class="flip-audio-row" onclick="event.stopPropagation()"><button type="button" class="audio-btn" onclick="playLessonAudio('./audio/chunk-tell-me-more.mp3', this)">&#9654; Listen</button></div>
+              </div>
+              <div class="flip-face flip-back"><div class="flip-back-word">Tell me more!</div><div class="flip-back-meaning">Show friendly interest in someone's story.</div><div class="flip-hint">Click to flip back</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="module-footer-nav">
+          <button type="button" class="btn btn-outline" onclick="goToTab('m2')">&larr; Previous</button>
+          <button type="button" class="btn btn-primary" onclick="goToTab('m4')">Next: Reading &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 04 READING ==================== -->
+    <section class="module-panel" id="m4">
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-kicker">04 &middot; Notice in Context</div>
+          <h2 class="section-title">Two Profile Photos, Two Real Stories</h2>
+          <p class="section-lead">Read both short interviews silently first. Notice the questions with <strong>Who, What, Where,</strong> and <strong>How old</strong>.</p>
+        </div>
+
+        <details class="teacher-note-box">
+          <summary>Teacher Sequence &middot; Activity 4A: Silent Reading &amp; Wh- Noticing <span class="teacher-note-badge">Inductive Notice</span></summary>
+          <div class="teacher-note-body">
+            <div class="teacher-meta-line"><strong>Prop&oacute;sito pedag&oacute;gico:</strong> Presentar las 4 palabras interrogativas (<em>Who, What, Where, How old</em> + <em>To Be</em>) en entrevistas reales antes de sistematizar en el M&oacute;dulo 05.</div>
+            <div class="teacher-steps-grid">
+              <div class="teacher-step-item"><strong>1. Lectura + Audio post-lectura</strong>Da 60–90 segundos en silencio; luego reproduce <em>Listen (after reading)</em> para modelar entonaci&oacute;n descendente en las preguntas <em>Wh-</em>.</div>
+              <div class="teacher-step-item"><strong>2. Foco en edad (L1)</strong>Se&ntilde;ala <em>"How old is he? &rarr; He is 29"</em> y <em>"How old is she? &rarr; She is 54"</em> (con <em>To Be</em>, nunca <em>have</em>).</div>
+            </div>
+          </div>
+        </details>
+
+        <div class="interview-grid">
+          <article class="interview-card">
+            <div class="interview-head">
+              <img class="interview-avatar" src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&crop=faces,top&w=240&h=240&q=80" alt="Sebastian">
+              <div>
+                <div style="font-size:1.05rem; font-weight:800; color:var(--navy-900);">Sebasti&aacute;n</div>
+                <div class="font-mono" style="font-size:0.74rem; color:var(--teal-700);">Profile Photo: Serious</div>
+              </div>
+            </div>
+            <div class="qa-line"><strong>Q: Who is he?</strong> &mdash; He's Sebasti&aacute;n.</div>
+            <div class="qa-line"><strong>Q: Where is he from?</strong> &mdash; He's from Le&oacute;n.</div>
+            <div class="qa-line"><strong>Q: How old is he?</strong> &mdash; He's 29.</div>
+            <div class="qa-line"><strong>Q: Is he an engineer?</strong> &mdash; No, he's a chef! He's shy in photos, and very friendly in person. Don't judge too fast!</div>
+            <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/read-sebastian.mp3', this)">&#9654; Listen (after reading)</button>
+          </article>
+
+          <article class="interview-card">
+            <div class="interview-head">
+              <img class="interview-avatar" src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&crop=faces,top&w=240&h=240&q=80" alt="Adriana">
+              <div>
+                <div style="font-size:1.05rem; font-weight:800; color:var(--navy-900);">Adriana</div>
+                <div class="font-mono" style="font-size:0.74rem; color:var(--teal-700);">Profile Photo: Warm Smile</div>
+              </div>
+            </div>
+            <div class="qa-line"><strong>Q: Who is she?</strong> &mdash; She's Adriana.</div>
+            <div class="qa-line"><strong>Q: Where is she from?</strong> &mdash; She's from Medell&iacute;n, Colombia.</div>
+            <div class="qa-line"><strong>Q: How old is she?</strong> &mdash; She's 54. Age is just a number!</div>
+            <div class="qa-line"><strong>Q: What is she?</strong> &mdash; She's a new architect&mdash;confident, polite, and creative. First impressions matter!</div>
+            <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/read-adriana.mp3', this)">&#9654; Listen (after reading)</button>
+          </article>
+        </div>
+
+        <details class="teacher-note-box">
+          <summary>Teacher Sequence &middot; Activity 4B: Reading Check <span class="teacher-note-badge">Keys</span></summary>
+          <div class="teacher-note-body">
+            <div class="teacher-steps-grid">
+              <div class="teacher-step-item"><strong>1. Answer Keys</strong>1. No (29) &middot; 2. Yes (shy in photos, friendly in person) &middot; 3. Yes (Medell&iacute;n, Colombia) &middot; 4. No (54, architect).</div>
+            </div>
+          </div>
+        </details>
+
+        <div class="comp-list" id="readingCompList"></div>
+
+        <div class="module-footer-nav">
+          <button type="button" class="btn btn-outline" onclick="goToTab('m3')">&larr; Previous</button>
+          <button type="button" class="btn btn-primary" onclick="goToTab('m5')">Next: Grammar &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 05 GRAMMAR ==================== -->
+    <section class="module-panel" id="m5">
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-kicker">05 &middot; Understand &amp; Practice</div>
+          <h2 class="section-title">Information Questions (Wh- + To Be)</h2>
+          <p class="section-lead">Put <strong>Who, What, Where,</strong> or <strong>How old</strong> first, then <strong>is / are</strong>, then the person. For age, always use <strong>To Be</strong> (<em>I am 29</em>).</p>
+        </div>
+
+        <details class="teacher-note-box">
+          <summary>Teacher Sequence &middot; Activity 5A: Guided Discovery (Wh- + To Be) <span class="teacher-note-badge">Strict Scope [N]</span></summary>
+          <div class="teacher-note-body">
+            <div class="teacher-meta-line"><strong>L&iacute;mite estricto [F]:</strong> Prohibido <em>What does he do?</em> y prohibido <em>have</em> para edad (<em>"I have 29 years"</em>). Insiste en la f&oacute;rmula fija: <strong>Wh- + am/is/are + subject</strong>.</div>
+            <div class="teacher-steps-grid">
+              <div class="teacher-step-item"><strong>1. Interferencia L1 (Edad)</strong>El error m&aacute;s frecuente en hispanohablantes es decir <em>"I have 25"</em>. Contrasta en voz alta: <em>"How old are you? &rarr; I am 25 / I'm 25!"</em></div>
+              <div class="teacher-step-item"><strong>2. Contraste Who vs. What</strong><em>Who</em> = nombre/identidad de una persona (<em>Who is she? &rarr; She's Adriana</em>). <em>What</em> = dato/nombre/profesi&oacute;n (<em>What's your name? / What's your job?</em>).</div>
+            </div>
+          </div>
+        </details>
+
+        <div class="wh-map-grid">
+          <div class="wh-map-card"><div class="wh-word">Who</div><div class="wh-target">Person</div><div style="font-size:0.86rem;">Who is he? &rarr; He's Leo.</div></div>
+          <div class="wh-map-card"><div class="wh-word">What</div><div class="wh-target">Name / Job</div><div style="font-size:0.86rem;">What's your job? &rarr; I'm a nurse.</div></div>
+          <div class="wh-map-card"><div class="wh-word">Where</div><div class="wh-target">Place</div><div style="font-size:0.86rem;">Where is she from? &rarr; Colombia.</div></div>
+          <div class="wh-map-card"><div class="wh-word">How old</div><div class="wh-target">Age</div><div style="font-size:0.86rem;">How old are you? &rarr; I'm 28.</div></div>
+        </div>
+
+        <div class="grammar-table-wrap">
+          <table class="grammar-table">
+            <thead>
+              <tr>
+                <th>Wh- Word</th>
+                <th>To Be</th>
+                <th>Subject (+ extra)</th>
+                <th>Natural Answer</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="grammar-highlight">Who</span></td>
+                <td>is / are</td>
+                <td>he / she / they?</td>
+                <td>He's Sebasti&aacute;n. / They're Sofia and Leo.</td>
+              </tr>
+              <tr>
+                <td><span class="grammar-highlight">What</span></td>
+                <td>is ('s)</td>
+                <td>your name / your job?</td>
+                <td>My name is Rosa. / I'm a nurse.</td>
+              </tr>
+              <tr>
+                <td><span class="grammar-highlight">Where</span></td>
+                <td>are / is</td>
+                <td>you / she / they from?</td>
+                <td>I'm from Puebla. / She's from Colombia.</td>
+              </tr>
+              <tr>
+                <td><span class="grammar-highlight">How old</span></td>
+                <td>are / is</td>
+                <td>you / he / she?</td>
+                <td>I'm 29. / She's 54. <em>(Use To Be!)</em></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <details class="teacher-note-box">
+          <summary>Teacher Sequence &middot; Activity 5B: Match Question to Answer <span class="teacher-note-badge">Meaning &rarr; Form &middot; Keys</span></summary>
+          <div class="teacher-note-body">
+            <div class="teacher-steps-grid">
+              <div class="teacher-step-item"><strong>1. Answer Keys</strong>1. How old is she? &middot; 2. Where are they from? &middot; 3. Who is he? &middot; 4. What's your job? &middot; 5. How old are you?</div>
+            </div>
+          </div>
+        </details>
+
+        <div class="activity-box">
+          <h3>Grammar in Context A: Match the Question to the Answer</h3>
+          <p class="section-lead">Read each answer and pick the right <strong>Wh-</strong> question.</p>
+          <div class="pair-list" id="whMatchList"></div>
+          <div style="margin-top: 14px;">
+            <button type="button" class="btn btn-teal btn-sm" onclick="checkWhMatch()">Check Answers</button>
+          </div>
+        </div>
+
+        <details class="teacher-note-box">
+          <summary>Teacher Sequence &middot; Activity 5C: Interview Desk (Write the Question) <span class="teacher-note-badge">Production &middot; Keys</span></summary>
+          <div class="teacher-note-body">
+            <div class="teacher-steps-grid">
+              <div class="teacher-step-item"><strong>1. Answer Keys</strong>1. Who is she? &middot; 2. How old is he? &middot; 3. Where are you from? &middot; 4. What is / What's your name?</div>
+            </div>
+          </div>
+        </details>
+
+        <div class="activity-box">
+          <h3>Grammar in Context B: Interview Desk</h3>
+          <p class="section-lead">Read the answer and write the complete <strong>Wh-</strong> question.</p>
+          <div class="pair-list" id="whBuildList"></div>
+        </div>
+
+        <div class="module-footer-nav">
+          <button type="button" class="btn btn-outline" onclick="goToTab('m4')">&larr; Previous</button>
+          <button type="button" class="btn btn-primary" onclick="goToTab('m6')">Next: Speaking &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 06 SPEAKING ==================== -->
+    <section class="module-panel" id="m6">
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-kicker">06 &middot; Communicate</div>
+          <h2 class="section-title">30-Second Speed Networking (Deck of Questions)</h2>
+          <p class="section-lead">Pick a profile card, click <strong>Draw a Question</strong>, and interview each other in 30 seconds!</p>
+        </div>
+
+        <details class="teacher-note-box">
+          <summary>Teacher Sequence &middot; Activity 6A: Speed Networking Deck <span class="teacher-note-badge">Unit 01 Integration Task</span></summary>
+          <div class="teacher-note-body">
+            <div class="teacher-meta-line"><strong>Prop&oacute;sito pedag&oacute;gico:</strong> Integrar toda la Macro-Unidad 01 (<em>L01 nombres + L02 origen + L03 profesiones a/an + L04 preguntas Wh-</em>) en una conversaci&oacute;n viva y din&aacute;mica.</div>
+            <div class="teacher-steps-grid">
+              <div class="teacher-step-item"><strong>1. Din&aacute;mica del mazo</strong>El alumno saca 3–4 cartas del mazo (<em>Draw a Question</em>) y te entrevista sobre una de las 6 tarjetas de perfil; luego invierten roles.</div>
+              <div class="teacher-step-item"><strong>2. Evidencia de cierre U01</strong>Verifica que formule al menos 3 preguntas <em>Wh-</em> sin usar <em>do/does</em>, responda edad con <em>To Be</em> y use 1 Everyday Expression.</div>
+            </div>
+          </div>
+        </details>
+
+        <div class="deck-stage">
+          <div>
+            <div class="font-mono" style="font-size:0.74rem; color:var(--teal-300); text-transform:uppercase;">Live Question Deck</div>
+            <div class="deck-prompt" id="deckPrompt">Click "Draw a Question" to start!</div>
+          </div>
+          <button type="button" class="btn btn-teal" onclick="drawQuestion()">Draw a Question &rarr;</button>
+        </div>
+
+        <div class="speed-grid">
+          <div class="speed-card" onclick="selectSpeedCard(this)">
+            <img class="speed-photo" src="https://images.unsplash.com/photo-1589156280159-27698a70f29e?auto=format&fit=crop&crop=faces,top&w=600&h=480&q=80" alt="Nadia">
+            <div class="speed-body">
+              <div class="speed-tag">CARD 1 &middot; SHE</div>
+              <div><strong>Name:</strong> Nadia &middot; <strong>Age:</strong> 31</div>
+              <div><strong>From:</strong> Puebla &middot; <strong>Job:</strong> Architect</div>
+              <div><strong>Vibe:</strong> Confident &amp; warm</div>
+            </div>
+          </div>
+
+          <div class="speed-card" onclick="selectSpeedCard(this)">
+            <img class="speed-photo" src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&crop=faces,top&w=600&h=480&q=80" alt="Sebastian">
+            <div class="speed-body">
+              <div class="speed-tag">CARD 2 &middot; HE</div>
+              <div><strong>Name:</strong> Sebasti&aacute;n &middot; <strong>Age:</strong> 29</div>
+              <div><strong>From:</strong> Le&oacute;n &middot; <strong>Job:</strong> Chef</div>
+              <div><strong>Vibe:</strong> Shy at first, friendly</div>
+            </div>
+          </div>
+
+          <div class="speed-card" onclick="selectSpeedCard(this)">
+            <img class="speed-photo" src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&crop=faces,top&w=600&h=480&q=80" alt="Adriana">
+            <div class="speed-body">
+              <div class="speed-tag">CARD 3 &middot; SHE</div>
+              <div><strong>Name:</strong> Adriana &middot; <strong>Age:</strong> 54</div>
+              <div><strong>From:</strong> Medell&iacute;n &middot; <strong>Job:</strong> Artist</div>
+              <div><strong>Vibe:</strong> Polite &amp; creative</div>
+            </div>
+          </div>
+
+          <div class="speed-card" onclick="selectSpeedCard(this)">
+            <img class="speed-photo" src="https://images.unsplash.com/photo-1566492031773-4f4e44671857?auto=format&fit=crop&crop=faces,top&w=600&h=480&q=80" alt="Emilio">
+            <div class="speed-body">
+              <div class="speed-tag">CARD 4 &middot; HE</div>
+              <div><strong>Name:</strong> Emilio &middot; <strong>Age:</strong> 42</div>
+              <div><strong>From:</strong> Toronto &middot; <strong>Job:</strong> Engineer</div>
+              <div><strong>Vibe:</strong> Serious, very polite</div>
+            </div>
+          </div>
+
+          <div class="speed-card" onclick="selectSpeedCard(this)">
+            <img class="speed-photo" src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&crop=faces,top&w=600&h=480&q=80" alt="Gaby">
+            <div class="speed-body">
+              <div class="speed-tag">CARD 5 &middot; SHE</div>
+              <div><strong>Name:</strong> Gaby &middot; <strong>Age:</strong> 26</div>
+              <div><strong>From:</strong> M&eacute;rida &middot; <strong>Job:</strong> Nurse</div>
+              <div><strong>Vibe:</strong> Happy &amp; warm smile</div>
+            </div>
+          </div>
+
+          <div class="speed-card" onclick="selectSpeedCard(this)">
+            <img class="speed-photo" src="https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?auto=format&fit=crop&crop=faces,top&w=600&h=480&q=80" alt="Oscar">
+            <div class="speed-body">
+              <div class="speed-tag">CARD 6 &middot; HE</div>
+              <div><strong>Name:</strong> &Oacute;scar &middot; <strong>Age:</strong> 37</div>
+              <div><strong>From:</strong> Celaya &middot; <strong>Job:</strong> Teacher</div>
+              <div><strong>Vibe:</strong> Confident &amp; friendly</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="checklist-box">
+          <h3>Speaking Checklist</h3>
+          <div class="checklist-items">
+            <div>1. Ask at least 3 different <strong>Wh-</strong> questions (<em>Who, What, Where, How old</em> + <em>is/are</em>).</div>
+            <div>2. Answer age with <strong>To Be</strong> (<em>He's 29 / I'm...</em>) and jobs with <strong>a / an</strong>.</div>
+            <div>3. Describe one first impression (<em>He's shy at first / She's polite and confident</em>).</div>
+            <div>4. Use at least one Everyday Expression (<em>First impressions matter / Don't judge too fast / Age is just a number / Tell me more!</em>).</div>
+          </div>
+        </div>
+
+        <div class="module-footer-nav">
+          <button type="button" class="btn btn-outline" onclick="goToTab('m5')">&larr; Previous</button>
+          <button type="button" class="btn btn-primary" onclick="goToTab('m7')">Next: Exit Ticket &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 07 EXIT TICKET ==================== -->
+    <section class="module-panel" id="m7">
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-kicker">07 &middot; Reflect</div>
+          <h2 class="section-title">Exit Ticket &middot; Macro-Unit 01 Wrap-Up</h2>
+          <p class="section-lead">Write 4 short questions (one with <strong>Who</strong>, one with <strong>What</strong>, one with <strong>Where</strong>, and one with <strong>How old</strong>) and write a short answer for each.</p>
+        </div>
+
+        <details class="teacher-note-box">
+          <summary>Teacher Sequence &middot; Activity 7A: Macro-Unit 01 Advancement Check <span class="teacher-note-badge">Understanding Before Advancement</span></summary>
+          <div class="teacher-note-body">
+            <div class="teacher-meta-line"><strong>Prop&oacute;sito pedag&oacute;gico:</strong> Comprobar dominio integrado de Macro-Unit 01 (<em>To Be</em> completo, origen/residencia, <em>a/an</em> y preguntas <em>Wh-</em>) antes de abrir Macro-Unit 02 (<em>Chosen Family &amp; Household Boundaries</em>).</div>
+            <div class="teacher-steps-grid">
+              <div class="teacher-step-item"><strong>1. Qu&eacute; verificar</strong>Orden <em>Wh- + is/are + sujeto</em>, signo de interrogaci&oacute;n final, edad con <em>To Be</em> y ausencia de <em>do/does</em>.</div>
+            </div>
+          </div>
+        </details>
+
+        <textarea class="exit-textarea" id="exitTicketInput" aria-label="Exit Ticket response"></textarea>
+        <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+          <button type="button" class="btn btn-teal" onclick="saveExitTicket()">Save My Exit Ticket</button>
+          <span id="exitTicketStatus" class="audio-status-note" style="margin: 0;"></span>
+        </div>
+
+        <div class="cando-list">
+          <label class="cando-item"><input type="checkbox"> <span>I can ask information questions with <strong>Who, What, Where,</strong> and <strong>How old + To Be</strong>.</span></label>
+          <label class="cando-item"><input type="checkbox"> <span>I can talk about age using <strong>To Be</strong> (<em>I'm... / He's... / She's...</em>).</span></label>
+          <label class="cando-item"><input type="checkbox"> <span>I can describe first impressions using <em>polite, confident, shy, serious,</em> and <em>fair</em>.</span></label>
+          <label class="cando-item"><input type="checkbox"> <span>I can hold a 30-second first-meeting conversation using my full Unit 01 toolkit.</span></label>
+        </div>
+
+        <div class="module-footer-nav">
+          <button type="button" class="btn btn-outline" onclick="goToTab('m6')">&larr; Previous</button>
+          <a href="./explore.html" class="btn btn-primary">Go to Explore (Workbook) &rarr;</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="studio-site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand-row">
+        <span class="footer-logo-wrap">
+          <img src="../../../assets/logo-white-lockup.webp" onerror="this.onerror=null;this.src='https://learning-development-studio.github.io/english-hub/assets/logo-white-lockup.webp';" alt="Learning &amp; Development Studio" class="footer-logo-white">
+        </span>
+        <div>Educate &bull; Design &bull; Grow &middot; English Hub &middot; The First 30 Seconds (A1.1)</div>
+      </div>
+      <a href="../../../teacher-hub/A1.1/the-first-30-seconds/index.html" class="footer-teacher-portal">Teacher's Portal &amp; Printable Version &rarr;</a>
+    </div>
+  </footer>
+
+  <!-- PIN MODAL -->
+  <div class="modal-backdrop" id="pinModal" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle">
+    <div class="modal-card">
+      <h3 id="pinModalTitle">Teacher's Version</h3>
+      <p>Enter your authorized faculty PIN to unlock step-by-step didactic sequences and answer keys.</p>
+      <input type="password" id="pinInput" class="text-input" style="width: 100%;" placeholder="Faculty PIN" onkeydown="if(event.key==='Enter')submitPin()">
+      <div class="audio-status-note" id="pinError" style="color: var(--danger-600);"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeTeacherModal()">Cancel</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="submitPin()">Unlock</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function loadStudentName() {
+      let name = '';
+      try {
+        name = localStorage.getItem('ld_student_name') || '';
+        if (!name) { const raw = localStorage.getItem('ld-english-hub'); if (raw) name = (JSON.parse(raw).studentName || ''); }
+      } catch (_) {}
+      const btn = document.getElementById('studentNameBtn');
+      if (btn) btn.textContent = 'Student · ' + (name.trim() || 'Guest');
+    }
+    function editStudentName() {
+      const current = localStorage.getItem('ld_student_name') || '';
+      const next = prompt('Enter your name:', current);
+      if (next === null) return;
+      const clean = next.trim();
+      try {
+        localStorage.setItem('ld_student_name', clean);
+        const raw = localStorage.getItem('ld-english-hub');
+        const data = raw ? JSON.parse(raw) : {};
+        data.studentName = clean;
+        localStorage.setItem('ld-english-hub', JSON.stringify(data));
+      } catch (_) {}
+      loadStudentName();
+    }
+
+    const VALID_PINS = ['2064', '0410'];
+    function setTeacherMode(active) {
+      document.body.classList.toggle('teacher-mode', active);
+      const btn = document.getElementById('teacherToggleBtn');
+      if (btn) {
+        btn.classList.toggle('is-active', active);
+        btn.textContent = active ? "Teacher's Version (On) ×" : "Teacher's Version ↗";
+      }
+    }
+    function openTeacherModal() {
+      if (document.body.classList.contains('teacher-mode')) {
+        try { sessionStorage.removeItem('ld-coordinator-auth'); } catch (_) {}
+        setTeacherMode(false);
+        return;
+      }
+      document.getElementById('pinError').textContent = '';
+      document.getElementById('pinInput').value = '';
+      document.getElementById('pinModal').classList.add('is-open');
+      setTimeout(() => document.getElementById('pinInput').focus(), 50);
+    }
+    function closeTeacherModal() { document.getElementById('pinModal').classList.remove('is-open'); }
+    function submitPin() {
+      const val = document.getElementById('pinInput').value.trim();
+      if (VALID_PINS.includes(val)) {
+        try { sessionStorage.setItem('ld-coordinator-auth', 'granted'); } catch (_) {}
+        setTeacherMode(true);
+        closeTeacherModal();
+      } else {
+        document.getElementById('pinError').textContent = 'Incorrect PIN. Please try again.';
+      }
+    }
+
+    const tabs = document.querySelectorAll('.module-tab');
+    const panels = document.querySelectorAll('.module-panel');
+    function goToTab(tabId) {
+      tabs.forEach(t => {
+        const match = t.dataset.tab === tabId;
+        t.classList.toggle('active', match);
+        t.setAttribute('aria-selected', match ? 'true' : 'false');
+      });
+      panels.forEach(p => p.classList.toggle('active', p.id === tabId));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    tabs.forEach(t => t.addEventListener('click', () => goToTab(t.dataset.tab)));
+
+    let currentAudio = null;
+    function playLessonAudio(src, btn) {
+      const statusEl = document.getElementById('audioStatusGlobal');
+      if (currentAudio) { currentAudio.pause(); currentAudio = null; }
+      const audio = new Audio(src);
+      currentAudio = audio;
+      const orig = btn.innerHTML;
+      btn.innerHTML = '&#9632; Playing...';
+      audio.play().then(() => { if (statusEl) statusEl.textContent = ''; }).catch(() => {
+        btn.innerHTML = orig;
+        const fileName = src.split('/').pop();
+        if (statusEl) statusEl.textContent = 'Studio audio file queued: ' + fileName;
+      });
+      audio.onended = () => { btn.innerHTML = orig; };
+    }
+
+    function pickImpression(btn, msg) {
+      const body = btn.closest('.impression-body');
+      body.querySelectorAll('.poll-opt-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      body.querySelector('.impression-reply').textContent = msg;
+    }
+    function pickFair(btn, msg) {
+      btn.parentElement.querySelectorAll('.poll-opt-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      document.getElementById('fairPollReply').textContent = msg;
+    }
+
+    const pairItems = [
+      { prompt: '1. Opposite of shy:', ans: 'confident' },
+      { prompt: '2. Opposite of a serious face:', ans: 'smile' },
+      { prompt: '3. Respectful and kind:', ans: 'polite' },
+      { prompt: '4. Your main picture on WhatsApp:', ans: 'profile photo' },
+      { prompt: '5. Greeting with your hand in person:', ans: 'handshake' },
+      { prompt: '6. Just and balanced:', ans: 'fair' }
+    ];
+    const pairOpts = ['smile', 'handshake', 'profile photo', 'serious', 'polite', 'confident', 'shy', 'fair', 'age'];
+    function renderPairs() {
+      const list = document.getElementById('vocabPairList');
+      const opts = pairOpts.map(o => `<option value="${o}">${o}</option>`).join('');
+      pairItems.forEach((it, i) => {
+        list.innerHTML += `<div class="pair-row"><div style="font-weight:600;color:var(--navy-900);">${it.prompt}</div><div style="display:flex;align-items:center;gap:8px;"><select class="select-input" id="vp-${i}"><option value="">Choose...</option>${opts}</select><span id="vp-st-${i}"></span></div></div>`;
+      });
+    }
+    function checkVocabPairs() {
+      pairItems.forEach((it, i) => {
+        const ok = document.getElementById('vp-' + i).value === it.ans;
+        const st = document.getElementById('vp-st-' + i);
+        st.className = 'status-pill ' + (ok ? 'status-ok' : 'status-err');
+        st.textContent = ok ? 'Correct' : 'Try again';
+      });
+    }
+
+    const readComp = [
+      { q: '1. Is Sebastián 45 years old?', ans: 'No' },
+      { q: '2. Is Sebastián friendly in person?', ans: 'Yes' },
+      { q: '3. Is Adriana from Colombia?', ans: 'Yes' },
+      { q: '4. Is Adriana a chef?', ans: 'No' }
+    ];
+    function renderReadComp() {
+      const list = document.getElementById('readingCompList');
+      readComp.forEach((it, i) => {
+        list.innerHTML += `<div class="comp-item"><div class="comp-q">${it.q}</div><div class="comp-btns"><button type="button" class="poll-opt-btn" onclick="checkRC(${i},'Yes',this)">Yes</button><button type="button" class="poll-opt-btn" onclick="checkRC(${i},'No',this)">No</button><span id="rc-st-${i}"></span></div></div>`;
+      });
+    }
+    function checkRC(i, pick, btn) {
+      btn.closest('.comp-btns').querySelectorAll('.poll-opt-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      const st = document.getElementById('rc-st-' + i);
+      st.className = 'status-pill ' + (pick === readComp[i].ans ? 'status-ok' : 'status-err');
+      st.textContent = pick === readComp[i].ans ? 'Correct' : 'Read again';
+    }
+
+    const whMatch = [
+      { ansText: '1. Answer: "She is 54."', ans: 'How old is she?', opts: ['Who is she?', 'How old is she?', 'Where is she from?'] },
+      { ansText: '2. Answer: "They are from Canada."', ans: 'Where are they from?', opts: ['Where are they from?', 'How old are they?', 'Who are they?'] },
+      { ansText: '3. Answer: "He is Sebastián."', ans: 'Who is he?', opts: ['Who is he?', 'Where is he from?', 'How old is he?'] },
+      { ansText: '4. Answer: "I am a nurse."', ans: "What's your job?", opts: ["What's your job?", 'Who are you?', 'How old are you?'] },
+      { ansText: '5. Answer: "I am 27."', ans: 'How old are you?', opts: ['Where are you from?', 'How old are you?', "What's your name?"] }
+    ];
+    function renderWhMatch() {
+      const list = document.getElementById('whMatchList');
+      whMatch.forEach((it, i) => {
+        const opts = it.opts.map(o => `<option value="${o}">${o}</option>`).join('');
+        list.innerHTML += `<div class="pair-row"><div style="font-weight:600;color:var(--navy-900);">${it.ansText}</div><div style="display:flex;align-items:center;gap:8px;"><select class="select-input" id="wm-${i}"><option value="">Choose question...</option>${opts}</select><span id="wm-st-${i}"></span></div></div>`;
+      });
+    }
+    function checkWhMatch() {
+      whMatch.forEach((it, i) => {
+        const ok = document.getElementById('wm-' + i).value === it.ans;
+        const st = document.getElementById('wm-st-' + i);
+        st.className = 'status-pill ' + (ok ? 'status-ok' : 'status-err');
+        st.textContent = ok ? 'Correct!' : 'Check Wh-';
+      });
+    }
+
+    const whBuild = [
+      { cue: '1. Answer: "She is Adriana." (Who...?)', answers: ['who is she?', "who's she?"] },
+      { cue: '2. Answer: "He is 29." (How old...?)', answers: ['how old is he?'] },
+      { cue: '3. Answer: "I am from Puebla." (Where...?)', answers: ['where are you from?'] },
+      { cue: '4. Answer: "My name is Rosa." (What...?)', answers: ["what's your name?", 'what is your name?'] }
+    ];
+    function renderWhBuild() {
+      const list = document.getElementById('whBuildList');
+      whBuild.forEach((it, i) => {
+        list.innerHTML += `<div class="build-row"><div style="font-weight:600;color:var(--navy-900);">${it.cue}</div><input type="text" class="text-input" id="wb-${i}" placeholder="Write question..."><div style="display:flex;gap:8px;align-items:center;"><button type="button" class="btn btn-outline btn-sm" onclick="checkWhBuild(${i})">Check</button><span id="wb-st-${i}"></span></div></div>`;
+      });
+    }
+    function checkWhBuild(i) {
+      const val = document.getElementById('wb-' + i).value.trim().toLowerCase().replace(/\s+/g, ' ');
+      const st = document.getElementById('wb-st-' + i);
+      st.className = 'status-pill ' + (whBuild[i].answers.includes(val) ? 'status-ok' : 'status-err');
+      st.textContent = whBuild[i].answers.includes(val) ? 'Correct!' : 'Check order';
+    }
+
+    const deckQuestions = [
+      "Who is on your card?",
+      "Where is he / she from?",
+      "How old is he / she?",
+      "What's your name? What's your job?",
+      "Are you shy or confident at first?",
+      "How old are you? (Real or card!)",
+      "Where are you really from?"
+    ];
+    let deckIdx = 0;
+    function drawQuestion() {
+      document.getElementById('deckPrompt').textContent = deckQuestions[deckIdx % deckQuestions.length];
+      deckIdx++;
+    }
+    function selectSpeedCard(card) {
+      document.querySelectorAll('.speed-card').forEach(c => c.classList.remove('selected'));
+      card.classList.add('selected');
+    }
+
+    function saveExitTicket() {
+      const val = document.getElementById('exitTicketInput').value.trim();
+      const st = document.getElementById('exitTicketStatus');
+      if (!val) { st.style.color = 'var(--danger-600)'; st.textContent = 'Write your 4 questions and answers first.'; return; }
+      try { localStorage.setItem('ld_a11_u01_l04_exit', val); } catch (_) {}
+      st.style.color = 'var(--teal-800)';
+      st.textContent = 'Saved! Share your questions with your teacher.';
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadStudentName();
+      const params = new URLSearchParams(window.location.search);
+      let hasAuth = false;
+      try { hasAuth = sessionStorage.getItem('ld-coordinator-auth') === 'granted'; } catch (_) {}
+      if (params.get('role') === 'teacher' || hasAuth) setTeacherMode(true);
+      renderPairs();
+      renderReadComp();
+      renderWhMatch();
+      renderWhBuild();
+      try { const saved = localStorage.getItem('ld_a11_u01_l04_exit'); if (saved) document.getElementById('exitTicketInput').value = saved; } catch (_) {}
+    });
+  </script>
+</body>
+</html>

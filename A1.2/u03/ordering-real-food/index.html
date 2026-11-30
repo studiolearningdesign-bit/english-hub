@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A1.2-U03-L03 &middot; Ordering Real Food | Learning &amp; Development Studio</title>
+  <link rel="icon" type="image/png" href="../../../assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-950: #071527;
+      --navy-900: #001F54;
+      --navy-800: #0B2545;
+      --navy-700: #133E68;
+      --teal-800: #0F766E;
+      --teal-700: #007A87;
+      --teal-600: #0D9488;
+      --teal-500: #14B8A6;
+      --teal-300: #4DD0E1;
+      --teal-50: #F0FDFA;
+      --gold-600: #B57C00;
+      --gold-500: #D4A843;
+      --gold-400: #E5A922;
+      --gold-100: #FEF8EB;
+      --gold-border: rgba(212, 168, 67, 0.35);
+      --white: #FFFFFF;
+      --slate-50: #F8FAFC;
+      --slate-100: #F1F5F9;
+      --slate-200: #E2E8F0;
+      --slate-300: #CBD5E1;
+      --slate-400: #94A3B8;
+      --slate-500: #64748B;
+      --slate-600: #475569;
+      --slate-700: #334155;
+      --slate-800: #1E293B;
+      --slate-900: #0A192F;
+      --danger-600: #DC2626;
+      --danger-50: #FEF2F2;
+      --ok-700: #047857;
+      --ok-50: #ECFDF5;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-full: 9999px;
+      --shadow-sm: 0 2px 8px rgba(0, 31, 84, 0.06);
+      --shadow-md: 0 10px 28px rgba(7, 21, 39, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--slate-50);
+      color: var(--slate-900);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-mono { font-family: 'IBM Plex Mono', monospace; }
+
+    /* HEADER */
+    header.site-header {
+      background: var(--navy-950);
+      border-bottom: 1px solid rgba(212, 168, 67, 0.25);
+      color: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand-lockup { display: inline-flex; align-items: center; gap: 14px; text-decoration: none; color: inherit; min-width: 0; }
+    .brand-logo-wrap { display: inline-flex; align-items: center; height: 46px; overflow: hidden; flex-shrink: 0; }
+    .brand-logo-white { height: 84px; width: auto; object-fit: contain; margin: -19px 0; display: block; }
+    .brand-divider { width: 1px; height: 22px; background: rgba(255, 255, 255, 0.2); flex-shrink: 0; }
+    .brand-course-label { font-size: 13px; font-weight: 600; color: var(--slate-200); }
+    .header-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .header-student-tag {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--white);
+      border-radius: var(--radius-full);
+      padding: 6px 14px;
+      font-size: 12.5px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .header-student-tag:hover { background: rgba(255, 255, 255, 0.15); }
+    .header-teacher-link {
+      background: none;
+      border: none;
+      color: var(--gold-500);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 6px 4px;
+    }
+    .header-teacher-link:hover, .header-teacher-link.is-active { color: var(--gold-400); text-decoration: underline; }
+    .header-back-link { color: var(--slate-200); text-decoration: none; font-size: 13px; font-weight: 600; padding: 6px 4px; }
+    .header-back-link:hover { color: var(--white); }
+
+    .workspace-container { max-width: 1120px; margin: 0 auto; padding: 26px 24px 56px; }
+
+    header.workspace-hero-banner {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      min-height: 218px;
+      display: flex;
+      align-items: flex-end;
+      padding: 36px 40px;
+      margin-bottom: 24px;
+      background: linear-gradient(120deg, rgba(7, 21, 39, 0.92), rgba(0, 31, 84, 0.78)),
+                  url('https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=1400&q=80') center/cover;
+      box-shadow: var(--shadow-md);
+    }
+    .hero-content { position: relative; z-index: 2; max-width: 720px; }
+    .hero-content h1 {
+      font-size: clamp(28px, 3.6vw, 40px);
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--white);
+      margin-bottom: 10px;
+      letter-spacing: -0.02em;
+    }
+    .hero-content h1 span { color: var(--gold-500); }
+    .hero-subtitle { color: var(--slate-200); font-size: 16px; max-width: 60ch; }
+
+    nav.module-nav-grid {
+      display: flex;
+      gap: 6px;
+      background: var(--slate-100);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 5px;
+      margin-bottom: 24px;
+      overflow-x: auto;
+    }
+    .segment-btn {
+      flex: 1 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border: none;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--slate-600);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.18s, color 0.18s, box-shadow 0.18s;
+    }
+    .segment-btn .seg-num { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--teal-700); }
+    .segment-btn.active { background: var(--white); color: var(--navy-900); box-shadow: var(--shadow-sm); }
+    .segment-btn.active .seg-num { color: var(--gold-600); }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeInPanel 0.18s ease; }
+    @keyframes fadeInPanel { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .screen-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 30px 32px;
+      box-shadow: var(--shadow-sm);
+    }
+    .screen-eyebrow {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--teal-700);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+    h2.screen-heading {
+      font-size: clamp(22px, 2.6vw, 28px);
+      font-weight: 800;
+      color: var(--navy-900);
+      margin-bottom: 10px;
+      line-height: 1.25;
+    }
+    .screen-lead { color: var(--slate-600); font-size: 15.5px; margin-bottom: 22px; max-width: 70ch; }
+
+    .teacher-note-box {
+      display: none;
+      background: var(--gold-100);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-md);
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+    body.teacher-mode .teacher-note-box { display: block; }
+    .teacher-note-toggle {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--navy-900);
+      cursor: pointer;
+      text-align: left;
+    }
+    .teacher-note-body { display: none; padding: 0 16px 14px; font-size: 14px; color: var(--slate-700); line-height: 1.6; }
+    .teacher-note-box.is-open .teacher-note-body { display: block; }
+
+    .btn-brand-primary {
+      background: var(--navy-900);
+      color: var(--white);
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 10px 18px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-brand-primary:hover { background: var(--navy-700); }
+    .btn-brand-secondary {
+      background: var(--white);
+      color: var(--navy-900);
+      border: 1px solid var(--slate-300);
+      border-radius: var(--radius-sm);
+      padding: 9px 16px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-brand-secondary:hover { background: var(--slate-50); border-color: var(--navy-900); }
+
+    .scene-photo-banner {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--slate-200);
+      margin-bottom: 18px;
+      display: block;
+    }
+
+    /* Warm-Up Diner Menu */
+    .diner-menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .menu-column {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+    }
+    .menu-column h3 {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--teal-700);
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed var(--slate-300);
+    }
+    .menu-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      padding: 4px 0;
+      color: var(--slate-800);
+    }
+    .question-stack { display: grid; gap: 12px; margin-top: 14px; }
+    .question-box {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+    }
+    .question-box p { font-weight: 700; color: var(--navy-900); }
+
+    /* FLIP CARDS (L01 Standard) */
+    .flip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+    .flip-card { perspective: 1000px; min-height: 225px; cursor: pointer; outline: none; }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 225px;
+      transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.is-flipped .flip-card-inner { transform: rotateY(180deg); }
+    .flip-card-front,
+    .flip-card-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid var(--slate-200);
+      box-shadow: var(--shadow-sm);
+    }
+    .flip-card-front { background: var(--white); }
+    .flip-card-back {
+      background: linear-gradient(145deg, var(--navy-900) 0%, var(--navy-800) 100%);
+      color: var(--white);
+      transform: rotateY(180deg);
+      border-color: rgba(212, 168, 67, 0.35);
+    }
+    .flip-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
+    .flip-card-term { font-size: 1.35rem; font-weight: 800; color: var(--navy-900); }
+    .flip-card-pos {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: var(--radius-full);
+      background: var(--teal-50);
+      color: var(--teal-800);
+      border: 1px solid rgba(15, 118, 110, 0.2);
+      white-space: nowrap;
+    }
+    .flip-card-ipa { font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; color: var(--slate-500); margin-bottom: 10px; }
+    .flip-card-example { font-size: 14px; color: var(--slate-700); line-height: 1.5; }
+    .flip-card-meaning-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold-400);
+      margin-bottom: 4px;
+    }
+    .flip-card-back-term { font-size: 1.25rem; font-weight: 800; color: var(--white); margin-bottom: 8px; }
+    .flip-card-meaning { font-size: 14px; color: var(--slate-200); line-height: 1.55; }
+    .flip-card-footer { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 10px; border-top: 1px dashed var(--slate-200); }
+    .flip-card-back .flip-card-footer { border-top-color: rgba(255, 255, 255, 0.16); }
+    .flip-hint { font-size: 11.5px; font-weight: 600; color: var(--slate-400); }
+
+    .audio-row { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-start; margin-top: 4px; }
+    .audio-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--slate-200);
+      background: var(--slate-100);
+      color: var(--navy-900);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .audio-pill:hover { background: var(--teal-50); border-color: var(--teal-700); color: var(--teal-800); }
+    .audio-pill-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--teal-700); flex-shrink: 0; }
+
+    .micro-focus-box {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      margin: 22px 0;
+    }
+
+    /* Guess the Diner Word */
+    .guess-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+    .guess-card {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+    .guess-clue { font-size: 14.5px; font-weight: 600; color: var(--navy-900); margin-bottom: 10px; }
+    .guess-input-row { display: flex; gap: 8px; }
+    .inline-input {
+      flex: 1;
+      padding: 8px 12px;
+      border: 1px solid var(--slate-300);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 14px;
+    }
+
+    /* Reading: Google Reviews */
+    .review-place-card {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .review-score { font-size: 20px; font-weight: 800; color: var(--navy-900); }
+    .review-stars { color: var(--gold-600); letter-spacing: 1px; font-size: 15px; }
+    .reviews-stack { display: grid; gap: 14px; margin-bottom: 18px; }
+    .review-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .review-user { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+    .review-user img { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; }
+    .review-meta { font-size: 12.5px; color: var(--slate-500); }
+    .review-text { font-size: 15px; color: var(--slate-800); line-height: 1.65; }
+
+    /* Choice Cards */
+    .fix-card {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin-bottom: 12px;
+    }
+    .fix-prompt { font-weight: 700; color: var(--navy-900); margin-bottom: 10px; }
+    .choice-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .choice-chip {
+      border: 1px solid var(--slate-300);
+      background: var(--white);
+      border-radius: var(--radius-full);
+      padding: 7px 14px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--slate-800);
+      cursor: pointer;
+    }
+    .choice-chip.correct { background: var(--ok-50); border-color: var(--ok-700); color: var(--ok-700); }
+    .choice-chip.wrong { background: var(--danger-50); border-color: var(--danger-600); color: var(--danger-600); }
+
+    table.grammar-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0 24px;
+      font-size: 14.5px;
+    }
+    table.grammar-table th, table.grammar-table td {
+      border: 1px solid var(--slate-200);
+      padding: 12px 14px;
+      text-align: left;
+      vertical-align: top;
+    }
+    table.grammar-table th { background: var(--slate-100); color: var(--navy-900); font-weight: 700; }
+
+    /* Speaking: Diner Order Builder */
+    .order-builder-wrap {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      margin: 16px 0 22px;
+    }
+    .builder-cols {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .builder-group {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+    .builder-group h4 { font-size: 13px; text-transform: uppercase; font-family: 'IBM Plex Mono', monospace; color: var(--teal-700); margin-bottom: 10px; }
+    .option-pill {
+      display: inline-block;
+      margin: 0 6px 8px 0;
+      padding: 6px 12px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--slate-300);
+      background: var(--slate-50);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .option-pill.is-selected { background: var(--navy-900); color: var(--white); border-color: var(--navy-900); }
+
+    .order-ticket-preview {
+      background: var(--white);
+      border: 1px dashed var(--slate-300);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin-top: 12px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 13.5px;
+      color: var(--navy-900);
+    }
+
+    .checklist-box {
+      background: var(--teal-50);
+      border: 1px solid rgba(0, 122, 135, 0.25);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+    }
+    .checklist-box label { display: flex; align-items: flex-start; gap: 10px; margin: 8px 0; font-size: 14.5px; cursor: pointer; }
+
+    textarea.exit-textarea {
+      width: 100%;
+      min-height: 120px;
+      border: 1px solid var(--slate-300);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 15px;
+      margin: 12px 0;
+    }
+
+    .feedback-msg { font-size: 13.5px; font-weight: 700; margin-top: 8px; min-height: 20px; }
+    .feedback-msg.ok { color: var(--ok-700); }
+    .feedback-msg.err { color: var(--danger-600); }
+
+    .screen-footer-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 26px;
+      padding-top: 18px;
+      border-top: 1px solid var(--slate-200);
+    }
+
+    /* === EXECUTIVE SITE FOOTER === */
+    .studio-site-footer {
+      background: var(--navy-950);
+      border-top: 1px solid rgba(212, 168, 67, 0.28);
+      color: var(--slate-200);
+      padding: 28px 24px;
+      margin-top: 24px;
+    }
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.84rem;
+    }
+    .footer-brand-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .footer-logo-wrap { display: inline-flex; align-items: center; height: 36px; overflow: hidden; }
+    .footer-logo-white { height: 68px; width: auto; object-fit: contain; margin: -16px 0; display: block; }
+    .footer-teacher-portal {
+      color: var(--gold-400);
+      font-weight: 700;
+      text-decoration: none;
+      padding: 7px 14px;
+      border-radius: var(--radius-full);
+      border: 1px solid rgba(212, 168, 67, 0.4);
+      transition: all 0.16s;
+    }
+    .footer-teacher-portal:hover { background: rgba(212, 168, 67, 0.14); color: var(--white); }
+
+    dialog.teacher-modal {
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      max-width: 390px;
+      width: 92%;
+      margin: auto;
+      box-shadow: var(--shadow-md);
+    }
+    dialog.teacher-modal::backdrop { background: rgba(7, 21, 39, 0.65); }
+    dialog.teacher-modal input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--slate-300);
+      border-radius: var(--radius-sm);
+      margin-top: 12px;
+      font-size: 15px;
+    }
+
+    @media (max-width: 860px) {
+      .diner-menu-grid, .guess-grid, .builder-cols { grid-template-columns: 1fr; }
+      header.workspace-hero-banner { padding: 26px 22px; min-height: 180px; }
+      .screen-card { padding: 22px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../index.html" class="brand-lockup">
+        <span class="brand-logo-wrap">
+          <img src="../../../assets/logo-white-lockup.webp" onerror="this.onerror=null;this.src='https://learning-development-studio.github.io/english-hub/assets/logo-white-lockup.webp';" alt="Learning &amp; Development Studio" class="brand-logo-white">
+        </span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-course-label">English Hub &middot; A1.2</span>
+      </a>
+      <div class="header-actions">
+        <button type="button" class="header-student-tag" id="studentNameBtn">Student &middot; Guest</button>
+        <button type="button" class="header-teacher-link" data-hub-teacher-trigger>Teacher's Version &#8599;</button>
+        <a href="../index.html" class="header-back-link">&larr; Back to Menu</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace-container">
+    <header class="workspace-hero-banner">
+      <div class="hero-content">
+        <h1>Ordering <span>Real Food</span></h1>
+        <p class="hero-subtitle">Walk into an American diner, choose your sides and dressings, and handle substitutions without stress.</p>
+      </div>
+    </header>
+
+    <nav class="module-nav-grid" role="tablist" aria-label="Lesson Modules">
+      <button type="button" class="segment-btn active" role="tab" aria-selected="true" data-tab-target="screen-01"><span class="seg-num">01</span> Warm-Up</button>
+      <button type="button" class="segment-btn" role="tab" aria-selected="false" data-tab-target="screen-02"><span class="seg-num">02</span> Vocabulary</button>
+      <button type="button" class="segment-btn" role="tab" aria-selected="false" data-tab-target="screen-03"><span class="seg-num">03</span> USA Chunks</button>
+      <button type="button" class="segment-btn" role="tab" aria-selected="false" data-tab-target="screen-04"><span class="seg-num">04</span> Reading</button>
+      <button type="button" class="segment-btn" role="tab" aria-selected="false" data-tab-target="screen-05"><span class="seg-num">05</span> Grammar</button>
+      <button type="button" class="segment-btn" role="tab" aria-selected="false" data-tab-target="screen-06"><span class="seg-num">06</span> Speaking</button>
+      <button type="button" class="segment-btn" role="tab" aria-selected="false" data-tab-target="screen-07"><span class="seg-num">07</span> Exit Ticket</button>
+    </nav>
+
+    <!-- 01 WARM-UP -->
+    <section id="screen-01" class="tab-panel active" data-tab-panel>
+      <div class="screen-card">
+        <div class="teacher-note-box">
+          <button type="button" class="teacher-note-toggle" aria-expanded="false"><span>Teacher Sequence &middot; 01 Warm-Up</span><span>+</span></button>
+          <div class="teacher-note-body" data-enc-idx="0"></div>
+        </div>
+        <div class="screen-eyebrow">01 &middot; American Diner Menu</div>
+        <h2 class="screen-heading">Welcome to Rosie's Diner</h2>
+        <p class="screen-lead">In a US restaurant, the server asks fast questions: <em>"Fries or salad? Ranch or Italian? Any allergies?"</em> Look at the diner board first.</p>
+
+        <img class="scene-photo-banner" src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=1200&q=80" alt="American diner burger and fries">
+
+        <div class="diner-menu-grid">
+          <div class="menu-column">
+            <h3>Main Plates</h3>
+            <div class="menu-line"><span>Classic Burger</span><strong>$14</strong></div>
+            <div class="menu-line"><span>Grilled Chicken Salad</span><strong>$13</strong></div>
+            <div class="menu-line"><span>Tomato Soup &amp; Bread</span><strong>$10</strong></div>
+          </div>
+          <div class="menu-column">
+            <h3>Sides (Pick 1)</h3>
+            <div class="menu-line"><span>French Fries</span><span>included</span></div>
+            <div class="menu-line"><span>Small Green Salad</span><span>included</span></div>
+            <div class="menu-line"><span>Fresh Fruit Cup</span><span>+$2</span></div>
+          </div>
+          <div class="menu-column">
+            <h3>Dressings</h3>
+            <div class="menu-line"><span>Ranch</span><span>classic</span></div>
+            <div class="menu-line"><span>Honey Mustard</span><span>sweet</span></div>
+            <div class="menu-line"><span>Olive Oil &amp; Lemon</span><span>light</span></div>
+          </div>
+        </div>
+
+        <div class="question-stack">
+          <div class="question-box"><p>1. Which main plate do you like on this menu?</p></div>
+          <div class="question-box"><p>2. Do you eat fries or salad with your lunch?</p></div>
+          <div class="question-box"><p>3. Is there any food you do not eat (cheese, nuts, spicy food)?</p></div>
+        </div>
+
+        <div class="screen-footer-nav">
+          <span></span>
+          <button type="button" class="btn-brand-primary" data-next-tab>Next &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 VOCABULARY -->
+    <section id="screen-02" class="tab-panel" data-tab-panel>
+      <div class="screen-card">
+        <div class="teacher-note-box">
+          <button type="button" class="teacher-note-toggle" aria-expanded="false"><span>Teacher Sequence &middot; 02 Vocabulary</span><span>+</span></button>
+          <div class="teacher-note-body" data-enc-idx="1"></div>
+        </div>
+        <div class="screen-eyebrow">02 &middot; Essential Diner Words</div>
+        <h2 class="screen-heading">6 Key Words for Ordering Food</h2>
+        <p class="screen-lead">Listen to each word and example first, then flip the card to check the meaning.</p>
+
+        <div class="flip-grid">
+          <div class="flip-card" tabindex="0"><div class="flip-card-inner"><div class="flip-card-front"><div><div class="flip-card-top"><span class="flip-card-term">side</span><span class="flip-card-pos">countable</span></div><div class="flip-card-ipa">/saɪd/</div><div class="flip-card-example">My burger comes with a <strong>side</strong> of fries.</div></div><div class="flip-card-footer"><div style="display:flex;gap:6px;flex-wrap:wrap;"><button type="button" class="audio-pill" data-audio-src="audio/vocab-side.mp3"><span class="audio-pill-dot"></span><span class="audio-pill-label">Word</span></button><button type="button" class="audio-pill" data-audio-src="audio/vocab-side-ex.mp3"><span class="audio-pill-dot"></span><span class="audio-pill-label">Example</span></button></div><span class="flip-hint">Flip &circlearrowright;</span></div></div><div class="flip-card-back"><div><div class="flip-card-meaning-label">Meaning</div><div class="flip-card-back-term">side (a side / sides)</div><p class="flip-card-meaning">A small extra food with your main plate, like fries or a small salad.</p></div><div class="flip-card-footer"><span class="flip-hint">Countable noun</span><span class="flip-hint">Flip &circlearrowleft;</span></div></div></div></div>
+
+          <div class="flip-card" tabindex="0"><div class="flip-card-inner"><div class="flip-card-front"><div><div class="flip-card-top"><span class="flip-card-term">dressing</span><span class="flip-card-pos">uncountable</span></div><div class="flip-card-ipa">/ˈdrɛsɪŋ/</div><div class="flip-card-example">Do you have any ranch <strong>dressing</strong>?</div></div><div class="flip-card-footer"><div style="display:flex;gap:6px;flex-wrap:wrap;"><button type="button" class="audio-pill" data-audio-src="audio/vocab-dressing.mp3"><span class="audio-pill-dot"></span><span class="audio-pill-label">Word</span></button><button type="button" class="audio-pill" data-audio-src="audio/vocab-dressing-ex.mp3"><span class="audio-pill-dot"></span><span class="audio-pill-label">Example</span></button></div><span class="flip-hint">Flip &circlearrowright;</span></div></div><div class="flip-card-back"><div><div class="flip-card-meaning-label">Meaning</div><div class="flip-card-back-term">dressing</div><p class="flip-card-meaning">A cold sauce you put on a salad, like ranch or oil and lemon.</p></div><div class="flip-card-footer"><span class="flip-hint">Salad sauce</span><span class="flip-hint">Flip &circlearrowleft;</span></div></div></div></div>
+
+          <div class="flip-card" tabindex="0"><div class="flip-card-inner"><div class="flip-card-front"><div><div class="flip-card-top"><span class="flip-card-term">allergy</span><span class="flip-card-pos">countable</span></div><div class="flip-card-ipa">/ˈælərdʒi/</div><div class="flip-card-example">I have a nut <strong>allergy</strong>.</div></div><div class="flip-card-footer"><div style="display:flex;gap:6px;flex-wrap:wrap;"><button type="button" class="audio-pill" data-audio-src="audio/vocab-allergy.mp3"><span class="audio-pill-dot"></span><span class="audio-pill-label">Word</span></button><button type="button" class="audio-pill" data-audio-src="audio/vocab-allergy-ex.mp3"><span class="audio-pill-dot"></span><span class="audio-pill-label">Example</span></button></div><span class="flip-hint">Flip &circlearrowright;</span></div></div><div class="flip-card-back"><div><div class="flip-card-meaning-label">Meaning</div><div class="flip-card-back-term">allergy (allergies)</div><p class="flip-card-meaning">When a specific food (like nuts or milk) makes your body sick.</p></div><div class="flip-card-footer"><span class="flip-hint">Countable noun</span><span class="flip-hint">Flip &circlearrowleft;</span></div></div></div></div>
+
+          <div class="flip-card" tabindex="0"><div class="flip-card-inner"><div class="flip-card-front"><div><div class="flip-card-top"><span class="flip-card-term">server</span><span class="flip-card-pos">countable</span></div><div class="flip-card-ipa">/ˈsɜːrvər/</div><div class="flip-card-example">Our <strong>server</strong> is very nice.</div></div><div class="flip-card-footer"><div style="display:flex;gap:6px;flex-wrap:wrap;"><button type="button" class="audio-pill" data-audio-src="audio/vocab-server.mp3"><span class="audio-pill-dot"></span><span class="audio-pill-label">Word</span></button><button type="button" class="audio-pill" data-audio-src="audio/vocab-server-ex.mp3"><span class="audio-pill-dot"></span><span class="audio-pill-label">Example</span></button></div><span class="flip-hint">Flip &circlearrowright;</span></div></div><div class="flip-card-back"><div><div class="flip-card-meaning-label">Meaning</div><div class="flip-card-back-term">server (a server / servers)</div><p class="flip-card-meaning">The person who takes your order and brings your food at a restaurant.</p></div><div class="flip-card-footer"><span class="flip-hint">Countable noun</span><span class="flip-hint">Flip &circlearrowleft;</span></div></div></div></div>
+
+          <div class="flip-card" tabindex="0"><div class="flip-card-inner"><div class="flip-card-front"><div><div class="flip-card-top"><span class="flip-card-term">menu</span><span class="flip-card-pos">countable</span></div><div class="flip-card-ipa">/ˈmɛnjuː/</div><div class="flip-card-example">There are a lot of salads on the <strong>menu</strong>.</div></div><div class="flip-card-footer"><div style="display:flex;gap:6px;flex-wrap:wrap;"><button type="button" class="audio-pill" data-audio-src="audio/vocab-menu.mp3"><span class="audio-pill-dot"></span><span class="audio-pill-label">Word</span></button><button type="button" class="audio-pill" data-audio-src="audio/vocab-menu-ex.mp3"><span class="audio-pill-dot"></span><span class="audio-pill-label">Example</span></button></div><span class="flip-hint">Flip &circlearrowright;</span></div></div><div class="flip-card-back"><div><div class="flip-card-meaning-label">Meaning</div><div class="flip-card-back-term">menu (a menu / menus)</div><p class="flip-card-meaning">The list of food, drinks, and prices at a restaurant.</p></div><div class="flip-card-footer"><span class="flip-hint">Countable noun</span><span class="flip-hint">Flip &circlearrowleft;</span></div></div></div></div>
+
+          <div class="flip-card" tabindex="0"><div class="flip-card-inner"><div class="flip-card-front"><div><div class="flip-card-top"><span class="flip-card-term">spicy</span><span class="flip-card-pos">adjective</span></div><div class="flip-card-ipa">/ˈspaɪsi/</div><div class="flip-card-example">Is this soup <strong>spicy</strong>?</div></div><div class="flip-card-footer"><div style="display:flex;gap:6px;flex-wrap:wrap;"><button type="button" class="audio-pill" data-audio-src="audio/vocab-spicy.mp3"><span class="audio-pill-dot"></span><span class="audio-pill-label">Word</span></button><button type="button" class="audio-pill" data-audio-src="audio/vocab-spicy-ex.mp3"><span class="audio-pill-dot"></span><span class="audio-pill-label">Example</span></button></div><span class="flip-hint">Flip &circlearrowright;</span></div></div><div class="flip-card-back"><div><div class="flip-card-meaning-label">Meaning</div><div class="flip-card-back-term">spicy</div><p class="flip-card-meaning">Food with hot pepper flavor.</p></div><div class="flip-card-footer"><span class="flip-hint">Adjective</span><span class="flip-hint">Flip &circlearrowleft;</span></div></div></div></div>
+        </div>
+
+        <div class="micro-focus-box">
+          <h3 style="font-size:1.05rem; font-weight:800; color:var(--navy-900); margin-bottom:6px;">Pronunciation Micro-Focus: "I'd like" vs. "I like"</h3>
+          <p style="font-size:14.5px; color:var(--slate-700); margin-bottom:10px;">Listen carefully to the small <strong>/d/</strong> sound in <strong>I'd like</strong> (/aɪd laɪk/) when you order, compared to <strong>I like</strong> (/aɪ laɪk/) for general habits.</p>
+          <div class="audio-row">
+            <button type="button" class="audio-pill" data-audio-src="audio/pron-id-like.mp3"><span class="audio-pill-dot"></span><span class="audio-pill-label">I'd like vs. I like</span></button>
+            <button type="button" class="audio-pill" data-audio-src="audio/pron-on-the-side.mp3"><span class="audio-pill-dot"></span><span class="audio-pill-label">On the side (rhythm)</span></button>
+          </div>
+        </div>
+
+        <h3 style="font-size:1.1rem; font-weight:800; color:var(--navy-900); margin-bottom:4px;">Guess the Diner Word</h3>
+        <p style="font-size:14.5px; color:var(--slate-600);">Read each clue and type the exact vocabulary word from above.</p>
+
+        <div class="guess-grid">
+          <div class="guess-card" data-guess-answer="side">
+            <p class="guess-clue">1. Small extra food with your main plate, like fries (<strong>s_ _ _</strong>):</p>
+            <div class="guess-input-row">
+              <input type="text" class="inline-input" placeholder="Type word...">
+              <button type="button" class="btn-brand-primary check-guess-btn">Check</button>
+            </div>
+            <p class="feedback-msg"></p>
+          </div>
+
+          <div class="guess-card" data-guess-answer="dressing">
+            <p class="guess-clue">2. Sauce for your salad, like ranch (<strong>d_ _ _ _ _ _ _</strong>):</p>
+            <div class="guess-input-row">
+              <input type="text" class="inline-input" placeholder="Type word...">
+              <button type="button" class="btn-brand-primary check-guess-btn">Check</button>
+            </div>
+            <p class="feedback-msg"></p>
+          </div>
+
+          <div class="guess-card" data-guess-answer="allergy">
+            <p class="guess-clue">3. When nuts or milk make you sick (<strong>a_ _ _ _ _ _</strong>):</p>
+            <div class="guess-input-row">
+              <input type="text" class="inline-input" placeholder="Type word...">
+              <button type="button" class="btn-brand-primary check-guess-btn">Check</button>
+            </div>
+            <p class="feedback-msg"></p>
+          </div>
+
+          <div class="guess-card" data-guess-answer="server">
+            <p class="guess-clue">4. The person who brings your food (<strong>s_ _ _ _ _</strong>):</p>
+            <div class="guess-input-row">
+              <input type="text" class="inline-input" placeholder="Type word...">
+              <button type="button" class="btn-brand-primary check-guess-btn">Check</button>
+            </div>
+            <p class="feedback-msg"></p>
+          </div>
+
+          <div class="guess-card" data-guess-answer="menu">
+            <p class="guess-clue">5. The list of food and prices (<strong>m_ _ _</strong>):</p>
+            <div class="guess-input-row">
+              <input type="text" class="inline-input" placeholder="Type word...">
+              <button type="button" class="btn-brand-primary check-guess-btn">Check</button>
+            </div>
+            <p class="feedback-msg"></p>
+          </div>
+
+          <div class="guess-card" data-guess-answer="spicy">
+            <p class="guess-clue">6. Food with hot pepper flavor (<strong>s_ _ _ _</strong>):</p>
+            <div class="guess-input-row">
+              <input type="text" class="inline-input" placeholder="Type word...">
+              <button type="button" class="btn-brand-primary check-guess-btn">Check</button>
+            </div>
+            <p class="feedback-msg"></p>
+          </div>
+        </div>
+
+        <div class="screen-footer-nav">
+          <button type="button" class="btn-brand-secondary" data-prev-tab>&larr; Previous</button>
+          <button type="button" class="btn-brand-primary" data-next-tab>Next &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 USA CHUNKS -->
+    <section id="screen-03" class="tab-panel" data-tab-panel>
+      <div class="screen-card">
+        <div class="teacher-note-box">
+          <button type="button" class="teacher-note-toggle" aria-expanded="false"><span>Teacher Sequence &middot; 03 USA Chunks</span><span>+</span></button>
+          <div class="teacher-note-body" data-enc-idx="2"></div>
+        </div>
+        <div class="screen-eyebrow">03 &middot; USA Pragmatic Chunks</div>
+        <h2 class="screen-heading">4 Essential Phrases in a US Restaurant</h2>
+        <p class="screen-lead">Learn these 4 expressions as complete blocks. Listen first, then flip each card.</p>
+
+        <div class="flip-grid">
+          <div class="flip-card" tabindex="0"><div class="flip-card-inner"><div class="flip-card-front"><div><div class="flip-card-top"><span class="flip-card-term" style="font-size:1.12rem;">"Check, please"</span><span class="flip-card-pos">Paying</span></div><div class="flip-card-ipa">/tʃɛk pliːz/</div><div class="flip-card-example">Excuse me &mdash; <strong>check, please</strong>!</div></div><div class="flip-card-footer"><div style="display:flex;gap:6px;flex-wrap:wrap;"><button type="button" class="audio-pill" data-audio-src="audio/chunk-check.mp3"><span class="audio-pill-dot"></span><span class="audio-pill-label">Chunk</span></button><button type="button" class="audio-pill" data-audio-src="audio/chunk-check-ex.mp3"><span class="audio-pill-dot"></span><span class="audio-pill-label">Example</span></button></div><span class="flip-hint">Flip &circlearrowright;</span></div></div><div class="flip-card-back"><div><div class="flip-card-meaning-label">Pragmatic Meaning</div><div class="flip-card-back-term">"Check, please"</div><p class="flip-card-meaning">Polite way to ask the server for your bill when you finish eating.</p></div><div class="flip-card-footer"><span class="flip-hint">Fixed chunk</span><span class="flip-hint">Flip &circlearrowleft;</span></div></div></div></div>
+
+          <div class="flip-card" tabindex="0"><div class="flip-card-inner"><div class="flip-card-front"><div><div class="flip-card-top"><span class="flip-card-term" style="font-size:1.12rem;">"On the side"</span><span class="flip-card-pos">Sauce</span></div><div class="flip-card-ipa">/ɑn ðə saɪd/</div><div class="flip-card-example">Salad with ranch <strong>on the side</strong>.</div></div><div class="flip-card-footer"><div style="display:flex;gap:6px;flex-wrap:wrap;"><button type="button" class="audio-pill" data-audio-src="audio/chunk-side.mp3"><span class="audio-pill-dot"></span><span class="audio-pill-label">Chunk</span></button><button type="button" class="audio-pill" data-audio-src="audio/chunk-side-ex.mp3"><span class="audio-pill-dot"></span><span class="audio-pill-label">Example</span></button></div><span class="flip-hint">Flip &circlearrowright;</span></div></div><div class="flip-card-back"><div><div class="flip-card-meaning-label">Pragmatic Meaning</div><div class="flip-card-back-term">"On the side"</div><p class="flip-card-meaning">Put the sauce or dressing in a separate small cup, not on top of the food.</p></div><div class="flip-card-footer"><span class="flip-hint">Fixed chunk</span><span class="flip-hint">Flip &circlearrowleft;</span></div></div></div></div>
+
+          <div class="flip-card" tabindex="0"><div class="flip-card-inner"><div class="flip-card-front"><div><div class="flip-card-top"><span class="flip-card-term" style="font-size:1.02rem;">"Can we get a box for this?"</span><span class="flip-card-pos">Take Home</span></div><div class="flip-card-ipa">/kæn wi ɡɛt ə bɑks fɔr ðɪs/</div><div class="flip-card-example">I'm full. <strong>Can we get a box for this?</strong></div></div><div class="flip-card-footer"><div style="display:flex;gap:6px;flex-wrap:wrap;"><button type="button" class="audio-pill" data-audio-src="audio/chunk-box.mp3"><span class="audio-pill-dot"></span><span class="audio-pill-label">Chunk</span></button><button type="button" class="audio-pill" data-audio-src="audio/chunk-box-ex.mp3"><span class="audio-pill-dot"></span><span class="audio-pill-label">Example</span></button></div><span class="flip-hint">Flip &circlearrowright;</span></div></div><div class="flip-card-back"><div><div class="flip-card-meaning-label">Pragmatic Meaning</div><div class="flip-card-back-term">"Can we get a box for this?"</div><p class="flip-card-meaning">Ask the server for a take-home container for leftover food.</p></div><div class="flip-card-footer"><span class="flip-hint">Fixed chunk</span><span class="flip-hint">Flip &circlearrowleft;</span></div></div></div></div>
+
+          <div class="flip-card" tabindex="0"><div class="flip-card-inner"><div class="flip-card-front"><div><div class="flip-card-top"><span class="flip-card-term" style="font-size:1.12rem;">"Keep the change"</span><span class="flip-card-pos">Tipping</span></div><div class="flip-card-ipa">/kiːp ðə tʃeɪndʒ/</div><div class="flip-card-example">Here is $20. <strong>Keep the change.</strong></div></div><div class="flip-card-footer"><div style="display:flex;gap:6px;flex-wrap:wrap;"><button type="button" class="audio-pill" data-audio-src="audio/chunk-change.mp3"><span class="audio-pill-dot"></span><span class="audio-pill-label">Chunk</span></button><button type="button" class="audio-pill" data-audio-src="audio/chunk-change-ex.mp3"><span class="audio-pill-dot"></span><span class="audio-pill-label">Example</span></button></div><span class="flip-hint">Flip &circlearrowright;</span></div></div><div class="flip-card-back"><div><div class="flip-card-meaning-label">Pragmatic Meaning</div><div class="flip-card-back-term">"Keep the change"</div><p class="flip-card-meaning">Tell the server the extra cash is their tip; no need to bring coins back.</p></div><div class="flip-card-footer"><span class="flip-hint">Fixed chunk</span><span class="flip-hint">Flip &circlearrowleft;</span></div></div></div></div>
+        </div>
+
+        <div class="screen-footer-nav">
+          <button type="button" class="btn-brand-secondary" data-prev-tab>&larr; Previous</button>
+          <button type="button" class="btn-brand-primary" data-next-tab>Next &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 READING -->
+    <section id="screen-04" class="tab-panel" data-tab-panel>
+      <div class="screen-card">
+        <div class="teacher-note-box">
+          <button type="button" class="teacher-note-toggle" aria-expanded="false"><span>Teacher Sequence &middot; 04 Reading</span><span>+</span></button>
+          <div class="teacher-note-body" data-enc-idx="3"></div>
+        </div>
+        <div class="screen-eyebrow">04 &middot; Reading Authentic Reviews</div>
+        <h2 class="screen-heading">Rosie's Diner: Local Guide Reviews</h2>
+        <p class="screen-lead">Read these real-style Google reviews silently first. Notice how customers order food, ask for dressings, and handle leftovers.</p>
+
+        <div class="review-place-card">
+          <div>
+            <div class="review-score">Rosie's Diner &middot; 4.7 <span class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span></div>
+            <div style="font-size:13.5px; color:var(--slate-600);">American Diner &middot; Burgers, Salads &amp; Soups &middot; Open 7 AM &ndash; 10 PM</div>
+          </div>
+          <button type="button" class="audio-pill" data-audio-src="audio/reading-diner-reviews.mp3"><span class="audio-pill-dot"></span><span class="audio-pill-label">Listen (after reading)</span></button>
+        </div>
+
+        <div class="reviews-stack">
+          <article class="review-card">
+            <div class="review-user">
+              <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80" alt="Clara">
+              <div>
+                <div style="font-weight:800; color:var(--navy-900);">Clara M. <span class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span></div>
+                <div class="review-meta">Local Guide &middot; Lunch</div>
+              </div>
+            </div>
+            <p class="review-text">Great salads! I have a nut allergy, and the server is always super careful. My tip: say <em>"<strong>I'd like</strong> the grilled chicken salad <strong>without</strong> nuts, please."</em> Also, ask: <em>"<strong>Could I get</strong> ranch dressing <strong>on the side</strong>?"</em></p>
+          </article>
+
+          <article class="review-card">
+            <div class="review-user">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80" alt="Tomas">
+              <div>
+                <div style="font-weight:800; color:var(--navy-900);">Tomas R. <span class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span></div>
+                <div class="review-meta">Local Guide &middot; Dinner</div>
+              </div>
+            </div>
+            <p class="review-text">The classic burger <strong>with</strong> fries is huge! I am always full at the end, so I ask: <em>"<strong>Can we get a box for this?</strong>"</em> When the bill comes, I say <em>"<strong>Check, please</strong>"</em> and leave a little extra cash: <em>"<strong>Keep the change!</strong>"</em></p>
+          </article>
+
+          <article class="review-card">
+            <div class="review-user">
+              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80" alt="Sofia">
+              <div>
+                <div style="font-weight:800; color:var(--navy-900);">Sofia L. <span class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span></div>
+                <div class="review-meta">Verified Diner &middot; Lunch</div>
+              </div>
+            </div>
+            <p class="review-text">Love the tomato soup and fresh bread. It is not spicy at all. Next time, <strong>I would like</strong> the fruit cup as a side!</p>
+          </article>
+        </div>
+
+        <div class="fix-card" data-quiz-answer="ranch">
+          <p class="fix-prompt">1. What dressing tip does Clara give in her review?</p>
+          <div class="choice-row">
+            <button type="button" class="choice-chip" data-choice="ranch">Ask for ranch dressing on the side</button>
+            <button type="button" class="choice-chip" data-choice="spicy">Ask for spicy sauce on the burger</button>
+            <button type="button" class="choice-chip" data-choice="soup">Order tomato soup without bread</button>
+          </div>
+          <p class="feedback-msg"></p>
+        </div>
+
+        <div class="fix-card" data-quiz-answer="nuts">
+          <p class="fix-prompt">2. Why does Clara order her salad without nuts?</p>
+          <div class="choice-row">
+            <button type="button" class="choice-chip" data-choice="expensive">Nuts are expensive</button>
+            <button type="button" class="choice-chip" data-choice="nuts">She has a nut allergy</button>
+            <button type="button" class="choice-chip" data-choice="menu">Nuts are not on the menu</button>
+          </div>
+          <p class="feedback-msg"></p>
+        </div>
+
+        <div class="fix-card" data-quiz-answer="box">
+          <p class="fix-prompt">3. Why does Tomas say "Can we get a box for this?"</p>
+          <div class="choice-row">
+            <button type="button" class="choice-chip" data-choice="box">The burger is huge and he is full</button>
+            <button type="button" class="choice-chip" data-choice="cash">He has no cash for the tip</button>
+            <button type="button" class="choice-chip" data-choice="tea">He wants iced tea to go</button>
+          </div>
+          <p class="feedback-msg"></p>
+        </div>
+
+        <div class="screen-footer-nav">
+          <button type="button" class="btn-brand-secondary" data-prev-tab>&larr; Previous</button>
+          <button type="button" class="btn-brand-primary" data-next-tab>Next &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 GRAMMAR -->
+    <section id="screen-05" class="tab-panel" data-tab-panel>
+      <div class="screen-card">
+        <div class="teacher-note-box">
+          <button type="button" class="teacher-note-toggle" aria-expanded="false"><span>Teacher Sequence &middot; 05 Grammar</span><span>+</span></button>
+          <div class="teacher-note-body" data-enc-idx="4"></div>
+        </div>
+        <div class="screen-eyebrow">05 &middot; Polite Restaurant Requests</div>
+        <h2 class="screen-heading">I would like... / Could I get...?</h2>
+        <p class="screen-lead">Use <strong>I would like...</strong> (or <strong>I'd like...</strong>) and <strong>Could I get...?</strong> to order politely, and add <strong>with</strong>, <strong>without</strong>, or <strong>on the side</strong> to customize your food.</p>
+
+        <table class="grammar-table">
+          <thead>
+            <tr>
+              <th>Structure</th>
+              <th>Polite Example</th>
+              <th>Use</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>I would like / I'd like + food</strong></td>
+              <td><strong>I'd like</strong> a chicken salad, please.</td>
+              <td>Polite statement when ordering</td>
+            </tr>
+            <tr>
+              <td><strong>Could I get + food?</strong></td>
+              <td><strong>Could I get</strong> water without ice?</td>
+              <td>Polite question to ask the server</td>
+            </tr>
+            <tr>
+              <td><strong>with / without / on the side</strong></td>
+              <td>Burger <strong>with</strong> fries.<br>Salad <strong>without</strong> onions.<br>Dressing <strong>on the side</strong>.</td>
+              <td>Customize sides, allergies, and sauces</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3 style="font-size:1.1rem; font-weight:800; color:var(--navy-900); margin-bottom:4px;">Natural vs. Broken Diner Choice</h3>
+        <p style="font-size:14.5px; color:var(--slate-600); margin-bottom:14px;">Choose the polite, natural US restaurant sentence in each pair.</p>
+
+        <div class="fix-card" data-fix-answer="natural">
+          <p class="fix-prompt">1. Ordering a burger and fries:</p>
+          <div class="choice-row">
+            <button type="button" class="choice-chip" data-choice="natural">I'd like a burger with fries, please.</button>
+            <button type="button" class="choice-chip" data-choice="broken">Give me burger and fries.</button>
+          </div>
+          <p class="feedback-msg"></p>
+        </div>
+
+        <div class="fix-card" data-fix-answer="natural">
+          <p class="fix-prompt">2. Asking for dressing in a separate cup:</p>
+          <div class="choice-row">
+            <button type="button" class="choice-chip" data-choice="broken">I want ranch not on the salad.</button>
+            <button type="button" class="choice-chip" data-choice="natural">Could I get ranch dressing on the side?</button>
+          </div>
+          <p class="feedback-msg"></p>
+        </div>
+
+        <div class="fix-card" data-fix-answer="natural">
+          <p class="fix-prompt">3. Asking for water with no ice:</p>
+          <div class="choice-row">
+            <button type="button" class="choice-chip" data-choice="natural">I'd like water without ice, please.</button>
+            <button type="button" class="choice-chip" data-choice="broken">I like water no ice.</button>
+          </div>
+          <p class="feedback-msg"></p>
+        </div>
+
+        <div class="fix-card" data-fix-answer="natural">
+          <p class="fix-prompt">4. Ordering soup with no cheese:</p>
+          <div class="choice-row">
+            <button type="button" class="choice-chip" data-choice="broken">Could I get the soup no cheese?</button>
+            <button type="button" class="choice-chip" data-choice="natural">Could I get the soup without cheese?</button>
+          </div>
+          <p class="feedback-msg"></p>
+        </div>
+
+        <div class="fix-card" data-fix-answer="natural">
+          <p class="fix-prompt">5. Asking for the bill at the end:</p>
+          <div class="choice-row">
+            <button type="button" class="choice-chip" data-choice="natural">Excuse me, check, please!</button>
+            <button type="button" class="choice-chip" data-choice="broken">Hey, bring my paper money!</button>
+          </div>
+          <p class="feedback-msg"></p>
+        </div>
+
+        <div class="screen-footer-nav">
+          <button type="button" class="btn-brand-secondary" data-prev-tab>&larr; Previous</button>
+          <button type="button" class="btn-brand-primary" data-next-tab>Next &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 SPEAKING -->
+    <section id="screen-06" class="tab-panel" data-tab-panel>
+      <div class="screen-card">
+        <div class="teacher-note-box">
+          <button type="button" class="teacher-note-toggle" aria-expanded="false"><span>Teacher Sequence &middot; 06 Speaking</span><span>+</span></button>
+          <div class="teacher-note-body" data-enc-idx="5"></div>
+        </div>
+        <div class="screen-eyebrow">06 &middot; Diner Order Customizer</div>
+        <h2 class="screen-heading">Build &amp; Order Your Real Meal</h2>
+        <p class="screen-lead">Pick your food options below to create your custom order ticket, then order it aloud to your partner (the server) without reading a script.</p>
+
+        <div class="order-builder-wrap">
+          <div class="builder-cols">
+            <div class="builder-group">
+              <h4>1. Main Plate</h4>
+              <button type="button" class="option-pill is-selected" data-group="main" data-val="Classic Burger">Classic Burger</button>
+              <button type="button" class="option-pill" data-group="main" data-val="Grilled Chicken Salad">Grilled Chicken Salad</button>
+              <button type="button" class="option-pill" data-group="main" data-val="Tomato Soup">Tomato Soup</button>
+            </div>
+            <div class="builder-group">
+              <h4>2. Side &amp; Drink</h4>
+              <button type="button" class="option-pill is-selected" data-group="side" data-val="French Fries + Water">French Fries + Water</button>
+              <button type="button" class="option-pill" data-group="side" data-val="Small Salad + Iced Tea">Small Salad + Iced Tea</button>
+              <button type="button" class="option-pill" data-group="side" data-val="Fruit Cup + Juice">Fruit Cup + Juice</button>
+            </div>
+            <div class="builder-group">
+              <h4>3. Special Change (with / without / on the side)</h4>
+              <button type="button" class="option-pill is-selected" data-group="mod" data-val="Ranch on the side">Ranch on the side</button>
+              <button type="button" class="option-pill" data-group="mod" data-val="Without onions">Without onions</button>
+              <button type="button" class="option-pill" data-group="mod" data-val="Without nuts (allergy)">Without nuts (allergy)</button>
+            </div>
+            <div class="builder-group">
+              <h4>4. End of Meal Chunk</h4>
+              <button type="button" class="option-pill is-selected" data-group="end" data-val="Can we get a box for this?">Ask for a box</button>
+              <button type="button" class="option-pill" data-group="end" data-val="Check, please!">Ask for the check</button>
+              <button type="button" class="option-pill" data-group="end" data-val="Keep the change!">Leave the change as tip</button>
+            </div>
+          </div>
+
+          <div class="order-ticket-preview" id="orderTicketPreview">
+            <strong>YOUR TABLE TICKET:</strong> Classic Burger &middot; French Fries + Water &middot; Ranch on the side &middot; End: Can we get a box for this?
+          </div>
+        </div>
+
+        <div class="checklist-box">
+          <h3 style="font-size:16px; font-weight:800; color:var(--navy-900); margin-bottom:8px;">Speaking Checklist (Self-Check)</h3>
+          <label><input type="checkbox"> I order politely using <strong>I'd like...</strong> or <strong>Could I get...?</strong></label>
+          <label><input type="checkbox"> I include at least one modifier: <strong>with</strong>, <strong>without</strong>, or <strong>on the side</strong>.</label>
+          <label><input type="checkbox"> I answer the server's follow-up question (dressing, side, or allergy).</label>
+          <label><input type="checkbox"> I close my meal naturally with <strong>Check, please</strong>, <strong>Can we get a box for this?</strong>, or <strong>Keep the change</strong>.</label>
+        </div>
+
+        <div class="screen-footer-nav">
+          <button type="button" class="btn-brand-secondary" data-prev-tab>&larr; Previous</button>
+          <button type="button" class="btn-brand-primary" data-next-tab>Next &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 EXIT TICKET -->
+    <section id="screen-07" class="tab-panel" data-tab-panel>
+      <div class="screen-card">
+        <div class="teacher-note-box">
+          <button type="button" class="teacher-note-toggle" aria-expanded="false"><span>Teacher Sequence &middot; 07 Exit Ticket</span><span>+</span></button>
+          <div class="teacher-note-body" data-enc-idx="6"></div>
+        </div>
+        <div class="screen-eyebrow">07 &middot; Observable Exit Ticket</div>
+        <h2 class="screen-heading">Your Real Diner Order</h2>
+        <p class="screen-lead">Write your complete restaurant order (2–3 sentences): use <strong>I'd like...</strong> or <strong>Could I get...</strong>, include <strong>with / without / on the side</strong>, and add one closing expression.</p>
+
+        <textarea id="exitTicketInput" class="exit-textarea" aria-label="Exit ticket response"></textarea>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+          <button type="button" class="btn-brand-primary" id="checkExitBtn">Check My Exit Ticket</button>
+          <a href="explore.html" class="btn-brand-secondary">Go to Explore Practice &rarr;</a>
+        </div>
+        <p class="feedback-msg" id="exitFeedback"></p>
+
+        <div class="checklist-box" style="margin-top:20px;">
+          <h3 style="font-size:16px; font-weight:800; color:var(--navy-900); margin-bottom:8px;">Can-Do Statements</h3>
+          <label><input type="checkbox"> I can order food politely using <strong>I'd like...</strong> and <strong>Could I get...?</strong>.</label>
+          <label><input type="checkbox"> I can ask for changes using <strong>with</strong>, <strong>without</strong>, and <strong>on the side</strong>.</label>
+          <label><input type="checkbox"> I can use <strong>Check, please</strong>, <strong>Can we get a box for this?</strong>, or <strong>Keep the change</strong>.</label>
+        </div>
+
+        <div class="screen-footer-nav">
+          <button type="button" class="btn-brand-secondary" data-prev-tab>&larr; Previous</button>
+          <a href="explore.html" class="btn-brand-primary">Open Explore &rarr;</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="studio-site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand-row">
+        <span class="footer-logo-wrap">
+          <img src="../../../assets/logo-white-lockup.webp" onerror="this.onerror=null;this.src='https://learning-development-studio.github.io/english-hub/assets/logo-white-lockup.webp';" alt="Learning &amp; Development Studio" class="footer-logo-white">
+        </span>
+        <div>Educate &bull; Design &bull; Grow &middot; English Hub &middot; Ordering Real Food (A1.2)</div>
+      </div>
+      <a href="../../../teacher-hub/A1.2/ordering-real-food/index.html" class="footer-teacher-portal">Teacher's Portal &amp; Printable Version &rarr;</a>
+    </div>
+  </footer>
+
+  <script id="ld-teacher-vault" type="application/json">{"slots":[{"salt":"voPizLGEzLutQTLhcJQZeQ==","iv":"0/CLnpLfQTxAydqN","wrapped":"oytbJqWxp0Pae9zy2YAZbocPWmv10sMk9OBlRq/6ON6BybmKK/35PtnvXEw0Qi35"},{"salt":"AHri3t0W5/+Z3C7axnkGHA==","iv":"ECEw2+OjzymCeeGY","wrapped":"k4s/4HP/ZQhd1T5JOFf/nlK1scFhvdcNGo9RTJk/nbBwPNhIHGruWcbEA92liV6i"}],"items":[{"iv":"xjyooZmooG9nhnmf","data":"NQUKKrEULXe/6e3mXIdb4OkuSdxh4oj8kaiXScyl9NgCm5TmJU3r5UtBcPsHNMMHmURNHKn4SVTFzeZPrdHeUPNsk1b+eCTYjH268EfRQ5owQBJarrEaG6zysu/nZCSJZ5L5HZCfnlB+wMCsJ2wDYynKIWMhqJZJ1EoFrn1FR2+MfIugQXDjPdNEHF73YQO+ASjVqR0XZDb3v6BMyh6QBh+ikrOlroin3GS7R9jFwzCt6bEJe5Vjx78S8E/1gV87euWvATffIfvHqyNl7wJQssa1yZFh7HcjakdsP6pHm3BkJnRMHxdM2aHvWXULyDhLaNgzto0BCzPr3hVwAGs9BsDxg+CPIgnZDVCJ8TZm709QkPRCWQkY+3xOrqCTossx9l+1cg9hzMq4eEkztI34w4jFDLMDqhXdWBixsIpmVewi1ZSHAOpS3BLmZYNAPtcStL78bCYmgyMZXERkYpz/D9GbS4pvlLg0i2MqTL0phMPbs+cvBovrD+ZrsHbCeEvATQRRGhlCG0eWr6Hn8T9paZlsiMJHKOIc9ylvHucsUBxwlG5K2CtKM3WkOGIsO7kC9C4JvJVXcPTKAqMeFrs+2o1kEd07djJ4tTk7uuL/pWcfsckUGyhAOo6HdikXxRYmzUoZhAiE"},{"iv":"4gOZNVmv+0bi00cy","data":"zioAUorday2gg4LwrTNEHAjykUoXW4i3rqrBMZCre8GOzDnTpfX56ugHDxERC62ww8l0VlDTlx4FrVyuQlhaOk3UUE7BDZeQMMUUBZQLej9D49gg86JtGRSuPRtbavv0kfc1jlEN3oIflzHBrWPp1pq0NZuhHnBPLU/gl1PUw2C0Lx7agcFZMeyUI5HGM792nEJJVZCsWRpSnQ3rSc9zYOpRN3NeZmY6p4l6f2iWT5mcQTo9iC4xwGjsw62ALA16VTOtYTznkp9fU0zRnl1/FiMd4gS29sK9STJaUMmQHG0z4MpJBRUEDcml0NHDTPfy1ncEezWyiYZcSrimmDTR49VU3xGkaAo9om2cqLiotidNV3ksOjnOYfnbLGbXx54LrIxC2JG4vrxLh4CHPqdKSJ+ekY/nUfmKxei8heJoA7jew07gVS1HFvWieSHmcGF1BGqhYYTu8RYklI7D3zROilfox72sQxLUwguFBs/Ntu5eq5VqwNqa4I7S4nmdm1FWkFl3MK8u4sXPGwnX/xhWFiA7xUa1LKsafx2h8I3lW9jMOhyk/u4ZBAbucvLU8O256mqhgfOjhI+qH0XblLNDrTMLh9b9jUWHuUJRZsdrEUk="},{"iv":"Px7xzaSxbUWkSnW/","data":"498WOxV+QrjLZlHJPpjxqPVbzfGnsgJHZLa9mhKIZQltS/VQy7+fWtVjmxzgkpcr+64ECT3CSXiIebA0wCGvVbn7Hu2yA9MVxOWin0RU/UNLYE45CHerPCJyUCWRTGuAsCvKczw9UxN4JxS083D9TsdJ657doTSCmY3rh7Wc50+8RF0DeI+pConXOYJz4EFB+hnrSH4Bv1GC6wrhJF38ku7Op8tlW6Es79gsigfQxZL38K0Jg3AWKbYzHIZLixaKUZ3vYBdvYEXmSUBPs6DhD4p0X/LFxymSAUWFpJLKgNdU7TB/uQIk067NIblQdha5wb3BVXA+cMKtPfydWfc7roLjBpL1Hav6EcvqhCLshR4nAPhAfdZ0fAhsVUZICDEFF19RFJrAmC3XzIlGTFKimWwlX/UBhmBTrN3jk+B0aot3+nstnEXTh5ew6c3dUCye0BsV++blke9LPthyMUM8hOQkFJiaZovkrpyWTyUrZ/cjFQbWZGD15rOAnvcw5+fW48EscmRMNqaD0Ta36An+iyIl8zkmmogygRBnzgwjXLKYpa8m82ObtY/z2D1S7sOHAonk+Ia43ntn12anLRsfTy19ry9czVDnqiK0gXs7ElL+3t7f5Q=="},{"iv":"/l9z3Y/rQCr9Ds0F","data":"6QNqGOL4k4YDZkZlPFKVGqXXzeTNVj1tTGKpDFgX/wSXtr3A+nffohofZkqVZDGD2O7yOvwyU+xKJWgjZezGvD2WhA8OshWIHwCPvS7TUvfP8cbD0Av8lOgi67mN1uQ9ftkQKx6hGZexUezOZNwdVqaFxPrBAlHyr6zihK0nO/A8Cnhd4VLo8/HeJNpIVVH9prrV4mWFH7iaYQ9976Oy7U1ZCL+Sbrw3bxtWuGcXgvREHIGf+dNUh+d/2Sz6bAXu65mcxBaakb9xCweYEXOKKvA4v7yLziQcGISc/ohEY9D/i6byvYvcTNkqCBd6G/CvqpaDPaod9EpPgNUqxll2nz/oQarWUGTMdacDyDHg0ivyxZlmaLcMi5Ty5n/rsgMy0mg/rVdcVOWF9w0X0Ilb8BO2hM4euYo/k2I1LqUQ+patwuShbf8bfbVtl/dOYGLnt7owGVVA+boL0i4xaUvFVhRZhmN+kzYLJPsXhfVgit6cbbGdKc2TAJOgrGC7+cqvOSD4cHt/AKfy+DHnbbq6iDahNAYzREgXDh0NMCxGSJckqGQOQ0uxmUIjGnMezrwLIcB4pq1h2XVV5zcEmK+gjR8JRc51/fWmbYP8lZRnY7FvVSJVPKUp8Nz4ocftyQmQirlR+pK/+3eiPvE0+YqOmprUWbSv1W+pm5ooJwwP69XVs4h9iH/uSIUkC5Yz42mnYzJJF+DdiA=="},{"iv":"wL7kSKLRBIakVM5a","data":"3LwY03YSpLpwm5E0UwGfEBaXjBHxBCWk3a7lNsruQKAXhbhxGhN4g+T1XcknOtKv0pkkTKYKPOqqdiAvghyJiMIT6nhWk/IuYqBI+/r1y3oc5iYam5gAfJHLhds/J83w3lTqAc2lhY/QJHZ9uaF3PXT1tL+EEAqTbkwXYgO6hBp7/1dSzk94RJtPIujlig7Wzfz/0Tq8MkVooA6gDpGQh92rSbo/NpMN2kVbLNvlwqooFMhkFiV+4ZDaoURVjnPdJ5yTvKQgz4/YZE9Sew80YfKQKngdMHPlt0fOaCnn9iUCm1C8j+Am97iQdyQyYz/7muwfijK8gN6E+RtfZXoTTYhOXZf9fcOj7Ekk6nLkGEgmVAw9OSYYMbdHKTsvCtCW4BzDUbfywBHbYVThsLVVqrd9Tf5YmMW/Nn/QFXVdfXPrs8LeufZ32WW3n33B3wF5//L43PmLzCHkNqbpXHQhhDcBJedATdUEcT4v5qiJfDAh4Fx5XCwa+OwTLf5MAR3PjPaUJL2niae1EW8Lhmd09nLct/a3YZ6HFBAZbUWnmKsC+CLQ6hTMQ0jZj6qdqFCYSFxyFfKr+IAuoLoaxkxhHQPUFKjXm4QVUMBdXxVB+iB2IDL5MDw8zq2NTJEkBGkJlyWKPUFXzXJlU6RY6XEI8pBNUBeXLfIzl0B4/vFtNWsESatlkOSwRNDjmVES2K0oQMRTEzzjB6GDaVd8QFrQGW6YWWK/2Ai7YdSIKhLV9il60aWFbTbYIJd+pZ5zQ19RZP/Mjx47Jv2Gvto8oRnj6h5+KQ51QavakyvNbLjh8zglckfJPkjJu6OARdKfeXRpmflSyw=="},{"iv":"1yNqyIelwow0Vstm","data":"U9UzWh2CjM0NrqiIJ+c5dFSjkL6J3XqbfotxC0XLN8cjRrlYoDyBypu7JeOULZr7hIJTubs9dEpTsdEahvgGyB+cPj6qgnmgvzYdJmDpNL/BSE2DR0z+sVlaPTSfInuJkqNrEFdre7wSw+HFes7SMTFjBYdNkrQfhaebuXMbirMDBu3Hf7+yhEzLAktztyuPcJtwohdGdrKFwJLULlbClRx5b9TRihzqo2umo5xysCYtFU1Oi7OMdKaT7RyVQJInFEoK5ezLZg7sZ9udq4PFuLtSHCgZTOZe7t7vVyJ4YlpkI75HGD17wy7pQxx2rv8h31h237IFRL8UXexQMrYCfcnlpC2MvO8mib19ywx4rR3imak/fRRUp+4vE66yKrbOunZ4Q015lalyUZ59k++tzIeRTEH8sdK1JY8oUNJafmDrtq2NLHwOOMTO4S7fmaXoFJxdKUUbXcUEa8yLRgtA821Pj0LPqN7oLYqnZQ5+C5fkD4N6wOxslFpmLyESf3j4pf6uAhj7VG8kpeL+IjuZsnxbUrt7swGHVCjjGTuN3Oxfi8jNHjhw6G8Sus/ntVqQeA2vrBOdFuU5+sPZYX7CWxHehXnIga5Ss7PNMTvlLmfJm0WaKM4pYGgP+5XS6UlfHV++hXEvNEe+pYhYLVdnkJkBkQ6SmRsFYKRNCgpC43eRpoaZN8qvX400gysBo4i4RNo5G10PO8T4oYHv4UxbvA6lguPx4+zQ3sZmVVK4ng=="},{"iv":"w66VMUU7in2umURS","data":"slbRfsevsdt8YNzjDvVurt6baO1RTDavZGDyZZZtXr2T56SG6Gyzl1PWQu4ow9W1Mu3Sg8OJ5rL3asTll2K1mYeauAEi15z+JkG2lNNTxh7Xd/8F89pCpHD5jeT/pxBzUvQfPFkbeZhKvitgXIdpXiUlNOJE2YabRPI8M+Bn6ryvu+lNhVqTSejNDYPO6nydKqnQGTuxUbFwVUdIuZwaF+JT/HhuGgqiZvAThbPGSPHHaOpzjYmS2WYrBAouH8buhnHA/84MkPrhxPxaaAFMuUXi5UawBGselYv0bi5oUVD08/9COs9lSITQLv/NCncPtUooywcF8M6VopWbTZHgBGjOYmC+EoNxwVH/6s2lqtujJfLedqoKLDMwciE/oCdyhh2+ri62/xF78qGg6V26tfvjkRfg/s+bOtkXdr2BayI4bpaCcOSdlOlvLJUN11H3cAcu9tc0p6arCJAbiqt4yOZ3P/3zValJwtiymTrDG9jsTiAhwQtafuCjAqfsrDVdPNQ6pA=="}]}</script>
+
+  <script>
+    (function () {
+      'use strict';
+      const PBKDF2_ITERS = 100000;
+
+      const nameBtn = document.getElementById('studentNameBtn');
+      const savedName = localStorage.getItem('ld_student_name') || localStorage.getItem('studentName') || '';
+      if (nameBtn) {
+        if (savedName) nameBtn.textContent = 'Student · ' + savedName;
+        nameBtn.addEventListener('click', () => {
+          const next = prompt('Enter your first name:', localStorage.getItem('ld_student_name') || '');
+          if (next !== null && next.trim()) {
+            localStorage.setItem('ld_student_name', next.trim());
+            nameBtn.textContent = 'Student · ' + next.trim();
+          }
+        });
+      }
+
+      const tabs = Array.from(document.querySelectorAll('.segment-btn[data-tab-target]'));
+      const panels = Array.from(document.querySelectorAll('[data-tab-panel]'));
+      function showTab(id) {
+        tabs.forEach((b) => {
+          const active = b.getAttribute('data-tab-target') === id;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        panels.forEach((p) => p.classList.toggle('active', p.id === id));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      tabs.forEach((b) => b.addEventListener('click', () => showTab(b.getAttribute('data-tab-target'))));
+      document.querySelectorAll('[data-next-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = tabs.findIndex((b) => b.classList.contains('active'));
+          if (idx >= 0 && idx + 1 < tabs.length) showTab(tabs[idx + 1].getAttribute('data-tab-target'));
+        });
+      });
+      document.querySelectorAll('[data-prev-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = tabs.findIndex((b) => b.classList.contains('active'));
+          if (idx > 0) showTab(tabs[idx - 1].getAttribute('data-tab-target'));
+        });
+      });
+
+      document.querySelectorAll('.flip-card').forEach((card) => {
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('.audio-pill')) return;
+          card.classList.toggle('is-flipped');
+        });
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            card.classList.toggle('is-flipped');
+          }
+        });
+      });
+
+      let activePillAudio = null;
+      document.querySelectorAll('.audio-pill[data-audio-src]').forEach((pill) => {
+        pill.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const label = pill.querySelector('.audio-pill-label');
+          const origLabel = label ? (label.dataset.orig || label.textContent) : '';
+          if (label) label.dataset.orig = origLabel;
+          if (activePillAudio) { activePillAudio.pause(); activePillAudio = null; }
+          const a = new Audio(pill.getAttribute('data-audio-src'));
+          activePillAudio = a;
+          a.play().catch(() => {
+            if (label) {
+              label.textContent = 'Audio pending';
+              setTimeout(() => { label.textContent = origLabel; }, 1800);
+            }
+          });
+        });
+      });
+
+      document.querySelectorAll('.teacher-note-toggle').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const box = btn.closest('.teacher-note-box');
+          const open = box.classList.toggle('is-open');
+          btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+      });
+
+      const modal = document.createElement('dialog');
+      modal.className = 'teacher-modal';
+      modal.innerHTML = '<div class="screen-eyebrow">Faculty Access</div><h3 style="margin-top:4px; color:var(--navy-900);">Teacher\'s Version</h3><p style="font-size:13.5px; color:var(--slate-600); margin-top:4px;">Enter your authorized PIN to decrypt teaching notes.</p><input type="password" id="hubPinInput" placeholder="Enter PIN" autocomplete="off"><p id="hubPinErr" class="feedback-msg err"></p><div style="display:flex; justify-content:flex-end; gap:10px; margin-top:12px;"><button type="button" class="btn-brand-secondary" id="hubPinCancel">Cancel</button><button type="button" class="btn-brand-primary" id="hubPinGo">Unlock</button></div>';
+      document.body.appendChild(modal);
+
+      function b64ToBytes(b64) {
+        const bin = atob(b64);
+        const out = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+        return out;
+      }
+
+      async function tryUnlockPin(pin) {
+        const vaultEl = document.getElementById('ld-teacher-vault');
+        if (!vaultEl) return false;
+        const vault = JSON.parse(vaultEl.textContent);
+        if (!window.crypto || !window.crypto.subtle) throw new Error('NO_SUBTLE');
+        const baseKey = await crypto.subtle.importKey('raw', new TextEncoder().encode(pin), 'PBKDF2', false, ['deriveKey']);
+        for (const slot of vault.slots) {
+          try {
+            const wrapKey = await crypto.subtle.deriveKey(
+              { name: 'PBKDF2', salt: b64ToBytes(slot.salt), iterations: PBKDF2_ITERS, hash: 'SHA-256' },
+              baseKey, { name: 'AES-GCM', length: 256 }, false, ['decrypt']
+            );
+            const dekBytes = await crypto.subtle.decrypt(
+              { name: 'AES-GCM', iv: b64ToBytes(slot.iv) }, wrapKey, b64ToBytes(slot.wrapped)
+            );
+            const dekKey = await crypto.subtle.importKey('raw', dekBytes, { name: 'AES-GCM' }, false, ['decrypt']);
+            const dec = new TextDecoder();
+            const bodies = document.querySelectorAll('.teacher-note-body[data-enc-idx]');
+            for (const body of bodies) {
+              const item = vault.items[Number(body.getAttribute('data-enc-idx'))];
+              if (!item) continue;
+              const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64ToBytes(item.iv) }, dekKey, b64ToBytes(item.data));
+              body.innerHTML = dec.decode(plain);
+            }
+            return true;
+          } catch (_) {}
+        }
+        return false;
+      }
+
+      const trig = document.querySelector('[data-hub-teacher-trigger]');
+      if (trig) {
+        trig.addEventListener('click', () => {
+          if (document.body.classList.contains('teacher-mode')) {
+            document.body.classList.remove('teacher-mode');
+            trig.classList.remove('is-active');
+            trig.innerHTML = "Teacher's Version &#8599;";
+            return;
+          }
+          document.getElementById('hubPinErr').textContent = '';
+          document.getElementById('hubPinInput').value = '';
+          modal.showModal();
+          setTimeout(() => document.getElementById('hubPinInput').focus(), 50);
+        });
+      }
+
+      async function handlePinSubmit() {
+        const pin = (document.getElementById('hubPinInput').value || '').trim();
+        const err = document.getElementById('hubPinErr');
+        if (!pin) { err.textContent = 'Enter your faculty PIN.'; return; }
+        try {
+          const ok = await tryUnlockPin(pin);
+          if (ok) {
+            document.body.classList.add('teacher-mode');
+            if (trig) {
+              trig.classList.add('is-active');
+              trig.textContent = "Teacher's Version (On) ×";
+            }
+            modal.close();
+          } else {
+            err.textContent = 'Incorrect PIN.';
+          }
+        } catch (ex) {
+          err.textContent = ex && ex.message === 'NO_SUBTLE'
+            ? 'Open via Chrome/Edge or localhost to unlock encrypted notes.'
+            : 'Unable to verify PIN.';
+        }
+      }
+      document.getElementById('hubPinCancel').addEventListener('click', () => modal.close());
+      document.getElementById('hubPinGo').addEventListener('click', handlePinSubmit);
+      document.getElementById('hubPinInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); handlePinSubmit(); }
+      });
+
+      // 02 Guess the Diner Word
+      document.querySelectorAll('.check-guess-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const card = btn.closest('.guess-card');
+          const input = card.querySelector('.inline-input');
+          const msg = card.querySelector('.feedback-msg');
+          const expected = (card.getAttribute('data-guess-answer') || '').toLowerCase();
+          const actual = (input.value || '').trim().toLowerCase();
+          if (!actual) {
+            msg.className = 'feedback-msg err';
+            msg.textContent = 'Type your answer first.';
+            return;
+          }
+          if (actual === expected) {
+            msg.className = 'feedback-msg ok';
+            msg.textContent = 'Correct! "' + expected + '"';
+          } else {
+            msg.className = 'feedback-msg err';
+            msg.textContent = 'Check the spelling and try again.';
+          }
+        });
+      });
+
+      // 04 Reading & 05 Grammar Choice Cards
+      document.querySelectorAll('.fix-card[data-quiz-answer], .fix-card[data-fix-answer]').forEach((card) => {
+        const answer = card.getAttribute('data-quiz-answer') || card.getAttribute('data-fix-answer');
+        const msg = card.querySelector('.feedback-msg');
+        card.querySelectorAll('.choice-chip').forEach((chip) => {
+          chip.addEventListener('click', () => {
+            card.querySelectorAll('.choice-chip').forEach((c) => c.classList.remove('correct', 'wrong'));
+            if (chip.getAttribute('data-choice') === answer) {
+              chip.classList.add('correct');
+              msg.className = 'feedback-msg ok';
+              msg.textContent = 'Natural and accurate!';
+            } else {
+              chip.classList.add('wrong');
+              msg.className = 'feedback-msg err';
+              msg.textContent = 'Try the polite, natural option.';
+            }
+          });
+        });
+      });
+
+      // 06 Speaking: Diner Order Customizer
+      const state = {
+        main: 'Classic Burger',
+        side: 'French Fries + Water',
+        mod: 'Ranch on the side',
+        end: 'Can we get a box for this?'
+      };
+      const preview = document.getElementById('orderTicketPreview');
+      document.querySelectorAll('.option-pill[data-group]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const g = btn.getAttribute('data-group');
+          document.querySelectorAll('.option-pill[data-group="' + g + '"]').forEach((b) => b.classList.remove('is-selected'));
+          btn.classList.add('is-selected');
+          state[g] = btn.getAttribute('data-val');
+          if (preview) {
+            preview.innerHTML = '<strong>YOUR TABLE TICKET:</strong> ' + state.main + ' &middot; ' + state.side + ' &middot; ' + state.mod + ' &middot; End: ' + state.end;
+          }
+        });
+      });
+
+      // 07 Exit Ticket
+      const checkExitBtn = document.getElementById('checkExitBtn');
+      const exitInput = document.getElementById('exitTicketInput');
+      const exitFeedback = document.getElementById('exitFeedback');
+      if (checkExitBtn && exitInput && exitFeedback) {
+        const savedExit = localStorage.getItem('ld_a12_u03_l03_exit') || '';
+        if (savedExit) exitInput.value = savedExit;
+        checkExitBtn.addEventListener('click', () => {
+          const text = exitInput.value.trim();
+          localStorage.setItem('ld_a12_u03_l03_exit', text);
+          if (text.length < 25) {
+            exitFeedback.className = 'feedback-msg err';
+            exitFeedback.textContent = 'Write 2-3 complete sentences first.';
+            return;
+          }
+          const hasFrontier = /\b(ordered|ate|drank|paid|was|were)\b/i.test(text);
+          if (hasFrontier) {
+            exitFeedback.className = 'feedback-msg err';
+            exitFeedback.textContent = 'Order in the present moment (no past tense verbs).';
+            return;
+          }
+          const hasPolite = /\b(would like|'d like|could i get)\b/i.test(text);
+          const hasMod = /\b(with|without|on the side)\b/i.test(text);
+          if (hasPolite && hasMod) {
+            exitFeedback.className = 'feedback-msg ok';
+            exitFeedback.textContent = 'Saved! Great polite diner order. Share it with your teacher.';
+          } else {
+            exitFeedback.className = 'feedback-msg err';
+            exitFeedback.textContent = 'Include "I\'d like / Could I get" and "with / without / on the side".';
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

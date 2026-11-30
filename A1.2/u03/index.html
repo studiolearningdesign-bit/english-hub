@@ -375,7 +375,7 @@
     </div>
 
     <section class="lessons-grid">
-      <article class="lesson-card is-soon">
+      <article class="lesson-card">
         <div class="card-visual">
           <img class="card-photo" src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=800&q=80" alt="Grandma's Feast vs. The Miracle Diet">
           <div class="card-visual-gradient"></div>
@@ -391,11 +391,11 @@
               <span class="pill">I'm stuffed!</span>
             </div>
           </div>
-          <span class="btn-soon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg> Soon</span>
+          <a href="./grandmas-feast-vs-the-miracle-diet/index.html" class="btn-open" id="link-u03-l01">Open Lesson &rarr;</a>
         </div>
       </article>
 
-      <article class="lesson-card is-soon">
+      <article class="lesson-card">
         <div class="card-visual">
           <img class="card-photo" src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80" alt="Splitting the Bill: The Dinner Drama">
           <div class="card-visual-gradient"></div>
@@ -411,11 +411,11 @@
               <span class="pill">Split the bill</span>
             </div>
           </div>
-          <span class="btn-soon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg> Soon</span>
+          <a href="./splitting-the-bill/index.html" class="btn-open" id="link-u03-l02">Open Lesson &rarr;</a>
         </div>
       </article>
 
-      <article class="lesson-card is-soon">
+      <article class="lesson-card">
         <div class="card-visual">
           <img class="card-photo" src="https://images.unsplash.com/photo-1507608616759-54f48f0af0ee?auto=format&fit=crop&w=800&q=80" alt="Ordering Real Food">
           <div class="card-visual-gradient"></div>
@@ -431,7 +431,7 @@
               <span class="pill">Check, please</span>
             </div>
           </div>
-          <span class="btn-soon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg> Soon</span>
+          <a href="./ordering-real-food/index.html" class="btn-open" id="link-u03-l03">Open Lesson &rarr;</a>
         </div>
       </article>
     </section>
@@ -467,6 +467,21 @@
         backLinks.forEach((a) => {
           a.href = isExplore ? '../../a1-2_workspace.html?mode=explore' : '../../a1-2_workspace.html';
         });
+        const l01 = document.getElementById('link-u03-l01');
+        if (l01) {
+          l01.href = isExplore ? './grandmas-feast-vs-the-miracle-diet/explore.html' : './grandmas-feast-vs-the-miracle-diet/index.html';
+          l01.innerHTML = isExplore ? 'Open Explore &rarr;' : 'Open Lesson &rarr;';
+        }
+        const l02 = document.getElementById('link-u03-l02');
+        if (l02) {
+          l02.href = isExplore ? './splitting-the-bill/explore.html' : './splitting-the-bill/index.html';
+          l02.innerHTML = isExplore ? 'Open Explore &rarr;' : 'Open Lesson &rarr;';
+        }
+        const l03 = document.getElementById('link-u03-l03');
+        if (l03) {
+          l03.href = isExplore ? './ordering-real-food/explore.html' : './ordering-real-food/index.html';
+          l03.innerHTML = isExplore ? 'Open Explore &rarr;' : 'Open Lesson &rarr;';
+        }
       }
 
       if (btnExp) btnExp.addEventListener('click', () => applyMode('experience'));

@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guía Docente · A1.2-U03-L01: Grandma's Feast vs. The Miracle Diet | Teacher's Hub</title>
+  <link rel="icon" type="image/png" href="../../../assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-950: #071527;
+      --navy-900: #001F54;
+      --navy-800: #0B2545;
+      --navy-700: #133E68;
+      --teal-800: #0F766E;
+      --teal-700: #007A87;
+      --teal-600: #0D9488;
+      --teal-500: #14B8A6;
+      --teal-300: #4DD0E1;
+      --teal-50: #F0FDFA;
+      --gold-600: #B57C00;
+      --gold-500: #D4A843;
+      --gold-400: #E5A922;
+      --gold-100: #FEF8EB;
+      --gold-border: rgba(212, 168, 67, 0.35);
+      --white: #FFFFFF;
+      --slate-50: #F8FAFC;
+      --slate-100: #F1F5F9;
+      --slate-200: #E2E8F0;
+      --slate-300: #CBD5E1;
+      --slate-400: #94A3B8;
+      --slate-500: #64748B;
+      --slate-600: #475569;
+      --slate-700: #334155;
+      --slate-800: #1E293B;
+      --slate-900: #0A192F;
+      --danger-600: #DC2626;
+      --danger-50: #FEF2F2;
+      --ok-700: #047857;
+      --ok-50: #ECFDF5;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-full: 9999px;
+      --shadow-sm: 0 2px 8px rgba(0, 31, 84, 0.06);
+      --shadow-md: 0 10px 28px rgba(7, 21, 39, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--slate-50);
+      color: var(--slate-900);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-mono { font-family: 'IBM Plex Mono', monospace; }
+
+    /* HEADER */
+    header.site-header {
+      background: var(--navy-950);
+      border-bottom: 1px solid rgba(212, 168, 67, 0.25);
+      color: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: inherit;
+      min-width: 0;
+    }
+
+    .brand-logo-wrap { display: inline-flex; align-items: center; height: 46px; overflow: hidden; flex-shrink: 0; }
+    .brand-logo-white { height: 84px; width: auto; object-fit: contain; margin: -19px 0; display: block; }
+    .brand-divider { width: 1px; height: 22px; background: rgba(255, 255, 255, 0.2); flex-shrink: 0; }
+    .brand-course-label { font-size: 13px; font-weight: 600; color: var(--slate-200); }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .header-student-tag {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--white);
+      border-radius: var(--radius-full);
+      padding: 6px 14px;
+      font-size: 12.5px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .header-student-tag:hover { background: rgba(255, 255, 255, 0.15); }
+
+    .header-teacher-link {
+      background: transparent;
+      border: 1px solid rgba(212, 168, 67, 0.45);
+      color: var(--gold-400);
+      border-radius: var(--radius-full);
+      padding: 6px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      text-decoration: none;
+    }
+
+    .header-teacher-link.is-active {
+      background: var(--teal-700);
+      border-color: var(--teal-500);
+      color: var(--white);
+    }
+
+    .header-back-link {
+      color: var(--slate-200);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .header-back-link:hover { color: var(--white); }
+
+    /* MAIN WRAPPER & HERO */
+    main.content-wrapper {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 24px 64px;
+    }
+
+    .workspace-hero-banner {
+      border-radius: var(--radius-lg);
+      padding: 44px 42px;
+      min-height: 240px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      color: var(--white);
+      background:
+        linear-gradient(100deg, rgba(7, 21, 39, 0.92) 0%, rgba(0, 31, 84, 0.78) 60%, rgba(0, 31, 84, 0.56) 100%),
+        url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1600&q=85') center/cover no-repeat;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 24px;
+      border: 1px solid rgba(212, 168, 67, 0.28);
+    }
+
+    .workspace-hero-banner.explore-hero {
+      background:
+        linear-gradient(100deg, rgba(7, 21, 39, 0.94) 0%, rgba(15, 118, 110, 0.78) 100%),
+        url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1600&q=85') center/cover no-repeat;
+    }
+
+    .hero-banner-title {
+      font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .hero-banner-title .gold-accent { color: var(--gold-400); }
+
+    .hero-banner-desc {
+      max-width: 680px;
+      font-size: 1rem;
+      color: var(--slate-200);
+      line-height: 1.65;
+    }
+
+    /* SEGMENTED BAR */
+    .segmented-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 6px;
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 6px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 24px;
+    }
+
+    .segment-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 0;
+      background: transparent;
+      color: var(--slate-600);
+      padding: 10px 10px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .segment-btn:hover { background: var(--slate-100); color: var(--navy-900); }
+    .segment-btn.active { background: var(--navy-900); color: var(--white); box-shadow: 0 2px 8px rgba(0, 31, 84, 0.22); }
+    .segment-index {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      opacity: 0.78;
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeInPanel 0.18s ease; }
+    @keyframes fadeInPanel { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .screen-header-block { margin-bottom: 20px; }
+    .screen-eyebrow {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--teal-700);
+      margin-bottom: 4px;
+    }
+    .screen-heading { font-size: 1.65rem; font-weight: 800; color: var(--navy-900); line-height: 1.2; margin-bottom: 6px; }
+    .screen-desc { font-size: 0.96rem; color: var(--slate-600); }
+
+    /* CARDS & GRIDS */
+    .studio-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 26px 28px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 22px;
+    }
+
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      margin-bottom: 22px;
+    }
+
+    /* TEACHER NOTE BOX (DECRYPTED IN TEACHER MODE) */
+    .teacher-note-box {
+      display: none;
+      background: var(--gold-100);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-md);
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+    body.teacher-mode .teacher-note-box { display: block; }
+
+    .teacher-note-toggle {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      padding: 13px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--navy-900);
+      cursor: pointer;
+      text-align: left;
+    }
+    .teacher-note-tag {
+      background: var(--navy-900);
+      color: var(--gold-400);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10.5px;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-right: 10px;
+    }
+    .teacher-note-body {
+      display: none;
+      padding: 0 18px 16px;
+      font-size: 13.5px;
+      color: var(--slate-800);
+      line-height: 1.65;
+      border-top: 1px solid var(--gold-border);
+      padding-top: 12px;
+    }
+    .teacher-note-box.is-open .teacher-note-body { display: block; }
+
+    /* WARMUP POLL & PROMPTS */
+    .poll-option {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      font-family: inherit;
+      font-size: 13.5px;
+      color: var(--slate-800);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .poll-option:hover { border-color: var(--teal-700); background: var(--teal-50); }
+    .poll-option.selected { border-color: var(--teal-700); background: var(--teal-50); font-weight: 700; color: var(--navy-900); }
+    .poll-stat { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--teal-700); opacity: 0; }
+    .poll-option.selected .poll-stat { opacity: 1; }
+
+    .prompt-list { list-style: none; display: grid; gap: 10px; }
+    .prompt-item {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      font-size: 14px;
+      color: var(--slate-800);
+    }
+    .prompt-num { font-family: 'IBM Plex Mono', monospace; font-weight: 700; color: var(--teal-700); margin-right: 6px; }
+
+    /* FLIP CARDS */
+    .flip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .flip-card {
+      perspective: 1000px;
+      min-height: 225px;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 225px;
+      transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.is-flipped .flip-card-inner { transform: rotateY(180deg); }
+
+    .flip-card-front,
+    .flip-card-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid var(--slate-200);
+      box-shadow: var(--shadow-sm);
+    }
+    .flip-card-front { background: var(--white); }
+    .flip-card-back {
+      background: linear-gradient(145deg, var(--navy-900) 0%, var(--navy-800) 100%);
+      color: var(--white);
+      transform: rotateY(180deg);
+      border-color: rgba(212, 168, 67, 0.35);
+    }
+
+    .flip-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
+    .flip-card-term { font-size: 1.35rem; font-weight: 800; color: var(--navy-900); }
+    .flip-card-pos {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: var(--radius-full);
+      background: var(--teal-50);
+      color: var(--teal-800);
+      border: 1px solid rgba(15, 118, 110, 0.2);
+      white-space: nowrap;
+    }
+    .flip-card-ipa { font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; color: var(--slate-500); margin-bottom: 10px; }
+    .flip-card-example { font-size: 14px; color: var(--slate-700); line-height: 1.5; }
+    .flip-card-meaning-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold-400);
+      margin-bottom: 4px;
+    }
+    .flip-card-back-term { font-size: 1.25rem; font-weight: 800; color: var(--white); margin-bottom: 8px; }
+    .flip-card-meaning { font-size: 14px; color: var(--slate-200); line-height: 1.55; }
+    .flip-card-footer { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 10px; border-top: 1px dashed var(--slate-200); }
+    .flip-card-back .flip-card-footer { border-top-color: rgba(255, 255, 255, 0.16); }
+    .flip-hint { font-size: 11.5px; font-weight: 600; color: var(--slate-400); }
+
+    /* AUDIO PILL & AUDIO DECK */
+    .audio-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--slate-100);
+      border: 1px solid var(--slate-200);
+      color: var(--navy-900);
+      padding: 5px 11px;
+      border-radius: var(--radius-full);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .audio-pill:hover { background: var(--teal-50); border-color: var(--teal-700); color: var(--teal-800); }
+    .audio-pill-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--teal-700); }
+
+    .audio-deck {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--navy-950);
+      color: var(--white);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+    }
+    .audio-deck-play {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 0;
+      background: var(--gold-500);
+      color: var(--navy-950);
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .audio-deck-scrubber { flex: 1; }
+    .audio-deck-slider { width: 100%; accent-color: var(--gold-500); cursor: pointer; }
+    .audio-deck-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      color: var(--slate-300);
+      margin-top: 4px;
+    }
+    .audio-deck-speed {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* INTELLIGIBILITY & DRILLS */
+    .intel-box {
+      background: linear-gradient(135deg, var(--teal-50) 0%, var(--white) 100%);
+      border: 1px solid rgba(0, 122, 135, 0.25);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      margin-bottom: 22px;
+    }
+    .intel-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+    .intel-item {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: grid;
+      gap: 8px;
+    }
+    .intel-word { font-weight: 800; color: var(--navy-900); font-size: 0.98rem; }
+
+    .unscramble-item, .drill-item, .fix-card {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+    .scramble-letters {
+      font-family: 'IBM Plex Mono', monospace;
+      font-weight: 700;
+      color: var(--navy-900);
+      letter-spacing: 0.08em;
+      margin: 8px 0 10px;
+    }
+    .inline-input-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .inline-input {
+      flex: 1;
+      min-width: 200px;
+      padding: 10px 12px;
+      border: 1px solid var(--slate-300);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 14.5px;
+    }
+
+    .fix-broken, .drill-prompt { font-weight: 700; color: var(--navy-900); margin-bottom: 10px; font-size: 14.5px; }
+    .fix-choices, .choice-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .choice-chip {
+      border: 1px solid var(--slate-300);
+      background: var(--white);
+      color: var(--navy-900);
+      border-radius: var(--radius-sm);
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .choice-chip:hover { border-color: var(--teal-700); background: var(--teal-50); }
+    .choice-chip.correct { background: var(--ok-50); border-color: var(--ok-700); color: var(--ok-700); }
+    .choice-chip.wrong { background: var(--danger-50); border-color: var(--danger-600); color: var(--danger-600); }
+
+    .feedback-msg { font-size: 13px; font-weight: 700; margin-top: 8px; min-height: 18px; }
+    .feedback-msg.ok { color: var(--ok-700); }
+    .feedback-msg.err { color: var(--danger-600); }
+
+    .transcript-box {
+      display: none;
+      margin-top: 16px;
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-left: 4px solid var(--teal-700);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      font-size: 14.5px;
+    }
+    .transcript-box.is-visible { display: block; }
+    .transcript-box p + p { margin-top: 8px; }
+
+    /* GRAMMAR TABLE */
+    .grammar-table-wrap { overflow-x: auto; }
+    table.grammar-table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+    .grammar-table th, .grammar-table td { border: 1px solid var(--slate-200); padding: 12px 14px; text-align: left; }
+    .grammar-table th { background: var(--navy-900); color: var(--white); font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .grammar-table tr:nth-child(even) td { background: var(--slate-50); }
+    .g-pill {
+      display: inline-block;
+      background: var(--gold-100);
+      border: 1px solid var(--gold-border);
+      color: var(--navy-900);
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+
+    /* INFO GAP SPEAKING */
+    .gap-role-tabs { display: flex; gap: 10px; flex-wrap: wrap; }
+    .gap-role-btn {
+      background: var(--white);
+      border: 1px solid var(--slate-300);
+      color: var(--navy-900);
+      border-radius: var(--radius-sm);
+      padding: 9px 16px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+    .gap-role-btn.active { background: var(--navy-900); border-color: var(--navy-900); color: var(--white); }
+
+    .gap-card-panel { display: none; margin-top: 16px; }
+    .gap-card-panel.active { display: block; }
+    .badge-card {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      margin-bottom: 14px;
+    }
+    .profile-kv { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+    .kv-box { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-sm); padding: 12px; }
+    .kv-label { font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 700; color: var(--teal-700); text-transform: uppercase; }
+    .kv-val { font-size: 14px; font-weight: 700; color: var(--navy-900); margin-top: 4px; }
+
+    /* EXIT TICKET & BUTTONS */
+    .exit-textarea {
+      width: 100%;
+      min-height: 120px;
+      border: 1px solid var(--slate-300);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      font-family: inherit;
+      font-size: 15px;
+    }
+
+    .cando-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-sm);
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+    .cando-item input { margin-top: 4px; accent-color: var(--teal-700); }
+
+    .btn-brand-primary, .btn-brand-secondary, .btn-teal {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-radius: var(--radius-sm);
+      padding: 10px 18px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      border: 1px solid transparent;
+    }
+    .btn-brand-primary { background: var(--navy-900); color: var(--white); }
+    .btn-brand-primary:hover { background: var(--navy-800); }
+    .btn-brand-secondary { background: var(--white); border-color: var(--slate-300); color: var(--navy-900); }
+    .btn-brand-secondary:hover:not(:disabled) { border-color: var(--navy-900); }
+    .btn-brand-secondary:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-teal { background: var(--teal-700); color: var(--white); padding: 9px 16px; }
+    .btn-teal:hover { background: var(--teal-800); }
+
+    .screen-footer-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+
+    /* FOOTER */
+    .studio-site-footer {
+      background: var(--navy-950);
+      border-top: 1px solid rgba(212, 168, 67, 0.28);
+      color: var(--slate-200);
+      padding: 26px 24px;
+    }
+    .footer-content-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.86rem;
+    }
+    .footer-left-lockup { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .footer-teacher-portal-link { color: var(--gold-400); text-decoration: none; font-weight: 700; }
+    .footer-teacher-portal-link:hover { text-decoration: underline; }
+
+    /* TEACHER MODAL */
+    dialog.teacher-modal {
+      margin: auto;
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 26px 28px;
+      max-width: 400px;
+      width: 92%;
+      box-shadow: var(--shadow-md);
+    }
+    dialog.teacher-modal::backdrop { background: rgba(7, 21, 39, 0.65); }
+    .teacher-modal input {
+      width: 100%;
+      margin: 12px 0 6px;
+      padding: 10px 12px;
+      border: 1px solid var(--slate-300);
+      border-radius: var(--radius-sm);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 15px;
+    }
+
+    /* PRINT */
+    .print-worksheet-header { display: none; }
+    .worksheet-toolbar { display: flex; justify-content: flex-end; margin-bottom: 14px; }
+
+    @media (max-width: 780px) {
+      .workspace-hero-banner { padding: 28px 22px; min-height: 190px; }
+      .two-col-grid, .intel-pair { grid-template-columns: 1fr; }
+      .studio-card { padding: 20px 18px; }
+    }
+
+    @media print {
+      .no-print, header.site-header, nav.segmented-bar, .screen-footer-actions, footer.studio-site-footer, dialog { display: none !important; }
+      .tab-panel { display: block !important; page-break-inside: avoid; }
+      .print-worksheet-header { display: block; margin-bottom: 18px; border-bottom: 2px solid #001F54; padding-bottom: 10px; }
+      .print-worksheet-meta { display: flex; justify-content: space-between; margin-top: 8px; font-size: 13px; }
+      body { background: #fff; }
+    }
+
+    .doc-hero-card { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-lg); padding: 28px 30px; box-shadow: var(--shadow-sm); margin-bottom: 22px; }
+    .doc-eyebrow { font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--teal-700); margin-bottom: 6px; }
+    .doc-title { font-size: 1.75rem; font-weight: 800; color: var(--navy-900); margin-bottom: 8px; }
+    .doc-lead { font-size: 0.96rem; color: var(--slate-600); max-width: 720px; }
+    .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-top: 18px; }
+    .meta-item { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-sm); padding: 12px 14px; font-size: 13.5px; }
+    .meta-item strong { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--teal-700); font-family: 'IBM Plex Mono', monospace; margin-bottom: 4px; }
+    .section-card { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-lg); padding: 24px 28px; box-shadow: var(--shadow-sm); margin-bottom: 22px; }
+    .section-card h2 { font-size: 1.25rem; font-weight: 800; color: var(--navy-900); margin-bottom: 14px; }
+    .doc-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .doc-table th, .doc-table td { border: 1px solid var(--slate-200); padding: 10px 12px; text-align: left; vertical-align: top; }
+    .doc-table th { background: var(--navy-900); color: var(--white); font-size: 12px; text-transform: uppercase; }
+    .frontier-box { margin-top: 14px; background: var(--danger-50); border: 1px solid rgba(220, 38, 38, 0.25); color: var(--slate-800); padding: 12px 14px; border-radius: var(--radius-sm); font-size: 13.5px; }
+    .rubric-pill { display: inline-block; font-family: 'IBM Plex Mono', monospace; font-weight: 700; font-size: 12px; padding: 3px 9px; border-radius: 6px; background: var(--slate-100); color: var(--navy-900); }
+    .rubric-pill.e2, .rubric-pill.e3 { background: var(--ok-50); color: var(--ok-700); }
+    .rubric-pill.e0 { background: var(--danger-50); color: var(--danger-600); }
+
+    .portal-lock-card { max-width: 480px; margin: 48px auto; background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-lg); padding: 34px 32px; box-shadow: var(--shadow-md); text-align: left; }
+    .portal-lock-eyebrow { font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal-700); margin-bottom: 6px; }
+    .portal-lock-title { font-size: 1.45rem; font-weight: 800; color: var(--navy-900); margin-bottom: 8px; }
+    .portal-lock-desc { font-size: 14px; color: var(--slate-600); line-height: 1.6; margin-bottom: 18px; }
+    .portal-pin-input { width: 100%; font-family: 'IBM Plex Mono', monospace; font-size: 15px; padding: 12px 14px; border-radius: var(--radius-md); border: 1px solid var(--slate-300); color: var(--navy-900); margin-bottom: 10px; outline: none; }
+    .portal-pin-input:focus { border-color: var(--teal-600); box-shadow: 0 0 0 3px rgba(0, 122, 135, 0.14); }
+    .portal-pin-error { min-height: 20px; font-size: 12.5px; font-weight: 600; color: var(--danger-600); margin-bottom: 12px; }
+    .portal-lock-actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .portal-back-student { font-size: 13px; font-weight: 600; color: var(--slate-600); text-decoration: none; }
+    .portal-back-student:hover { color: var(--navy-900); }
+    .header-lock-btn { display: none; background: rgba(255, 255, 255, 0.12); color: var(--white); border: 1px solid rgba(255, 255, 255, 0.25); border-radius: var(--radius-full); padding: 7px 14px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .header-lock-btn:hover { background: rgba(255, 255, 255, 0.2); }
+    body.portal-unlocked .header-lock-btn { display: inline-flex; align-items: center; }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../../../A1.2/u03/index.html" class="brand-lockup">
+        <span class="brand-logo-wrap"><img src="../../../assets/logo-white-lockup.webp" alt="Learning &amp; Development Studio" class="brand-logo-white"></span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-course-label">Teacher's Hub &middot; Documento Rector</span>
+      </a>
+      <nav class="header-actions" aria-label="Header actions">
+        <a href="../../../A1.2/u03/grandmas-feast-vs-the-miracle-diet/index.html" class="header-teacher-link">Experience &#8599;</a>
+        <a href="../../../A1.2/u03/grandmas-feast-vs-the-miracle-diet/explore.html" class="header-back-link">Explore &#8599;</a>
+        <button type="button" class="header-lock-btn" id="lockPortalBtn">Lock Portal</button>
+        <a href="../../../A1.2/u03/index.html" class="header-back-link">&larr; Back to Menu</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="content-wrapper" id="teacherPortalMain">
+    <section class="portal-lock-card" id="teacherPortalGate">
+      <div class="portal-lock-eyebrow">Faculty Access &middot; Protected</div>
+      <h1 class="portal-lock-title">Teacher's Portal &amp; Printable Guide</h1>
+      <p class="portal-lock-desc">
+        Enter your instructor PIN to decrypt the didactic sequence, answer keys, audio production script, and printable rubric for <strong>A1.2-U03-L01</strong>.
+      </p>
+      <form id="portalPinForm">
+        <input type="password" id="portalPinInput" class="portal-pin-input" placeholder="Enter instructor PIN" autocomplete="off" maxlength="20" autofocus>
+        <div class="portal-pin-error" id="portalPinError"></div>
+        <div class="portal-lock-actions">
+          <a href="../../../A1.2/u03/grandmas-feast-vs-the-miracle-diet/index.html" class="portal-back-student">&larr; Return to Lesson</a>
+          <button type="submit" class="btn-brand-primary" id="portalPinSubmit">Unlock Teacher Portal</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="studio-site-footer">
+    <div class="footer-content-inner">
+      <div class="footer-left-lockup">
+        <strong>Learning &amp; Development Studio</strong>
+        <span class="footer-brand-dot">&middot;</span>
+        <span style="color:var(--teal-300);">Educate &bull; Design &bull; Grow</span>
+        <span class="footer-brand-dot">&middot;</span>
+        <span style="color:var(--slate-300);">Teacher's Hub &middot; A1.2-U03-L01</span>
+      </div>
+      <div>
+        <a href="../../../A1.2/u03/grandmas-feast-vs-the-miracle-diet/index.html" class="footer-teacher-portal-link">Abrir Experience (Alumno) &rarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <script id="ld-teacher-vault" type="application/json">{"slots":[{"salt":"puzGRCcwRjn3azh+8kZY8Q==","iv":"L8Bhxl7aPQwX06lf","wrapped":"vykL9VJqjwRq9AM0G6M5oGrEcce2kawDEm6njbrDzTMmHfGkfRHgDDEs4FVBDWKg"},{"salt":"Hm6bH1rhY1WguZqUoGDRiw==","iv":"3FqxifNsi7NxARV6","wrapped":"qxJK/K0tWw5f/GviCari95OHqgscfyxi7+3ZoThGSwjnvpWVHwuIzcfDawNBBvSJ"}],"main":{"iv":"O6PWanIZybgDIrgq","data":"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"}}</script>
+  <script>
+    (function () {
+      'use strict';
+      const TEACHER_DEK_KEY = 'ld-teacher-dek';
+      const PBKDF2_ITERS = 100000;
+      const mainEl = document.getElementById('teacherPortalMain');
+      const lockedHtml = mainEl ? mainEl.innerHTML : '';
+
+      function b64ToBytes(b64) {
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return bytes;
+      }
+      function bytesToB64(bytes) {
+        let bin = '';
+        for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+        return btoa(bin);
+      }
+      function getVault() {
+        const el = document.getElementById('ld-teacher-vault');
+        if (!el) return null;
+        try { return JSON.parse(el.textContent); } catch (_) { return null; }
+      }
+      async function aesGcmDecryptBytes(cryptoKey, ivB64, dataB64) {
+        const plainBuf = await window.crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64ToBytes(ivB64) }, cryptoKey, b64ToBytes(dataB64));
+        return new Uint8Array(plainBuf);
+      }
+      async function unlockWithDekBytes(dekBytes) {
+        const vault = getVault();
+        if (!vault || !mainEl || !window.crypto || !window.crypto.subtle) return false;
+        try {
+          const dekKey = await window.crypto.subtle.importKey('raw', dekBytes, { name: 'AES-GCM' }, false, ['decrypt']);
+          const plainBytes = await aesGcmDecryptBytes(dekKey, vault.main.iv, vault.main.data);
+          mainEl.innerHTML = new TextDecoder().decode(plainBytes);
+          sessionStorage.setItem(TEACHER_DEK_KEY, bytesToB64(dekBytes));
+          document.body.classList.add('portal-unlocked');
+          return true;
+        } catch (_) {
+          sessionStorage.removeItem(TEACHER_DEK_KEY);
+          return false;
+        }
+      }
+      async function verifyPinAndUnlock(pin) {
+        const vault = getVault();
+        if (!vault || !window.crypto || !window.crypto.subtle) throw new Error('NO_SUBTLE');
+        const baseKey = await window.crypto.subtle.importKey('raw', new TextEncoder().encode(pin), 'PBKDF2', false, ['deriveKey']);
+        for (const slot of vault.slots) {
+          try {
+            const wrapKey = await window.crypto.subtle.deriveKey(
+              { name: 'PBKDF2', salt: b64ToBytes(slot.salt), iterations: PBKDF2_ITERS, hash: 'SHA-256' },
+              baseKey, { name: 'AES-GCM', length: 256 }, false, ['decrypt']
+            );
+            const dekBytes = await aesGcmDecryptBytes(wrapKey, slot.iv, slot.wrapped);
+            if (await unlockWithDekBytes(dekBytes)) return true;
+          } catch (_) {}
+        }
+        return false;
+      }
+      function bindGateForm() {
+        const form = document.getElementById('portalPinForm');
+        if (!form) return;
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const input = document.getElementById('portalPinInput');
+          const err = document.getElementById('portalPinError');
+          const submit = document.getElementById('portalPinSubmit');
+          const val = (input ? input.value : '').trim();
+          if (!val) { if (err) err.textContent = 'Please enter your instructor PIN.'; if (input) input.focus(); return; }
+          if (submit) submit.disabled = true;
+          try {
+            const ok = await verifyPinAndUnlock(val);
+            if (!ok) { if (err) err.textContent = 'Invalid PIN. Please verify with academic coordination.'; if (input) input.focus(); }
+          } catch (ex) {
+            if (err) err.textContent = ex && ex.message === 'NO_SUBTLE' ? 'Encrypted unlock requires HTTPS or localhost.' : 'Unable to verify PIN in this browser.';
+          } finally { if (submit) submit.disabled = false; }
+        });
+      }
+      const lockBtn = document.getElementById('lockPortalBtn');
+      if (lockBtn) {
+        lockBtn.addEventListener('click', () => {
+          sessionStorage.removeItem(TEACHER_DEK_KEY);
+          document.body.classList.remove('portal-unlocked');
+          if (mainEl) mainEl.innerHTML = lockedHtml;
+          bindGateForm();
+        });
+      }
+      async function initPortal() {
+        const savedDek = sessionStorage.getItem(TEACHER_DEK_KEY);
+        if (savedDek) {
+          const ok = await unlockWithDekBytes(b64ToBytes(savedDek));
+          if (ok) return;
+        }
+        bindGateForm();
+      }
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initPortal);
+      else initPortal();
+    })();
+  </script>
+</body>
+</html>

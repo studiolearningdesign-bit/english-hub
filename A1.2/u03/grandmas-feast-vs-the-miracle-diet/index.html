@@ -1,0 +1,1729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A1.2-U03-L01 · Grandma's Feast vs. The Miracle Diet | Learning &amp; Development Studio</title>
+  <link rel="icon" type="image/png" href="../../../assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-950: #071527;
+      --navy-900: #001F54;
+      --navy-800: #0B2545;
+      --navy-700: #133E68;
+      --teal-800: #0F766E;
+      --teal-700: #007A87;
+      --teal-600: #0D9488;
+      --teal-500: #14B8A6;
+      --teal-300: #4DD0E1;
+      --teal-50: #F0FDFA;
+      --gold-600: #B57C00;
+      --gold-500: #D4A843;
+      --gold-400: #E5A922;
+      --gold-100: #FEF8EB;
+      --gold-border: rgba(212, 168, 67, 0.35);
+      --white: #FFFFFF;
+      --slate-50: #F8FAFC;
+      --slate-100: #F1F5F9;
+      --slate-200: #E2E8F0;
+      --slate-300: #CBD5E1;
+      --slate-400: #94A3B8;
+      --slate-500: #64748B;
+      --slate-600: #475569;
+      --slate-700: #334155;
+      --slate-800: #1E293B;
+      --slate-900: #0A192F;
+      --danger-600: #DC2626;
+      --danger-50: #FEF2F2;
+      --ok-700: #047857;
+      --ok-50: #ECFDF5;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-full: 9999px;
+      --shadow-sm: 0 2px 8px rgba(0, 31, 84, 0.06);
+      --shadow-md: 0 10px 28px rgba(7, 21, 39, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--slate-50);
+      color: var(--slate-900);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-mono { font-family: 'IBM Plex Mono', monospace; }
+
+    /* HEADER */
+    header.site-header {
+      background: var(--navy-950);
+      border-bottom: 1px solid rgba(212, 168, 67, 0.25);
+      color: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: inherit;
+      min-width: 0;
+    }
+
+    .brand-logo-wrap { display: inline-flex; align-items: center; height: 46px; overflow: hidden; flex-shrink: 0; }
+    .brand-logo-white { height: 84px; width: auto; object-fit: contain; margin: -19px 0; display: block; }
+    .brand-divider { width: 1px; height: 22px; background: rgba(255, 255, 255, 0.2); flex-shrink: 0; }
+    .brand-course-label { font-size: 13px; font-weight: 600; color: var(--slate-200); }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .header-student-tag {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--white);
+      border-radius: var(--radius-full);
+      padding: 6px 14px;
+      font-size: 12.5px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .header-student-tag:hover { background: rgba(255, 255, 255, 0.15); }
+
+    .header-teacher-link {
+      background: transparent;
+      border: 1px solid rgba(212, 168, 67, 0.45);
+      color: var(--gold-400);
+      border-radius: var(--radius-full);
+      padding: 6px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      text-decoration: none;
+    }
+
+    .header-teacher-link.is-active {
+      background: var(--teal-700);
+      border-color: var(--teal-500);
+      color: var(--white);
+    }
+
+    .header-back-link {
+      color: var(--slate-200);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .header-back-link:hover { color: var(--white); }
+
+    /* MAIN WRAPPER & HERO */
+    main.content-wrapper {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 24px 64px;
+    }
+
+    .workspace-hero-banner {
+      border-radius: var(--radius-lg);
+      padding: 44px 42px;
+      min-height: 240px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      color: var(--white);
+      background:
+        linear-gradient(100deg, rgba(7, 21, 39, 0.92) 0%, rgba(0, 31, 84, 0.78) 60%, rgba(0, 31, 84, 0.56) 100%),
+        url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1600&q=85') center/cover no-repeat;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 24px;
+      border: 1px solid rgba(212, 168, 67, 0.28);
+    }
+
+    .workspace-hero-banner.explore-hero {
+      background:
+        linear-gradient(100deg, rgba(7, 21, 39, 0.94) 0%, rgba(15, 118, 110, 0.78) 100%),
+        url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1600&q=85') center/cover no-repeat;
+    }
+
+    .hero-banner-title {
+      font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .hero-banner-title .gold-accent { color: var(--gold-400); }
+
+    .hero-banner-desc {
+      max-width: 680px;
+      font-size: 1rem;
+      color: var(--slate-200);
+      line-height: 1.65;
+    }
+
+    /* SEGMENTED BAR */
+    .segmented-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 6px;
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 6px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 24px;
+    }
+
+    .segment-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 0;
+      background: transparent;
+      color: var(--slate-600);
+      padding: 10px 10px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .segment-btn:hover { background: var(--slate-100); color: var(--navy-900); }
+    .segment-btn.active { background: var(--navy-900); color: var(--white); box-shadow: 0 2px 8px rgba(0, 31, 84, 0.22); }
+    .segment-index {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      opacity: 0.78;
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeInPanel 0.18s ease; }
+    @keyframes fadeInPanel { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .screen-header-block { margin-bottom: 20px; }
+    .screen-eyebrow {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--teal-700);
+      margin-bottom: 4px;
+    }
+    .screen-heading { font-size: 1.65rem; font-weight: 800; color: var(--navy-900); line-height: 1.2; margin-bottom: 6px; }
+    .screen-desc { font-size: 0.96rem; color: var(--slate-600); }
+
+    /* CARDS & GRIDS */
+    .studio-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 26px 28px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 22px;
+    }
+
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      margin-bottom: 22px;
+    }
+
+    /* TEACHER NOTE BOX (DECRYPTED IN TEACHER MODE) */
+    .teacher-note-box {
+      display: none;
+      background: var(--gold-100);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-md);
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+    body.teacher-mode .teacher-note-box { display: block; }
+
+    .teacher-note-toggle {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      padding: 13px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--navy-900);
+      cursor: pointer;
+      text-align: left;
+    }
+    .teacher-note-tag {
+      background: var(--navy-900);
+      color: var(--gold-400);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10.5px;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-right: 10px;
+    }
+    .teacher-note-body {
+      display: none;
+      padding: 0 18px 16px;
+      font-size: 13.5px;
+      color: var(--slate-800);
+      line-height: 1.65;
+      border-top: 1px solid var(--gold-border);
+      padding-top: 12px;
+    }
+    .teacher-note-box.is-open .teacher-note-body { display: block; }
+
+    /* WARMUP POLL & PROMPTS */
+    .poll-option {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      font-family: inherit;
+      font-size: 13.5px;
+      color: var(--slate-800);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .poll-option:hover { border-color: var(--teal-700); background: var(--teal-50); }
+    .poll-option.selected { border-color: var(--teal-700); background: var(--teal-50); font-weight: 700; color: var(--navy-900); }
+    .poll-stat { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--teal-700); opacity: 0; }
+    .poll-option.selected .poll-stat { opacity: 1; }
+
+    .prompt-list { list-style: none; display: grid; gap: 10px; }
+    .prompt-item {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      font-size: 14px;
+      color: var(--slate-800);
+    }
+    .prompt-num { font-family: 'IBM Plex Mono', monospace; font-weight: 700; color: var(--teal-700); margin-right: 6px; }
+
+    /* FLIP CARDS */
+    .flip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .flip-card {
+      perspective: 1000px;
+      min-height: 225px;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 225px;
+      transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.is-flipped .flip-card-inner { transform: rotateY(180deg); }
+
+    .flip-card-front,
+    .flip-card-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid var(--slate-200);
+      box-shadow: var(--shadow-sm);
+    }
+    .flip-card-front { background: var(--white); }
+    .flip-card-back {
+      background: linear-gradient(145deg, var(--navy-900) 0%, var(--navy-800) 100%);
+      color: var(--white);
+      transform: rotateY(180deg);
+      border-color: rgba(212, 168, 67, 0.35);
+    }
+
+    .flip-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
+    .flip-card-term { font-size: 1.35rem; font-weight: 800; color: var(--navy-900); }
+    .flip-card-pos {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: var(--radius-full);
+      background: var(--teal-50);
+      color: var(--teal-800);
+      border: 1px solid rgba(15, 118, 110, 0.2);
+      white-space: nowrap;
+    }
+    .flip-card-ipa { font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; color: var(--slate-500); margin-bottom: 10px; }
+    .flip-card-example { font-size: 14px; color: var(--slate-700); line-height: 1.5; }
+    .flip-card-meaning-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold-400);
+      margin-bottom: 4px;
+    }
+    .flip-card-back-term { font-size: 1.25rem; font-weight: 800; color: var(--white); margin-bottom: 8px; }
+    .flip-card-meaning { font-size: 14px; color: var(--slate-200); line-height: 1.55; }
+    .flip-card-footer { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 10px; border-top: 1px dashed var(--slate-200); }
+    .flip-card-back .flip-card-footer { border-top-color: rgba(255, 255, 255, 0.16); }
+    .flip-hint { font-size: 11.5px; font-weight: 600; color: var(--slate-400); }
+
+    /* AUDIO PILL & AUDIO DECK */
+    .audio-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--slate-100);
+      border: 1px solid var(--slate-200);
+      color: var(--navy-900);
+      padding: 5px 11px;
+      border-radius: var(--radius-full);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .audio-pill:hover { background: var(--teal-50); border-color: var(--teal-700); color: var(--teal-800); }
+    .audio-pill-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--teal-700); }
+
+    .audio-deck {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--navy-950);
+      color: var(--white);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+    }
+    .audio-deck-play {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 0;
+      background: var(--gold-500);
+      color: var(--navy-950);
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .audio-deck-scrubber { flex: 1; }
+    .audio-deck-slider { width: 100%; accent-color: var(--gold-500); cursor: pointer; }
+    .audio-deck-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      color: var(--slate-300);
+      margin-top: 4px;
+    }
+    .audio-deck-speed {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* INTELLIGIBILITY & DRILLS */
+    .intel-box {
+      background: linear-gradient(135deg, var(--teal-50) 0%, var(--white) 100%);
+      border: 1px solid rgba(0, 122, 135, 0.25);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      margin-bottom: 22px;
+    }
+    .intel-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+    .intel-item {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: grid;
+      gap: 8px;
+    }
+    .intel-word { font-weight: 800; color: var(--navy-900); font-size: 0.98rem; }
+
+    .unscramble-item, .drill-item, .fix-card {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+    .scramble-letters {
+      font-family: 'IBM Plex Mono', monospace;
+      font-weight: 700;
+      color: var(--navy-900);
+      letter-spacing: 0.08em;
+      margin: 8px 0 10px;
+    }
+    .inline-input-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .inline-input {
+      flex: 1;
+      min-width: 200px;
+      padding: 10px 12px;
+      border: 1px solid var(--slate-300);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 14.5px;
+    }
+
+    .fix-broken, .drill-prompt { font-weight: 700; color: var(--navy-900); margin-bottom: 10px; font-size: 14.5px; }
+    .fix-choices, .choice-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .choice-chip {
+      border: 1px solid var(--slate-300);
+      background: var(--white);
+      color: var(--navy-900);
+      border-radius: var(--radius-sm);
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .choice-chip:hover { border-color: var(--teal-700); background: var(--teal-50); }
+    .choice-chip.correct { background: var(--ok-50); border-color: var(--ok-700); color: var(--ok-700); }
+    .choice-chip.wrong { background: var(--danger-50); border-color: var(--danger-600); color: var(--danger-600); }
+
+    .feedback-msg { font-size: 13px; font-weight: 700; margin-top: 8px; min-height: 18px; }
+    .feedback-msg.ok { color: var(--ok-700); }
+    .feedback-msg.err { color: var(--danger-600); }
+
+    .transcript-box {
+      display: none;
+      margin-top: 16px;
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-left: 4px solid var(--teal-700);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      font-size: 14.5px;
+    }
+    .transcript-box.is-visible { display: block; }
+    .transcript-box p + p { margin-top: 8px; }
+
+    /* GRAMMAR TABLE */
+    .grammar-table-wrap { overflow-x: auto; }
+    table.grammar-table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+    .grammar-table th, .grammar-table td { border: 1px solid var(--slate-200); padding: 12px 14px; text-align: left; }
+    .grammar-table th { background: var(--navy-900); color: var(--white); font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .grammar-table tr:nth-child(even) td { background: var(--slate-50); }
+    .g-pill {
+      display: inline-block;
+      background: var(--gold-100);
+      border: 1px solid var(--gold-border);
+      color: var(--navy-900);
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+
+    /* INFO GAP SPEAKING */
+    .gap-role-tabs { display: flex; gap: 10px; flex-wrap: wrap; }
+    .gap-role-btn {
+      background: var(--white);
+      border: 1px solid var(--slate-300);
+      color: var(--navy-900);
+      border-radius: var(--radius-sm);
+      padding: 9px 16px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+    .gap-role-btn.active { background: var(--navy-900); border-color: var(--navy-900); color: var(--white); }
+
+    .gap-card-panel { display: none; margin-top: 16px; }
+    .gap-card-panel.active { display: block; }
+    .badge-card {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      margin-bottom: 14px;
+    }
+    .profile-kv { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+    .kv-box { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-sm); padding: 12px; }
+    .kv-label { font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 700; color: var(--teal-700); text-transform: uppercase; }
+    .kv-val { font-size: 14px; font-weight: 700; color: var(--navy-900); margin-top: 4px; }
+
+    /* EXIT TICKET & BUTTONS */
+    .exit-textarea {
+      width: 100%;
+      min-height: 120px;
+      border: 1px solid var(--slate-300);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      font-family: inherit;
+      font-size: 15px;
+    }
+
+    .cando-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-sm);
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+    .cando-item input { margin-top: 4px; accent-color: var(--teal-700); }
+
+    .btn-brand-primary, .btn-brand-secondary, .btn-teal {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-radius: var(--radius-sm);
+      padding: 10px 18px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      border: 1px solid transparent;
+    }
+    .btn-brand-primary { background: var(--navy-900); color: var(--white); }
+    .btn-brand-primary:hover { background: var(--navy-800); }
+    .btn-brand-secondary { background: var(--white); border-color: var(--slate-300); color: var(--navy-900); }
+    .btn-brand-secondary:hover:not(:disabled) { border-color: var(--navy-900); }
+    .btn-brand-secondary:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-teal { background: var(--teal-700); color: var(--white); padding: 9px 16px; }
+    .btn-teal:hover { background: var(--teal-800); }
+
+    .screen-footer-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+
+    /* FOOTER */
+    .studio-site-footer {
+      background: var(--navy-950);
+      border-top: 1px solid rgba(212, 168, 67, 0.28);
+      color: var(--slate-200);
+      padding: 26px 24px;
+    }
+    .footer-content-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.86rem;
+    }
+    .footer-left-lockup { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .footer-teacher-portal-link { color: var(--gold-400); text-decoration: none; font-weight: 700; }
+    .footer-teacher-portal-link:hover { text-decoration: underline; }
+
+    /* TEACHER MODAL */
+    dialog.teacher-modal {
+      margin: auto;
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 26px 28px;
+      max-width: 400px;
+      width: 92%;
+      box-shadow: var(--shadow-md);
+    }
+    dialog.teacher-modal::backdrop { background: rgba(7, 21, 39, 0.65); }
+    .teacher-modal input {
+      width: 100%;
+      margin: 12px 0 6px;
+      padding: 10px 12px;
+      border: 1px solid var(--slate-300);
+      border-radius: var(--radius-sm);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 15px;
+    }
+
+    /* PRINT */
+    .print-worksheet-header { display: none; }
+    .worksheet-toolbar { display: flex; justify-content: flex-end; margin-bottom: 14px; }
+
+    @media (max-width: 780px) {
+      .workspace-hero-banner { padding: 28px 22px; min-height: 190px; }
+      .two-col-grid, .intel-pair { grid-template-columns: 1fr; }
+      .studio-card { padding: 20px 18px; }
+    }
+
+    @media print {
+      .no-print, header.site-header, nav.segmented-bar, .screen-footer-actions, footer.studio-site-footer, dialog { display: none !important; }
+      .tab-panel { display: block !important; page-break-inside: avoid; }
+      .print-worksheet-header { display: block; margin-bottom: 18px; border-bottom: 2px solid #001F54; padding-bottom: 10px; }
+      .print-worksheet-meta { display: flex; justify-content: space-between; margin-top: 8px; font-size: 13px; }
+      body { background: #fff; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- INSTITUTIONAL HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../index.html" class="brand-lockup">
+        <span class="brand-logo-wrap"><img
+          src="../../../assets/logo-white-lockup.webp" onerror="this.onerror=null;this.src='https://learning-development-studio.github.io/english-hub/assets/logo-white-lockup.webp';"
+          alt="Learning &amp; Development Studio"
+          class="brand-logo-white"
+        ></span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-course-label">A1.2 &middot; Experience (Student's Book)</span>
+      </a>
+      <nav class="header-actions" aria-label="Header actions">
+        <button type="button" class="header-student-tag" data-hub-student title="Update student name">
+          Student &middot; <strong>Guest</strong>
+        </button>
+        <button type="button" class="header-teacher-link" data-hub-teacher-trigger>
+          Teacher's Version &#8599;
+        </button>
+        <a href="../index.html" class="header-back-link">&larr; Back to Menu</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="content-wrapper">
+
+    <!-- HERO BANNER -->
+    <header class="workspace-hero-banner l01-hero">
+      <h1 class="hero-banner-title">Grandma's Feast vs. <span class="gold-accent">The Miracle Diet</span></h1>
+      <p class="hero-banner-desc">
+        Grandma feels hurt if you refuse a second plate, while everyone talks about miracle diets. Classify food clearly and talk about what you eat—or avoid—with <em>some</em> and <em>any</em>.
+      </p>
+    </header>
+
+    <!-- SEGMENTED BAR -->
+    <nav class="segmented-bar" role="tablist" aria-label="Lesson modules">
+      <button type="button" class="segment-btn active" role="tab" aria-selected="true" data-tab-target="screen-01" data-target="screen-01">
+        <span class="segment-index">01</span>
+        <span class="segment-label">Warm-Up</span>
+      </button>
+      <button type="button" class="segment-btn" role="tab" aria-selected="false" data-tab-target="screen-02" data-target="screen-02">
+        <span class="segment-index">02</span>
+        <span class="segment-label">Vocabulary</span>
+      </button>
+      <button type="button" class="segment-btn" role="tab" aria-selected="false" data-tab-target="screen-03" data-target="screen-03">
+        <span class="segment-index">03</span>
+        <span class="segment-label">USA Chunks</span>
+      </button>
+      <button type="button" class="segment-btn" role="tab" aria-selected="false" data-tab-target="screen-04" data-target="screen-04">
+        <span class="segment-index">04</span>
+        <span class="segment-label">Listening</span>
+      </button>
+      <button type="button" class="segment-btn" role="tab" aria-selected="false" data-tab-target="screen-05" data-target="screen-05">
+        <span class="segment-index">05</span>
+        <span class="segment-label">Grammar</span>
+      </button>
+      <button type="button" class="segment-btn" role="tab" aria-selected="false" data-tab-target="screen-06" data-target="screen-06">
+        <span class="segment-index">06</span>
+        <span class="segment-label">Speaking</span>
+      </button>
+      <button type="button" class="segment-btn" role="tab" aria-selected="false" data-tab-target="screen-07" data-target="screen-07">
+        <span class="segment-index">07</span>
+        <span class="segment-label">Exit Ticket</span>
+      </button>
+    </nav>
+
+    <!-- 01 · WARM-UP -->
+    <section id="screen-01" class="tab-panel active" data-tab-panel>
+      <div class="screen-header-block">
+        <div class="screen-eyebrow">01 &middot; Warm-Up</div>
+        <h2 class="screen-heading">The Sunday Dinner Dilemma</h2>
+        <p class="screen-desc">Vote on the poll and share your honest food habit with a partner.</p>
+      </div>
+
+      <div class="teacher-note-box">
+        <button type="button" class="teacher-note-toggle" aria-expanded="false">
+          <span><span class="teacher-note-tag">Teacher Note</span>Didactic Sequence &middot; 01 Warm-Up</span>
+          <span class="teacher-note-chevron">&#9662;</span>
+        </button>
+        <div class="teacher-note-body" data-enc-idx="0"></div>
+      </div>
+
+      <div class="two-col-grid">
+        <div class="studio-card" style="margin-bottom:0;">
+          <h3 style="font-size:1.05rem; font-weight:800; color:var(--navy-900); margin-bottom:6px;">Quick Class Poll</h3>
+          <p style="font-size:13.5px; color:var(--slate-600); margin-bottom:16px;">
+            You are on a strict diet, and your grandma offers you a huge second plate of food. What do you do?
+          </p>
+          <div id="warmUpPoll">
+            <button type="button" class="poll-option" data-poll-opt="A">
+              <span>A. Clean my plate and break my diet!</span>
+              <span class="poll-stat">Selected</span>
+            </button>
+            <button type="button" class="poll-option" data-poll-opt="B">
+              <span>B. Say "I'm stuffed!" and take just a tiny bit.</span>
+              <span class="poll-stat">Selected</span>
+            </button>
+            <button type="button" class="poll-option" data-poll-opt="C">
+              <span>C. Stick to my plan: no bread, no sugar!</span>
+              <span class="poll-stat">Selected</span>
+            </button>
+          </div>
+          <p id="pollFeedback" style="font-size:12.5px; color:var(--teal-700); font-weight:600; margin-top:8px; min-height:18px;"></p>
+        </div>
+
+        <div class="studio-card" style="margin-bottom:0;">
+          <h3 style="font-size:1.05rem; font-weight:800; color:var(--navy-900); margin-bottom:6px;">3 Quick Table Questions</h3>
+          <p style="font-size:13.5px; color:var(--slate-600); margin-bottom:14px;">
+            Complete and say each line out loud with a partner.
+          </p>
+          <ul class="prompt-list">
+            <li class="prompt-item"><span class="prompt-num">1.</span> "For breakfast, I usually eat ____."</li>
+            <li class="prompt-item"><span class="prompt-num">2.</span> "On a diet, people don't eat ____."</li>
+            <li class="prompt-item"><span class="prompt-num">3.</span> "My favorite guilty pleasure food is ____."</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="screen-footer-actions">
+        <span></span>
+        <button type="button" class="btn-brand-primary" data-nav-next>Next: Vocabulary &rarr;</button>
+      </div>
+    </section>
+
+    <!-- 02 · VOCABULARY -->
+    <section id="screen-02" class="tab-panel" data-tab-panel>
+      <div class="screen-header-block">
+        <div class="screen-eyebrow">02 &middot; Vocabulary</div>
+        <h2 class="screen-heading">6 Everyday Kitchen &amp; Feast Foods</h2>
+        <p class="screen-desc">Notice which foods you can count (<strong>1, 2, 3</strong>) and which foods are measured as a mass.</p>
+      </div>
+
+      <div class="teacher-note-box">
+        <button type="button" class="teacher-note-toggle" aria-expanded="false">
+          <span><span class="teacher-note-tag">Teacher Note</span>Didactic Sequence &middot; 02 Vocabulary</span>
+          <span class="teacher-note-chevron">&#9662;</span>
+        </button>
+        <div class="teacher-note-body" data-enc-idx="1"></div>
+      </div>
+
+      <div class="flip-grid">
+        <!-- 1. apple -->
+        <div class="flip-card" tabindex="0"><div class="flip-card-inner"><div class="flip-card-front"><div><div class="flip-card-top"><span class="flip-card-term">apple</span><span class="flip-card-pos">countable</span></div><div class="flip-card-ipa">/ˈæp.əl/</div><div class="flip-card-example">I have an <strong>apple</strong> and two bananas.</div></div><div class="flip-card-footer"><div style="display:flex;gap:6px;flex-wrap:wrap;"><button type="button" class="audio-pill" data-audio-src="./audio/vocab-01.mp3"><span class="audio-pill-dot"></span><span class="audio-pill-label">Word</span></button><button type="button" class="audio-pill" data-audio-src="./audio/vocab-01-ex.mp3"><span class="audio-pill-dot"></span><span class="audio-pill-label">Example</span></button></div><span class="flip-hint">Flip &circlearrowright;</span></div></div><div class="flip-card-back"><div><div class="flip-card-meaning-label">Category</div><div class="flip-card-back-term">apple (an apple / apples)</div><p class="flip-card-meaning">Countable fruit: you can say 1 apple, 2 apples.</p></div><div class="flip-card-footer"><span class="flip-hint">Countable noun</span><span class="flip-hint">Flip &circlearrowleft;</span></div></div></div></div>
+
+        <!-- 2. egg -->
+        <div class="flip-card" tabindex="0"><div class="flip-card-inner"><div class="flip-card-front"><div><div class="flip-card-top"><span class="flip-card-term">egg</span><span class="flip-card-pos">countable</span></div><div class="flip-card-ipa">/eɡ/</div><div class="flip-card-example">We need three <strong>eggs</strong> for the cake.</div></div><div class="flip-card-footer"><div style="display:flex;gap:6px;flex-wrap:wrap;"><button type="button" class="audio-pill" data-audio-src="./audio/vocab-02.mp3"><span class="audio-pill-dot"></span><span class="audio-pill-label">Word</span></button><button type="button" class="audio-pill" data-audio-src="./audio/vocab-02-ex.mp3"><span class="audio-pill-dot"></span><span class="audio-pill-label">Example</span></button></div><span class="flip-hint">Flip &circlearrowright;</span></div></div><div class="flip-card-back"><div><div class="flip-card-meaning-label">Category</div><div class="flip-card-back-term">egg (an egg / eggs)</div><p class="flip-card-meaning">Countable food: you can count 1 egg, 2 eggs, 6 eggs.</p></div><div class="flip-card-footer"><span class="flip-hint">Countable noun</span><span class="flip-hint">Flip &circlearrowleft;</span></div></div></div></div>
+
+        <!-- 3. tomato -->
+        <div class="flip-card" tabindex="0"><div class="flip-card-inner"><div class="flip-card-front"><div><div class="flip-card-top"><span class="flip-card-term">tomato</span><span class="flip-card-pos">countable</span></div><div class="flip-card-ipa">/təˈmeɪ.toʊ/</div><div class="flip-card-example">Grandma cuts five <strong>tomatoes</strong> for the sauce.</div></div><div class="flip-card-footer"><div style="display:flex;gap:6px;flex-wrap:wrap;"><button type="button" class="audio-pill" data-audio-src="./audio/vocab-03.mp3"><span class="audio-pill-dot"></span><span class="audio-pill-label">Word</span></button><button type="button" class="audio-pill" data-audio-src="./audio/vocab-03-ex.mp3"><span class="audio-pill-dot"></span><span class="audio-pill-label">Example</span></button></div><span class="flip-hint">Flip &circlearrowright;</span></div></div><div class="flip-card-back"><div><div class="flip-card-meaning-label">Category</div><div class="flip-card-back-term">tomato (tomatoes)</div><p class="flip-card-meaning">Countable ingredient: 1 tomato, 2 tomatoes.</p></div><div class="flip-card-footer"><span class="flip-hint">Countable noun</span><span class="flip-hint">Flip &circlearrowleft;</span></div></div></div></div>
+
+        <!-- 4. bread -->
+        <div class="flip-card" tabindex="0"><div class="flip-card-inner"><div class="flip-card-front"><div><div class="flip-card-top"><span class="flip-card-term">bread</span><span class="flip-card-pos">uncountable</span></div><div class="flip-card-ipa">/bred/</div><div class="flip-card-example">I eat <strong>some bread</strong> with dinner.</div></div><div class="flip-card-footer"><div style="display:flex;gap:6px;flex-wrap:wrap;"><button type="button" class="audio-pill" data-audio-src="./audio/vocab-04.mp3"><span class="audio-pill-dot"></span><span class="audio-pill-label">Word</span></button><button type="button" class="audio-pill" data-audio-src="./audio/vocab-04-ex.mp3"><span class="audio-pill-dot"></span><span class="audio-pill-label">Example</span></button></div><span class="flip-hint">Flip &circlearrowright;</span></div></div><div class="flip-card-back"><div><div class="flip-card-meaning-label">Category</div><div class="flip-card-back-term">bread (no plural)</div><p class="flip-card-meaning">Uncountable in English: say <em>some bread</em> or <em>a slice of bread</em> (never <em>*breads</em>).</p></div><div class="flip-card-footer"><span class="flip-hint">Uncountable noun</span><span class="flip-hint">Flip &circlearrowleft;</span></div></div></div></div>
+
+        <!-- 5. cheese -->
+        <div class="flip-card" tabindex="0"><div class="flip-card-inner"><div class="flip-card-front"><div><div class="flip-card-top"><span class="flip-card-term">cheese</span><span class="flip-card-pos">uncountable</span></div><div class="flip-card-ipa">/tʃiːz/</div><div class="flip-card-example">There is <strong>some cheese</strong> in the fridge.</div></div><div class="flip-card-footer"><div style="display:flex;gap:6px;flex-wrap:wrap;"><button type="button" class="audio-pill" data-audio-src="./audio/vocab-05.mp3"><span class="audio-pill-dot"></span><span class="audio-pill-label">Word</span></button><button type="button" class="audio-pill" data-audio-src="./audio/vocab-05-ex.mp3"><span class="audio-pill-dot"></span><span class="audio-pill-label">Example</span></button></div><span class="flip-hint">Flip &circlearrowright;</span></div></div><div class="flip-card-back"><div><div class="flip-card-meaning-label">Category</div><div class="flip-card-back-term">cheese (no plural)</div><p class="flip-card-meaning">Uncountable dairy food: say <em>some cheese</em> or <em>any cheese</em>.</p></div><div class="flip-card-footer"><span class="flip-hint">Uncountable noun</span><span class="flip-hint">Flip &circlearrowleft;</span></div></div></div></div>
+
+        <!-- 6. rice -->
+        <div class="flip-card" tabindex="0"><div class="flip-card-inner"><div class="flip-card-front"><div><div class="flip-card-top"><span class="flip-card-term">rice</span><span class="flip-card-pos">uncountable</span></div><div class="flip-card-ipa">/raɪs/</div><div class="flip-card-example">We don't have <strong>any rice</strong> today.</div></div><div class="flip-card-footer"><div style="display:flex;gap:6px;flex-wrap:wrap;"><button type="button" class="audio-pill" data-audio-src="./audio/vocab-06.mp3"><span class="audio-pill-dot"></span><span class="audio-pill-label">Word</span></button><button type="button" class="audio-pill" data-audio-src="./audio/vocab-06-ex.mp3"><span class="audio-pill-dot"></span><span class="audio-pill-label">Example</span></button></div><span class="flip-hint">Flip &circlearrowright;</span></div></div><div class="flip-card-back"><div><div class="flip-card-meaning-label">Category</div><div class="flip-card-back-term">rice (no plural)</div><p class="flip-card-meaning">Uncountable grain: too tiny to count one by one! Use <em>some rice / any rice</em>.</p></div><div class="flip-card-footer"><span class="flip-hint">Uncountable noun</span><span class="flip-hint">Flip &circlearrowleft;</span></div></div></div></div>
+      </div>
+
+      <!-- Intelligibility Focus -->
+      <div class="intel-box">
+        <div class="screen-eyebrow" style="margin-bottom:2px;">Intelligibility Focus</div>
+        <h3 style="font-size:1.05rem; font-weight:800; color:var(--navy-900);">Linking "some" &amp; Plural -s Endings</h3>
+        <p style="font-size:13.5px; color:var(--slate-600); margin-top:4px;">
+          Link <strong>some</strong> smoothly into the noun, and pronounce plural <strong>-s / -es</strong> clearly on countable foods.
+        </p>
+        <div class="intel-pair">
+          <div class="intel-item">
+            <span class="intel-word">some apples / some eggs <span class="font-mono" style="font-size:12px; color:var(--slate-500); font-weight:500;">/sʌm ˈæp.əlz/</span></span>
+            <span style="font-size:13px; color:var(--slate-700);"><em>"We have some apples and some eggs."</em></span>
+            <div><button type="button" class="audio-pill" data-audio-src="./audio/pron-some-linking.mp3"><span class="audio-pill-dot"></span><span class="audio-pill-label">Listen: Linking</span></button></div>
+          </div>
+          <div class="intel-item">
+            <span class="intel-word">any cheese / any rice <span class="font-mono" style="font-size:12px; color:var(--slate-500); font-weight:500;">/ˈen.i tʃiːz/</span></span>
+            <span style="font-size:13px; color:var(--slate-700);"><em>"I don't eat any cheese or any rice."</em></span>
+            <div><button type="button" class="audio-pill" data-audio-src="./audio/pron-any-rhythm.mp3"><span class="audio-pill-dot"></span><span class="audio-pill-label">Listen: Any</span></button></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Vocab Activity: Unscramble -->
+      <div class="studio-card">
+        <div class="screen-eyebrow">Vocab Activity &middot; Unscramble &amp; Guess</div>
+        <h3 style="font-size:1.1rem; font-weight:800; color:var(--navy-900); margin-bottom:6px;">Unscramble the Food Word</h3>
+        <p style="font-size:13.5px; color:var(--slate-600); margin-bottom:16px;">Read the clue, unscramble the letters, and type the exact vocabulary word.</p>
+
+        <div id="unscrambleContainer">
+          <div class="unscramble-item" data-answer="cheese">
+            <div style="font-size:13.5px; font-weight:600; color:var(--slate-800);">1. Clue: "Uncountable dairy food for pizza and sandwiches."</div>
+            <div class="scramble-letters">E - E - S - H - C - E</div>
+            <div class="inline-input-row">
+              <input type="text" class="inline-input" placeholder="Type the word...">
+              <button type="button" class="btn-teal check-unscramble-btn">Check</button>
+            </div>
+            <div class="feedback-msg"></div>
+          </div>
+
+          <div class="unscramble-item" data-answer="tomato">
+            <div style="font-size:13.5px; font-weight:600; color:var(--slate-800);">2. Clue: "Red countable ingredient for salad or pasta sauce."</div>
+            <div class="scramble-letters">O - T - A - M - O - T</div>
+            <div class="inline-input-row">
+              <input type="text" class="inline-input" placeholder="Type the word...">
+              <button type="button" class="btn-teal check-unscramble-btn">Check</button>
+            </div>
+            <div class="feedback-msg"></div>
+          </div>
+
+          <div class="unscramble-item" data-answer="bread">
+            <div style="font-size:13.5px; font-weight:600; color:var(--slate-800);">3. Clue: "Uncountable baked food often avoided on low-carb diets."</div>
+            <div class="scramble-letters">D - A - E - R - B</div>
+            <div class="inline-input-row">
+              <input type="text" class="inline-input" placeholder="Type the word...">
+              <button type="button" class="btn-teal check-unscramble-btn">Check</button>
+            </div>
+            <div class="feedback-msg"></div>
+          </div>
+
+          <div class="unscramble-item" data-answer="rice">
+            <div style="font-size:13.5px; font-weight:600; color:var(--slate-800);">4. Clue: "Tiny white or brown grains served on Grandma's feast plate."</div>
+            <div class="scramble-letters">E - C - I - R</div>
+            <div class="inline-input-row">
+              <input type="text" class="inline-input" placeholder="Type the word...">
+              <button type="button" class="btn-teal check-unscramble-btn">Check</button>
+            </div>
+            <div class="feedback-msg"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="screen-footer-actions">
+        <button type="button" class="btn-brand-secondary" data-nav-prev>&larr; Previous</button>
+        <button type="button" class="btn-brand-primary" data-nav-next>Next: USA Chunks &rarr;</button>
+      </div>
+    </section>
+
+    <!-- 03 · USA CHUNKS -->
+    <section id="screen-03" class="tab-panel" data-tab-panel>
+      <div class="screen-header-block">
+        <div class="screen-eyebrow">03 &middot; USA Pragmatic Chunks</div>
+        <h2 class="screen-heading">3 Authentic Dinner-Table Expressions</h2>
+        <p class="screen-desc">Use these 3 natural expressions at family meals or when talking about food cravings.</p>
+      </div>
+
+      <div class="teacher-note-box">
+        <button type="button" class="teacher-note-toggle" aria-expanded="false">
+          <span><span class="teacher-note-tag">Teacher Note</span>Didactic Sequence &middot; 03 USA Chunks</span>
+          <span class="teacher-note-chevron">&#9662;</span>
+        </button>
+        <div class="teacher-note-body" data-enc-idx="2"></div>
+      </div>
+
+      <div class="flip-grid">
+        <div class="flip-card" tabindex="0"><div class="flip-card-inner"><div class="flip-card-front"><div><div class="flip-card-top"><span class="flip-card-term" style="font-size:1.12rem;">"I'm stuffed!"</span><span class="flip-card-pos">Full</span></div><div class="flip-card-ipa">/aɪm stʌft/</div><div class="flip-card-example">No more rice, Abuela&mdash;<strong>I'm stuffed!</strong></div></div><div class="flip-card-footer"><div style="display:flex;gap:6px;flex-wrap:wrap;"><button type="button" class="audio-pill" data-audio-src="./audio/chunk-01.mp3"><span class="audio-pill-dot"></span><span class="audio-pill-label">Chunk</span></button><button type="button" class="audio-pill" data-audio-src="./audio/chunk-01-ex.mp3"><span class="audio-pill-dot"></span><span class="audio-pill-label">Example</span></button></div><span class="flip-hint">Flip &circlearrowright;</span></div></div><div class="flip-card-back"><div><div class="flip-card-meaning-label">Pragmatic Meaning</div><div class="flip-card-back-term">"I'm stuffed!"</div><p class="flip-card-meaning">Warm, casual way to say "I am completely full and cannot eat another bite."</p></div><div class="flip-card-footer"><span class="flip-hint">Fixed chunk</span><span class="flip-hint">Flip &circlearrowleft;</span></div></div></div></div>
+
+        <div class="flip-card" tabindex="0"><div class="flip-card-inner"><div class="flip-card-front"><div><div class="flip-card-top"><span class="flip-card-term" style="font-size:1.12rem;">"Guilty pleasure"</span><span class="flip-card-pos">Craving</span></div><div class="flip-card-ipa">/ˈɡɪl.ti ˈpleʒ.ər/</div><div class="flip-card-example">Warm bread with melted cheese is my <strong>guilty pleasure</strong>.</div></div><div class="flip-card-footer"><div style="display:flex;gap:6px;flex-wrap:wrap;"><button type="button" class="audio-pill" data-audio-src="./audio/chunk-02.mp3"><span class="audio-pill-dot"></span><span class="audio-pill-label">Chunk</span></button><button type="button" class="audio-pill" data-audio-src="./audio/chunk-02-ex.mp3"><span class="audio-pill-dot"></span><span class="audio-pill-label">Example</span></button></div><span class="flip-hint">Flip &circlearrowright;</span></div></div><div class="flip-card-back"><div><div class="flip-card-meaning-label">Pragmatic Meaning</div><div class="flip-card-back-term">"Guilty pleasure"</div><p class="flip-card-meaning">A food (or treat) you enjoy deeply even though your diet says no.</p></div><div class="flip-card-footer"><span class="flip-hint">Fixed chunk</span><span class="flip-hint">Flip &circlearrowleft;</span></div></div></div></div>
+
+        <div class="flip-card" tabindex="0"><div class="flip-card-inner"><div class="flip-card-front"><div><div class="flip-card-top"><span class="flip-card-term" style="font-size:1.12rem;">"Clean your plate"</span><span class="flip-card-pos">Family Rule</span></div><div class="flip-card-ipa">/kliːn jʊr pleɪt/</div><div class="flip-card-example">Eat some soup and <strong>clean your plate!</strong></div></div><div class="flip-card-footer"><div style="display:flex;gap:6px;flex-wrap:wrap;"><button type="button" class="audio-pill" data-audio-src="./audio/chunk-03.mp3"><span class="audio-pill-dot"></span><span class="audio-pill-label">Chunk</span></button><button type="button" class="audio-pill" data-audio-src="./audio/chunk-03-ex.mp3"><span class="audio-pill-dot"></span><span class="audio-pill-label">Example</span></button></div><span class="flip-hint">Flip &circlearrowright;</span></div></div><div class="flip-card-back"><div><div class="flip-card-meaning-label">Pragmatic Meaning</div><div class="flip-card-back-term">"Clean your plate"</div><p class="flip-card-meaning">Finish all the food on your plate (classic grandma or parent line!).</p></div><div class="flip-card-footer"><span class="flip-hint">Fixed chunk</span><span class="flip-hint">Flip &circlearrowleft;</span></div></div></div></div>
+      </div>
+
+      <div class="screen-footer-actions">
+        <button type="button" class="btn-brand-secondary" data-nav-prev>&larr; Previous</button>
+        <button type="button" class="btn-brand-primary" data-nav-next>Next: Listening &rarr;</button>
+      </div>
+    </section>
+
+    <!-- 04 · LISTENING -->
+    <section id="screen-04" class="tab-panel" data-tab-panel>
+      <div class="screen-header-block">
+        <div class="screen-eyebrow">04 &middot; Listening</div>
+        <h2 class="screen-heading">Sunday Dinner at Abuela's</h2>
+        <p class="screen-desc">Listen to Grandma Rosa, Leo, and Mia at Sunday dinner. Answer the 3 questions before opening the transcript.</p>
+      </div>
+
+      <div class="teacher-note-box">
+        <button type="button" class="teacher-note-toggle" aria-expanded="false">
+          <span><span class="teacher-note-tag">Teacher Note</span>Didactic Sequence &middot; 04 Listening</span>
+          <span class="teacher-note-chevron">&#9662;</span>
+        </button>
+        <div class="teacher-note-body" data-enc-idx="3"></div>
+      </div>
+
+      <div class="studio-card">
+        <div class="audio-deck" data-audio-deck data-audio-src="./audio/listening-grandma-feast.mp3">
+          <button type="button" class="audio-deck-play" aria-label="Play audio">&#9654;</button>
+          <div class="audio-deck-scrubber">
+            <input type="range" class="audio-deck-slider" min="0" max="100" value="0" aria-label="Audio progress">
+            <div class="audio-deck-meta">
+              <span data-audio-current>0:00</span>
+              <span data-audio-status>Sunday Dinner at Abuela's</span>
+              <span data-audio-duration>0:00</span>
+            </div>
+          </div>
+          <button type="button" class="audio-deck-speed">1x</button>
+        </div>
+
+        <div style="margin-top:24px;">
+          <h3 style="font-size:1.05rem; font-weight:800; color:var(--navy-900); margin-bottom:14px;">Comprehension Check</h3>
+
+          <div class="fix-card" data-quiz-answer="b">
+            <div class="fix-broken" style="font-size:14.5px;">1. What is Leo's guilty pleasure?</div>
+            <div class="fix-choices">
+              <button type="button" class="choice-chip" data-choice="a">apples and tomatoes</button>
+              <button type="button" class="choice-chip" data-choice="b">some bread and some cheese</button>
+              <button type="button" class="choice-chip" data-choice="c">plain water</button>
+            </div>
+            <div class="feedback-msg"></div>
+          </div>
+
+          <div class="fix-card" data-quiz-answer="c">
+            <div class="fix-broken" style="font-size:14.5px;">2. Why does Mia say "No, thank you" to cake?</div>
+            <div class="fix-choices">
+              <button type="button" class="choice-chip" data-choice="a">She doesn't like Grandma Rosa.</button>
+              <button type="button" class="choice-chip" data-choice="b">She wants three eggs instead.</button>
+              <button type="button" class="choice-chip" data-choice="c">She's on a diet and doesn't eat any sugar.</button>
+            </div>
+            <div class="feedback-msg"></div>
+          </div>
+
+          <div class="fix-card" data-quiz-answer="a">
+            <div class="fix-broken" style="font-size:14.5px;">3. At the end, what does Leo say when Rosa offers more rice?</div>
+            <div class="fix-choices">
+              <button type="button" class="choice-chip" data-choice="a">"No more, Abuela&mdash;I'm stuffed!"</button>
+              <button type="button" class="choice-chip" data-choice="b">"We don't have any plates."</button>
+              <button type="button" class="choice-chip" data-choice="c">"Clean your plate!"</button>
+            </div>
+            <div class="feedback-msg"></div>
+          </div>
+        </div>
+
+        <div style="margin-top:18px; display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+          <button type="button" id="toggleTranscriptBtn" class="btn-brand-secondary" disabled title="Answer the 3 questions first">
+            Transcript Locked (Answer all 3 questions)
+          </button>
+        </div>
+
+        <div id="listeningTranscript" class="transcript-box">
+          <div class="font-mono" style="font-size:11px; font-weight:700; color:var(--teal-700); text-transform:uppercase; margin-bottom:8px;">Audio Transcript</div>
+          <p><strong>Rosa:</strong> "Sit down, kids! There is some rice, some soup, and fresh tomatoes on the table. Leo, do you want some bread?"</p>
+          <p><strong>Leo:</strong> "Yes, please! Warm bread and some cheese are my guilty pleasure."</p>
+          <p><strong>Rosa:</strong> "Mia, you look so thin! Eat some rice and take an egg. Why don't you clean your plate?"</p>
+          <p><strong>Mia:</strong> "Abuela, it's delicious, really! I eat eggs and tomatoes, but I don't eat any bread or any sugar right now. I'm on a new diet."</p>
+          <p><strong>Rosa:</strong> "A miracle diet again? Do we have any apples for Mia, Leo?"</p>
+          <p><strong>Leo:</strong> "Yes, there are some apples in the kitchen. And no more rice for me, Abuela&mdash;I'm stuffed!"</p>
+        </div>
+      </div>
+
+      <div class="screen-footer-actions">
+        <button type="button" class="btn-brand-secondary" data-nav-prev>&larr; Previous</button>
+        <button type="button" class="btn-brand-primary" data-nav-next>Next: Grammar &rarr;</button>
+      </div>
+    </section>
+
+    <!-- 05 · GRAMMAR -->
+    <section id="screen-05" class="tab-panel" data-tab-panel>
+      <div class="screen-header-block">
+        <div class="screen-eyebrow">05 &middot; Grammar</div>
+        <h2 class="screen-heading">Countable vs. Uncountable &amp; Some / Any</h2>
+        <p class="screen-desc">Choose the right article or quantifier based on whether you can count the food or not.</p>
+      </div>
+
+      <div class="teacher-note-box">
+        <button type="button" class="teacher-note-toggle" aria-expanded="false">
+          <span><span class="teacher-note-tag">Teacher Note</span>Didactic Sequence &middot; 05 Grammar</span>
+          <span class="teacher-note-chevron">&#9662;</span>
+        </button>
+        <div class="teacher-note-body" data-enc-idx="4"></div>
+      </div>
+
+      <div class="studio-card">
+        <div class="grammar-table-wrap">
+          <table class="grammar-table">
+            <thead>
+              <tr>
+                <th>Sentence Type</th>
+                <th>Countable Singular</th>
+                <th>Countable Plural</th>
+                <th>Uncountable (Always Singular)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Affirmative (+)</strong></td>
+                <td><span class="g-pill">a / an</span><br><span style="font-size:13px; color:var(--slate-600);">I eat an apple.</span></td>
+                <td><span class="g-pill">some</span> (or a number)<br><span style="font-size:13px; color:var(--slate-600);">We have some eggs.</span></td>
+                <td><span class="g-pill">some</span><br><span style="font-size:13px; color:var(--slate-600);">There is some rice.</span></td>
+              </tr>
+              <tr>
+                <td><strong>Negative (&minus;)</strong></td>
+                <td><span class="g-pill">a / an</span><br><span style="font-size:13px; color:var(--slate-600);">I don't want an egg.</span></td>
+                <td><span class="g-pill">any</span><br><span style="font-size:13px; color:var(--slate-600);">There aren't any tomatoes.</span></td>
+                <td><span class="g-pill">any</span><br><span style="font-size:13px; color:var(--slate-600);">I don't eat any sugar.</span></td>
+              </tr>
+              <tr>
+                <td><strong>Questions (?)</strong></td>
+                <td><span class="g-pill">a / an</span><br><span style="font-size:13px; color:var(--slate-600);">Do you want an apple?</span></td>
+                <td><span class="g-pill">any</span><br><span style="font-size:13px; color:var(--slate-600);">Do we have any eggs?</span></td>
+                <td><span class="g-pill">any</span> (or <em>some</em> to offer)<br><span style="font-size:13px; color:var(--slate-600);">Do you have any bread?</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:13px; color:var(--slate-600); margin-top:12px;">
+          <strong>Polite offer tip:</strong> When offering food like Grandma Rosa, we use <strong>some</strong> in questions: <em>"Do you want some bread?"</em>
+        </p>
+      </div>
+
+      <!-- Grammar in Context: Spot & Fix -->
+      <div class="studio-card">
+        <div class="screen-eyebrow">Grammar in Context &middot; Spot &amp; Fix</div>
+        <h3 style="font-size:1.1rem; font-weight:800; color:var(--navy-900); margin-bottom:6px;">Fix the Diet &amp; Dinner Mistakes</h3>
+        <p style="font-size:13.5px; color:var(--slate-600); margin-bottom:16px;">Each sentence below has one error. Choose the natural correction.</p>
+
+        <div class="fix-card" data-fix-answer="b">
+          <div class="fix-broken">1. "I want a bread with my soup."</div>
+          <div class="fix-choices">
+            <button type="button" class="choice-chip" data-choice="a">I want breads with my soup.</button>
+            <button type="button" class="choice-chip" data-choice="b">I want some bread with my soup.</button>
+            <button type="button" class="choice-chip" data-choice="c">I want an bread with my soup.</button>
+          </div>
+          <div class="feedback-msg"></div>
+        </div>
+
+        <div class="fix-card" data-fix-answer="a">
+          <div class="fix-broken">2. "On this diet, I don't eat some sugar."</div>
+          <div class="fix-choices">
+            <button type="button" class="choice-chip" data-choice="a">I don't eat any sugar.</button>
+            <button type="button" class="choice-chip" data-choice="b">I don't eat a sugar.</button>
+            <button type="button" class="choice-chip" data-choice="c">I don't eat sugars.</button>
+          </div>
+          <div class="feedback-msg"></div>
+        </div>
+
+        <div class="fix-card" data-fix-answer="c">
+          <div class="fix-broken">3. "Do we have any tomato for the salad?"</div>
+          <div class="fix-choices">
+            <button type="button" class="choice-chip" data-choice="a">Do we have some tomato?</button>
+            <button type="button" class="choice-chip" data-choice="b">Do we have tomato?</button>
+            <button type="button" class="choice-chip" data-choice="c">Do we have any tomatoes?</button>
+          </div>
+          <div class="feedback-msg"></div>
+        </div>
+
+        <div class="fix-card" data-fix-answer="b">
+          <div class="fix-broken">4. "We need three rices for Sunday dinner."</div>
+          <div class="fix-choices">
+            <button type="button" class="choice-chip" data-choice="a">We need a rice.</button>
+            <button type="button" class="choice-chip" data-choice="b">We need some rice.</button>
+            <button type="button" class="choice-chip" data-choice="c">We need any rice.</button>
+          </div>
+          <div class="feedback-msg"></div>
+        </div>
+      </div>
+
+      <div class="screen-footer-actions">
+        <button type="button" class="btn-brand-secondary" data-nav-prev>&larr; Previous</button>
+        <button type="button" class="btn-brand-primary" data-nav-next>Next: Speaking &rarr;</button>
+      </div>
+    </section>
+
+    <!-- 06 · SPEAKING -->
+    <section id="screen-06" class="tab-panel" data-tab-panel>
+      <div class="screen-header-block">
+        <div class="screen-eyebrow">06 &middot; Speaking</div>
+        <h2 class="screen-heading">Information Gap: Kitchen vs. Diet Check</h2>
+        <p class="screen-desc">Choose your card (A or B). Do not look at your partner's card! Ask what is in the kitchen and negotiate the meal.</p>
+      </div>
+
+      <div class="teacher-note-box">
+        <button type="button" class="teacher-note-toggle" aria-expanded="false">
+          <span><span class="teacher-note-tag">Teacher Note</span>Didactic Sequence &middot; 06 Speaking (P + N + L)</span>
+          <span class="teacher-note-chevron">&#9662;</span>
+        </button>
+        <div class="teacher-note-body" data-enc-idx="5"></div>
+      </div>
+
+      <div class="studio-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
+          <div class="gap-role-tabs" role="tablist">
+            <button type="button" class="gap-role-btn active" data-gap-role="A">Partner A (Fridge Check)</button>
+            <button type="button" class="gap-role-btn" data-gap-role="B">Partner B (Pantry Check)</button>
+          </div>
+          <button type="button" id="swapGapRoundBtn" class="btn-brand-secondary" style="padding:7px 14px; font-size:12.5px;">Switch to Round 2</button>
+        </div>
+
+        <div id="gapCardA" class="gap-card-panel active">
+          <div class="font-mono" style="font-size:11px; font-weight:700; color:var(--teal-700); text-transform:uppercase;">Your Fridge List (Partner A)</div>
+          <div class="profile-kv" id="gapProfileA">
+            <div class="kv-box"><div class="kv-label">Eggs</div><div class="kv-val">Yes &middot; 4 eggs</div></div>
+            <div class="kv-box"><div class="kv-label">Cheese</div><div class="kv-val">Yes &middot; some cheese</div></div>
+            <div class="kv-box"><div class="kv-label">Tomatoes</div><div class="kv-val">No &middot; not any tomatoes</div></div>
+            <div class="kv-box"><div class="kv-label">Bread / Rice</div><div class="kv-val">Ask Partner B!</div></div>
+          </div>
+          <div style="background:var(--white); border:1px solid var(--slate-200); border-radius:var(--radius-sm); padding:14px 16px; margin-top:10px;">
+            <div class="font-mono" style="font-size:11px; font-weight:700; color:var(--gold-600); text-transform:uppercase; margin-bottom:6px;">Ask Partner B</div>
+            <p id="gapGuessA" style="font-size:13.5px; color:var(--slate-700);">
+              &bull; <em>"Do we have any bread?"</em> &nbsp;|&nbsp; &bull; <em>"Do we have any rice?"</em> &nbsp;|&nbsp; &bull; <em>"Are there any apples?"</em>
+            </p>
+          </div>
+        </div>
+
+        <div id="gapCardB" class="gap-card-panel">
+          <div class="font-mono" style="font-size:11px; font-weight:700; color:var(--teal-700); text-transform:uppercase;">Your Pantry List (Partner B)</div>
+          <div class="profile-kv" id="gapProfileB">
+            <div class="kv-box"><div class="kv-label">Bread</div><div class="kv-val">Yes &middot; some fresh bread</div></div>
+            <div class="kv-box"><div class="kv-label">Rice</div><div class="kv-val">No &middot; not any rice</div></div>
+            <div class="kv-box"><div class="kv-label">Apples</div><div class="kv-val">Yes &middot; 3 apples</div></div>
+            <div class="kv-box"><div class="kv-label">Eggs / Cheese</div><div class="kv-val">Ask Partner A!</div></div>
+          </div>
+          <div style="background:var(--white); border:1px solid var(--slate-200); border-radius:var(--radius-sm); padding:14px 16px; margin-top:10px;">
+            <div class="font-mono" style="font-size:11px; font-weight:700; color:var(--gold-600); text-transform:uppercase; margin-bottom:6px;">Ask Partner A</div>
+            <p id="gapGuessB" style="font-size:13.5px; color:var(--slate-700);">
+              &bull; <em>"Do we have any eggs?"</em> &nbsp;|&nbsp; &bull; <em>"Do we have any cheese?"</em> &nbsp;|&nbsp; &bull; <em>"Are there any tomatoes?"</em>
+            </p>
+          </div>
+        </div>
+
+        <div style="margin-top:18px; background:var(--slate-50); border:1px solid var(--slate-200); border-radius:var(--radius-sm); padding:14px 16px;">
+          <div class="font-mono" style="font-size:11px; font-weight:700; color:var(--navy-900); text-transform:uppercase; margin-bottom:6px;">Useful Model Lines</div>
+          <p style="font-size:13.5px; color:var(--slate-700); line-height:1.6;">
+            &bull; <em>"Do we have any tomatoes? &mdash; No, we don't have any tomatoes, but we have some eggs!"</em><br>
+            &bull; <em>"Do you want some bread and cheese? &mdash; Yes, it's my guilty pleasure!"</em><br>
+            &bull; <em>"Clean your plate! &mdash; Abuela, I'm stuffed!"</em>
+          </p>
+        </div>
+      </div>
+
+      <div class="screen-footer-actions">
+        <button type="button" class="btn-brand-secondary" data-nav-prev>&larr; Previous</button>
+        <button type="button" class="btn-brand-primary" data-nav-next>Next: Exit Ticket &rarr;</button>
+      </div>
+    </section>
+
+    <!-- 07 · EXIT TICKET -->
+    <section id="screen-07" class="tab-panel" data-tab-panel>
+      <div class="screen-header-block">
+        <div class="screen-eyebrow">07 &middot; Exit Ticket</div>
+        <h2 class="screen-heading">My Honest Plate &amp; Guilty Pleasure</h2>
+        <p class="screen-desc">Write 4 true sentences about what you eat (and avoid) at home, then check your Can-Do evidence.</p>
+      </div>
+
+      <div class="teacher-note-box">
+        <button type="button" class="teacher-note-toggle" aria-expanded="false">
+          <span><span class="teacher-note-tag">Teacher Note</span>Didactic Sequence &middot; 07 Exit Ticket (E2 Gate)</span>
+          <span class="teacher-note-chevron">&#9662;</span>
+        </button>
+        <div class="teacher-note-body" data-enc-idx="6"></div>
+      </div>
+
+      <div class="studio-card">
+        <h3 style="font-size:1.05rem; font-weight:800; color:var(--navy-900); margin-bottom:6px;">Observable Micro-Production</h3>
+        <p style="font-size:13.5px; color:var(--slate-600); margin-bottom:12px;">
+          Include: (1) a countable food (<em>apples, eggs, tomatoes</em>), (2) an uncountable food with <strong>some</strong>, (3) a negative sentence with <strong>any</strong>, and (4) one USA Chunk (<em>I'm stuffed! / guilty pleasure / clean your plate</em>).
+        </p>
+        <textarea id="exitTicketInput" class="exit-textarea" placeholder="Write your 4 sentences here..."></textarea>
+        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:12px;">
+          <button type="button" id="checkExitBtn" class="btn-brand-primary">Check My Plate</button>
+          <a href="./explore.html" class="btn-brand-secondary">Go to Explore (Workbook) &rarr;</a>
+        </div>
+        <div id="exitFeedback" class="feedback-msg" style="margin-top:10px;"></div>
+      </div>
+
+      <div class="studio-card">
+        <div class="screen-eyebrow">Measurable Can-Do Statements</div>
+        <h3 style="font-size:1.05rem; font-weight:800; color:var(--navy-900); margin-bottom:12px;">Evidence Checklist</h3>
+        <label class="cando-item"><input type="checkbox"><span style="font-size:13.5px;">I can distinguish <strong>countable</strong> foods from <strong>uncountable</strong> foods without writing <em>*a bread</em> or <em>*rices</em>.</span></label>
+        <label class="cando-item"><input type="checkbox"><span style="font-size:13.5px;">I accurately use <strong>some</strong> in affirmative sentences/offers and <strong>any</strong> in negatives and questions.</span></label>
+        <label class="cando-item"><input type="checkbox"><span style="font-size:13.5px;">I used <strong>at least 2 USA Chunks</strong> (<em>"I'm stuffed!"</em>, <em>"Guilty pleasure"</em>, <em>"Clean your plate"</em>) naturally.</span></label>
+      </div>
+
+      <div class="screen-footer-actions">
+        <button type="button" class="btn-brand-secondary" data-nav-prev>&larr; Previous</button>
+        <a href="./explore.html" class="btn-brand-primary">Continue to Explore &rarr;</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- INSTITUTIONAL FOOTER -->
+  <footer class="studio-site-footer">
+    <div class="footer-content-inner">
+      <div class="footer-left-lockup">
+        <strong>Learning &amp; Development Studio</strong>
+        <span class="footer-brand-dot">&middot;</span>
+        <span style="color:var(--teal-300);">Educate &bull; Design &bull; Grow</span>
+        <span class="footer-brand-dot">&middot;</span>
+        <span style="color:var(--slate-300);">English Hub &middot; Grandma's Feast vs. The Miracle Diet (A1.2)</span>
+      </div>
+      <div style="display:flex; gap:18px; flex-wrap:wrap; align-items:center;">
+        <a href="./explore.html" class="footer-teacher-portal-link" style="color:var(--teal-300);">
+          Explore (Workbook) &rarr;
+        </a>
+        <a href="../../../teacher-hub/A1.2/grandmas-feast-vs-the-miracle-diet/index.html" class="footer-teacher-portal-link">
+          Teacher's Portal &amp; Printable Version &rarr;
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script id="ld-teacher-vault" type="application/json">{"slots":[{"salt":"puzGRCcwRjn3azh+8kZY8Q==","iv":"L8Bhxl7aPQwX06lf","wrapped":"vykL9VJqjwRq9AM0G6M5oGrEcce2kawDEm6njbrDzTMmHfGkfRHgDDEs4FVBDWKg"},{"salt":"Hm6bH1rhY1WguZqUoGDRiw==","iv":"3FqxifNsi7NxARV6","wrapped":"qxJK/K0tWw5f/GviCari95OHqgscfyxi7+3ZoThGSwjnvpWVHwuIzcfDawNBBvSJ"}],"items":[{"iv":"wjPfNhCsGUhm12QD","data":"mqycIxuv8eeTU73IxmXe1L5xCNrO2T3+lR0tqORmaYg9/JKLyAe6gzrVYFlE3bQr7IgpKd6mAKW8apKa0ASo1oVkFh0ON88E+PYIfYuF/CzBKLA06ifAGq7LnbSX7bi51Vt/jnY3IjKsgk3OnsvAOnP9WJsIws5Ch0Yz5EaF6WmdH7Kk1TqMpCUXt4EB1tu6WeDtfECDjEbwXkjwSSAm77zh7y/fxRzyi5kahxnoGHCFnn0a0NUaP5Zvs6b5Oi39fOaxFs7+eCn8LFcE+J10VOw9HWKL1J7kLebmkpTiIEj1PDDCKIy8n4ZpJlky2D41oqJeJxUvHQZfkmG+m3/ZDoF8h9u+TgoOmhMjNXg23UzCqjXOwTUBtqsLM1lzGjdQ9qF3LtjAUhZzJDilPLCmDNF3nCReu8nkKCCswVjW"},{"iv":"0WCrHTeJgxCh/wbl","data":"IoYxR6UuBp1g1703A8oxzAXhZH5WyuIkQJVxjZl0SM9nwRDktLn5uBkLs7pZ1Kn5dhQbQpmgMVvMPGkSvGzXf6BmHP4lFGNpV4iUepIDn205TeAiecanxsHI4xifQaGPrEPuGUBPD1k7mYMadZ7fCPYbcX26wEUutvF0AD38QLcoIDHiMV+3EeolpdlTR3flW3ckI3JFJCT+TgIcIFXrgVg2zslp4ry+8auqjiE3+8pec6pAQWjCcD9C0nP3FDhtpIPVEmLrnP6m5ptM31/Db7OAemR30fNP5BVl9gIW16HxQaebg+tOS9ZBPwJqi+WDb6Pmfq6yvCWxHpWjoigjafT0mN5xC4iX65kuOJeAhE1IR6D1dqc9lo7xsZt2c4xSqZ8/hrKiu3CH9QuY1smLIYj4rYDOPXjCAauk9bA44GNcodBzW+U/DZvUWIbyqLzXJpz7EKK4GHEZq1MgV9yPK1rdsCc+Vz33PlVE4sbSmpw54/BpaHzhQ/CGqrstOouGWtq8Bes0Ku8v4+5PtwZIdU+iiLLr2btrayW/lQYGyLLU82jPGJ0J53g8FN2o3clVI+eo+Xu9e8mdPUhmXr1KKY+ZE9cYyRFP1UqUVAWF0+VQ4dzUtWoXVFJolPx5779i+Yyn5q4A3C8mQcORMxynHjAbApUbnQV2ULKOHOT4ZESVfyQAoyCa1ijgPQXMByl6B/KOVwdw2KPA8znw/DH1Q1zojH7r91Fh1w5+X7wZwZ+PWN00YQ=="},{"iv":"yT01VPJOu+HWb5Hj","data":"04F2HdpKdt09C8hqmgOotroJK+9SMJnBmognXCo8zMt4SuaG9CSuXCUdC00ajeaHVyjz3Ij49/Etg7AcElkEx9H8LOvgZ1Okv2r4BPuST9H25N6nR0PlyajkMYNKklYph7+uuh3f7Ww3R6GsCvEqRqGCDIMxgF7Rc+pc7vqGNIzshe4vsq6hhsE59Bo5OiJr3G3259blPVB7MIvSTnwV6vjrfmLKjSwFUUtc6D18GW8CWgmkPQWyUO4XRusi6vQlLZ3QqCrfZHZt9norS0yGjOryy3ZwhriKEzUbweij+G0PUkKQax+O9NAQwopfxzJcugbc0PcEH/eApJ70Yxw7zlJwP7NQhPvuXbRXI5+UWwsVurSRiiM413qvMnwDkzBvsn6AV/XdNyatRZ9Rm0FCKDCi+LUnG/UJ96wgpBlD9JeLTIzjowc2Pppghgphb0i0en7WpKvqIK3yAWLP9rEfzXVQLj4="},{"iv":"BSyNkBSG23NWAM7A","data":"yhP4+xH64LRA0ORGb0HvYsjI97kgu1r7SrjJ5/mM5qAk0Lq7l3QJXsBEdS6ZbuSwX2uzAe1Fja9l9N/ZwvtBVWshJO4+/MhS+DOAxu+MNVMGtEuREDjXSbu62+53R26ix8GzkMOyeqAORZ427aVcWivxcBANwrvBiF20Ud0JHVSKxC1BxxF8ThyVkMH4Mr3u1dVJ9lJfcwOcgYvYhbP0yVC7D4r0vfz4TLVLqpSFuk1xyKW7LUTVCyT2Ry7ExLeuppvcqDHdbnXhFwZ1QzCDsJA8++hiJcqdP4ckOpu2lC+ZJXT/qrYQH1wDItRDZFTxowFzaWwXNOpSOPrQMUByK/26AXuDfy0CImLcuzv6+ACdeldtVtF9jxdqP7ZIPfCBxzf8gPcWqi4t/hqtpwd/JK7R0324EA/WiUEq54QSEZ4kU1lrhF4tqHYfRlu9F84uGF4Xe9fUaTncV5S6uZyydI6mtIOexdo4MajhgnAxe7RNtD1BgiqbaV5Av+8NqsXEbY2EHt2FlJzjsMwdlmQdnbenhZOj81Y04c9loY4c2RHPjlmZIdP/lOOuit3ZZEk52nhqvV8Wpgh1WT/fFe8ECRE7T3INCc8BpBuj3ERl5dNAkpqs1VoGWJsJge2xtMr5bykAE3GnggOVlKrdUlZA6xTxI3d7/cWerds="},{"iv":"pTD8J9GJbd46FyRq","data":"NOpcP3etqiAde0y+QN1qq9Zg2RKTg22ihEQo5TCy32BC5TrQW5SDBtZbBr57vuR9p5MMCTSRYEsmzvpBxFnpPW3mUVmhJODhA/nmW0I0FXw0xizvDZP8DZtiJmXAwzaHLVN55muY8q69/9RIzOwFnq8WSqDe7XxIOheIRjmvvl7u1Dr8sGSJEciUjtZ+iSIACfX2thAKC8R4Gw/Mlc7uVyDASg96ooqZkJDRSLrXfIh3gXGE3dhTW5pxwzydbHARZKvZUrRB74fEiFoGDMZ9UPQ1n/Y9FIQQwE/vagCXDJfGbvEFc8X7OUQEHiLjFGhKG0d7izCIlsx2WBy7qibJXgCBbALZsHLTO0eiDKzh2bNEk/CQ/pBeueQURotiPoT3veKH+wiZSI0dUCERmxJ7TCPOA8LAz74j30CItblBCxcBRrySeT+0hcAmMb3UqQLMDMT6tC7XzPP5a7rmByC1CXR0A1LvobmGhqJhX2DoBaspJrH88dSQbNY8E1ZD52dUXPfP9UbmvYrmJJuM2pYKIDXlq3CJrUOTlyPDyNdU+rkZZ59IUdDzvpBuvXeWu/jaM19v1tw63+zWV+2fJ6b6IOlVmcyNjrDzcngA+MyqDUVbHS4RvCE/bqJEh5uKqsLwF7v+1AU9uTcdCpAYt2xVwq8aypETFWZ3b5Xo1pqZbQjEH8ahmGUOl2BToX5aqNPGIuaWg5IidLdA8Q/Kj7c3uxoeeJ3zalkY1rQdA6fR4WRkgFxLRK1A0qb5tVoGETpI/1bfcZVYChRRnW5rkl466e4F6SgX3xlFFmrxLLTJwUP96K2eStmVKzFVbTYG+Cv0psHjiFdSvM5egduQ/2yjSPed8AljzzIhWtUbSmH3E7aZlaOQsErAt6weQ8GhNqzyOKz4EQMsFa1m4cDbBszJfr1A3xScB6/5BDF4YN8k+jmXIJA10kJIucdq0rPQ"},{"iv":"WVD7n7AzbkEdSuVz","data":"2ai9DfvR2mPS/8Pr5S+mCdMXKIIdD8pjU8XhjM3UgCQrdtpUSentZOSSKWqd7AAU29OGrUrk2yJDt3PXvvtmS2OeYVhA0GWL8h8JVBMuVp8zKmZ1hPhInqw8m9Cg+ndVgFbBUk4U05WD+aWVaTiSgrxLgPHirVAvBUj6v9IGS52atYwZqGhaAuf3mDon33j1xT2FNcD6VVVENfAtxUfJW1rnZfrSYBiSA1fQNJOD+BnXpOYAVTMmiUA/gipdw05VjyaKSUd19+RKWbTJSnPljEwBnpsknWyqmj7Ca4yW84rtMJIAwx79TExtNUvjot2DMvZc+trKfLyHovUav67fiuBCHxE+ucWphxxOgNY3i0i+qTnrvBo0rvVcBRN+XvxyJKEm1MU8bObqdLrr8Ar5iNt55ub5c2QhfBh3YmLc8NdFNw3Ae9L8wRXEXWyn7wRAOLsx4ig9Pz6Miqu97DoM2ayOqy2qIKFBWwcrqkeXeHIiLZwOU6Jpx95l02PA4XqL4RcUUA85+qC70fo2xr1DNhqcfsjIpY4R2Tr/hpN920QvFuLELD82b7xgRHMqm4sbVLFy8uvVKri2+u2e5PFbuZFuwn/Th3zJqaGSRBdvpgPVZR+0B+jbyuuTOzzu8vif1TWkyeuup2ccObRxh1jF1cWZHKDpI8AZocfeMNou7n38BU1mxqbfsWuj13BDjGY4cqqUXBBJfbSiLDjKElvmqUIcBzTVKWvpSMlbT0QUQcllXkiVRnzSrBhKySoukhAtv0WIseeBCnr/"},{"iv":"OIBExKr/HSFwZdvX","data":"DdBj4APZHL4E4hn+SXboNzmoZ2Beawn4ab3P+dhRwO5gfD6rGQWlwKX8mDy90KJ6KyMsY8xJuwRjTgM2OIi/c3HE45XGU71wiZV3ewqsJDd10Wqbaf5DZBW9Pn3YjY/k7NwHpfhp7OAR8FJntCkGv7T/YOW2SRXPGnOrhCrESOH4aW/9CDOe0y6/zJ/zz9thkSOWswlmf+S5/gZvpri28+PfGGA7YJEgD8JtnerIavkROqVrvjIotG67CQdluobcBpHd0f9ZfwxTLCq/1aQheZREB/Z6BQnUfkTut+04t7anCkTiVZ9OFTsFYvpf88BFkQLBpdxeLvVubUrT0kCbrqKAehULxeEpG09osqKVZG51hNRjmbSRVojIoahADX9V8U/Yhv4T07Fn+eWtSffvWvqkxwCAq1Uub7lhtARrRk1HfGwO3DsN8KCAJmJx2zNQoPwJoM+NrxNr69K5PlMgwIYCsUjj+p02GYcawJicocDBOx1CGBiW"}]}</script>
+  <script>
+
+    (function () {
+      'use strict';
+      const PBKDF2_ITERS = 100000;
+      const STUDENT_KEY = 'ld_student_name';
+
+      function loadStudent() {
+        let name = 'Guest';
+        try {
+          const p = new URLSearchParams(window.location.search).get('name');
+          name = (p && p.trim()) || localStorage.getItem(STUDENT_KEY) || 'Guest';
+        } catch (_) {}
+        document.querySelectorAll('[data-hub-student] strong').forEach((el) => { el.textContent = name; });
+      }
+      loadStudent();
+
+      document.querySelectorAll('[data-hub-student]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          let cur = '';
+          try { cur = localStorage.getItem(STUDENT_KEY) || ''; } catch (_) {}
+          const next = prompt('Enter your name:', cur);
+          if (next === null) return;
+          try { localStorage.setItem(STUDENT_KEY, next.trim()); } catch (_) {}
+          loadStudent();
+        });
+      });
+
+      // Tabs
+      const tabs = Array.from(document.querySelectorAll('.segment-btn[data-tab-target]'));
+      const panels = Array.from(document.querySelectorAll('[data-tab-panel]'));
+      function showTab(id) {
+        tabs.forEach((b) => {
+          const active = b.getAttribute('data-tab-target') === id;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        panels.forEach((p) => p.classList.toggle('active', p.id === id));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      tabs.forEach((b) => b.addEventListener('click', () => showTab(b.getAttribute('data-tab-target'))));
+
+      document.querySelectorAll('[data-nav-next]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = tabs.findIndex((t) => t.classList.contains('active'));
+          if (idx >= 0 && idx + 1 < tabs.length) showTab(tabs[idx + 1].getAttribute('data-tab-target'));
+        });
+      });
+      document.querySelectorAll('[data-nav-prev]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = tabs.findIndex((t) => t.classList.contains('active'));
+          if (idx > 0) showTab(tabs[idx - 1].getAttribute('data-tab-target'));
+        });
+      });
+
+      // Flip cards
+      document.querySelectorAll('.flip-card').forEach((card) => {
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('.audio-pill')) return;
+          card.classList.toggle('is-flipped');
+        });
+        card.addEventListener('keydown', (e) => {
+          if ((e.key === 'Enter' || e.key === ' ') && !e.target.closest('.audio-pill')) {
+            e.preventDefault();
+            card.classList.toggle('is-flipped');
+          }
+        });
+      });
+
+      // Audio pills
+      let activePillAudio = null;
+      document.querySelectorAll('.audio-pill[data-audio-src]').forEach((pill) => {
+        pill.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const label = pill.querySelector('.audio-pill-label');
+          const origLabel = label ? (label.dataset.orig || label.textContent) : '';
+          if (label) label.dataset.orig = origLabel;
+          if (activePillAudio) { activePillAudio.pause(); activePillAudio = null; }
+          const a = new Audio(pill.getAttribute('data-audio-src'));
+          activePillAudio = a;
+          a.play().catch(() => {
+            if (label) {
+              label.textContent = 'Audio pending';
+              setTimeout(() => { label.textContent = origLabel; }, 1800);
+            }
+          });
+        });
+      });
+
+      // Audio deck
+      document.querySelectorAll('[data-audio-deck]').forEach((deck) => {
+        const playBtn = deck.querySelector('.audio-deck-play');
+        const slider = deck.querySelector('.audio-deck-slider');
+        const curEl = deck.querySelector('[data-audio-current]');
+        const durEl = deck.querySelector('[data-audio-duration]');
+        const statusEl = deck.querySelector('[data-audio-status]');
+        const speedBtn = deck.querySelector('.audio-deck-speed');
+        const audio = new Audio(deck.getAttribute('data-audio-src'));
+        const speeds = [1, 0.85, 1.15];
+        let spIdx = 0;
+
+        function fmt(sec) {
+          if (!isFinite(sec)) return '0:00';
+          const m = Math.floor(sec / 60);
+          const s = Math.floor(sec % 60);
+          return m + ':' + String(s).padStart(2, '0');
+        }
+
+        audio.addEventListener('loadedmetadata', () => { if (durEl) durEl.textContent = fmt(audio.duration); });
+        audio.addEventListener('timeupdate', () => {
+          if (curEl) curEl.textContent = fmt(audio.currentTime);
+          if (slider && audio.duration) slider.value = String((audio.currentTime / audio.duration) * 100);
+        });
+        audio.addEventListener('ended', () => { if (playBtn) playBtn.innerHTML = '&#9654;'; });
+
+        if (playBtn) {
+          playBtn.addEventListener('click', () => {
+            if (audio.paused) {
+              audio.play().then(() => { playBtn.innerHTML = '&#10074;&#10074;'; }).catch(() => {
+                if (statusEl) statusEl.textContent = 'Audio pending studio file (unlock Teacher Notes for script)';
+              });
+            } else {
+              audio.pause();
+              playBtn.innerHTML = '&#9654;';
+            }
+          });
+        }
+        if (slider) {
+          slider.addEventListener('input', () => {
+            if (audio.duration) audio.currentTime = (Number(slider.value) / 100) * audio.duration;
+          });
+        }
+        if (speedBtn) {
+          speedBtn.addEventListener('click', () => {
+            spIdx = (spIdx + 1) % speeds.length;
+            audio.playbackRate = speeds[spIdx];
+            speedBtn.textContent = speeds[spIdx] + 'x';
+          });
+        }
+      });
+
+      // Teacher accordions
+      document.querySelectorAll('.teacher-note-toggle').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const box = btn.closest('.teacher-note-box');
+          const open = box.classList.toggle('is-open');
+          btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+      });
+
+      // AES-GCM Teacher Vault unlock (works in secure contexts & Chromium/Edge file://)
+      const modal = document.createElement('dialog');
+      modal.className = 'teacher-modal';
+      modal.innerHTML = '<div class="screen-eyebrow">Faculty Access</div><h3 style="margin-top:4px; color:var(--navy-900);">Teacher\'s Version</h3><p style="font-size:13.5px; color:var(--slate-600); margin-top:4px;">Enter your authorized PIN to decrypt teaching notes.</p><input type="password" id="hubPinInput" placeholder="Enter PIN" autocomplete="off"><p id="hubPinErr" class="feedback-msg err"></p><div style="display:flex; justify-content:flex-end; gap:10px; margin-top:12px;"><button type="button" class="btn-brand-secondary" id="hubPinCancel">Cancel</button><button type="button" class="btn-brand-primary" id="hubPinGo">Unlock</button></div>';
+      document.body.appendChild(modal);
+
+      function b64ToBytes(b64) {
+        const bin = atob(b64);
+        const out = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+        return out;
+      }
+
+      async function tryUnlockPin(pin) {
+        const vaultEl = document.getElementById('ld-teacher-vault');
+        if (!vaultEl) return false;
+        const vault = JSON.parse(vaultEl.textContent);
+        if (!window.crypto || !window.crypto.subtle) throw new Error('NO_SUBTLE');
+        const baseKey = await crypto.subtle.importKey('raw', new TextEncoder().encode(pin), 'PBKDF2', false, ['deriveKey']);
+        for (const slot of vault.slots) {
+          try {
+            const wrapKey = await crypto.subtle.deriveKey(
+              { name: 'PBKDF2', salt: b64ToBytes(slot.salt), iterations: PBKDF2_ITERS, hash: 'SHA-256' },
+              baseKey, { name: 'AES-GCM', length: 256 }, false, ['decrypt']
+            );
+            const dekBytes = await crypto.subtle.decrypt(
+              { name: 'AES-GCM', iv: b64ToBytes(slot.iv) }, wrapKey, b64ToBytes(slot.wrapped)
+            );
+            const dekKey = await crypto.subtle.importKey('raw', dekBytes, { name: 'AES-GCM' }, false, ['decrypt']);
+            const dec = new TextDecoder();
+            const bodies = document.querySelectorAll('.teacher-note-body[data-enc-idx]');
+            for (const body of bodies) {
+              const item = vault.items[Number(body.getAttribute('data-enc-idx'))];
+              if (!item) continue;
+              const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64ToBytes(item.iv) }, dekKey, b64ToBytes(item.data));
+              body.innerHTML = dec.decode(plain);
+            }
+            return true;
+          } catch (_) {}
+        }
+        return false;
+      }
+
+      const trig = document.querySelector('[data-hub-teacher-trigger]');
+      if (trig) {
+        trig.addEventListener('click', () => {
+          if (document.body.classList.contains('teacher-mode')) {
+            document.body.classList.remove('teacher-mode');
+            trig.classList.remove('is-active');
+            trig.innerHTML = "Teacher's Version &#8599;";
+            return;
+          }
+          document.getElementById('hubPinErr').textContent = '';
+          document.getElementById('hubPinInput').value = '';
+          modal.showModal();
+          setTimeout(() => document.getElementById('hubPinInput').focus(), 50);
+        });
+      }
+
+      async function handlePinSubmit() {
+        const pin = (document.getElementById('hubPinInput').value || '').trim();
+        const err = document.getElementById('hubPinErr');
+        if (!pin) { err.textContent = 'Enter your faculty PIN.'; return; }
+        try {
+          const ok = await tryUnlockPin(pin);
+          if (ok) {
+            document.body.classList.add('teacher-mode');
+            if (trig) {
+              trig.classList.add('is-active');
+              trig.textContent = "Teacher's Version (On) ×";
+            }
+            modal.close();
+          } else {
+            err.textContent = 'Incorrect PIN.';
+          }
+        } catch (ex) {
+          err.textContent = ex && ex.message === 'NO_SUBTLE'
+            ? 'Open via Chrome/Edge or localhost to unlock encrypted notes.'
+            : 'Unable to verify PIN.';
+        }
+      }
+
+      document.getElementById('hubPinCancel').addEventListener('click', () => modal.close());
+      document.getElementById('hubPinGo').addEventListener('click', handlePinSubmit);
+      document.getElementById('hubPinInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); handlePinSubmit(); }
+      });
+    })();
+
+  </script>
+  <script>
+    (function () {
+      'use strict';
+
+      const pollWrap = document.getElementById('warmUpPoll');
+      const pollFeedback = document.getElementById('pollFeedback');
+      if (pollWrap) {
+        pollWrap.addEventListener('click', (e) => {
+          const btn = e.target.closest('.poll-option');
+          if (!btn) return;
+          pollWrap.classList.add('poll-voted');
+          pollWrap.querySelectorAll('.poll-option').forEach((b) => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          if (pollFeedback) pollFeedback.textContent = 'Response saved. Share your reaction with a partner.';
+        });
+      }
+
+      document.querySelectorAll('.check-unscramble-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = btn.closest('.unscramble-item');
+          const input = item.querySelector('.inline-input');
+          const msg = item.querySelector('.feedback-msg');
+          const expected = (item.getAttribute('data-answer') || '').trim().toLowerCase();
+          const actual = (input.value || '').trim().toLowerCase().replace(/\s+/g, ' ');
+          if (!actual) {
+            msg.className = 'feedback-msg err';
+            msg.textContent = 'Type your answer first.';
+            return;
+          }
+          if (actual === expected) {
+            msg.className = 'feedback-msg ok';
+            msg.textContent = 'Correct! "' + expected + '"';
+          } else {
+            msg.className = 'feedback-msg err';
+            msg.textContent = 'Not quite. Check the letters and try again.';
+          }
+        });
+      });
+
+      document.querySelectorAll('.fix-card[data-fix-answer]').forEach((card) => {
+        const answer = card.getAttribute('data-fix-answer');
+        const msg = card.querySelector('.feedback-msg');
+        card.querySelectorAll('.choice-chip').forEach((chip) => {
+          chip.addEventListener('click', () => {
+            card.querySelectorAll('.choice-chip').forEach((c) => c.classList.remove('correct', 'wrong'));
+            if (chip.getAttribute('data-choice') === answer) {
+              chip.classList.add('correct');
+              msg.className = 'feedback-msg ok';
+              msg.textContent = 'Natural and accurate!';
+            } else {
+              chip.classList.add('wrong');
+              msg.className = 'feedback-msg err';
+              msg.textContent = 'Check countable/uncountable and some/any, then try again.';
+            }
+          });
+        });
+      });
+
+      const quizCards = Array.from(document.querySelectorAll('.fix-card[data-quiz-answer]'));
+      const transcriptBtn = document.getElementById('toggleTranscriptBtn');
+      const transcriptBox = document.getElementById('listeningTranscript');
+      const solvedQuiz = new Set();
+
+      quizCards.forEach((card, idx) => {
+        const answer = card.getAttribute('data-quiz-answer');
+        const msg = card.querySelector('.feedback-msg');
+        card.querySelectorAll('.choice-chip').forEach((chip) => {
+          chip.addEventListener('click', () => {
+            card.querySelectorAll('.choice-chip').forEach((c) => c.classList.remove('correct', 'wrong'));
+            if (chip.getAttribute('data-choice') === answer) {
+              chip.classList.add('correct');
+              msg.className = 'feedback-msg ok';
+              msg.textContent = 'Correct!';
+              solvedQuiz.add(idx);
+              if (solvedQuiz.size === quizCards.length && transcriptBtn) {
+                transcriptBtn.disabled = false;
+                transcriptBtn.textContent = 'Show Transcript';
+              }
+            } else {
+              chip.classList.add('wrong');
+              msg.className = 'feedback-msg err';
+              msg.textContent = 'Listen again and try another option.';
+            }
+          });
+        });
+      });
+
+      if (transcriptBtn && transcriptBox) {
+        transcriptBtn.addEventListener('click', () => {
+          const visible = transcriptBox.classList.toggle('is-visible');
+          transcriptBtn.textContent = visible ? 'Hide Transcript' : 'Show Transcript';
+        });
+      }
+
+      const roleBtns = document.querySelectorAll('.gap-role-btn');
+      const cardA = document.getElementById('gapCardA');
+      const cardB = document.getElementById('gapCardB');
+      roleBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const role = btn.getAttribute('data-gap-role');
+          roleBtns.forEach((b) => b.classList.toggle('active', b === btn));
+          if (cardA && cardB) {
+            cardA.classList.toggle('active', role === 'A');
+            cardB.classList.toggle('active', role === 'B');
+          }
+        });
+      });
+
+      const swapBtn = document.getElementById('swapGapRoundBtn');
+      let round = 1;
+      if (swapBtn) {
+        swapBtn.addEventListener('click', () => {
+          round = round === 1 ? 2 : 1;
+          const pA = document.getElementById('gapProfileA');
+          const pB = document.getElementById('gapProfileB');
+          const gA = document.getElementById('gapGuessA');
+          const gB = document.getElementById('gapGuessB');
+          if (round === 2) {
+            pA.innerHTML = '<div class="kv-box"><div class="kv-label">Sugar</div><div class="kv-val">No &middot; not any sugar</div></div><div class="kv-box"><div class="kv-label">Apples</div><div class="kv-val">Yes &middot; 5 apples</div></div><div class="kv-box"><div class="kv-label">Bread</div><div class="kv-val">No &middot; not any bread</div></div><div class="kv-box"><div class="kv-label">Cheese / Eggs</div><div class="kv-val">Ask Partner B!</div></div>';
+            pB.innerHTML = '<div class="kv-box"><div class="kv-label">Cheese</div><div class="kv-val">Yes &middot; some fresh cheese</div></div><div class="kv-box"><div class="kv-label">Eggs</div><div class="kv-val">Yes &middot; 6 eggs</div></div><div class="kv-box"><div class="kv-label">Tomatoes</div><div class="kv-val">Yes &middot; 2 tomatoes</div></div><div class="kv-box"><div class="kv-label">Sugar / Bread</div><div class="kv-val">Ask Partner A!</div></div>';
+            gA.innerHTML = '&bull; <em>"Do we have any cheese?"</em> &nbsp;|&nbsp; &bull; <em>"Do we have any eggs?"</em> &nbsp;|&nbsp; &bull; <em>"Are there any tomatoes?"</em>';
+            gB.innerHTML = '&bull; <em>"Do we have any sugar?"</em> &nbsp;|&nbsp; &bull; <em>"Do we have any bread?"</em> &nbsp;|&nbsp; &bull; <em>"Are there any apples?"</em>';
+            swapBtn.textContent = 'Switch to Round 1';
+          } else {
+            pA.innerHTML = '<div class="kv-box"><div class="kv-label">Eggs</div><div class="kv-val">Yes &middot; 4 eggs</div></div><div class="kv-box"><div class="kv-label">Cheese</div><div class="kv-val">Yes &middot; some cheese</div></div><div class="kv-box"><div class="kv-label">Tomatoes</div><div class="kv-val">No &middot; not any tomatoes</div></div><div class="kv-box"><div class="kv-label">Bread / Rice</div><div class="kv-val">Ask Partner B!</div></div>';
+            pB.innerHTML = '<div class="kv-box"><div class="kv-label">Bread</div><div class="kv-val">Yes &middot; some fresh bread</div></div><div class="kv-box"><div class="kv-label">Rice</div><div class="kv-val">No &middot; not any rice</div></div><div class="kv-box"><div class="kv-label">Apples</div><div class="kv-val">Yes &middot; 3 apples</div></div><div class="kv-box"><div class="kv-label">Eggs / Cheese</div><div class="kv-val">Ask Partner A!</div></div>';
+            gA.innerHTML = '&bull; <em>"Do we have any bread?"</em> &nbsp;|&nbsp; &bull; <em>"Do we have any rice?"</em> &nbsp;|&nbsp; &bull; <em>"Are there any apples?"</em>';
+            gB.innerHTML = '&bull; <em>"Do we have any eggs?"</em> &nbsp;|&nbsp; &bull; <em>"Do we have any cheese?"</em> &nbsp;|&nbsp; &bull; <em>"Are there any tomatoes?"</em>';
+            swapBtn.textContent = 'Switch to Round 2';
+          }
+        });
+      }
+
+      const checkExitBtn = document.getElementById('checkExitBtn');
+      const exitInput = document.getElementById('exitTicketInput');
+      const exitFeedback = document.getElementById('exitFeedback');
+      if (checkExitBtn && exitInput && exitFeedback) {
+        checkExitBtn.addEventListener('click', () => {
+          const text = exitInput.value.trim();
+          if (text.length < 25) {
+            exitFeedback.className = 'feedback-msg err';
+            exitFeedback.textContent = 'Write 4 complete sentences about your food habits first.';
+            return;
+          }
+          const hasFrontier = /\b(breads|cheeses|rices|sugars|a\s+bread|a\s+rice|a\s+cheese|a\s+sugar)\b/i.test(text);
+          if (hasFrontier) {
+            exitFeedback.className = 'feedback-msg err';
+            exitFeedback.textContent = 'Check your uncountable nouns: use "some" or "any" (not a/an or -s on bread, cheese, rice, sugar).';
+            return;
+          }
+          const hasSome = /\\bsome\b/i.test(text);
+          const hasAny = /\\bany\b/i.test(text);
+          if (hasSome && hasAny) {
+            exitFeedback.className = 'feedback-msg ok';
+            exitFeedback.textContent = 'Great food profile! Read your 4 sentences aloud to finish.';
+          } else {
+            exitFeedback.className = 'feedback-msg err';
+            exitFeedback.textContent = 'Include both "some" and "any" across your 4 sentences.';
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

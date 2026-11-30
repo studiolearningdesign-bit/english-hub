@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore &middot; Splitting the Bill: The Dinner Drama | Learning &amp; Development Studio</title>
+  <link rel="icon" type="image/png" href="../../../assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-950: #071527;
+      --navy-900: #001F54;
+      --navy-800: #0B2545;
+      --navy-700: #133E68;
+      --teal-800: #0F766E;
+      --teal-700: #007A87;
+      --teal-300: #4DD0E1;
+      --teal-50: #F0FDFA;
+      --gold-600: #B57C00;
+      --gold-500: #D4A843;
+      --gold-400: #E5A922;
+      --gold-100: #FEF8EB;
+      --gold-border: rgba(212, 168, 67, 0.35);
+      --white: #FFFFFF;
+      --slate-50: #F8FAFC;
+      --slate-100: #F1F5F9;
+      --slate-200: #E2E8F0;
+      --slate-300: #CBD5E1;
+      --slate-500: #64748B;
+      --slate-600: #475569;
+      --slate-700: #334155;
+      --slate-900: #0A192F;
+      --danger-600: #DC2626;
+      --danger-50: #FEF2F2;
+      --ok-700: #047857;
+      --ok-50: #ECFDF5;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-full: 9999px;
+      --shadow-sm: 0 2px 8px rgba(0, 31, 84, 0.06);
+      --shadow-md: 0 10px 28px rgba(7, 21, 39, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--slate-50);
+      color: var(--slate-900);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-mono { font-family: 'IBM Plex Mono', monospace; }
+
+    header.site-header {
+      background: var(--navy-950);
+      border-bottom: 1px solid rgba(212, 168, 67, 0.25);
+      color: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand-lockup { display: inline-flex; align-items: center; gap: 14px; text-decoration: none; color: inherit; }
+    .brand-logo-wrap { display: inline-flex; align-items: center; height: 46px; overflow: hidden; flex-shrink: 0; }
+    .brand-logo-white { height: 84px; width: auto; object-fit: contain; margin: -19px 0; display: block; }
+    .brand-divider { width: 1px; height: 22px; background: rgba(255, 255, 255, 0.2); }
+    .brand-course-label { font-size: 13px; font-weight: 600; color: var(--slate-200); }
+    .header-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .header-student-tag {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--white);
+      border-radius: var(--radius-full);
+      padding: 6px 14px;
+      font-size: 12.5px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .header-back-link { color: var(--slate-200); text-decoration: none; font-size: 13px; font-weight: 600; }
+    .header-back-link:hover { color: var(--white); }
+
+    .container { max-width: 1040px; margin: 0 auto; padding: 26px 24px 56px; }
+
+    .hero-banner {
+      background:
+        linear-gradient(100deg, rgba(7, 21, 39, 0.94) 0%, rgba(15, 118, 110, 0.78) 100%),
+        url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1600&q=85') center/cover no-repeat;
+      color: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 36px 40px;
+      min-height: 220px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(212, 168, 67, 0.28);
+    }
+    .hero-eyebrow {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold-500);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+    .hero-banner h1 { font-size: clamp(26px, 3vw, 34px); font-weight: 800; line-height: 1.2; margin-bottom: 6px; }
+    .hero-banner h1 span { color: var(--gold-500); }
+    .hero-sub { color: var(--slate-200); font-size: 15px; max-width: 58ch; }
+
+    .btn-print {
+      background: var(--gold-500);
+      color: var(--navy-950);
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 10px 18px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-print:hover { background: #E5A922; }
+
+    .practice-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 26px 28px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .part-eyebrow {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--teal-700);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
+    }
+    .practice-card h2 { font-size: 21px; font-weight: 800; color: var(--navy-900); margin-bottom: 6px; }
+    .practice-lead { color: var(--slate-600); font-size: 14.5px; margin-bottom: 18px; }
+
+    .item-box {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+    .item-prompt { font-weight: 700; color: var(--navy-900); margin-bottom: 10px; }
+    .choice-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .choice-chip {
+      border: 1px solid var(--slate-300);
+      background: var(--white);
+      border-radius: var(--radius-full);
+      padding: 6px 14px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--slate-800);
+      cursor: pointer;
+    }
+    .choice-chip.correct { background: var(--ok-50); border-color: var(--ok-700); color: var(--ok-700); }
+    .choice-chip.wrong { background: var(--danger-50); border-color: var(--danger-600); color: var(--danger-600); }
+    .feedback-msg { font-size: 13px; font-weight: 700; margin-top: 8px; min-height: 18px; }
+    .feedback-msg.ok { color: var(--ok-700); }
+    .feedback-msg.err { color: var(--danger-600); }
+
+    textarea.write-area {
+      width: 100%;
+      min-height: 110px;
+      border: 1px solid var(--slate-300);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 15px;
+      margin-top: 8px;
+    }
+
+    .btn-primary {
+      background: var(--navy-900);
+      color: var(--white);
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 10px 18px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 10px;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    /* === EXECUTIVE SITE FOOTER === */
+    .studio-site-footer {
+      background: var(--navy-950);
+      border-top: 1px solid rgba(212, 168, 67, 0.28);
+      color: var(--slate-200);
+      padding: 28px 24px;
+      margin-top: 24px;
+    }
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.84rem;
+    }
+    .footer-brand-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .footer-logo-wrap { display: inline-flex; align-items: center; height: 36px; overflow: hidden; }
+    .footer-logo-white { height: 68px; width: auto; object-fit: contain; margin: -16px 0; display: block; }
+    .footer-teacher-portal {
+      color: var(--gold-400);
+      font-weight: 700;
+      text-decoration: none;
+      padding: 7px 14px;
+      border-radius: var(--radius-full);
+      border: 1px solid rgba(212, 168, 67, 0.4);
+      transition: all 0.16s;
+    }
+    .footer-teacher-portal:hover { background: rgba(212, 168, 67, 0.14); color: var(--white); }
+
+    @media print {
+      header.site-header, .btn-print, .btn-primary { display: none !important; }
+      body { background: #fff; font-size: 13px; }
+      .container { padding: 0; max-width: 100%; }
+      .hero-banner { background: #001F54 !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .practice-card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-lockup">
+        <span class="brand-logo-wrap">
+          <img src="../../../assets/logo-white-lockup.webp" onerror="this.onerror=null;this.src='https://learning-development-studio.github.io/english-hub/assets/logo-white-lockup.webp';" alt="Learning &amp; Development Studio" class="brand-logo-white">
+        </span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-course-label">Explore &middot; A1.2</span>
+      </a>
+      <div class="header-actions">
+        <button type="button" class="header-student-tag" id="studentNameBtn">Student &middot; Guest</button>
+        <a href="index.html" class="header-back-link">&larr; Back to Lesson</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-banner">
+      <div>
+        <div class="hero-eyebrow">Explore Practice &middot; A1.2-U03-L02</div>
+        <h1>Splitting the Bill: <span>Independent Practice</span></h1>
+        <p class="hero-sub">Review <strong>How much...?</strong> vs. <strong>How many...?</strong>, quantifiers, and real restaurant phrases at your own rhythm.</p>
+      </div>
+      <button type="button" class="btn-print" onclick="window.print()">Print Worksheet</button>
+    </section>
+
+    <!-- PART 1 -->
+    <section class="practice-card">
+      <div class="part-eyebrow">Part 1 &middot; Quantity Questions</div>
+      <h2>How much...? or How many...?</h2>
+      <p class="practice-lead">Choose the accurate question starter for each countable or uncountable noun.</p>
+
+      <div class="item-box" data-answer="How many">
+        <p class="item-prompt">1. ______ drinks are on the receipt?</p>
+        <div class="choice-row">
+          <button type="button" class="choice-chip" data-choice="How much">How much</button>
+          <button type="button" class="choice-chip" data-choice="How many">How many</button>
+        </div>
+        <p class="feedback-msg"></p>
+      </div>
+
+      <div class="item-box" data-answer="How much">
+        <p class="item-prompt">2. ______ cash do you have in your wallet?</p>
+        <div class="choice-row">
+          <button type="button" class="choice-chip" data-choice="How much">How much</button>
+          <button type="button" class="choice-chip" data-choice="How many">How many</button>
+        </div>
+        <p class="feedback-msg"></p>
+      </div>
+
+      <div class="item-box" data-answer="How many">
+        <p class="item-prompt">3. ______ steaks are on Table 4?</p>
+        <div class="choice-row">
+          <button type="button" class="choice-chip" data-choice="How much">How much</button>
+          <button type="button" class="choice-chip" data-choice="How many">How many</button>
+        </div>
+        <p class="feedback-msg"></p>
+      </div>
+
+      <div class="item-box" data-answer="How much">
+        <p class="item-prompt">4. ______ soup is left in the bowl?</p>
+        <div class="choice-row">
+          <button type="button" class="choice-chip" data-choice="How much">How much</button>
+          <button type="button" class="choice-chip" data-choice="How many">How many</button>
+        </div>
+        <p class="feedback-msg"></p>
+      </div>
+
+      <div class="item-box" data-answer="How many">
+        <p class="item-prompt">5. ______ dollars is the tip?</p>
+        <div class="choice-row">
+          <button type="button" class="choice-chip" data-choice="How much">How much</button>
+          <button type="button" class="choice-chip" data-choice="How many">How many</button>
+        </div>
+        <p class="feedback-msg"></p>
+      </div>
+
+      <div class="item-box" data-answer="How much">
+        <p class="item-prompt">6. ______ water does Elena drink?</p>
+        <div class="choice-row">
+          <button type="button" class="choice-chip" data-choice="How much">How much</button>
+          <button type="button" class="choice-chip" data-choice="How many">How many</button>
+        </div>
+        <p class="feedback-msg"></p>
+      </div>
+    </section>
+
+    <!-- PART 2 -->
+    <section class="practice-card">
+      <div class="part-eyebrow">Part 2 &middot; Quantifiers</div>
+      <h2>Choose: a lot of, a few, or a little</h2>
+      <p class="practice-lead">Select the quantifier that matches the noun and meaning.</p>
+
+      <div class="item-box" data-answer="a little">
+        <p class="item-prompt">1. I only have ______ cash ($5) in my bag.</p>
+        <div class="choice-row">
+          <button type="button" class="choice-chip" data-choice="a few">a few</button>
+          <button type="button" class="choice-chip" data-choice="a little">a little</button>
+        </div>
+        <p class="feedback-msg"></p>
+      </div>
+
+      <div class="item-box" data-answer="a few">
+        <p class="item-prompt">2. There are ______ salads on the menu (only 3).</p>
+        <div class="choice-row">
+          <button type="button" class="choice-chip" data-choice="a few">a few</button>
+          <button type="button" class="choice-chip" data-choice="a little">a little</button>
+        </div>
+        <p class="feedback-msg"></p>
+      </div>
+
+      <div class="item-box" data-answer="a lot of">
+        <p class="item-prompt">3. Marco orders ______ expensive drinks every Friday.</p>
+        <div class="choice-row">
+          <button type="button" class="choice-chip" data-choice="a lot of">a lot of</button>
+          <button type="button" class="choice-chip" data-choice="a little">a little</button>
+        </div>
+        <p class="feedback-msg"></p>
+      </div>
+
+      <div class="item-box" data-answer="a few">
+        <p class="item-prompt">4. We have ______ coins for the tip.</p>
+        <div class="choice-row">
+          <button type="button" class="choice-chip" data-choice="a few">a few</button>
+          <button type="button" class="choice-chip" data-choice="a little">a little</button>
+        </div>
+        <p class="feedback-msg"></p>
+      </div>
+
+      <div class="item-box" data-answer="a little">
+        <p class="item-prompt">5. There is ______ coffee left in the cup.</p>
+        <div class="choice-row">
+          <button type="button" class="choice-chip" data-choice="a few">a few</button>
+          <button type="button" class="choice-chip" data-choice="a little">a little</button>
+        </div>
+        <p class="feedback-msg"></p>
+      </div>
+    </section>
+
+    <!-- PART 3 -->
+    <section class="practice-card">
+      <div class="part-eyebrow">Part 3 &middot; USA Pragmatic Chunks</div>
+      <h2>What Do You Say at the Table?</h2>
+      <p class="practice-lead">Match each real dinner situation with the right expression.</p>
+
+      <div class="item-box" data-answer="Go Dutch">
+        <p class="item-prompt">1. You eat a small salad. Your friend eats a steak. You want each person to pay for their own food.</p>
+        <div class="choice-row">
+          <button type="button" class="choice-chip" data-choice="Go Dutch">Go Dutch</button>
+          <button type="button" class="choice-chip" data-choice="It's on me">It's on me</button>
+        </div>
+        <p class="feedback-msg"></p>
+      </div>
+
+      <div class="item-box" data-answer="It's on me">
+        <p class="item-prompt">2. It is your friend's birthday. You pay for their coffee.</p>
+        <div class="choice-row">
+          <button type="button" class="choice-chip" data-choice="Split the bill">Split the bill</button>
+          <button type="button" class="choice-chip" data-choice="It's on me">It's on me</button>
+        </div>
+        <p class="feedback-msg"></p>
+      </div>
+
+      <div class="item-box" data-answer="Cover the tip">
+        <p class="item-prompt">3. Your friends pay for the food with a card, and you leave cash for the server.</p>
+        <div class="choice-row">
+          <button type="button" class="choice-chip" data-choice="Cover the tip">Cover the tip</button>
+          <button type="button" class="choice-chip" data-choice="Go Dutch">Go Dutch</button>
+        </div>
+        <p class="feedback-msg"></p>
+      </div>
+
+      <div class="item-box" data-answer="Split the bill">
+        <p class="item-prompt">4. Four friends share one big pizza and divide the total equally.</p>
+        <div class="choice-row">
+          <button type="button" class="choice-chip" data-choice="Split the bill">Split the bill</button>
+          <button type="button" class="choice-chip" data-choice="Cover the tip">Cover the tip</button>
+        </div>
+        <p class="feedback-msg"></p>
+      </div>
+    </section>
+
+    <!-- PART 4 -->
+    <section class="practice-card">
+      <div class="part-eyebrow">Part 4 &middot; Autonomous Writing</div>
+      <h2>Your Own Dinner Note</h2>
+      <p class="practice-lead">Write 2 original sentences about eating out with friends: use one quantifier (<em>a lot of, a few, a little</em>) and one expression (<em>split the bill, go Dutch, it's on me, cover the tip</em>).</p>
+      <textarea id="exploreWriteInput" class="write-area" aria-label="Autonomous writing practice"></textarea>
+      <button type="button" class="btn-primary" id="saveExploreBtn">Save My Writing</button>
+      <p class="feedback-msg" id="exploreWriteMsg"></p>
+    </section>
+  </main>
+
+  <footer class="studio-site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand-row">
+        <span class="footer-logo-wrap">
+          <img src="../../../assets/logo-white-lockup.webp" onerror="this.onerror=null;this.src='https://learning-development-studio.github.io/english-hub/assets/logo-white-lockup.webp';" alt="Learning &amp; Development Studio" class="footer-logo-white">
+        </span>
+        <div>Educate &bull; Design &bull; Grow &middot; English Hub &middot; Explore &middot; Splitting the Bill: The Dinner Drama (A1.2)</div>
+      </div>
+      <a href="../../../teacher-hub/A1.2/splitting-the-bill/index.html" class="footer-teacher-portal">Teacher's Portal &amp; Printable Version &rarr;</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+      const nameBtn = document.getElementById('studentNameBtn');
+      const savedName = localStorage.getItem('ld_student_name') || localStorage.getItem('studentName') || '';
+      if (nameBtn) {
+        if (savedName) nameBtn.textContent = 'Student · ' + savedName;
+        nameBtn.addEventListener('click', () => {
+          const next = prompt('Enter your first name:', localStorage.getItem('ld_student_name') || '');
+          if (next !== null && next.trim()) {
+            localStorage.setItem('ld_student_name', next.trim());
+            nameBtn.textContent = 'Student · ' + next.trim();
+          }
+        });
+      }
+
+      document.querySelectorAll('.item-box[data-answer]').forEach((box) => {
+        const answer = box.getAttribute('data-answer');
+        const msg = box.querySelector('.feedback-msg');
+        box.querySelectorAll('.choice-chip').forEach((chip) => {
+          chip.addEventListener('click', () => {
+            box.querySelectorAll('.choice-chip').forEach((c) => c.classList.remove('correct', 'wrong'));
+            if (chip.getAttribute('data-choice') === answer) {
+              chip.classList.add('correct');
+              msg.className = 'feedback-msg ok';
+              msg.textContent = 'Correct!';
+            } else {
+              chip.classList.add('wrong');
+              msg.className = 'feedback-msg err';
+              msg.textContent = 'Try again — check countable vs. uncountable or the situation.';
+            }
+          });
+        });
+      });
+
+      const writeInput = document.getElementById('exploreWriteInput');
+      const saveBtn = document.getElementById('saveExploreBtn');
+      const writeMsg = document.getElementById('exploreWriteMsg');
+      if (writeInput && saveBtn && writeMsg) {
+        const saved = localStorage.getItem('ld_a12_u03_l02_explore') || '';
+        if (saved) writeInput.value = saved;
+        saveBtn.addEventListener('click', () => {
+          const val = writeInput.value.trim();
+          localStorage.setItem('ld_a12_u03_l02_explore', val);
+          if (val.length < 20) {
+            writeMsg.className = 'feedback-msg err';
+            writeMsg.textContent = 'Write 2 complete sentences first.';
+            return;
+          }
+          writeMsg.className = 'feedback-msg ok';
+          writeMsg.textContent = 'Saved! Bring your sentences to class.';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

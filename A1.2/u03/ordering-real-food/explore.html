@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore &middot; Ordering Real Food | Learning &amp; Development Studio</title>
+  <link rel="icon" type="image/png" href="../../../assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-950: #071527;
+      --navy-900: #001F54;
+      --navy-800: #0B2545;
+      --navy-700: #133E68;
+      --teal-800: #0F766E;
+      --teal-700: #007A87;
+      --teal-300: #4DD0E1;
+      --teal-50: #F0FDFA;
+      --gold-600: #B57C00;
+      --gold-500: #D4A843;
+      --gold-400: #E5A922;
+      --gold-100: #FEF8EB;
+      --gold-border: rgba(212, 168, 67, 0.35);
+      --white: #FFFFFF;
+      --slate-50: #F8FAFC;
+      --slate-100: #F1F5F9;
+      --slate-200: #E2E8F0;
+      --slate-300: #CBD5E1;
+      --slate-500: #64748B;
+      --slate-600: #475569;
+      --slate-700: #334155;
+      --slate-900: #0A192F;
+      --danger-600: #DC2626;
+      --danger-50: #FEF2F2;
+      --ok-700: #047857;
+      --ok-50: #ECFDF5;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-full: 9999px;
+      --shadow-sm: 0 2px 8px rgba(0, 31, 84, 0.06);
+      --shadow-md: 0 10px 28px rgba(7, 21, 39, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--slate-50);
+      color: var(--slate-900);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-mono { font-family: 'IBM Plex Mono', monospace; }
+
+    header.site-header {
+      background: var(--navy-950);
+      border-bottom: 1px solid rgba(212, 168, 67, 0.25);
+      color: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand-lockup { display: inline-flex; align-items: center; gap: 14px; text-decoration: none; color: inherit; }
+    .brand-logo-wrap { display: inline-flex; align-items: center; height: 46px; overflow: hidden; flex-shrink: 0; }
+    .brand-logo-white { height: 84px; width: auto; object-fit: contain; margin: -19px 0; display: block; }
+    .brand-divider { width: 1px; height: 22px; background: rgba(255, 255, 255, 0.2); }
+    .brand-course-label { font-size: 13px; font-weight: 600; color: var(--slate-200); }
+    .header-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .header-student-tag {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--white);
+      border-radius: var(--radius-full);
+      padding: 6px 14px;
+      font-size: 12.5px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .header-back-link { color: var(--slate-200); text-decoration: none; font-size: 13px; font-weight: 600; }
+    .header-back-link:hover { color: var(--white); }
+
+    .container { max-width: 1040px; margin: 0 auto; padding: 26px 24px 56px; }
+
+    .hero-banner {
+      background:
+        linear-gradient(100deg, rgba(7, 21, 39, 0.94) 0%, rgba(15, 118, 110, 0.78) 100%),
+        url('https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=1600&q=85') center/cover no-repeat;
+      color: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 36px 40px;
+      min-height: 220px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(212, 168, 67, 0.28);
+    }
+    .hero-eyebrow {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold-500);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+    .hero-banner h1 { font-size: clamp(26px, 3vw, 34px); font-weight: 800; line-height: 1.2; margin-bottom: 6px; }
+    .hero-banner h1 span { color: var(--gold-500); }
+    .hero-sub { color: var(--slate-200); font-size: 15px; max-width: 58ch; }
+
+    .btn-print {
+      background: var(--gold-500);
+      color: var(--navy-950);
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 10px 18px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-print:hover { background: #E5A922; }
+
+    .practice-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 26px 28px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .part-eyebrow {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--teal-700);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
+    }
+    .practice-card h2 { font-size: 21px; font-weight: 800; color: var(--navy-900); margin-bottom: 6px; }
+    .practice-lead { color: var(--slate-600); font-size: 14.5px; margin-bottom: 18px; }
+
+    .item-box {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+    .item-prompt { font-weight: 700; color: var(--navy-900); margin-bottom: 10px; }
+    .choice-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .choice-chip {
+      border: 1px solid var(--slate-300);
+      background: var(--white);
+      border-radius: var(--radius-full);
+      padding: 6px 14px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--slate-800);
+      cursor: pointer;
+    }
+    .choice-chip.correct { background: var(--ok-50); border-color: var(--ok-700); color: var(--ok-700); }
+    .choice-chip.wrong { background: var(--danger-50); border-color: var(--danger-600); color: var(--danger-600); }
+    .feedback-msg { font-size: 13px; font-weight: 700; margin-top: 8px; min-height: 18px; }
+    .feedback-msg.ok { color: var(--ok-700); }
+    .feedback-msg.err { color: var(--danger-600); }
+
+    textarea.write-area {
+      width: 100%;
+      min-height: 110px;
+      border: 1px solid var(--slate-300);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 15px;
+      margin-top: 8px;
+    }
+
+    .btn-primary {
+      background: var(--navy-900);
+      color: var(--white);
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 10px 18px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 10px;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    /* === EXECUTIVE SITE FOOTER === */
+    .studio-site-footer {
+      background: var(--navy-950);
+      border-top: 1px solid rgba(212, 168, 67, 0.28);
+      color: var(--slate-200);
+      padding: 28px 24px;
+      margin-top: 24px;
+    }
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.84rem;
+    }
+    .footer-brand-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .footer-logo-wrap { display: inline-flex; align-items: center; height: 36px; overflow: hidden; }
+    .footer-logo-white { height: 68px; width: auto; object-fit: contain; margin: -16px 0; display: block; }
+    .footer-teacher-portal {
+      color: var(--gold-400);
+      font-weight: 700;
+      text-decoration: none;
+      padding: 7px 14px;
+      border-radius: var(--radius-full);
+      border: 1px solid rgba(212, 168, 67, 0.4);
+      transition: all 0.16s;
+    }
+    .footer-teacher-portal:hover { background: rgba(212, 168, 67, 0.14); color: var(--white); }
+
+    @media print {
+      header.site-header, .btn-print, .btn-primary, footer.studio-site-footer { display: none !important; }
+      body { background: #fff; font-size: 13px; }
+      .container { padding: 0; max-width: 100%; }
+      .hero-banner { background: #001F54 !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .practice-card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-lockup">
+        <span class="brand-logo-wrap">
+          <img src="../../../assets/logo-white-lockup.webp" onerror="this.onerror=null;this.src='https://learning-development-studio.github.io/english-hub/assets/logo-white-lockup.webp';" alt="Learning &amp; Development Studio" class="brand-logo-white">
+        </span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-course-label">Explore &middot; A1.2</span>
+      </a>
+      <div class="header-actions">
+        <button type="button" class="header-student-tag" id="studentNameBtn">Student &middot; Guest</button>
+        <a href="index.html" class="header-back-link">&larr; Back to Lesson</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-banner">
+      <div>
+        <div class="hero-eyebrow">Explore Practice &middot; A1.2-U03-L03</div>
+        <h1>Ordering Real Food: <span>Independent Practice</span></h1>
+        <p class="hero-sub">Practice polite requests with <strong>I'd like...</strong>, <strong>Could I get...?</strong>, and real US restaurant phrases.</p>
+      </div>
+      <button type="button" class="btn-print" onclick="window.print()">Print Worksheet</button>
+    </section>
+
+    <section class="practice-card">
+      <div class="part-eyebrow">Part 1 &middot; Polite Requests</div>
+      <h2>Choose: I'd like / Could I get</h2>
+      <p class="practice-lead">Select the polite, accurate restaurant request.</p>
+
+      <div class="item-box" data-answer="I'd like">
+        <p class="item-prompt">1. ______ a classic burger with fries, please.</p>
+        <div class="choice-row">
+          <button type="button" class="choice-chip" data-choice="I'd like">I'd like</button>
+          <button type="button" class="choice-chip" data-choice="Could I get?">Could I get?</button>
+        </div>
+        <p class="feedback-msg"></p>
+      </div>
+
+      <div class="item-box" data-answer="Could I get">
+        <p class="item-prompt">2. ______ a small salad without cheese?</p>
+        <div class="choice-row">
+          <button type="button" class="choice-chip" data-choice="I'd like">I'd like</button>
+          <button type="button" class="choice-chip" data-choice="Could I get">Could I get</button>
+        </div>
+        <p class="feedback-msg"></p>
+      </div>
+
+      <div class="item-box" data-answer="without">
+        <p class="item-prompt">3. I have a nut allergy. I'd like the salad ______ nuts.</p>
+        <div class="choice-row">
+          <button type="button" class="choice-chip" data-choice="with">with</button>
+          <button type="button" class="choice-chip" data-choice="without">without</button>
+        </div>
+        <p class="feedback-msg"></p>
+      </div>
+
+      <div class="item-box" data-answer="on the side">
+        <p class="item-prompt">4. Could I get honey mustard dressing ______?</p>
+        <div class="choice-row">
+          <button type="button" class="choice-chip" data-choice="on the side">on the side</button>
+          <button type="button" class="choice-chip" data-choice="keep the change">keep the change</button>
+        </div>
+        <p class="feedback-msg"></p>
+      </div>
+    </section>
+
+    <section class="practice-card">
+      <div class="part-eyebrow">Part 2 &middot; USA Pragmatic Chunks</div>
+      <h2>Match the Diner Situation</h2>
+      <p class="practice-lead">Choose the exact expression for each moment at the table.</p>
+
+      <div class="item-box" data-answer="Can we get a box for this?">
+        <p class="item-prompt">1. You are full and want to take your extra burger home.</p>
+        <div class="choice-row">
+          <button type="button" class="choice-chip" data-choice="Can we get a box for this?">Can we get a box for this?</button>
+          <button type="button" class="choice-chip" data-choice="Keep the change">Keep the change</button>
+        </div>
+        <p class="feedback-msg"></p>
+      </div>
+
+      <div class="item-box" data-answer="Check, please">
+        <p class="item-prompt">2. You finish eating and want the server to bring the bill.</p>
+        <div class="choice-row">
+          <button type="button" class="choice-chip" data-choice="On the side">On the side</button>
+          <button type="button" class="choice-chip" data-choice="Check, please">Check, please</button>
+        </div>
+        <p class="feedback-msg"></p>
+      </div>
+
+      <div class="item-box" data-answer="Keep the change">
+        <p class="item-prompt">3. Your bill is $18, and you give the server a $20 bill as a tip.</p>
+        <div class="choice-row">
+          <button type="button" class="choice-chip" data-choice="Keep the change">Keep the change</button>
+          <button type="button" class="choice-chip" data-choice="Check, please">Check, please</button>
+        </div>
+        <p class="feedback-msg"></p>
+      </div>
+    </section>
+
+    <section class="practice-card">
+      <div class="part-eyebrow">Part 3 &middot; Autonomous Writing</div>
+      <h2>Your Diner Order</h2>
+      <p class="practice-lead">Write 2 original sentences ordering a meal with one modification (<em>with, without, on the side</em>) and one closing phrase.</p>
+      <textarea id="exploreWriteInput" class="write-area" aria-label="Autonomous writing practice"></textarea>
+      <button type="button" class="btn-primary" id="saveExploreBtn">Save My Writing</button>
+      <p class="feedback-msg" id="exploreWriteMsg"></p>
+    </section>
+  </main>
+
+  <footer class="studio-site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand-row">
+        <span class="footer-logo-wrap">
+          <img src="../../../assets/logo-white-lockup.webp" onerror="this.onerror=null;this.src='https://learning-development-studio.github.io/english-hub/assets/logo-white-lockup.webp';" alt="Learning &amp; Development Studio" class="footer-logo-white">
+        </span>
+        <div>Educate &bull; Design &bull; Grow &middot; English Hub &middot; Explore &middot; Ordering Real Food (A1.2)</div>
+      </div>
+      <a href="../../../teacher-hub/A1.2/ordering-real-food/index.html" class="footer-teacher-portal">Teacher's Portal &amp; Printable Version &rarr;</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+      const nameBtn = document.getElementById('studentNameBtn');
+      const savedName = localStorage.getItem('ld_student_name') || localStorage.getItem('studentName') || '';
+      if (nameBtn) {
+        if (savedName) nameBtn.textContent = 'Student · ' + savedName;
+        nameBtn.addEventListener('click', () => {
+          const next = prompt('Enter your first name:', localStorage.getItem('ld_student_name') || '');
+          if (next !== null && next.trim()) {
+            localStorage.setItem('ld_student_name', next.trim());
+            nameBtn.textContent = 'Student · ' + next.trim();
+          }
+        });
+      }
+
+      document.querySelectorAll('.item-box[data-answer]').forEach((box) => {
+        const answer = box.getAttribute('data-answer');
+        const msg = box.querySelector('.feedback-msg');
+        box.querySelectorAll('.choice-chip').forEach((chip) => {
+          chip.addEventListener('click', () => {
+            box.querySelectorAll('.choice-chip').forEach((c) => c.classList.remove('correct', 'wrong'));
+            if (chip.getAttribute('data-choice') === answer) {
+              chip.classList.add('correct');
+              msg.className = 'feedback-msg ok';
+              msg.textContent = 'Correct!';
+            } else {
+              chip.classList.add('wrong');
+              msg.className = 'feedback-msg err';
+              msg.textContent = 'Try again — check the structure or situation.';
+            }
+          });
+        });
+      });
+
+      const writeInput = document.getElementById('exploreWriteInput');
+      const saveBtn = document.getElementById('saveExploreBtn');
+      const writeMsg = document.getElementById('exploreWriteMsg');
+      if (writeInput && saveBtn && writeMsg) {
+        const saved = localStorage.getItem('ld_a12_u03_l03_explore') || '';
+        if (saved) writeInput.value = saved;
+        saveBtn.addEventListener('click', () => {
+          const val = writeInput.value.trim();
+          localStorage.setItem('ld_a12_u03_l03_explore', val);
+          if (val.length < 20) {
+            writeMsg.className = 'feedback-msg err';
+            writeMsg.textContent = 'Write 2 complete sentences first.';
+            return;
+          }
+          writeMsg.className = 'feedback-msg ok';
+          writeMsg.textContent = 'Saved! Bring your sentences to class.';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

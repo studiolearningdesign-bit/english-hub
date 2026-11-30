@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guía Docente · A1.2-U03-L03: Ordering Real Food | Teacher's Hub</title>
+  <link rel="icon" type="image/png" href="../../../assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-950: #071527;
+      --navy-900: #001F54;
+      --navy-800: #0B2545;
+      --teal-700: #007A87;
+      --teal-50: #F0FDFA;
+      --gold-500: #D4A843;
+      --gold-100: #FEF8EB;
+      --gold-border: rgba(212, 168, 67, 0.35);
+      --white: #FFFFFF;
+      --slate-50: #F8FAFC;
+      --slate-100: #F1F5F9;
+      --slate-200: #E2E8F0;
+      --slate-500: #64748B;
+      --slate-700: #334155;
+      --slate-900: #0A192F;
+      --danger-50: #FEF2F2;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --shadow-sm: 0 2px 8px rgba(0, 31, 84, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--slate-50);
+      color: var(--slate-900);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15.5px;
+      line-height: 1.65;
+    }
+    .font-mono { font-family: 'IBM Plex Mono', monospace; }
+
+    header.site-header {
+      background: var(--navy-950);
+      border-bottom: 1px solid rgba(212, 168, 67, 0.25);
+      color: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand-lockup { display: inline-flex; align-items: center; gap: 14px; text-decoration: none; color: inherit; }
+    .brand-logo-wrap { display: inline-flex; align-items: center; height: 46px; overflow: hidden; flex-shrink: 0; }
+    .brand-logo-white { height: 84px; width: auto; object-fit: contain; margin: -19px 0; display: block; }
+    .brand-divider { width: 1px; height: 22px; background: rgba(255, 255, 255, 0.2); }
+    .brand-course-label { font-size: 13px; font-weight: 600; color: var(--slate-200); }
+    .header-actions { display: flex; align-items: center; gap: 14px; }
+    .header-link { color: var(--gold-500); text-decoration: none; font-size: 13px; font-weight: 700; }
+    .header-back { color: var(--slate-200); text-decoration: none; font-size: 13px; font-weight: 600; }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 28px 24px 64px; }
+    .hero-card {
+      background: linear-gradient(125deg, var(--navy-950), var(--navy-800));
+      color: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 34px 36px;
+      margin-bottom: 26px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .hero-eyebrow { font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold-500); margin-bottom: 8px; }
+    .hero-card h1 { font-size: clamp(26px, 3.2vw, 34px); font-weight: 800; line-height: 1.2; margin-bottom: 8px; }
+    .hero-card h1 span { color: var(--gold-500); }
+    .hero-sub { color: #e2e8f0; max-width: 66ch; font-size: 15px; }
+    .btn-print { background: var(--gold-500); color: var(--navy-950); border: none; border-radius: var(--radius-sm); padding: 11px 18px; font-family: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer; }
+
+    .section-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 28px 30px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+    .section-code { font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 700; color: var(--teal-700); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; }
+    .section-card h2 { font-size: 21px; font-weight: 800; color: var(--navy-900); margin-bottom: 14px; }
+    .section-card h3 { font-size: 16px; font-weight: 700; color: var(--navy-800); margin: 18px 0 8px; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 12px; }
+    .pnf-box { border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 16px; background: var(--slate-50); }
+    .pnf-box.is-n { background: var(--teal-50); border-color: rgba(0, 122, 135, 0.25); }
+    .pnf-box.is-f { background: var(--danger-50); border-color: rgba(220, 38, 38, 0.25); }
+    .pnf-tag { font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 700; margin-bottom: 8px; color: var(--navy-900); }
+    .pnf-box ul { padding-left: 18px; font-size: 14px; color: var(--slate-700); }
+    .pnf-box li { margin-bottom: 5px; }
+
+    table.data-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 14px; }
+    table.data-table th, table.data-table td { border: 1px solid var(--slate-200); padding: 10px 12px; text-align: left; vertical-align: top; }
+    table.data-table th { background: var(--slate-100); color: var(--navy-900); font-weight: 700; }
+
+    .callout-note { background: var(--gold-100); border: 1px solid var(--gold-border); border-radius: var(--radius-md); padding: 14px 16px; font-size: 14px; margin-top: 14px; }
+
+    footer.studio-footer { border-top: 1px solid var(--slate-200); padding: 22px 24px; max-width: 1120px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 13px; color: var(--slate-500); }
+
+    @media (max-width: 820px) { .grid-3 { grid-template-columns: 1fr; } }
+    @media print {
+      header.site-header, .btn-print, .header-actions { display: none !important; }
+      body { background: #fff; font-size: 12.5px; }
+      .container { padding: 0; max-width: 100%; }
+      .hero-card { background: #001F54 !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .section-card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../../../A1.2/u03/ordering-real-food/index.html" class="brand-lockup">
+        <span class="brand-logo-wrap">
+          <img src="../../../assets/logo-white-lockup.webp" onerror="this.onerror=null;this.src='https://learning-development-studio.github.io/english-hub/assets/logo-white-lockup.webp';" alt="Learning &amp; Development Studio" class="brand-logo-white">
+        </span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-course-label">Teacher's Hub &middot; A1.2</span>
+      </a>
+      <div class="header-actions">
+        <a href="../../../A1.2/u03/ordering-real-food/explore.html" class="header-link">Explore Worksheet &rarr;</a>
+        <a href="../../../A1.2/u03/ordering-real-food/index.html" class="header-back">&larr; Back to Lesson</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-card">
+      <div>
+        <div class="hero-eyebrow">Guía Maestra de Producción y Mediación &middot; A1.2-U03-L03</div>
+        <h1>Ordering <span>Real Food</span></h1>
+        <p class="hero-sub">Documento rector para el docente: secuencia didáctica paso a paso, delimitación estricta P / N / F, guion oficial de grabación MP3, protocolo de mediación y rúbrica cualitativa E0–E3.</p>
+      </div>
+      <button type="button" class="btn-print" onclick="window.print()">Print Teacher Guide</button>
+    </section>
+
+    <section class="section-card">
+      <div class="section-code">01 &middot; Delimitación Curricular (Scope &amp; Sequence)</div>
+      <h2>Repertorio P / N / F</h2>
+      <p><strong>Dilema humano:</strong> En un restaurante real en USA el mesero pregunta rápido: <em>"Dressings? Sides? Any allergies?"</em>. Pedir con cortesía y seguridad sin pena.</p>
+      <div class="grid-3">
+        <div class="pnf-box">
+          <div class="pnf-tag">[P] Base Previa Demostrada</div>
+          <ul>
+            <li><code>To be</code>, <code>have / has</code>, <code>there is / there are</code>.</li>
+            <li>Present Simple (<code>I like / I eat / Do you have...?</code>).</li>
+            <li>Contables/incontables, <code>some / any</code>, <code>How much / How many</code> (U03-L01/L02).</li>
+          </ul>
+        </div>
+        <div class="pnf-box is-n">
+          <div class="pnf-tag">[N] Recurso Nuevo de la Lección</div>
+          <ul>
+            <li><strong>Gramática:</strong> Peticiones de cortesía: <code>I would like... / I'd like...</code>, <code>Could I get...?</code> + <code>with / without / on the side</code>.</li>
+            <li><strong>Vocabulario (6):</strong> <code>side</code>, <code>dressing</code>, <code>allergy</code>, <code>server</code>, <code>menu</code>, <code>spicy</code>.</li>
+            <li><strong>USA Chunks (4):</strong> <em>Check, please</em>, <em>On the side</em>, <em>Can we get a box for this?</em>, <em>Keep the change</em>.</li>
+          </ul>
+        </div>
+        <div class="pnf-box is-f">
+          <div class="pnf-tag">[F] Límite Frontera (Prohibido)</div>
+          <ul>
+            <li>Cero narrativas en pasado sobre comidas previas (<em>ordered, ate, drank, was/were</em>).</li>
+            <li>No convertir <em>I'd like</em> en enseñanza general de todo <em>would</em>.</li>
+            <li>Cero quejas o reclamaciones complejas de nivel A2.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout-note">
+        <strong>Regla de ritmo flexible (Understanding Comes Before Advancement):</strong> Tómense el tiempo necesario hasta demostrar comprensión real de las peticiones corteses antes de cerrar la unidad.
+      </div>
+    </section>
+
+    <section class="section-card">
+      <div class="section-code">02 &middot; Complete Lesson Plan</div>
+      <h2>Secuencia Didáctica Completa</h2>
+      <table class="data-table">
+        <thead>
+          <tr><th>Segmento</th><th>Tiempo</th><th>Mediación Paso a Paso</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>01 · Warm-Up</strong><br><span class="font-mono">American Diner Menu</span></td><td>6 min</td><td>Proyectar el menú de Rosie's Diner. Activar gustos en Present Simple <code>[P]</code> con las 3 preguntas sin introducir <em>would like</em> todavía.</td></tr>
+          <tr><td><strong>02 · Vocabulary</strong><br><span class="font-mono">6 Flip Cards + Guess</span></td><td>8 min</td><td>Reproducir audios de las 6 tarjetas; contrastar <em>I'd like</em> (/aɪd laɪk/) vs <em>I like</em> (/aɪ laɪk/); completar <em>Guess the Diner Word</em>.</td></tr>
+          <tr><td><strong>03 · USA Pragmatic Chunks</strong><br><span class="font-mono">4 Fixed Expressions</span></td><td>6 min</td><td>Presentar los 4 chunks como bloques fijos con entonación amable de restaurante.</td></tr>
+          <tr><td><strong>04 · Reading</strong><br><span class="font-mono">Google Reviews: Rosie's Diner</span></td><td>7 min</td><td>Lectura silenciosa de 3 reseñas reales de clientes; opcionalmente reproducir el audio post-lectura; responder las 3 preguntas de comprensión.</td></tr>
+          <tr><td><strong>05 · Grammar</strong><br><span class="font-mono">I would like / Could I get</span></td><td>8 min</td><td>Sistematizar tabla de peticiones corteses y modificadores (<em>with, without, on the side</em>). Completar <em>Natural vs. Broken Diner Choice</em>.</td></tr>
+          <tr><td><strong>06 · Speaking</strong><br><span class="font-mono">Diner Order Customizer</span></td><td>7 min</td><td>Cada alumno arma su ticket en el customizer y ordena en voz alta al compañero (Server) siguiendo el <em>Speaking Checklist</em>.</td></tr>
+          <tr><td><strong>07 · Exit Ticket</strong><br><span class="font-mono">Blank Order</span></td><td>3 min</td><td>Escritura autónoma sin plantilla copiable + verificación de <em>Can-Do Statements</em>.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section-card">
+      <div class="section-code">03 &middot; Guion de Producción de Audios (Estudio MP3)</div>
+      <h2>Archivos de Audio Requeridos</h2>
+      <p>Prohibido usar síntesis de voz del navegador (TTS). Guardar los archivos en <code>A1.2/u03/ordering-real-food/audio/</code>.</p>
+      <table class="data-table">
+        <thead><tr><th>Archivo MP3</th><th>Sección</th><th>Texto Exacto</th></tr></thead>
+        <tbody>
+          <tr><td class="font-mono">vocab-side.mp3 / -ex.mp3</td><td>02 Vocabulary</td><td>side. / My burger comes with a side of fries.</td></tr>
+          <tr><td class="font-mono">vocab-dressing.mp3 / -ex.mp3</td><td>02 Vocabulary</td><td>dressing. / Do you have any ranch dressing?</td></tr>
+          <tr><td class="font-mono">vocab-allergy.mp3 / -ex.mp3</td><td>02 Vocabulary</td><td>allergy. / I have a nut allergy.</td></tr>
+          <tr><td class="font-mono">vocab-server.mp3 / -ex.mp3</td><td>02 Vocabulary</td><td>server. / Our server is very nice.</td></tr>
+          <tr><td class="font-mono">vocab-menu.mp3 / -ex.mp3</td><td>02 Vocabulary</td><td>menu. / There are a lot of salads on the menu.</td></tr>
+          <tr><td class="font-mono">vocab-spicy.mp3 / -ex.mp3</td><td>02 Vocabulary</td><td>spicy. / Is this soup spicy?</td></tr>
+          <tr><td class="font-mono">pron-id-like.mp3</td><td>02 Micro-Focus</td><td>I'd like a salad. I like salads. I'd like... I like.</td></tr>
+          <tr><td class="font-mono">pron-on-the-side.mp3</td><td>02 Micro-Focus</td><td>Ranch on the side. Dressing on the side.</td></tr>
+          <tr><td class="font-mono">chunk-check.mp3 / -ex.mp3</td><td>03 USA Chunks</td><td>Check, please. / Excuse me — check, please!</td></tr>
+          <tr><td class="font-mono">chunk-side.mp3 / -ex.mp3</td><td>03 USA Chunks</td><td>On the side. / Salad with ranch on the side.</td></tr>
+          <tr><td class="font-mono">chunk-box.mp3 / -ex.mp3</td><td>03 USA Chunks</td><td>Can we get a box for this? / I'm full. Can we get a box for this?</td></tr>
+          <tr><td class="font-mono">chunk-change.mp3 / -ex.mp3</td><td>03 USA Chunks</td><td>Keep the change. / Here is twenty dollars. Keep the change.</td></tr>
+          <tr><td class="font-mono">reading-diner-reviews.mp3</td><td>04 Reading</td><td>Lectura de las 3 reseñas de Google de Rosie's Diner (Clara M., Tomas R., Sofia L.).</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section-card">
+      <div class="section-code">04 &middot; Protocolo de Mediación y Rúbrica E0–E3</div>
+      <h2>Evaluación Cualitativa Observable</h2>
+      <table class="data-table">
+        <thead><tr><th>Nivel</th><th>Descriptor de Evidencia</th></tr></thead>
+        <tbody>
+          <tr><td><strong>E0</strong></td><td>No logra formular una petición cortés o responder sobre acompañamientos/alergias tras modelado.</td></tr>
+          <tr><td><strong>E1</strong></td><td>Usa frases bruscas o incompletas (<em>"Give me burger"</em>) sin modificadores ni chunks.</td></tr>
+          <tr><td><strong>E2-U</strong></td><td>Ordena con <em>I'd like</em> o <em>Could I get</em>, usa al menos un modificador (<em>with/without/on the side</em>) y cierra con un USA chunk.</td></tr>
+          <tr><td><strong>E3-U</strong></td><td>Alterna servidor y cliente con fluidez, responde preguntas de seguimiento y personaliza su pedido naturalmente.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section-card">
+      <div class="section-code">05 &middot; Answer Keys</div>
+      <h2>Claves de Respuesta (Experience &amp; Explore)</h2>
+      <p><strong>Experience 02 Guess the Diner Word:</strong> 1. <code>side</code> &middot; 2. <code>dressing</code> &middot; 3. <code>allergy</code> &middot; 4. <code>server</code> &middot; 5. <code>menu</code> &middot; 6. <code>spicy</code>.</p>
+      <p><strong>Experience 04 Reading:</strong> Q1: <em>Ask for ranch dressing on the side</em> &middot; Q2: <em>She has a nut allergy</em> &middot; Q3: <em>The burger is huge and he is full</em>.</p>
+      <p><strong>Experience 05 Natural vs. Broken:</strong> 1. <em>I'd like a burger with fries, please.</em> &middot; 2. <em>Could I get ranch dressing on the side?</em> &middot; 3. <em>I'd like water without ice, please.</em> &middot; 4. <em>Could I get the soup without cheese?</em> &middot; 5. <em>Excuse me, check, please!</em></p>
+      <p><strong>Explore Part 1:</strong> 1. <em>I'd like</em> &middot; 2. <em>Could I get</em> &middot; 3. <em>without</em> &middot; 4. <em>on the side</em>.</p>
+      <p><strong>Explore Part 2:</strong> 1. <em>Can we get a box for this?</em> &middot; 2. <em>Check, please</em> &middot; 3. <em>Keep the change</em>.</p>
+    </section>
+  </main>
+
+  <footer class="studio-footer">
+    <div><strong>Learning &amp; Development Studio</strong> &middot; Educate &bull; Design &bull; Grow &middot; Teacher's Hub</div>
+    <div>A1.2-U03-L03 &middot; Ordering Real Food</div>
+  </footer>
+</body>
+</html>
