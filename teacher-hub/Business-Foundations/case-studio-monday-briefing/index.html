@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher Guide · Case Studio: The Monday Morning Executive Briefing — Business Foundations | Learning &amp; Development Studio</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="../../../assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-950: #071527;
+      --navy-900: #001F54;
+      --teal-800: #0F766E;
+      --teal-700: #007A87;
+      --gold-600: #B57C00;
+      --gold-500: #D4A843;
+      --gold-100: #FEF8EB;
+      --gold-border: rgba(212, 168, 67, 0.35);
+      --white: #FFFFFF;
+      --slate-50: #F8FAFC;
+      --slate-100: #F1F5F9;
+      --slate-200: #E2E8F0;
+      --slate-300: #CBD5E1;
+      --slate-600: #475569;
+      --slate-900: #0A192F;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--slate-50);
+      color: var(--slate-900);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15.5px;
+      line-height: 1.65;
+    }
+
+    header.site-header {
+      background: var(--navy-950);
+      color: var(--white);
+      border-bottom: 1px solid rgba(212, 168, 67, 0.25);
+    }
+
+    .site-header-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .header-brand { display: inline-flex; align-items: center; gap: 14px; }
+    .brand-logo-wrap { display: inline-flex; align-items: center; height: 46px; overflow: hidden; flex-shrink: 0; }
+    .brand-logo-white { height: 84px; width: auto; object-fit: contain; margin: -19px 0; display: block; }
+    .brand-divider { width: 1px; height: 20px; background: rgba(255, 255, 255, 0.18); flex-shrink: 0; }
+    .header-course { font-size: 13px; font-weight: 600; color: var(--gold-500); }
+
+    .header-actions { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .header-link { font-size: 13px; font-weight: 500; color: var(--slate-200); text-decoration: none; }
+    .header-link:hover { color: var(--white); }
+
+    .btn-print {
+      background: var(--gold-500);
+      color: var(--navy-950);
+      border: 1px solid var(--gold-500);
+      border-radius: var(--radius-sm);
+      padding: 8px 14px;
+      font: 700 13px/1.3 'Plus Jakarta Sans', sans-serif;
+      cursor: pointer;
+    }
+
+    main { max-width: 1080px; margin: 0 auto; padding: 28px 22px 48px; }
+
+    .doc-hero {
+      background: var(--navy-950);
+      color: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 36px 40px;
+      margin-bottom: 22px;
+    }
+
+    .doc-hero .mono-kicker {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-500);
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .doc-hero h1 { margin: 0 0 10px; font-size: clamp(25px, 3.8vw, 35px); font-weight: 800; line-height: 1.18; }
+    .doc-hero p { margin: 0; color: rgba(248, 250, 252, 0.88); max-width: 740px; }
+
+    section.card-block {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 26px 28px;
+      margin-bottom: 20px;
+    }
+
+    .kicker {
+      display: inline-block;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--teal-700);
+      margin-bottom: 4px;
+    }
+
+    h2 { font-size: 22px; font-weight: 700; color: var(--navy-900); margin: 0 0 12px; }
+    h3 { font-size: 17px; font-weight: 700; color: var(--navy-900); margin: 18px 0 8px; }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .meta-card {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .meta-card strong {
+      display: block;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--teal-700);
+      margin-bottom: 4px;
+    }
+
+    .table-scroll { overflow-x: auto; margin-top: 12px; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 10px 12px; border: 1px solid var(--slate-200); text-align: left; vertical-align: top; }
+    th { background: var(--navy-900); color: var(--white); font-weight: 600; }
+    tbody tr:nth-child(even) { background: var(--slate-50); }
+
+    code {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12.5px;
+      background: var(--slate-100);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: var(--navy-900);
+    }
+
+    .notice-box {
+      background: var(--gold-100);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-top: 12px;
+      font-size: 14px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 120px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14.5px;
+      padding: 12px;
+      border: 1px solid var(--slate-300);
+      border-radius: var(--radius-sm);
+      margin-top: 8px;
+    }
+
+    footer.studio-site-footer {
+      background: var(--navy-950);
+      border-top: 1px solid rgba(212, 168, 67, 0.28);
+      color: var(--slate-200);
+      padding: 28px 24px;
+      margin-top: 24px;
+    }
+
+    .footer-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.84rem;
+    }
+
+    .footer-brand-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .footer-logo-wrap { display: inline-flex; align-items: center; height: 36px; overflow: hidden; }
+    .footer-logo-white { height: 68px; width: auto; object-fit: contain; margin: -16px 0; display: block; }
+
+    @media print {
+      header.site-header, footer.studio-site-footer, .btn-print { display: none !important; }
+      body { background: #fff; font-size: 13px; }
+      main { padding: 0; max-width: 100%; }
+      .doc-hero { background: #001F54 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 20px 24px; }
+      section.card-block { break-inside: avoid; padding: 16px 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <div class="header-brand">
+        <span class="brand-logo-wrap">
+          <img src="../../../assets/logo-white-lockup.webp" onerror="this.onerror=null;this.src='https://learning-development-studio.github.io/english-hub/assets/logo-white-lockup.webp';" alt="Learning &amp; Development Studio" class="brand-logo-white">
+        </span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="header-course">Teacher Hub &middot; Business Foundations</span>
+      </div>
+      <div class="header-actions">
+        <a class="header-link" href="../../../Business-Foundations/u01/case-studio-monday-briefing/index.html?role=teacher">Abrir Case Studio (Modo Docente) &#8599;</a>
+        <a class="header-link" href="../../../Business-Foundations/u01/case-studio-monday-briefing/explore.html">Ver Explore &#8599;</a>
+        <button type="button" class="btn-print" onclick="window.print()">Print Teacher Guide</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="doc-hero">
+      <span class="mono-kicker">Teacher Guide &middot; BF-U01-CASE &middot; Cierre de Macro-Unidad 01</span>
+      <h1>Case Studio: The Monday Morning Executive Briefing</h1>
+      <p>Guía completa de facilitación, delimitación curricular P / P? / N / F, claves de respuesta (Experience y Explore), guion de producción de audios en estudio (11 MP3) y rúbrica cualitativa E0–E3 para validar el avance a Macro-Unidad 02.</p>
+    </div>
+
+    <!-- 01 DELIMITACIÓN CURRICULAR -->
+    <section class="card-block">
+      <span class="kicker">01 &middot; Delimitación Curricular</span>
+      <h2>Alcance Académico y Repertorio P / P? / N / F</h2>
+      <div class="meta-grid">
+        <div class="meta-card">
+          <strong>Código y Función</strong>
+          Business Foundations &middot; Macro-Unidad 01 &middot; Cierre Integrador (<code>BF-U01-CASE</code>). Entregable ejecutivo real (no examen escolar).
+        </div>
+        <div class="meta-card">
+          <strong>Principio Rector</strong>
+          <em>Understanding Comes Before Advancement</em>. Sin duración fija: el avance a <code>u02</code> depende de evidencia observable en los 3 pilares.
+        </div>
+        <div class="meta-card">
+          <strong>Acceso Docente en Vivo</strong>
+          PINs autorizados en <code>index.html</code>: <code>0410</code> y <code>2064</code> (o mediante enlace <code>?role=teacher</code>).
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>Categoría</th><th>Repertorio Exacto</th><th>Regla de Aplicación</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>P (Previamente demostrado en L01–L03)</strong></td>
+              <td>
+                <strong>L01:</strong> <code>To Be</code> (afirm./neg./Yes-No/Wh-, 1.ª–3.ª pers. y plural), <code>a/an</code>, vocabulario de perfil/estatus y 4 expresiones (<em>Just a moment. / Let me check. / That's correct. / I'm not sure.</em>).<br>
+                <strong>L02:</strong> Posesivos (<code>my–their</code>), <code>'s / s'</code>, <code>Whose ... is this / are these?</code>, vocabulario de escritorio y 4 expresiones (<em>No idea. / Good question. / I think so. / Ask IT.</em>).<br>
+                <strong>L03:</strong> <code>have / has / don't have / doesn't have</code> (posesión física/equipamiento), vocabulario de onboarding y 4 expresiones (<em>All set. / Still missing. / On the way. / No problem at all.</em>).
+              </td>
+              <td>Base exclusiva de consignas, diálogos, audios, tarjetas de caso y <em>Explore</em>.</td>
+            </tr>
+            <tr>
+              <td><strong>P? (Verificar antes del briefing oral)</strong></td>
+              <td>Cambio fluido singular ↔ plural en el mismo reporte (<code>is/are</code>, <code>his/her/their</code>, <code>'s/s'</code>, <code>has/have</code>, <code>doesn't have/don't have</code>) y prevención del error <em>"doesn't has"</em>.</td>
+              <td>Calibrar en <code>04 Calibration Lab</code> antes de abrir el <code>06 Live Briefing</code>.</td>
+            </tr>
+            <tr>
+              <td><strong>N (Foco del Case Studio)</strong></td>
+              <td><strong>Sin gramática nueva.</strong> Integración ejecutiva de los 3 pilares de <code>u01</code> en un <em>Executive Briefing</em> oral de 90 s + Q&amp;A en vivo + <em>Executive Status Memo</em> escrito, apoyado con <strong>4 Briefing Framing Chunks</strong> fijos (<em>Good morning, everyone. / Here is the morning update. / Next, ... / That's all for now.</em>) y encadenamiento fonético <code>'s + is + has</code> vs. <code>s' + are + have</code>.</td>
+              <td>El alumno produce a partir de tarjetas visuales/etiquetas sin guion escrito.</td>
+            </tr>
+            <tr>
+              <td><strong>F (Frontera estrictamente prohibida)</strong></td>
+              <td><code>There is / There are</code> (<code>u02</code>), demostrativos <code>that / those</code> fuera de bloques fijos, imperativos nuevos (<code>u02</code>), Present Simple de verbos de acción (<code>starts, needs, works, says, uses, belongs</code> — <code>u03</code>), <code>have</code> para rutinas/eventos (<em>have a meeting</em>), posesivos independientes (<code>mine, yours, hers</code>), condicionales (<code>if</code>), pasados, continuos y conectores B1+ (<code>despite, however</code>).</td>
+              <td>Excluidos al 100 % de textos, audios, consignas, distractores y correcciones exigidas.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 02 COMPLETE FACILITATION PLAN -->
+    <section class="card-block">
+      <span class="kicker">02 &middot; Complete Facilitation Plan</span>
+      <h2>Secuencia Didáctica Paso a Paso</h2>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>Módulo</th><th>1. Setup &amp; 2. Modeling</th><th>3. Check &amp; 4. Claves</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>01 &middot; Inbox Triage</strong><br>8:45 AM Warm-up</td>
+              <td>Encuadrar la sesión como junta real de lunes a las 8:45 AM (no examen). Leer la nota 1 y modelar su clasificación.</td>
+              <td><strong>Triage:</strong> 1. <em>Team Status</em> &middot; 2. <em>Desk Item</em> &middot; 3. <em>Equipment</em>. Discusión breve con <code>[P]</code>.</td>
+            </tr>
+            <tr>
+              <td><strong>02 &middot; Briefing Toolkit</strong><br>Sort, Chunks &amp; Chains</td>
+              <td>Activar vocabulario de L01–L03 en el <em>3-Pillar Sort</em>. Presentar los 4 <em>Framing Chunks</em> como bloques fijos con audios reales y practicar las 2 cadenas fonéticas.</td>
+              <td><strong>Team:</strong> <em>available, position, confidential</em> &middot; <strong>Desk:</strong> <em>coworker, lanyard, shared</em> &middot; <strong>Equipment:</strong> <em>new hire, pending, spare</em>.</td>
+            </tr>
+            <tr>
+              <td><strong>03 &middot; Model Briefing</strong><br>Listening (Hannah)</td>
+              <td>Mantener transcripción <strong>oculta</strong> durante las 2 primeras escuchas. Abrirla después para notar los 3 pilares + <em>Workplace Expressions</em>.</td>
+              <td><strong>Checks:</strong> 1. <em>Chicago</em> &middot; 2. <em>Claire's</em> &middot; 3. <em>Mateo</em> &middot; 4. <em>Mateo's</em>.</td>
+            </tr>
+            <tr>
+              <td><strong>04 &middot; Calibration Lab</strong><br>Boardroom Line Audit</td>
+              <td>Revisar 2 minutos la tabla de 3 pilares. Pedir lectura en voz alta y decisión (<em>Natural / Fix Required</em>) sin dar pistas visuales del error.</td>
+              <td><strong>Audit:</strong> 1. Fix (<em>Sofia and David are...</em>) &middot; 2. Natural &middot; 3. Fix (<em>Her blue lanyard...</em>) &middot; 4. Fix (<em>David doesn't have...</em>) &middot; 5. Natural &middot; 6. Fix (<em>Whose keys are these?</em>).</td>
+            </tr>
+            <tr>
+              <td><strong>05 &middot; Case Builder</strong><br>Visual Canvas</td>
+              <td>Elegir <strong>Mode A (Meridian Corp)</strong> o <strong>Mode B (My Real Office — solo palabras clave)</strong>. Confirmar que existan datos para los 3 pilares.</td>
+              <td>Verificar que no haya párrafos redactados en pantalla para garantizar producción oral real en el Módulo 06.</td>
+            </tr>
+            <tr>
+              <td><strong>06 &middot; Live Briefing</strong><br>90s Update &amp; Q&amp;A</td>
+              <td>Docente actúa como <em>Operations Director</em>. Dejar que el alumno entregue el reporte completo primero (reloj 90 s opcional); después girar 2–4 cartas del <em>Surprise Q&amp;A Deck</em>.</td>
+              <td><strong>Q&amp;A Meridian:</strong> Q1: <em>No, it's Sofia's (her) lanyard.</em> &middot; Q2: <em>No, she doesn't have it — it's pending / on the way.</em> &middot; Q3: <em>They have laptops/IDs/checklists; they don't have parking passes.</em> &middot; Q4: <em>They're the managers' folders; David is busy / isn't available.</em></td>
+            </tr>
+            <tr>
+              <td><strong>07 &middot; Status Memo</strong><br>Written Sign-Off</td>
+              <td>Cerrar pestañas anteriores. Recoger el <em>Executive Status Memo</em> escrito de forma independiente en el espacio en blanco + autoevaluación <em>Can-Do</em>.</td>
+              <td>Evaluar las 4 dimensiones en la rúbrica <code>E0–E3</code> inferior para tomar decisión documentada de avance a <code>BF-U02</code>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Claves de Respuesta &middot; Explore Worksheet (<code>explore.html</code>)</h3>
+      <ul>
+        <li><strong>02 &middot; Tuesday Update Lines (ejemplos válidos):</strong>
+          <br>1. <em>Elena Ramos is an Operations Specialist in Denver. She is available. She has her laptop, her office ID, and her checklist. She doesn't have a spare monitor — it's on the way.</em>
+          <br>2. <em>Whose green lanyard is this? It's Elena's lanyard (her lanyard). Whose stationery boxes are these? They're the interns' stationery boxes (their stationery boxes).</em>
+          <br>3. <em>The Finance interns are on Floor 3, and they are ready. They have their laptops, checklists, and office IDs, but they don't have spare headsets.</em>
+        </li>
+        <li><strong>03 &middot; Boardroom Error Clinic:</strong>
+          Line A: <em>Elena and Lucas are in Denver and Boston.</em> &middot;
+          Line B: <em>This is Elena. Her green lanyard is on Desk 2.</em> &middot;
+          Line C: <em>Lucas doesn't have a parking pass.</em>
+        </li>
+        <li><strong>04 &middot; Tuesday Status Memo:</strong> Producción independiente (5–7 líneas) integrando saludo, 2 hechos de estatus (<code>To Be</code>), 1 detalle de pertenencia (<code>'s</code> / posesivo), 2 hechos de equipamiento (<code>have/has</code>) y cierre (<em>That's all for now.</em>).</li>
+      </ul>
+    </section>
+
+    <!-- 03 AUDIO PRODUCTION SCRIPT -->
+    <section class="card-block">
+      <span class="kicker">03 &middot; Audio Production Script</span>
+      <h2>Guion de Producción de Audios en Estudio (11 Archivos MP3)</h2>
+      <p><strong>Regla absoluta:</strong> cero sintetizador del navegador / TTS. Guardar todos los archivos en <code>Business-Foundations/u01/case-studio-monday-briefing/audio/</code> con los nombres exactos de esta tabla. Ritmo claro, tono ejecutivo profesional (inglés norteamericano natural).</p>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>#</th><th>Archivo (<code>audio/</code>)</th><th>Módulo</th><th>Guion Literal para Grabación</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>01</td><td><code>chunk-01-phrase.mp3</code></td><td>02 Framing Chunks</td><td>Good morning, everyone.</td></tr>
+            <tr><td>02</td><td><code>chunk-01-example.mp3</code></td><td>02 Framing Chunks</td><td>Good morning, everyone. Are you ready?</td></tr>
+            <tr><td>03</td><td><code>chunk-02-phrase.mp3</code></td><td>02 Framing Chunks</td><td>Here is the morning update.</td></tr>
+            <tr><td>04</td><td><code>chunk-02-example.mp3</code></td><td>02 Framing Chunks</td><td>Here is the morning update for Finance.</td></tr>
+            <tr><td>05</td><td><code>chunk-03-phrase.mp3</code></td><td>02 Framing Chunks</td><td>Next.</td></tr>
+            <tr><td>06</td><td><code>chunk-03-example.mp3</code></td><td>02 Framing Chunks</td><td>Next, our new hires on Floor 3.</td></tr>
+            <tr><td>07</td><td><code>chunk-04-phrase.mp3</code></td><td>02 Framing Chunks</td><td>That's all for now.</td></tr>
+            <tr><td>08</td><td><code>chunk-04-example.mp3</code></td><td>02 Framing Chunks</td><td>Our team is all set. That's all for now.</td></tr>
+            <tr><td>09</td><td><code>pron-01-chain-singular.mp3</code></td><td>02 Intelligibility</td><td>Claire's badge is ready. She has her laptop. She doesn't have a monitor.</td></tr>
+            <tr><td>10</td><td><code>pron-02-chain-plural.mp3</code></td><td>02 Intelligibility</td><td>The interns' folders are on Desk 4. They have their IDs. They don't have spare headsets.</td></tr>
+            <tr><td>11</td><td><code>listening-01-monday-briefing.mp3</code></td><td>03 Model Briefing</td><td><strong>Hannah:</strong> Good morning, everyone. Here is the morning update for Floor 3. First, our new hires: Claire Lin is our new HR Specialist in Chicago. She is available and ready. Mateo Cruz is a Finance Analyst in Toronto. He is busy right now. Next, Desk 4 is a shared desk. Two items are on the table: the blue lanyard is Claire's lanyard — her department is HR. The confidential folders are the managers' folders — their office is on Floor 4. Next, equipment status: Claire has her laptop, her checklist, and her office ID. She doesn't have a spare monitor — it's pending, and it's on the way. Mateo has his laptop and his headset, and he is all set. The IT interns have their laptops and passwords, but they don't have parking passes. That's all for now.<br><strong>Arthur:</strong> Good update, Hannah. Whose black charger is on Desk 4?<br><strong>Hannah:</strong> Good question. Let me check... I think so — it's Mateo's replacement charger.<br><strong>Arthur:</strong> And is Claire's parking pass ready?<br><strong>Hannah:</strong> I'm not sure. Ask IT — no problem at all.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 04 PROTOCOLO DE MEDIACIÓN Y RÚBRICA E0-E3 -->
+    <section class="card-block">
+      <span class="kicker">04 &middot; Evaluación de Cierre y Decisión de Avance a u02</span>
+      <h2>Protocolo de Mediación y Rúbrica Cualitativa (E0–E3)</h2>
+      <div class="notice-box">
+        <strong>Protocolo de Mediación (Inglés → Inglés):</strong> En <code>06 Live Briefing</code>, el alumno sintetiza datos visuales de tres fuentes distintas (directorio de personal, registros de Desk 4 y estatus de equipamiento) para entregar un reporte ejecutivo oral al director y responder preguntas imprevistas en vivo. Leer una hoja redactada palabra por palabra no demuestra mediación ni habilita el cierre de Macro-Unidad 01.
+      </div>
+
+      <h3>Rúbrica Integradora de Macro-Unidad 01</h3>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>Nivel</th><th>Descriptor Observable Integrado (L01 + L02 + L03)</th><th>Decisión Pedagógica</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>E0</strong></td>
+              <td>Aun con el tablero visual, no logra enlazar los 3 pilares de forma comprensible o bloquea la comunicación ante preguntas directas del director.</td>
+              <td>Pausar avance a <code>u02</code>. Reforzar el pilar específico (L01, L02 o L03) con la tabla de <code>04 Calibration Lab</code> y repetir el briefing en modo guiado.</td>
+            </tr>
+            <tr>
+              <td><strong>E1</strong></td>
+              <td>Comunica ideas parciales, pero confunde de manera recurrente <code>is/are</code>, <code>his/her/their</code> o produce <em>"doesn't has"</em>, dependiendo de corrección inmediata.</td>
+              <td>Consolidar con <code>Explore</code> (<em>Tuesday Follow-Up Memo</em>) y realizar una segunda ronda breve de Q&amp;A con referente nuevo antes de pasar a <code>u02</code>.</td>
+            </tr>
+            <tr>
+              <td><strong>E2</strong></td>
+              <td>Entrega el briefing de 3 bloques con claridad usando el tablero visual: alterna singular/plural en <code>To Be</code>, aclara pertenencia con <code>'s / s'</code> y posesivos, reporta equipo con <code>have/has/don't/doesn't have</code> y responde Q&amp;A con bloques pragmáticos.</td>
+              <td><strong>Cierre acreditado de Macro-Unidad 01.</strong> Habilitar transición a <code>BF-U02</code> (<em>Office Spaces, Tools &amp; Onboarding</em>).</td>
+            </tr>
+            <tr>
+              <td><strong>E3</strong></td>
+              <td>Presenta con fluidez y naturalidad ejecutiva en Mode A o Mode B (<em>My Real Office</em>), integra espontáneamente <em>Framing Chunks</em> y <em>Workplace Expressions</em> en el Q&amp;A, y redacta el <em>Status Memo</em> con alta precisión.</td>
+              <td>Registrar evidencia sobresaliente por dimensión y avanzar a <code>BF-U02</code>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Desglose de Registro por Dimensión (Uso Docente)</h3>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>Dimensión</th><th>Evidencia Observable Clave</th><th>Nivel (E0–E3)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>1. Identity &amp; Inquiry (L01)</strong></td><td><code>is / are</code> afirmativo y negativo en singular/plural; roles, ciudades y disponibilidad.</td><td><code>[ E0 / E1 / E2 / E3 ]</code></td></tr>
+            <tr><td><strong>2. Ownership &amp; Clarity (L02)</strong></td><td><code>'s / s'</code>, distinción <code>his / her / their</code> y respuestas claras a <code>Whose...?</code></td><td><code>[ E0 / E1 / E2 / E3 ]</code></td></tr>
+            <tr><td><strong>3. Equipment Reporting (L03)</strong></td><td><code>have / has</code> y <code>don't have / doesn't have</code> (cero <em>"doesn't has"</em>).</td><td><code>[ E0 / E1 / E2 / E3 ]</code></td></tr>
+            <tr><td><strong>4. Executive Delivery &amp; Memo</strong></td><td>Uso de <em>Framing Chunks</em>, reacciones vivas en Q&amp;A y coherencia del <em>Status Memo</em> escrito.</td><td><code>[ E0 / E1 / E2 / E3 ]</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Notas de Observación Individual y Decisión de Avance</h3>
+      <textarea placeholder="Registrar alumno, fecha, modo elegido (Meridian Corp / My Real Office), nivel E0–E3 en las 4 dimensiones y decisión de avance a BF-U02..."></textarea>
+    </section>
+  </main>
+
+  <footer class="studio-site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand-row">
+        <span class="footer-logo-wrap">
+          <img src="../../../assets/logo-white-lockup.webp" onerror="this.onerror=null;this.src='https://learning-development-studio.github.io/english-hub/assets/logo-white-lockup.webp';" alt="Learning &amp; Development Studio" class="footer-logo-white">
+        </span>
+        <div>Educate &bull; Design &bull; Grow &middot; English Hub &middot; Teacher Guide &middot; Case Studio: The Monday Morning Executive Briefing (Business Foundations)</div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

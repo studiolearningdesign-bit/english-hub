@@ -23,6 +23,7 @@
 | `BF-U01-L01` | The Corporate Investigation | `To Be` (afirm./neg./Yes-No/Wh-), transferencia 3.ª persona y plural, `a/an` | Live |
 | `BF-U01-L02` | Whose Laptop Is on Desk 4? | Posesivos (`my, your, his, her, our, their`) + Genitivo sajón (`'s`, `Whose is this?`) | Live |
 | `BF-U01-L03` | The Welcome Kit Audit | `Have / Has` para posesión y recursos de oficina (afirm./neg.) | Live |
+| `BF-U01-CASE` | Case Studio: The Monday Morning Executive Briefing | Cierre integrador `u01`: `To Be` + Posesivos/`'s`/`Whose` + `Have / Has` (briefing oral + Q&A + memo) | Live |
 
 ### `u02` · Office Spaces, Tools & Onboarding *(A1.1)*
 | Código | Lección | Gramática `[N]` | Estado |

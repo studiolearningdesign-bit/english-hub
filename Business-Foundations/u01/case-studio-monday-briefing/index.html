@@ -1,0 +1,1957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Case Studio: The Monday Morning Executive Briefing — Business Foundations | Learning &amp; Development Studio</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="../../../assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-950: #071527;
+      --navy-900: #001F54;
+      --navy-800: #0B2545;
+      --navy-700: #133E68;
+      --teal-800: #0F766E;
+      --teal-700: #007A87;
+      --teal-500: #14B8A6;
+      --teal-300: #4DD0E1;
+      --teal-50: #F0FDFA;
+      --gold-600: #B57C00;
+      --gold-500: #D4A843;
+      --gold-400: #E5A922;
+      --gold-100: #FEF8EB;
+      --gold-border: rgba(212, 168, 67, 0.35);
+      --white: #FFFFFF;
+      --slate-50: #F8FAFC;
+      --slate-100: #F1F5F9;
+      --slate-200: #E2E8F0;
+      --slate-300: #CBD5E1;
+      --slate-400: #94A3B8;
+      --slate-500: #64748B;
+      --slate-600: #475569;
+      --slate-700: #334155;
+      --slate-900: #0A192F;
+      --danger-600: #DC2626;
+      --danger-50: #FEF2F2;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-full: 9999px;
+      --shadow-sm: 0 2px 8px rgba(0, 31, 84, 0.06);
+      --shadow-md: 0 10px 28px rgba(7, 21, 39, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--slate-50);
+      color: var(--slate-900);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ==================== SITE HEADER ==================== */
+    header.site-header {
+      background: var(--navy-950);
+      border-bottom: 1px solid rgba(212, 168, 67, 0.25);
+      color: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .site-header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .header-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: inherit;
+      min-width: 0;
+    }
+
+    .brand-logo-wrap { display: inline-flex; align-items: center; height: 46px; overflow: hidden; flex-shrink: 0; }
+    .brand-logo-white { height: 84px; width: auto; object-fit: contain; margin: -19px 0; display: block; }
+    .brand-divider { width: 1px; height: 20px; background: rgba(255, 255, 255, 0.18); flex-shrink: 0; }
+    .header-course { font-size: 13px; font-weight: 600; color: var(--slate-200); white-space: nowrap; }
+
+    .header-links { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+
+    .header-student {
+      background: none;
+      border: 0;
+      padding: 4px 0;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--slate-200);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.15s;
+    }
+    .header-student:hover { color: var(--white); }
+
+    .header-teacher-btn {
+      background: none;
+      border: 0;
+      padding: 4px 0;
+      font: 700 13px/1.4 'Plus Jakarta Sans', sans-serif;
+      color: var(--gold-500);
+      cursor: pointer;
+      transition: color 0.15s ease;
+      white-space: nowrap;
+    }
+    .header-teacher-btn:hover { color: var(--gold-400); }
+    .header-teacher-btn.is-active { color: var(--teal-300); }
+
+    .header-back-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--slate-200);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .header-back-link:hover { color: var(--white); }
+
+    /* ==================== MAIN ==================== */
+    main { max-width: 1120px; margin: 0 auto; padding: 28px 24px 56px; }
+
+    header.workspace-hero-banner {
+      min-height: 240px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 44px 48px;
+      color: var(--white);
+      border-radius: var(--radius-lg);
+      background:
+        linear-gradient(110deg, rgba(7, 21, 39, 0.96) 0%, rgba(11, 37, 69, 0.88) 54%, rgba(7, 21, 39, 0.48) 100%),
+        url('https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=1600&q=85') center/cover no-repeat;
+      border: 1px solid rgba(212, 168, 67, 0.24);
+      box-shadow: var(--shadow-md);
+    }
+
+    .workspace-hero-banner h1 {
+      font-size: clamp(28px, 4.2vw, 44px);
+      font-weight: 800;
+      line-height: 1.14;
+      letter-spacing: -0.02em;
+      max-width: 720px;
+      margin: 0 0 14px;
+      color: var(--white);
+    }
+
+    .workspace-hero-banner h1 span { color: var(--gold-500); }
+    .workspace-hero-banner p { max-width: 580px; margin: 0; font-size: 16.5px; color: rgba(248, 250, 252, 0.9); }
+
+    /* ==================== SEGMENTED NAV ==================== */
+    nav.module-nav-grid {
+      display: flex;
+      overflow-x: auto;
+      background: var(--slate-100);
+      border: 1px solid var(--slate-200);
+      padding: 5px;
+      border-radius: var(--radius-md);
+      margin: 26px 0 24px;
+      gap: 4px;
+      scrollbar-width: thin;
+    }
+
+    nav.module-nav-grid button {
+      flex: 1 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      white-space: nowrap;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--slate-600);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    nav.module-nav-grid button:hover { color: var(--navy-900); }
+    nav.module-nav-grid button .nav-idx { font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 700; color: var(--slate-500); }
+
+    nav.module-nav-grid button.active {
+      background: var(--white);
+      color: var(--navy-900);
+      box-shadow: var(--shadow-sm);
+      border-color: var(--slate-200);
+      font-weight: 700;
+    }
+    nav.module-nav-grid button.active .nav-idx { color: var(--teal-700); }
+
+    /* ==================== CARDS & TYPOGRAPHY ==================== */
+    article.card-block {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 28px 30px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .kicker {
+      display: inline-block;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--teal-700);
+      margin-bottom: 6px;
+    }
+
+    h2 { font-size: 25px; font-weight: 800; color: var(--navy-900); line-height: 1.25; margin: 0 0 10px; }
+    h3 { font-size: 18px; font-weight: 700; color: var(--navy-900); line-height: 1.3; margin: 22px 0 10px; }
+    h3:first-child { margin-top: 0; }
+    p.lead { color: var(--slate-600); margin: 0 0 18px; }
+    .mono { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--teal-700); }
+
+    /* ==================== TEACHER NOTE ACCORDION ==================== */
+    details.teacher-note-box {
+      background: var(--gold-100);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin-bottom: 20px;
+    }
+
+    details.teacher-note-box summary {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--gold-600);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    details.teacher-note-box summary::-webkit-details-marker { display: none; }
+    details.teacher-note-box summary::after { content: '+'; font-size: 16px; }
+    details.teacher-note-box[open] summary::after { content: '−'; }
+
+    .teacher-steps {
+      margin: 12px 0 0;
+      padding: 12px 0 0;
+      border-top: 1px solid var(--gold-border);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      font-size: 13.5px;
+      color: var(--slate-900);
+    }
+
+    .teacher-step-item {
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+    }
+
+    .teacher-step-item strong {
+      display: block;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--gold-600);
+      margin-bottom: 4px;
+    }
+
+    /* ==================== BUTTONS ==================== */
+    .btn {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--slate-300);
+      background: var(--white);
+      color: var(--navy-900);
+      border-radius: var(--radius-sm);
+      padding: 9px 15px;
+      transition: all 0.16s ease;
+    }
+    .btn:hover:not(:disabled) { border-color: var(--teal-700); color: var(--teal-700); }
+    .btn:disabled { opacity: 0.45; cursor: default; }
+
+    .btn-primary { background: var(--navy-900); color: var(--white); border-color: var(--navy-900); }
+    .btn-primary:hover:not(:disabled) { background: var(--navy-700); border-color: var(--navy-700); color: var(--white); }
+
+    .btn-teal { background: var(--teal-700); color: var(--white); border-color: var(--teal-700); }
+    .btn-teal:hover:not(:disabled) { background: var(--teal-800); border-color: var(--teal-800); color: var(--white); }
+
+    .btn-gold { background: var(--gold-500); color: var(--navy-950); border-color: var(--gold-500); font-weight: 700; }
+    .btn-gold:hover:not(:disabled) { background: var(--gold-400); border-color: var(--gold-400); color: var(--navy-950); }
+
+    .btn-audio {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: var(--radius-full);
+      background: var(--teal-50);
+      border: 1px solid rgba(15, 118, 110, 0.25);
+      color: var(--teal-800);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-audio:hover { background: var(--teal-700); color: var(--white); border-color: var(--teal-700); }
+
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+
+    /* ==================== MODULE 01 · INBOX TRIAGE ==================== */
+    .inbox-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+      margin: 14px 0 22px;
+    }
+
+    .inbox-card {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .inbox-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      color: var(--slate-500);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .inbox-msg {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--navy-900);
+      margin: 0;
+    }
+
+    .prompt-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .prompt-card {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+    }
+
+    /* ==================== MODULE 02 · 3-PILLAR SORT & FLIP CARDS ==================== */
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 16px;
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      margin-bottom: 16px;
+    }
+
+    .bank-chip {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--slate-300);
+      background: var(--white);
+      color: var(--navy-900);
+      cursor: pointer;
+      transition: all 0.16s;
+    }
+
+    .bank-chip:hover { border-color: var(--teal-700); color: var(--teal-700); }
+    .bank-chip.is-selected { background: var(--navy-900); border-color: var(--navy-900); color: var(--white); }
+
+    .pillar-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+
+    .pillar-box {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      cursor: pointer;
+      transition: all 0.16s;
+      min-height: 155px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .pillar-box:hover { border-color: var(--teal-700); box-shadow: var(--shadow-sm); }
+    .pillar-box.is-target { border-color: var(--teal-700); background: var(--teal-50); }
+
+    .pillar-placed {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .placed-pill {
+      font-size: 13px;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: var(--radius-full);
+      background: var(--teal-50);
+      border: 1px solid rgba(15, 118, 110, 0.25);
+      color: var(--teal-800);
+    }
+
+    .flip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+      margin: 14px 0 10px;
+    }
+
+    .flip-card { perspective: 1000px; height: 235px; cursor: pointer; }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.is-flipped .flip-card-inner { transform: rotateY(180deg); }
+
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: space-between;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .flip-front-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      text-align: left;
+    }
+
+    .flip-word-group { flex: 1; min-width: 0; padding-right: 6px; }
+
+    .flip-back {
+      transform: rotateY(180deg);
+      background: var(--navy-950);
+      border-color: var(--navy-800);
+      color: var(--white);
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .flip-pos {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: lowercase;
+      color: var(--teal-700);
+      background: var(--teal-50);
+      padding: 3px 10px;
+      border-radius: var(--radius-full);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .flip-word-chunk { font-size: 1.18rem; font-weight: 800; color: var(--navy-900); line-height: 1.25; }
+    .flip-ipa { font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem; color: var(--slate-500); margin-top: 4px; }
+    .flip-example { font-size: 0.9rem; color: var(--slate-700); font-weight: 500; text-align: center; margin: 0; }
+    .flip-audio-row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+    .flip-back-word { font-size: 1.35rem; font-weight: 800; color: var(--gold-400); line-height: 1.2; }
+    .flip-back-meaning { font-size: 0.94rem; color: var(--slate-100); max-width: 28ch; margin: 0; }
+    .flip-hint { font-size: 0.72rem; color: var(--slate-400); }
+
+    .pron-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .pron-card {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* ==================== MODULE 03 · LISTENING STAGE ==================== */
+    .listening-stage {
+      background: var(--navy-950);
+      color: var(--white);
+      border: 1px solid rgba(212, 168, 67, 0.28);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    .listening-speakers {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 18px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .speaker-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-full);
+      padding: 6px 16px 6px 6px;
+    }
+
+    .speaker-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid rgba(212, 168, 67, 0.5);
+    }
+
+    .transcript-panel {
+      display: none;
+      margin-top: 18px;
+      padding: 18px 20px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 14.5px;
+      line-height: 1.7;
+      color: var(--slate-100);
+    }
+    .transcript-panel.is-open { display: block; }
+    .transcript-panel p { margin: 0 0 10px; }
+    .transcript-panel p:last-child { margin-bottom: 0; }
+
+    /* ==================== TABLES, LINES & CALIBRATION ==================== */
+    .line { padding: 16px 0; border-bottom: 1px solid var(--slate-200); }
+    .line:last-child { border-bottom: 0; }
+
+    .table-scroll { overflow-x: auto; margin: 14px 0 22px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+    th, td { padding: 11px 14px; border: 1px solid var(--slate-200); text-align: left; vertical-align: top; }
+    th { background: var(--navy-900); color: var(--white); font-weight: 600; }
+    tbody tr:nth-child(even) { background: var(--slate-50); }
+
+    .clinic-row {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 15px 18px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* ==================== MODULE 05 · VISUAL CASE BUILDER ==================== */
+    .mode-switch {
+      display: inline-flex;
+      background: var(--slate-100);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-full);
+      padding: 4px;
+      gap: 4px;
+      margin-bottom: 20px;
+    }
+
+    .mode-btn {
+      border: 0;
+      background: transparent;
+      color: var(--slate-600);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      transition: all 0.16s;
+    }
+    .mode-btn.active { background: var(--navy-900); color: var(--white); }
+
+    .dossier-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin: 12px 0 20px;
+    }
+
+    .dossier-card {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      cursor: pointer;
+      transition: all 0.16s;
+    }
+    .dossier-card:hover { border-color: var(--teal-700); }
+    .dossier-card.is-verified { background: var(--white); border-color: var(--teal-700); box-shadow: var(--shadow-sm); }
+
+    .dossier-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .dossier-top img {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--slate-200);
+      flex-shrink: 0;
+    }
+
+    .kv-list { list-style: none; padding: 0; margin: 0; font-size: 13.5px; }
+    .kv-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 5px 0;
+      border-bottom: 1px solid var(--slate-200);
+    }
+    .kv-list li:last-child { border-bottom: 0; }
+    .tag-ok { color: var(--teal-800); font-weight: 700; }
+    .tag-miss { color: var(--danger-600); font-weight: 700; }
+    .tag-verify {
+      display: inline-block;
+      margin-top: 10px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--slate-500);
+    }
+    .dossier-card.is-verified .tag-verify { color: var(--teal-800); }
+
+    .custom-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .custom-box {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    /* ==================== MODULE 06 · LIVE BRIEFING & Q&A DECK ==================== */
+    .cue-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin: 14px 0 20px;
+    }
+
+    .cue-tile {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+    .cue-tile strong { display: block; color: var(--navy-900); margin: 4px 0; font-size: 15px; }
+    .cue-tile span.cue-sub { font-size: 13px; color: var(--slate-600); }
+
+    .timer-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin-bottom: 20px;
+    }
+
+    .timer-readout {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--navy-900);
+    }
+
+    .qa-stage {
+      background: var(--navy-950);
+      color: var(--white);
+      border: 1px solid rgba(212, 168, 67, 0.35);
+      border-radius: var(--radius-md);
+      padding: 24px 26px;
+      margin: 14px 0 18px;
+    }
+
+    .qa-question {
+      font-size: clamp(19px, 2.5vw, 24px);
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.3;
+      margin: 10px 0 16px;
+    }
+
+    .chunk-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .chunk-pill {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(212, 168, 67, 0.32);
+      color: var(--gold-400);
+    }
+
+    .checklist-box {
+      background: var(--teal-50);
+      border: 1px solid rgba(15, 118, 110, 0.22);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      margin-top: 16px;
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 9px 0;
+      font-size: 14.5px;
+      color: var(--slate-900);
+      cursor: pointer;
+    }
+    .checklist-item input { margin-top: 4px; accent-color: var(--teal-700); }
+
+    label.field-label { display: block; font-weight: 600; color: var(--navy-900); margin: 12px 0; font-size: 14.5px; }
+
+    input[type="text"], textarea, input[type="password"] {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 15px;
+      border: 1px solid var(--slate-300);
+      border-radius: var(--radius-sm);
+      padding: 10px 13px;
+      width: 100%;
+      margin-top: 6px;
+      color: var(--slate-900);
+      background: var(--white);
+    }
+    textarea { min-height: 180px; resize: vertical; }
+
+    .memo-criteria {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .memo-criterion {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 13.5px;
+      color: var(--slate-700);
+    }
+    .memo-criterion strong { display: block; color: var(--navy-900); font-size: 13px; margin-bottom: 2px; }
+
+    .feedback-msg { margin: 8px 0 0; font-size: 13.5px; font-weight: 600; min-height: 20px; }
+    .good { color: var(--teal-800); }
+    .bad { color: var(--danger-600); }
+
+    .end-nav { display: flex; justify-content: space-between; align-items: center; margin: 26px 0 8px; gap: 12px; }
+
+    /* ==================== FOOTER ==================== */
+    footer.studio-site-footer {
+      background: var(--navy-950);
+      border-top: 1px solid rgba(212, 168, 67, 0.28);
+      color: var(--slate-200);
+      padding: 28px 24px;
+      margin-top: 24px;
+    }
+
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.84rem;
+    }
+
+    .footer-brand-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .footer-logo-wrap { display: inline-flex; align-items: center; height: 36px; overflow: hidden; }
+    .footer-logo-white { height: 68px; width: auto; object-fit: contain; margin: -16px 0; display: block; }
+    .footer-links-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .footer-explore-link { color: var(--slate-200); font-weight: 600; text-decoration: none; padding: 7px 12px; }
+    .footer-explore-link:hover { color: var(--white); }
+
+    .footer-teacher-portal {
+      color: var(--gold-400);
+      font-weight: 700;
+      text-decoration: none;
+      padding: 7px 14px;
+      border-radius: var(--radius-full);
+      border: 1px solid rgba(212, 168, 67, 0.4);
+      transition: all 0.16s;
+    }
+    .footer-teacher-portal:hover { background: rgba(212, 168, 67, 0.14); color: var(--white); }
+
+    dialog {
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 26px 28px;
+      max-width: 400px;
+      width: 92%;
+      box-shadow: var(--shadow-md);
+    }
+    dialog::backdrop { background: rgba(7, 21, 39, 0.58); backdrop-filter: blur(4px); }
+
+    @media (max-width: 760px) {
+      .site-header-inner { height: auto; padding: 12px 16px; flex-wrap: wrap; }
+      header.workspace-hero-banner { padding: 30px 22px; min-height: 200px; }
+      article.card-block { padding: 20px; }
+    }
+
+    @media print {
+      header.site-header, nav.module-nav-grid, .end-nav, footer.studio-site-footer, button, dialog { display: none !important; }
+      body { background: #fff; }
+      article.card-block { break-inside: avoid; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="../index.html" class="header-brand">
+        <span class="brand-logo-wrap">
+          <img
+            src="../../../assets/logo-white-lockup.webp"
+            onerror="this.onerror=null;this.src='https://learning-development-studio.github.io/english-hub/assets/logo-white-lockup.webp';"
+            alt="Learning &amp; Development Studio"
+            class="brand-logo-white"
+          >
+        </span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="header-course">English Hub &middot; Business Foundations</span>
+      </a>
+      <div class="header-links">
+        <button type="button" class="header-student" id="studentName" onclick="editStudentName()">Student &middot; Guest</button>
+        <button type="button" class="header-teacher-btn" id="teacherToggleBtn" onclick="openTeacherModal()">Teacher's Version &#8599;</button>
+        <a class="header-back-link" href="../index.html">&larr; Back to Menu</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <header class="workspace-hero-banner">
+      <h1>Case Studio: <span>The Monday Morning</span> Executive Briefing</h1>
+      <p>Monday, 8:45 AM. Three new hires, three items on Desk 4, and a 9:00 AM director check-in. One clear briefing. Zero confusion.</p>
+    </header>
+
+    <nav class="module-nav-grid" id="nav" aria-label="Case Studio modules"></nav>
+
+    <div id="screen"></div>
+
+    <div class="end-nav">
+      <button type="button" class="btn" id="prev">&larr; Previous</button>
+      <span id="count" class="mono"></span>
+      <button type="button" class="btn btn-primary" id="next">Next &rarr;</button>
+    </div>
+  </main>
+
+  <footer class="studio-site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand-row">
+        <span class="footer-logo-wrap">
+          <img
+            src="../../../assets/logo-white-lockup.webp"
+            onerror="this.onerror=null;this.src='https://learning-development-studio.github.io/english-hub/assets/logo-white-lockup.webp';"
+            alt="Learning &amp; Development Studio"
+            class="footer-logo-white"
+          >
+        </span>
+        <div>Educate &bull; Design &bull; Grow &middot; English Hub &middot; Case Studio: The Monday Morning Executive Briefing (Business Foundations)</div>
+      </div>
+      <div class="footer-links-right">
+        <a href="explore.html" class="footer-explore-link">Explore Worksheet &rarr;</a>
+        <a href="../../../teacher-hub/Business-Foundations/case-studio-monday-briefing/index.html" class="footer-teacher-portal">Teacher's Portal &amp; Printable Version &rarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="teacherDialog">
+    <span class="kicker">Faculty Access</span>
+    <h3 style="margin-top: 4px;">Teacher's Version</h3>
+    <p class="lead" style="font-size: 14px;">Enter your authorized faculty PIN to unlock live facilitation sequences and answer keys.</p>
+    <input id="pinInput" type="password" placeholder="Enter PIN" aria-label="Teacher PIN" autocomplete="off">
+    <p id="pinMessage" class="feedback-msg bad"></p>
+    <div class="actions" style="margin-top: 14px; justify-content: flex-end;">
+      <button type="button" class="btn" onclick="document.getElementById('teacherDialog').close()">Cancel</button>
+      <button type="button" class="btn btn-primary" onclick="authorizeTeacher()">Unlock</button>
+    </div>
+  </dialog>
+
+  <script>
+    const MODULE_NAMES = [
+      'Inbox Triage',
+      'Briefing Toolkit',
+      'Model Briefing',
+      'Calibration Lab',
+      'Case Builder',
+      'Live Briefing',
+      'Status Memo'
+    ];
+
+    const VALID_PINS = ['0410', '2064'];
+    const STORAGE_KEY = 'ld_bf_u01_case_inputs';
+
+    let current = 0;
+    let isTeacher = false;
+    let transcriptOpen = false;
+    let selectedSortWord = null;
+    let caseMode = 'meridian';
+    let qaIdx = 0;
+    let timerSeconds = 90;
+    let timerHandle = null;
+
+    const triageAnswers = {};
+    const sortedMap = {};
+    const verifiedCards = new Set();
+
+    const savedInputs = (() => {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') || {}; }
+      catch (_) { return {}; }
+    })();
+
+    const $ = (id) => document.getElementById(id);
+
+    function getStoredStudentName() {
+      try {
+        const direct = localStorage.getItem('ld_student_name');
+        if (direct && direct.trim()) return direct.trim();
+        const raw = localStorage.getItem('ld-english-hub');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && (parsed.studentName || parsed.name)) {
+            return String(parsed.studentName || parsed.name).trim();
+          }
+        }
+      } catch (_) {}
+      return '';
+    }
+
+    function persistSavedInputs() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(savedInputs)); } catch (_) {}
+    }
+
+    (function initSession() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const student = params.get('name') || getStoredStudentName() || 'Guest';
+        $('studentName').textContent = 'Student · ' + student;
+        if (params.get('role') === 'teacher') isTeacher = true;
+      } catch (_) {
+        $('studentName').textContent = 'Student · Guest';
+      }
+    })();
+
+    const INBOX_NOTES = [
+      {
+        id: 't1',
+        from: 'HR Desk · 8:32 AM',
+        text: 'Sofia Navarro is in Boston. She is available.',
+        answer: 'Team Status'
+      },
+      {
+        id: 't2',
+        from: 'Reception · 8:38 AM',
+        text: 'Whose blue lanyard is on Desk 4?',
+        answer: 'Desk Item'
+      },
+      {
+        id: 't3',
+        from: 'IT Support · 8:42 AM',
+        text: "David has his laptop. He doesn't have a replacement charger.",
+        answer: 'Equipment'
+      }
+    ];
+
+    const SORT_WORDS = [
+      { word: 'lanyard', pillar: 'desk' },
+      { word: 'pending', pillar: 'equip' },
+      { word: 'available', pillar: 'team' },
+      { word: 'spare', pillar: 'equip' },
+      { word: 'position', pillar: 'team' },
+      { word: 'shared', pillar: 'desk' },
+      { word: 'new hire', pillar: 'equip' },
+      { word: 'confidential', pillar: 'team' },
+      { word: 'coworker', pillar: 'desk' }
+    ];
+
+    const PILLARS = [
+      { id: 'team', label: '01 · Team & Status', hint: 'People, roles, and availability' },
+      { id: 'desk', label: '02 · Desk & Ownership', hint: 'Shared office items and colleagues' },
+      { id: 'equip', label: '03 · Onboarding & Equipment', hint: 'New-hire kits and pending tools' }
+    ];
+
+    const FRAMING_CHUNKS = [
+      {
+        phrase: 'Good morning, everyone.',
+        use: 'opening',
+        ipa: '/ɡʊd ˈmɔːrnɪŋ ˈɛvriwʌn/',
+        example: 'Good morning, everyone. Are you ready?',
+        meaning: 'A clear, polite greeting to open a morning briefing.'
+      },
+      {
+        phrase: 'Here is the morning update.',
+        use: 'framing',
+        ipa: '/hɪər ɪz ðə ˈmɔːrnɪŋ ˈʌpdeɪt/',
+        example: 'Here is the morning update for Finance.',
+        meaning: 'A direct executive phrase to introduce your report.'
+      },
+      {
+        phrase: 'Next, ...',
+        use: 'transition',
+        ipa: '/nɛkst/',
+        example: 'Next, our new hires on Floor 3.',
+        meaning: 'A clean one-word transition to the next briefing block.'
+      },
+      {
+        phrase: "That's all for now.",
+        use: 'closing',
+        ipa: '/ðæts ɔːl fɔr naʊ/',
+        example: "Our team is all set. That's all for now.",
+        meaning: 'A professional, natural way to finish a short update.'
+      }
+    ];
+
+    const AUDIT_LINES = [
+      {
+        sentence: 'Sofia and David is in different cities.',
+        status: 'fix',
+        fix: 'Sofia and David are in different cities.'
+      },
+      {
+        sentence: "The confidential folders are the managers' folders.",
+        status: 'natural',
+        fix: 'Already natural.'
+      },
+      {
+        sentence: 'This is Sofia. His blue lanyard is on Desk 4.',
+        status: 'fix',
+        fix: 'This is Sofia. Her blue lanyard is on Desk 4.'
+      },
+      {
+        sentence: "David doesn't has a replacement charger.",
+        status: 'fix',
+        fix: "David doesn't have a replacement charger."
+      },
+      {
+        sentence: 'The Sales interns have their checklists and laptops.',
+        status: 'natural',
+        fix: 'Already natural.'
+      },
+      {
+        sentence: 'Whose keys is these?',
+        status: 'fix',
+        fix: 'Whose keys are these?'
+      }
+    ];
+
+    const MERIDIAN_PEOPLE = [
+      {
+        id: 'p-sofia',
+        name: 'Sofia Navarro',
+        role: 'New Hire · Finance Analyst',
+        photo: 'photo-1573497019940-1c28c88b4f3e',
+        rows: [
+          ['City', 'Boston'],
+          ['Status', 'Available'],
+          ['Laptop & Office ID', '✓ Ready'],
+          ['Equipment Checklist', '✓ Ready'],
+          ['Spare Monitor', '✗ Pending (On the way)']
+        ]
+      },
+      {
+        id: 'p-david',
+        name: 'David Park',
+        role: 'New Hire · HR Coordinator',
+        photo: 'photo-1506794778202-cad84cf45f1d',
+        rows: [
+          ['City', 'Chicago'],
+          ['Status', 'Busy'],
+          ['Laptop & Spare Headset', '✓ Ready'],
+          ['Replacement Charger', '✗ Still missing'],
+          ['Parking Pass', '✗ Still missing']
+        ]
+      },
+      {
+        id: 'p-interns',
+        name: 'Liam & Priya',
+        role: 'Sales Interns (2 Hires)',
+        photo: 'photo-1522071820081-009f0129c71c',
+        rows: [
+          ['Location', 'Floor 2'],
+          ['Status', 'Ready'],
+          ['Laptops & Office IDs', '✓ Ready'],
+          ['Checklists', '✓ Ready'],
+          ['Parking Passes', '✗ Pending']
+        ]
+      }
+    ];
+
+    const MERIDIAN_DESK4 = [
+      { id: 'd-1', item: 'Blue Lanyard (Singular)', owner: "Sofia's lanyard · Her department: Finance" },
+      { id: 'd-2', item: 'Confidential Folders (Plural)', owner: "The managers' folders · Their office: Floor 4" },
+      { id: 'd-3', item: 'Black Headset (Singular)', owner: "David's headset · His department: HR" }
+    ];
+
+    const DIRECTOR_QA = [
+      {
+        num: 'DIRECTOR QUESTION 01',
+        q: "Whose blue lanyard is on Desk 4? Is it David's?",
+        focus: 'Clarify ownership with \'s and his / her + negative To Be.'
+      },
+      {
+        num: 'DIRECTOR QUESTION 02',
+        q: "Is Sofia's spare monitor ready right now?",
+        focus: 'Report missing item with doesn\'t have + On the way / Pending.'
+      },
+      {
+        num: 'DIRECTOR QUESTION 03',
+        q: 'Are Liam and Priya all set with their parking passes?',
+        focus: 'Use plural are / have / don\'t have + a Workplace Expression.'
+      },
+      {
+        num: 'DIRECTOR QUESTION 04',
+        q: "Whose confidential folders are on Desk 4, and is David available?",
+        focus: 'Combine plural s\' / their with David\'s current status (busy).'
+      }
+    ];
+
+    const TEACHER_NOTES = [
+      {
+        setup: 'Open the Monday 8:45 AM scenario. Explain that today is a Case Studio (executive briefing, not a test).',
+        modeling: 'Read Note 01 aloud and classify it as Team Status. Keep the two warm-up questions strictly in [P].',
+        check: 'Elicit quick personal reactions to Monday mornings without introducing any future grammar [F].',
+        keys: 'Triage: 1. Team Status · 2. Desk Item · 3. Equipment.'
+      },
+      {
+        setup: 'Use the 3-Pillar Sort to activate key vocabulary across L01–L03 before introducing the 4 Briefing Framing Chunks.',
+        modeling: 'Play Phrase + Example audios for all 4 Framing Chunks as fixed blocks. Drill the singular vs. plural intelligibility chains.',
+        check: 'Ask the student to open and close a 1-sentence sample update using two Framing Chunks aloud.',
+        keys: 'Team: available, position, confidential · Desk: coworker, lanyard, shared · Equipment: new hire, pending, spare.'
+      },
+      {
+        setup: 'Keep the transcript CLOSED during the first two plays of Hannah\'s Monday morning briefing.',
+        modeling: 'Play once for overall structure (3 blocks + Q&A), then a second time for the 4 verification checks.',
+        check: 'Open the transcript AFTER answering so the student notices how To Be, \'s, and have/has work together smoothly.',
+        keys: '1. Chicago · 2. Claire\'s · 3. Mateo · 4. Mateo\'s.'
+      },
+      {
+        setup: 'Use the 3-Pillar Summary Table for a 2-minute calibration before running the Boardroom Line Audit.',
+        modeling: 'Do NOT hint at the errors in red. Ask the student to read each line aloud and decide: Natural or Needs a fix.',
+        check: 'Require an oral correction for every broken line — watch closely for "doesn\'t has" and "his/her".',
+        keys: '1. Fix (are) · 2. Natural · 3. Fix (Her) · 4. Fix (doesn\'t have) · 5. Natural · 6. Fix (are).'
+      },
+      {
+        setup: 'Let the student choose Mode A (Meridian Corp Case) or Mode B (My Real Office — keywords only, zero full scripts).',
+        modeling: 'In Mode A, invite the student to click each card as they verify the facts silently.',
+        check: 'Confirm the student has data for all 3 blocks (Team Status + Desk Ownership + Equipment Readiness) before Module 06.',
+        keys: 'No full sentences written on screen — visual cues only to guarantee real spoken mediation.'
+      },
+      {
+        setup: 'Roleplay: Student is Operations Coordinator; Teacher is Operations Director. Optional 90s timer supports rhythm without pressure.',
+        modeling: 'Let the student deliver all 3 blocks uninterrupted first. Then draw 2–4 cards from the Surprise Q&A Deck.',
+        check: 'Score mentally against E0–E3 across the 4 dimensions in Teacher Hub (Identity, Ownership, Equipment, Pragmatics).',
+        keys: 'Q1: No, it\'s Sofia\'s (her) lanyard. Q2: No, she doesn\'t have it yet — it\'s pending / on the way. Q3: They have laptops/IDs/checklists; they don\'t have parking passes. Q4: They\'re the managers\' folders; David isn\'t available / he is busy.'
+      },
+      {
+        setup: 'Close previous tabs. The Status Memo collects independent written evidence with zero copyable templates.',
+        modeling: 'Review the 4 required content points only; do not supply sentence starters.',
+        check: 'Review the written memo + Can-Do statements to confirm readiness to advance to Macro-Unit 02.',
+        keys: 'Record final Macro-Unit 01 E0–E3 sign-off in Teacher Hub before unlocking BF-U02.'
+      }
+    ];
+
+    function renderTeacherAccordion(idx) {
+      if (!isTeacher) return '';
+      const n = TEACHER_NOTES[idx];
+      return `
+        <details class="teacher-note-box">
+          <summary>Teacher's Live Sequence &middot; Stage ${String(idx + 1).padStart(2, '0')}</summary>
+          <div class="teacher-steps">
+            <div class="teacher-step-item"><strong>1. Setup</strong>${n.setup}</div>
+            <div class="teacher-step-item"><strong>2. Modeling</strong>${n.modeling}</div>
+            <div class="teacher-step-item"><strong>3. Check</strong>${n.check}</div>
+            <div class="teacher-step-item"><strong>4. Keys</strong>${n.keys}</div>
+          </div>
+        </details>
+      `;
+    }
+
+    function audioBtn(file, label) {
+      return `<button type="button" class="btn-audio" onclick="event.stopPropagation(); playAudio(this, '${file}')">&#9654; ${label}</button>`;
+    }
+
+    function playAudio(btn, file) {
+      const original = btn.dataset.label || btn.textContent;
+      btn.dataset.label = original;
+      const audio = new Audio('audio/' + file + '.mp3');
+      audio.play().catch(() => {
+        btn.textContent = 'Audio pending studio file';
+        setTimeout(() => { btn.textContent = original; }, 2200);
+      });
+    }
+
+    function renderChunkFlipCard(item, idx) {
+      const num = String(idx + 1).padStart(2, '0');
+      return `
+        <div class="flip-card" role="button" tabindex="0" aria-label="Flip card for ${item.phrase}"
+             onclick="this.classList.toggle('is-flipped')"
+             onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('is-flipped');}">
+          <div class="flip-card-inner">
+            <div class="flip-face">
+              <div class="flip-front-top">
+                <div class="flip-word-group">
+                  <div class="flip-word-chunk">${item.phrase}</div>
+                  <div class="flip-ipa">${item.ipa}</div>
+                </div>
+                <span class="flip-pos">${item.use}</span>
+              </div>
+              <div class="flip-example">"${item.example}"</div>
+              <div class="flip-audio-row" onclick="event.stopPropagation()">
+                ${audioBtn(`chunk-${num}-phrase`, 'Phrase')}
+                ${audioBtn(`chunk-${num}-example`, 'Example')}
+              </div>
+            </div>
+            <div class="flip-face flip-back">
+              <div class="flip-back-word">${item.phrase}</div>
+              <div class="flip-back-meaning">${item.meaning}</div>
+              <div class="flip-hint">Click to flip back</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function answerTriage(id, choice) {
+      triageAnswers[id] = choice;
+      render();
+    }
+
+    function selectSortWord(word) {
+      selectedSortWord = selectedSortWord === word ? null : word;
+      render();
+    }
+
+    function placeInPillar(pillarId) {
+      if (!selectedSortWord) return;
+      const item = SORT_WORDS.find(w => w.word === selectedSortWord);
+      if (!item) return;
+      const fb = $('sortFeedback');
+      if (item.pillar === pillarId) {
+        sortedMap[item.word] = pillarId;
+        selectedSortWord = null;
+        render();
+      } else if (fb) {
+        fb.className = 'feedback-msg bad';
+        fb.textContent = `Not quite — "${item.word}" is in a different pillar. Try again.`;
+      }
+    }
+
+    function resetSort() {
+      selectedSortWord = null;
+      Object.keys(sortedMap).forEach(k => delete sortedMap[k]);
+      render();
+    }
+
+    function toggleTranscript() {
+      transcriptOpen = !transcriptOpen;
+      render();
+    }
+
+    function checkChoice(btn) {
+      const fb = btn.parentElement.nextElementSibling;
+      const ok = btn.dataset.answer === 'true';
+      fb.className = 'feedback-msg ' + (ok ? 'good' : 'bad');
+      fb.textContent = ok ? 'Correct.' : 'Listen again and verify the briefing details.';
+    }
+
+    function renderChoice(question, options, correct) {
+      return `
+        <div class="line">
+          <div style="font-weight: 600; color: var(--navy-900); margin-bottom: 10px;">${question}</div>
+          <div class="actions">
+            ${options.map(opt => `<button type="button" class="btn" data-answer="${opt === correct}" onclick="checkChoice(this)">${opt}</button>`).join('')}
+          </div>
+          <p class="feedback-msg" aria-live="polite"></p>
+        </div>
+      `;
+    }
+
+    function checkAuditLine(idx, choice) {
+      const item = AUDIT_LINES[idx];
+      const fb = $('auditFb' + idx);
+      const ok = choice === item.status;
+      fb.className = 'feedback-msg ' + (ok ? 'good' : 'bad');
+      fb.textContent = ok
+        ? (item.status === 'fix' ? `Correct — natural line: "${item.fix}"` : 'Correct — this line is natural for a briefing.')
+        : 'Look closely at subject agreement, his/her, or have/has.';
+    }
+
+    function switchCaseMode(mode) {
+      caseMode = mode;
+      render();
+    }
+
+    function toggleVerified(id) {
+      if (verifiedCards.has(id)) verifiedCards.delete(id);
+      else verifiedCards.add(id);
+      render();
+    }
+
+    function stepQA(delta) {
+      qaIdx = (qaIdx + delta + DIRECTOR_QA.length) % DIRECTOR_QA.length;
+      render();
+    }
+
+    function formatTimer(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function toggleTimer() {
+      if (timerHandle) {
+        clearInterval(timerHandle);
+        timerHandle = null;
+        render();
+        return;
+      }
+      if (timerSeconds <= 0) timerSeconds = 90;
+      timerHandle = setInterval(() => {
+        timerSeconds = Math.max(0, timerSeconds - 1);
+        const el = $('timerDisplay');
+        if (el) el.textContent = formatTimer(timerSeconds);
+        if (timerSeconds === 0) {
+          clearInterval(timerHandle);
+          timerHandle = null;
+          render();
+        }
+      }, 1000);
+      render();
+    }
+
+    function resetTimer() {
+      if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
+      timerSeconds = 90;
+      render();
+    }
+
+    const MODULES = [
+      // 01 Warm-up · Inbox Triage
+      () => `
+        <article class="card-block">
+          <span class="kicker">01 &middot; Warm-up</span>
+          <h2>8:45 AM Inbox Triage</h2>
+          <p class="lead">Three quick office messages are on your screen before the 9:00 AM briefing. Classify each message into the right briefing pillar, then discuss the two questions below.</p>
+
+          <div class="inbox-grid">
+            ${INBOX_NOTES.map(note => {
+              const picked = triageAnswers[note.id];
+              const isRight = picked === note.answer;
+              return `
+                <div class="inbox-card">
+                  <div>
+                    <div class="inbox-meta"><span>${note.from}</span><span>${picked ? (isRight ? 'Sorted ✓' : 'Check') : 'New'}</span></div>
+                    <p class="inbox-msg" style="margin-top:10px;">"${note.text}"</p>
+                  </div>
+                  <div>
+                    <div class="actions">
+                      ${['Team Status', 'Desk Item', 'Equipment'].map(cat => `
+                        <button type="button" class="btn ${picked === cat ? 'btn-primary' : ''}" onclick="answerTriage('${note.id}', '${cat}')">${cat}</button>
+                      `).join('')}
+                    </div>
+                    <p class="feedback-msg ${picked ? (isRight ? 'good' : 'bad') : ''}" aria-live="polite">
+                      ${picked ? (isRight ? `Correct — ${note.answer}.` : 'Check the focus of the note and try again.') : ''}
+                    </p>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <div class="prompt-grid">
+            <div class="prompt-card">
+              <span class="mono">QUESTION 01</span>
+              <h3 style="margin-top:6px;">Is Monday morning busy or calm for you?</h3>
+            </div>
+            <div class="prompt-card">
+              <span class="mono">QUESTION 02</span>
+              <h3 style="margin-top:6px;">Are you ready for a 9:00 AM executive briefing?</h3>
+            </div>
+          </div>
+        </article>
+      `,
+
+      // 02 Briefing Toolkit
+      () => {
+        const remaining = SORT_WORDS.filter(w => !sortedMap[w.word]);
+        const allSorted = remaining.length === 0;
+        return `
+          <article class="card-block">
+            <span class="kicker">02 &middot; Vocabulary Consolidation</span>
+            <h2>3-Pillar Briefing Sort</h2>
+            <p class="lead">Select a key word from Macro-Unit 01, then click the right briefing pillar below.</p>
+
+            <div class="word-bank">
+              ${allSorted
+                ? `<span class="feedback-msg good" style="margin:0;">All 9 key terms sorted across the three briefing pillars.</span>`
+                : remaining.map(w => `
+                    <button type="button" class="bank-chip ${selectedSortWord === w.word ? 'is-selected' : ''}" onclick="selectSortWord('${w.word}')">${w.word}</button>
+                  `).join('')
+              }
+            </div>
+
+            <div class="pillar-grid">
+              ${PILLARS.map(p => {
+                const placed = SORT_WORDS.filter(w => sortedMap[w.word] === p.id);
+                return `
+                  <div class="pillar-box ${selectedSortWord ? 'is-target' : ''}" onclick="placeInPillar('${p.id}')">
+                    <div>
+                      <span class="mono">${p.label}</span>
+                      <div style="font-size:13.5px; color:var(--slate-600); margin-top:2px;">${p.hint}</div>
+                    </div>
+                    <div class="pillar-placed">
+                      ${placed.length ? placed.map(w => `<span class="placed-pill">${w.word}</span>`).join('') : `<span style="font-size:13px; color:var(--slate-400);">Click here to place selected word</span>`}
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <div class="actions" style="margin-top:14px; justify-content:space-between;">
+              <p id="sortFeedback" class="feedback-msg ${allSorted ? 'good' : ''}" style="margin:0;" aria-live="polite">
+                ${allSorted ? 'Ready for the Framing Chunks below.' : 'Select a word above, then click its pillar.'}
+              </p>
+              <button type="button" class="btn" onclick="resetSort()">Reset Board</button>
+            </div>
+          </article>
+
+          <article class="card-block">
+            <span class="kicker">Briefing Framing Chunks</span>
+            <h2>Open, Transition &amp; Close Cleanly</h2>
+            <p class="lead">Use these four fixed expressions to frame your morning briefing from start to finish. Click any card to flip.</p>
+            <div class="flip-grid">
+              ${FRAMING_CHUNKS.map((c, i) => renderChunkFlipCard(c, i)).join('')}
+            </div>
+          </article>
+
+          <article class="card-block">
+            <span class="kicker">Intelligibility Micro-Focus</span>
+            <h3>Smooth Briefing Chains: 's + is + has vs. s' + are + have</h3>
+            <p class="lead">Listen to the clear rhythm when linking ownership, status, and equipment in one short update.</p>
+            <div class="pron-grid">
+              <div class="pron-card">
+                <span class="mono">SINGULAR CHAIN</span>
+                <div style="font-size:15.5px; font-weight:700; color:var(--navy-900);">Claire's badge is ready. She has her laptop. She doesn't have a monitor.</div>
+                <div>${audioBtn('pron-01-chain-singular', 'Listen: Singular Chain')}</div>
+              </div>
+              <div class="pron-card">
+                <span class="mono">PLURAL CHAIN</span>
+                <div style="font-size:15.5px; font-weight:700; color:var(--navy-900);">The interns' folders are on Desk 4. They have their IDs. They don't have spare headsets.</div>
+                <div>${audioBtn('pron-02-chain-plural', 'Listen: Plural Chain')}</div>
+              </div>
+            </div>
+          </article>
+        `;
+      },
+
+      // 03 Model Briefing (Listening)
+      () => `
+        <article class="card-block">
+          <span class="kicker">03 &middot; Executive Model Listening</span>
+          <h2>Hannah's 8:55 AM Briefing</h2>
+          <p class="lead">Listen to Hannah Morales (Operations Coordinator) briefing Arthur Grant (Operations Director). Keep the transcript closed until you complete the four checks.</p>
+
+          <div class="listening-stage">
+            <div class="listening-speakers">
+              <div class="speaker-pill">
+                <img class="speaker-avatar" src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=200&q=80" alt="Hannah Morales">
+                <div><strong>Hannah Morales</strong><div style="font-size:0.75rem; color:var(--slate-300);">Operations Coordinator</div></div>
+              </div>
+              <div class="speaker-pill">
+                <img class="speaker-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80" alt="Arthur Grant">
+                <div><strong>Arthur Grant</strong><div style="font-size:0.75rem; color:var(--slate-300);">Operations Director</div></div>
+              </div>
+            </div>
+
+            <div class="actions" style="justify-content: space-between;">
+              <div>
+                <strong>Audio Track: Monday Morning Floor 3 Briefing</strong>
+                <div style="font-size:0.84rem; color:var(--slate-300);">Three-pillar morning update plus two live director questions.</div>
+              </div>
+              <div class="actions">
+                <button type="button" class="btn btn-teal" onclick="playAudio(this, 'listening-01-monday-briefing')">&#9654; Play Briefing</button>
+                <button type="button" class="btn" onclick="toggleTranscript()">${transcriptOpen ? 'Hide Transcript' : 'Show Transcript (after listening)'}</button>
+              </div>
+            </div>
+
+            <div class="transcript-panel ${transcriptOpen ? 'is-open' : ''}">
+              <p><strong>Hannah:</strong> Good morning, everyone. Here is the morning update for Floor 3. First, our new hires: Claire Lin is our new HR Specialist in Chicago. She is available and ready. Mateo Cruz is a Finance Analyst in Toronto. He is busy right now.</p>
+              <p><strong>Hannah:</strong> Next, Desk 4 is a shared desk. Two items are on the table: the blue lanyard is Claire's lanyard — her department is HR. The confidential folders are the managers' folders — their office is on Floor 4.</p>
+              <p><strong>Hannah:</strong> Next, equipment status: Claire has her laptop, her checklist, and her office ID. She doesn't have a spare monitor — it's pending, and it's on the way. Mateo has his laptop and his headset, and he is all set. The IT interns have their laptops and passwords, but they don't have parking passes. That's all for now.</p>
+              <p><strong>Arthur:</strong> Good update, Hannah. Whose black charger is on Desk 4?</p>
+              <p><strong>Hannah:</strong> Good question. Let me check... I think so — it's Mateo's replacement charger.</p>
+              <p><strong>Arthur:</strong> And is Claire's parking pass ready?</p>
+              <p><strong>Hannah:</strong> I'm not sure. Ask IT — no problem at all.</p>
+            </div>
+          </div>
+
+          <h3>Briefing Verification</h3>
+          ${renderChoice('1. Where is Claire Lin?', ['Chicago', 'Toronto', 'Boston'], 'Chicago')}
+          ${renderChoice('2. Whose blue lanyard is on Desk 4?', ["Claire's", "Mateo's", "the managers'"], "Claire's")}
+          ${renderChoice('3. Who is all set with a laptop and headset?', ['Claire', 'Mateo', 'The IT interns'], 'Mateo')}
+          ${renderChoice('4. Whose black charger is on Desk 4?', ["Claire's", "Mateo's", "Arthur's"], "Mateo's")}
+        </article>
+      `,
+
+      // 04 Calibration Lab
+      () => `
+        <article class="card-block">
+          <span class="kicker">04 &middot; 3-Pillar Calibration</span>
+          <h2>Quick Reference Before You Present</h2>
+          <p class="lead">Here are all three structures from Macro-Unit 01 in one clear table. Check singular vs. plural agreement before the line audit below.</p>
+
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr><th>Briefing Pillar</th><th>Singular (He / She / It)</th><th>Plural (We / They)</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>01 &middot; Team &amp; Status</strong></td>
+                  <td>Sofia <strong>is</strong> available. / David <strong>isn't</strong> available.</td>
+                  <td>Liam and Priya <strong>are</strong> ready. / <strong>Are</strong> they in Boston?</td>
+                </tr>
+                <tr>
+                  <td><strong>02 &middot; Desk &amp; Ownership</strong></td>
+                  <td><strong>Whose</strong> lanyard <strong>is</strong> this? It's <strong>Sofia's</strong> (<strong>her</strong>) lanyard.</td>
+                  <td><strong>Whose</strong> folders <strong>are</strong> these? They're the <strong>managers'</strong> (<strong>their</strong>) folders.</td>
+                </tr>
+                <tr>
+                  <td><strong>03 &middot; Equipment Status</strong></td>
+                  <td>She <strong>has</strong> a laptop. She <strong>doesn't have</strong> a monitor.</td>
+                  <td>They <strong>have</strong> checklists. They <strong>don't have</strong> parking passes.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Boardroom Line Audit</h3>
+          <p class="lead">Is each briefing line natural or incorrect? For every line with an error, say the accurate version aloud.</p>
+          ${AUDIT_LINES.map((item, i) => `
+            <div class="clinic-row">
+              <div style="font-weight:600; color:var(--navy-900);">${i + 1}. ${item.sentence}</div>
+              <div class="actions">
+                <button type="button" class="btn" onclick="checkAuditLine(${i}, 'natural')">Natural</button>
+                <button type="button" class="btn" onclick="checkAuditLine(${i}, 'fix')">Fix Required</button>
+              </div>
+              <p id="auditFb${i}" class="feedback-msg" style="margin:0;" aria-live="polite"></p>
+            </div>
+          `).join('')}
+        </article>
+      `,
+
+      // 05 Case Builder
+      () => `
+        <article class="card-block">
+          <span class="kicker">05 &middot; Visual Briefing Canvas</span>
+          <h2>Prepare Your Case Board</h2>
+          <p class="lead">Select a case mode below. Use keywords and visual cards only — no full scripts — so your live briefing in Stage 06 is natural and direct.</p>
+
+          <div class="mode-switch" role="tablist" aria-label="Case mode">
+            <button type="button" class="mode-btn ${caseMode === 'meridian' ? 'active' : ''}" role="tab" aria-selected="${caseMode === 'meridian'}" onclick="switchCaseMode('meridian')">Mode A &middot; Meridian Corp Case</button>
+            <button type="button" class="mode-btn ${caseMode === 'real' ? 'active' : ''}" role="tab" aria-selected="${caseMode === 'real'}" onclick="switchCaseMode('real')">Mode B &middot; My Real Office</button>
+          </div>
+
+          ${caseMode === 'meridian' ? `
+            <h3>Pillar 1 &amp; 3 &middot; Personnel &amp; Equipment Dossier</h3>
+            <p class="lead" style="margin-bottom:10px;">Click each card to mark it verified for your briefing.</p>
+            <div class="dossier-grid">
+              ${MERIDIAN_PEOPLE.map(p => {
+                const ver = verifiedCards.has(p.id);
+                return `
+                  <div class="dossier-card ${ver ? 'is-verified' : ''}" onclick="toggleVerified('${p.id}')">
+                    <div class="dossier-top">
+                      <img src="https://images.unsplash.com/${p.photo}?auto=format&fit=crop&w=200&h=200&q=80" alt="${p.name}">
+                      <div>
+                        <strong style="color:var(--navy-900); font-size:16px;">${p.name}</strong>
+                        <div class="mono">${p.role}</div>
+                      </div>
+                    </div>
+                    <ul class="kv-list">
+                      ${p.rows.map(([k, v]) => `
+                        <li>
+                          <span>${k}</span>
+                          <span class="${v.startsWith('✓') ? 'tag-ok' : (v.startsWith('✗') ? 'tag-miss' : '')}">${v}</span>
+                        </li>
+                      `).join('')}
+                    </ul>
+                    <span class="tag-verify">${ver ? 'VERIFIED FOR BRIEFING ✓' : 'CLICK TO VERIFY'}</span>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <h3>Pillar 2 &middot; Shared Desk 4 Items</h3>
+            <div class="dossier-grid">
+              ${MERIDIAN_DESK4.map(d => {
+                const ver = verifiedCards.has(d.id);
+                return `
+                  <div class="dossier-card ${ver ? 'is-verified' : ''}" onclick="toggleVerified('${d.id}')">
+                    <span class="mono">DESK 4 RECORD</span>
+                    <h3 style="margin:6px 0 6px;">${d.item}</h3>
+                    <div style="font-size:14px; color:var(--slate-700);">${d.owner}</div>
+                    <span class="tag-verify">${ver ? 'VERIFIED FOR BRIEFING ✓' : 'CLICK TO VERIFY'}</span>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          ` : `
+            <p class="lead">Short keywords only (names, roles, cities, items — no full sentences). Auto-saved on this device.</p>
+            <div class="custom-grid">
+              <div class="custom-box">
+                <span class="mono">PILLAR 01 &middot; MY TEAM</span>
+                <label class="field-label">Colleague 1 (name / position / city / status)
+                  <input type="text" data-save="real-p1" placeholder="e.g., Carla / Finance / Mexico City / available">
+                </label>
+                <label class="field-label">Colleague 2 or Team (names / dept / status)
+                  <input type="text" data-save="real-p2" placeholder="e.g., IT Team / Floor 2 / busy">
+                </label>
+              </div>
+              <div class="custom-box">
+                <span class="mono">PILLAR 02 &middot; SHARED DESK ITEMS</span>
+                <label class="field-label">Item 1 + Owner
+                  <input type="text" data-save="real-d1" placeholder="e.g., black charger — Carla">
+                </label>
+                <label class="field-label">Item 2 (plural) + Owners
+                  <input type="text" data-save="real-d2" placeholder="e.g., confidential folders — managers">
+                </label>
+              </div>
+              <div class="custom-box">
+                <span class="mono">PILLAR 03 &middot; EQUIPMENT STATUS</span>
+                <label class="field-label">Ready equipment (✓)
+                  <input type="text" data-save="real-e1" placeholder="e.g., laptops, office IDs, headsets">
+                </label>
+                <label class="field-label">Pending / missing equipment (✗)
+                  <input type="text" data-save="real-e2" placeholder="e.g., spare monitor, parking passes">
+                </label>
+              </div>
+            </div>
+          `}
+        </article>
+      `,
+
+      // 06 Live Briefing & Q&A
+      () => {
+        const qa = DIRECTOR_QA[qaIdx];
+        return `
+          <article class="card-block">
+            <span class="kicker">06 &middot; Live Executive Briefing</span>
+            <h2>90-Second Boardroom Update &amp; Q&amp;A</h2>
+            <p class="lead">You are the Operations Coordinator. Present your morning update to the Operations Director (your teacher) using only the four cue tiles below — then respond to the live Q&amp;A deck.</p>
+
+            <div class="timer-bar">
+              <div>
+                <span class="mono">OPTIONAL BRIEFING CLOCK</span>
+                <div class="timer-readout" id="timerDisplay">${formatTimer(timerSeconds)}</div>
+              </div>
+              <div class="actions">
+                <button type="button" class="btn btn-primary" onclick="toggleTimer()">${timerHandle ? 'Pause Clock' : 'Start 90s Briefing'}</button>
+                <button type="button" class="btn" onclick="resetTimer()">Reset</button>
+              </div>
+            </div>
+
+            <div class="cue-strip">
+              <div class="cue-tile">
+                <span class="mono">BLOCK 01 &middot; OPEN</span>
+                <strong>Greeting + Framing</strong>
+                <span class="cue-sub">Good morning, everyone. / Here is the morning update.</span>
+              </div>
+              <div class="cue-tile">
+                <span class="mono">BLOCK 02 &middot; TEAM</span>
+                <strong>People &amp; Status</strong>
+                <span class="cue-sub">Names, roles, cities, available / busy / ready.</span>
+              </div>
+              <div class="cue-tile">
+                <span class="mono">BLOCK 03 &middot; DESK 4</span>
+                <strong>Shared Desk Items</strong>
+                <span class="cue-sub">Next, ... / Owners with 's, s', his, her, their.</span>
+              </div>
+              <div class="cue-tile">
+                <span class="mono">BLOCK 04 &middot; KIT &amp; CLOSE</span>
+                <strong>Equipment + Sign-off</strong>
+                <span class="cue-sub">Ready vs. missing (have / has) + That's all for now.</span>
+              </div>
+            </div>
+
+            <h3>Live Surprise Q&amp;A Deck</h3>
+            <p class="lead" style="margin-bottom:10px;">After your update, flip through the director's live questions and reply naturally.</p>
+
+            <div class="qa-stage">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <span class="mono" style="color:var(--gold-400);">${qa.num}</span>
+                <span class="mono" style="color:var(--slate-300);">${qaIdx + 1} / ${DIRECTOR_QA.length}</span>
+              </div>
+              <div class="qa-question">"${qa.q}"</div>
+              <div class="actions">
+                <button type="button" class="btn" onclick="stepQA(-1)">&larr; Previous Card</button>
+                <button type="button" class="btn btn-gold" onclick="stepQA(1)">Draw Next Question &rarr;</button>
+              </div>
+              <div class="chunk-pills">
+                <span class="chunk-pill">Good question.</span>
+                <span class="chunk-pill">Let me check.</span>
+                <span class="chunk-pill">That's correct.</span>
+                <span class="chunk-pill">I think so.</span>
+                <span class="chunk-pill">I'm not sure.</span>
+                <span class="chunk-pill">Ask IT.</span>
+                <span class="chunk-pill">On the way.</span>
+                <span class="chunk-pill">All set.</span>
+              </div>
+            </div>
+
+            <div class="checklist-box">
+              <span class="kicker">Speaking Checklist</span>
+              ${[
+                "I open and close my briefing cleanly (Good morning, everyone. / Here is the morning update. / That's all for now.).",
+                'I report team roles, locations, and availability using is and are accurately.',
+                "I clarify item ownership using 's / s' and his, her, or their without mixing them up.",
+                "I report ready and pending equipment using have, has, don't have, and doesn't have, and answer live questions naturally."
+              ].map(t => `<label class="checklist-item"><input type="checkbox"> <span>${t}</span></label>`).join('')}
+            </div>
+          </article>
+        `;
+      },
+
+      // 07 Executive Status Memo (Exit Ticket)
+      () => `
+        <article class="card-block">
+          <span class="kicker">07 &middot; Written Deliverable &amp; Unit 01 Sign-Off</span>
+          <h2>Executive Status Memo</h2>
+          <p class="lead">Without looking back at previous screens, write a concise 6–8 line Monday status memo for the Operations Director covering all four items below.</p>
+
+          <div class="memo-criteria">
+            <div class="memo-criterion"><strong>1. Opening</strong>Brief greeting and update line.</div>
+            <div class="memo-criterion"><strong>2. Team Status</strong>Two facts on roles, cities, or availability (singular + plural).</div>
+            <div class="memo-criterion"><strong>3. Desk 4 Ownership</strong>One item clarified with 's / s' and his / her / their.</div>
+            <div class="memo-criterion"><strong>4. Equipment &amp; Closing</strong>Two sentences with have / has / don't / doesn't have + clean sign-off.</div>
+          </div>
+
+          <label class="field-label">
+            Your Executive Status Memo (saved automatically)
+            <textarea data-save="memo-final" placeholder="Write your Monday status memo here..."></textarea>
+          </label>
+
+          <div class="checklist-box">
+            <span class="kicker">Macro-Unit 01 &middot; My Can-Do Statements</span>
+            ${[
+              'I can introduce colleagues and report roles, cities, and availability using To Be (singular and plural).',
+              "I can ask and clarify who owns office items using Whose...?, 's / s', and possessive adjectives.",
+              "I can report ready and missing workplace equipment using have, has, don't have, and doesn't have.",
+              'I can deliver a structured 90-second workplace briefing and answer live follow-up questions with natural office phrases.'
+            ].map(t => `<label class="checklist-item"><input type="checkbox"> <span>${t}</span></label>`).join('')}
+          </div>
+        </article>
+      `
+    ];
+
+    function saveCurrentInputs() {
+      let changed = false;
+      document.querySelectorAll('[data-save]').forEach(el => {
+        if (savedInputs[el.dataset.save] !== el.value) {
+          savedInputs[el.dataset.save] = el.value;
+          changed = true;
+        }
+      });
+      if (changed) persistSavedInputs();
+    }
+
+    function restoreCurrentInputs() {
+      document.querySelectorAll('[data-save]').forEach(el => {
+        if (savedInputs[el.dataset.save] !== undefined) el.value = savedInputs[el.dataset.save];
+      });
+    }
+
+    function render() {
+      saveCurrentInputs();
+      $('nav').innerHTML = MODULE_NAMES.map((name, idx) => `
+        <button type="button" class="${current === idx ? 'active' : ''}" onclick="go(${idx})">
+          <span class="nav-idx">${String(idx + 1).padStart(2, '0')}</span>
+          <span>${name}</span>
+        </button>
+      `).join('');
+
+      $('screen').innerHTML = renderTeacherAccordion(current) + MODULES[current]();
+      restoreCurrentInputs();
+
+      $('prev').disabled = current === 0;
+      $('next').disabled = current === MODULE_NAMES.length - 1;
+      $('count').textContent = `${String(current + 1).padStart(2, '0')} / ${String(MODULE_NAMES.length).padStart(2, '0')}`;
+    }
+
+    function go(idx) {
+      if (timerHandle && idx !== 5) { clearInterval(timerHandle); timerHandle = null; }
+      current = idx;
+      render();
+      $('nav').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const activeBtn = $('nav').children[idx];
+      if (activeBtn) activeBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+    }
+
+    function editStudentName() {
+      const currentName = getStoredStudentName();
+      const next = prompt('Enter your name:', currentName);
+      if (next === null) return;
+      const clean = next.trim();
+      try {
+        localStorage.setItem('ld_student_name', clean);
+        const raw = localStorage.getItem('ld-english-hub');
+        const data = raw ? JSON.parse(raw) : {};
+        data.studentName = clean;
+        data.name = clean;
+        localStorage.setItem('ld-english-hub', JSON.stringify(data));
+      } catch (_) {}
+      $('studentName').textContent = 'Student · ' + (clean || 'Guest');
+    }
+
+    function updateTeacherButton() {
+      const btn = $('teacherToggleBtn');
+      if (!btn) return;
+      btn.classList.toggle('is-active', isTeacher);
+      btn.textContent = isTeacher ? "Teacher's Version (On) ×" : "Teacher's Version ↗";
+    }
+
+    function openTeacherModal() {
+      if (isTeacher) {
+        isTeacher = false;
+        updateTeacherButton();
+        render();
+        return;
+      }
+      $('pinMessage').textContent = '';
+      $('pinInput').value = '';
+      $('teacherDialog').showModal();
+      setTimeout(() => $('pinInput').focus(), 60);
+    }
+
+    function authorizeTeacher() {
+      const pin = ($('pinInput').value || '').trim();
+      if (VALID_PINS.includes(pin)) {
+        isTeacher = true;
+        $('teacherDialog').close();
+        updateTeacherButton();
+        render();
+      } else {
+        $('pinMessage').textContent = 'Incorrect PIN. Please verify with Academic Coordination.';
+        $('pinInput').focus();
+      }
+    }
+
+    $('pinInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); authorizeTeacher(); }
+    });
+
+    $('screen').addEventListener('input', (e) => {
+      const target = e.target;
+      if (target && target.dataset && target.dataset.save) {
+        savedInputs[target.dataset.save] = target.value;
+        persistSavedInputs();
+      }
+    });
+
+    $('prev').onclick = () => go(current - 1);
+    $('next').onclick = () => go(current + 1);
+
+    updateTeacherButton();
+    render();
+  </script>
+</body>
+</html>
