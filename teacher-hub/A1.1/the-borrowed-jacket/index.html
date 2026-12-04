@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher's Hub &middot; A1.1-U02-L02 The Borrowed Jacket | Learning &amp; Development Studio</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="../../../assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-950: #071527; --navy-900: #001F54; --navy-700: #133E68;
+      --teal-800: #0F766E; --teal-700: #007A87; --teal-50: #F0FDFA;
+      --gold-600: #B57C00; --gold-500: #D4A843; --gold-400: #E5A922; --gold-100: #FEF8EB;
+      --white: #FFFFFF; --slate-50: #F8FAFC; --slate-200: #E2E8F0; --slate-600: #475569; --slate-800: #1E293B; --slate-900: #0A192F;
+      --danger-600: #DC2626; --danger-50: #FEF2F2;
+      --radius-sm: 8px; --radius-md: 12px; --radius-lg: 18px; --shadow-sm: 0 2px 6px rgba(10, 25, 47, 0.05);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; background: var(--slate-50); color: var(--slate-900); line-height: 1.62; -webkit-font-smoothing: antialiased; }
+    .font-mono { font-family: 'IBM Plex Mono', monospace; }
+
+    .site-header { background: var(--navy-950); border-bottom: 1px solid rgba(212, 168, 67, 0.25); color: var(--white); position: sticky; top: 0; z-index: 100; }
+    .header-inner { max-width: 1120px; margin: 0 auto; padding: 0 24px; height: 68px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .brand-lockup { display: inline-flex; align-items: center; gap: 14px; text-decoration: none; color: inherit; }
+    .brand-logo-wrap { display: inline-flex; align-items: center; height: 46px; overflow: hidden; }
+    .brand-logo-white { height: 84px; width: auto; object-fit: contain; margin: -19px 0; display: block; }
+    .brand-divider { width: 1px; height: 20px; background: rgba(255, 255, 255, 0.18); }
+    .brand-course-label { font-size: 13px; font-weight: 600; color: var(--slate-200); }
+    .header-actions { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .header-link { color: var(--gold-500); text-decoration: none; font-size: 13px; font-weight: 700; }
+    .header-back-link { color: var(--slate-200); text-decoration: none; font-size: 13px; font-weight: 600; }
+
+    .page-container { max-width: 1040px; margin: 0 auto; padding: 30px 24px 64px; }
+    .hub-hero { background: linear-gradient(135deg, #071527 0%, #001F54 65%, #133E68 100%); color: var(--white); border-radius: var(--radius-lg); padding: 32px 36px; margin-bottom: 22px; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 20px; border: 1px solid rgba(212, 168, 67, 0.25); }
+    .hub-hero h1 { font-size: 1.85rem; font-weight: 800; line-height: 1.2; margin-bottom: 6px; }
+    .hub-hero h1 span { color: var(--gold-500); }
+    .hub-hero p { color: var(--slate-200); font-size: 0.94rem; }
+    .btn-print { background: var(--gold-500); color: var(--navy-950); border: none; border-radius: var(--radius-sm); padding: 10px 18px; font-family: inherit; font-size: 0.86rem; font-weight: 700; cursor: pointer; }
+
+    .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 22px; }
+    .meta-item { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 14px 16px; }
+    .meta-label { font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; color: var(--teal-700); margin-bottom: 4px; }
+    .meta-val { font-size: 0.88rem; font-weight: 600; color: var(--navy-900); }
+
+    .hub-card { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-lg); padding: 26px 30px; margin-bottom: 20px; box-shadow: var(--shadow-sm); }
+    .hub-kicker { font-family: 'IBM Plex Mono', monospace; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; color: var(--teal-700); margin-bottom: 4px; }
+    .hub-title { font-size: 1.25rem; font-weight: 800; color: var(--navy-900); margin-bottom: 14px; }
+
+    .stage-block { border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 18px 20px; margin-bottom: 14px; background: var(--slate-50); }
+    .stage-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--slate-200); }
+    .stage-head h3 { font-size: 1rem; font-weight: 800; color: var(--navy-900); }
+    .stage-tag { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; font-weight: 700; color: var(--teal-800); background: var(--teal-50); border: 1px solid rgba(15, 118, 110, 0.22); padding: 2px 10px; border-radius: 999px; }
+    .stage-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; font-size: 0.86rem; }
+    .stage-col { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-sm); padding: 12px; }
+    .stage-col strong { display: block; font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; text-transform: uppercase; color: var(--gold-600); margin-bottom: 4px; }
+
+    .pnf-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+    .pnf-box { border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 16px; background: var(--slate-50); }
+    .pnf-box.is-f { background: var(--danger-50); border-color: rgba(220, 38, 38, 0.25); }
+    .pnf-box h3 { font-size: 0.92rem; font-weight: 800; color: var(--navy-900); margin-bottom: 6px; }
+    .pnf-box.is-f h3 { color: var(--danger-600); }
+    .pnf-box p { font-size: 0.87rem; color: var(--slate-800); }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; margin-top: 8px; }
+    th { background: var(--navy-900); color: var(--white); text-align: left; padding: 10px 14px; font-size: 0.77rem; text-transform: uppercase; }
+    td { padding: 10px 14px; border-bottom: 1px solid var(--slate-200); vertical-align: top; }
+    tr:nth-child(even) td { background: var(--slate-50); }
+
+    .mediation-note { background: var(--teal-50); border: 1px solid rgba(15, 118, 110, 0.22); border-radius: var(--radius-md); padding: 14px 18px; font-size: 0.88rem; color: var(--slate-800); margin-bottom: 14px; }
+
+    .studio-site-footer { background: var(--navy-950); border-top: 1px solid rgba(212, 168, 67, 0.25); color: var(--slate-200); padding: 22px 24px; }
+    .footer-inner { max-width: 1040px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 0.82rem; }
+
+    @media print {
+      .site-header, .btn-print, .studio-site-footer { display: none !important; }
+      body { background: #fff; font-size: 10.5pt; }
+      .page-container { padding: 0; max-width: 100%; }
+      .hub-hero { background: #001F54 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 18px 22px; }
+      .hub-card, .stage-block { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../../../A1.1/u02/index.html" class="brand-lockup">
+        <span class="brand-logo-wrap">
+          <img src="../../../assets/logo-white-lockup.webp" onerror="this.onerror=null;this.src='https://learning-development-studio.github.io/english-hub/assets/logo-white-lockup.webp';" alt="Learning &amp; Development Studio" class="brand-logo-white">
+        </span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-course-label">Teacher's Hub &middot; A1.1</span>
+      </a>
+      <div class="header-actions">
+        <a href="../../../A1.1/u02/the-borrowed-jacket/index.html?role=teacher" class="header-link">Open Live Lesson (Teacher Mode) &#8599;</a>
+        <a href="../../../A1.1/u02/the-borrowed-jacket/explore.html" class="header-back-link">Explore Worksheet</a>
+        <a href="../../../A1.1/u02/index.html" class="header-back-link">&larr; Back to Unit 02</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <header class="hub-hero">
+      <div>
+        <h1>Complete Lesson Plan: <span>The Borrowed Jacket</span></h1>
+        <p>A1.1-U02-L02 &middot; Secuencia did&aacute;ctica completa, delimitaci&oacute;n P/N/F, guion de producci&oacute;n de audios y r&uacute;brica E0&ndash;E3.</p>
+      </div>
+      <button type="button" class="btn-print" onclick="window.print()">Print Teacher Guide</button>
+    </header>
+
+    <div class="meta-grid">
+      <div class="meta-item"><div class="meta-label">C&oacute;digo &amp; Curso</div><div class="meta-val">A1.1-U02-L02 &middot; Macro-Unit 02</div></div>
+      <div class="meta-item"><div class="meta-label">Resultado Comunicativo</div><div class="meta-val">Preguntar y aclarar a qui&eacute;n pertenecen objetos cotidianos usando genitivo saj&oacute;n (<em>'s</em>) y <em>Whose is this? / Whose are these?</em></div></div>
+      <div class="meta-item"><div class="meta-label">Principio de Tiempo</div><div class="meta-val">Flexible (<em>Understanding Comes Before Advancement</em>; 1&ndash;2 sesiones seg&uacute;n evidencia).</div></div>
+      <div class="meta-item"><div class="meta-label">Evidencia de Avance</div><div class="meta-val">Resoluci&oacute;n oral de <em>The Lost &amp; Found Basket</em> + Exit Ticket con <em>Whose</em> (singular/plural) y ap&oacute;strofe <em>'s</em> preciso.</div></div>
+    </div>
+
+    <!-- SECTION 01: LESSON PLAN -->
+    <section class="hub-card">
+      <div class="hub-kicker">Secci&oacute;n 01 &middot; Did&aacute;ctica Paso a Paso</div>
+      <h2 class="hub-title">Complete Lesson Plan &amp; Answer Keys</h2>
+
+      <div class="stage-block">
+        <div class="stage-head">
+          <h3>01 &middot; Warm-Up: House Rules Board (OK or Not OK?)</h3>
+          <span class="stage-tag">Fase: Engage &middot; Strict [P]</span>
+        </div>
+        <div class="stage-cols">
+          <div class="stage-col"><strong>Setup &amp; Modelado</strong>Lee las 4 situaciones de convivencia (cargador, chamarra, llaves, aud&iacute;fonos) y pide al alumno elegir su l&iacute;mite (<em>Totally OK / Ask first! / Big NO!</em>). Modela en <em>To Be</em> + posesivos de L01.</div>
+          <div class="stage-col"><strong>Control [F]</strong>Cero <em>'s</em> posesivo, cero <em>Whose</em> y cero Present Simple (<em>borrow, take, ask</em>). Usa las 3 preguntas de <em>Quick Talk</em> para abrir conversaci&oacute;n breve.</div>
+        </div>
+      </div>
+
+      <div class="stage-block">
+        <div class="stage-head">
+          <h3>02 &middot; Vocabulary: 6 Items, Shelf, Sound Focus &amp; Spell &amp; Unlock</h3>
+          <span class="stage-tag">Fase: Build &middot; 3 Singular + 3 Plural</span>
+        </div>
+        <div class="stage-cols">
+          <div class="stage-col"><strong>MFP &amp; Pronunciaci&oacute;n</strong>Destaca el contraste singular (<em>charger, jacket, wallet</em>) vs. plural (<em>keys, headphones, sunglasses</em>). En Sound Focus practica <em>Whose / Who's</em> (/hu&#720;z/) y los 3 sonidos finales del genitivo <em>'s</em>: /s/ (<em>Pat's</em>), /z/ (<em>Diego's</em>), /&#618;z/ (<em>Luis's</em>).</div>
+          <div class="stage-col"><strong>Answer Keys (Spell &amp; Unlock)</strong>1. CHARGER &middot; 2. JACKET &middot; 3. WALLET &middot; 4. KEYS &middot; 5. HEADPHONES &middot; 6. SUNGLASSES.</div>
+        </div>
+      </div>
+
+      <div class="stage-block">
+        <div class="stage-head">
+          <h3>03 &middot; Everyday Expressions (4 USA Pragmatic Chunks)</h3>
+          <span class="stage-tag">Fase: Notice &middot; Bloques Fijos</span>
+        </div>
+        <div class="stage-cols">
+          <div class="stage-col"><strong>Regla Cr&iacute;tica</strong>Ense&ntilde;a <em>Hands off! / Who left this here? / Finders keepers! / My bad!</em> como bloques fijos sin explicar pasado simple (<em>left</em>).</div>
+          <div class="stage-col"><strong>Comprobaci&oacute;n r&aacute;pida</strong>Simula tomar un objeto del alumno y provoca una reacci&oacute;n espont&aacute;nea (<em>"Hands off!"</em>) y una disculpa r&aacute;pida (<em>"My bad!"</em>).</div>
+        </div>
+      </div>
+
+      <div class="stage-block">
+        <div class="stage-head">
+          <h3>04 &middot; Reading: Apt 4B Group Chat</h3>
+          <span class="stage-tag">Fase: Notice in Context &middot; Read First</span>
+        </div>
+        <div class="stage-cols">
+          <div class="stage-col"><strong>Pre / While / Post</strong>Lectura silenciosa primero. Despu&eacute;s responder las 5 preguntas Yes/No y activar el bot&oacute;n opcional <em>Listen (after reading)</em> para escuchar ritmo real y notar <em>Whose is this / are these?</em> y <em>Name + 's</em>.</div>
+          <div class="stage-col"><strong>Answer Keys (Reading)</strong>1. Yes (Camila) &middot; 2. No (Diego) &middot; 3. No (Pat) &middot; 4. Yes (Luis) &middot; 5. Yes (living room).</div>
+        </div>
+      </div>
+
+      <div class="stage-block">
+        <div class="stage-head">
+          <h3>05 &middot; Grammar: Possessive 's &amp; Whose + Context Labs</h3>
+          <span class="stage-tag">Fase: Understand &amp; Practice &middot; Strict [N]</span>
+        </div>
+        <div class="stage-cols">
+          <div class="stage-col"><strong>Interferencia L1 clave</strong>Evitar la traducci&oacute;n literal del espa&ntilde;ol (<em>"the jacket of Valeria"</em>) y evitar doble genitivo (<em>a friend of mine's</em> [F]). Diferenciar claramente <em>'s = is</em> vs. <em>'s = Owner</em>.</div>
+          <div class="stage-col"><strong>Answer Keys (5A &amp; 5B)</strong><strong>5A 's Detective:</strong> 1. is &middot; 2. Owner &middot; 3. Owner &middot; 4. is &middot; 5. Owner &middot; 6. is.<br><strong>5B Tile Builder:</strong> 1. Whose jacket is this? &middot; 2. It's my sister's charger. &middot; 3. Whose keys are these? &middot; 4. They're Owen's sunglasses. &middot; 5. It isn't Diego's wallet.</div>
+        </div>
+      </div>
+
+      <div class="stage-block">
+        <div class="stage-head">
+          <h3>06 &middot; Speaking (Lost &amp; Found Basket) &amp; 07 &middot; Exit Ticket</h3>
+          <span class="stage-tag">Fase: Communicate &amp; Reflect</span>
+        </div>
+        <div class="stage-cols">
+          <div class="stage-col"><strong>6A Canasta + Ronda Libre</strong>Claves de canasta: 01 Blue Jacket = Valeria &middot; 02 White Charger = Diego &middot; 03 Silver Car Keys = Owen &middot; 04 Black Headphones = Diego &middot; 05 Brown Wallet = Owen &middot; 06 Dark Sunglasses = Valeria. Ronda 2: 2 objetos propios o ficticios.</div>
+          <div class="stage-col"><strong>Claves de Explore</strong><strong>P1:</strong> 1. is this &middot; 2. are these &middot; 3. is this &middot; 4. are these &middot; 5. is this &middot; 6. are these.<br><strong>P2:</strong> 1. Whose wallet is this? &middot; 2. Who's your roommate? &middot; 3. It's Pat's blue jacket. &middot; 4. They're Diego's keys.<br><strong>P3:</strong> 1. Diego's &middot; 2. Whose &middot; 3. sister's &middot; 4. Who's / Who is &middot; 5. Owen's.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: P / P? / N / F -->
+    <section class="hub-card">
+      <div class="hub-kicker">Secci&oacute;n 02 &middot; Control Ling&uuml;&iacute;stico</div>
+      <h2 class="hub-title">Delimitaci&oacute;n Curricular (P / P? / N / F)</h2>
+      <div class="pnf-grid">
+        <div class="pnf-box">
+          <h3>[P] Previamente Demostrado</h3>
+          <p><em>To Be</em> completo (+, &minus;, Yes/No, Wh-); pronombres sujeto (<em>I, you, he, she, it, we, they</em>); adjetivos posesivos de L01 (<em>my, your, his, her, our, their</em>); roles familiares y del hogar; colores y adjetivos b&aacute;sicos.</p>
+        </div>
+        <div class="pnf-box">
+          <h3>[P?] Diagnosticar y Reforzar</h3>
+          <p>Concordancia singular vs. plural (<em>It's</em> vs. <em>They're</em>, <em>is</em> vs. <em>are</em>) y reconocimiento visual de la contracci&oacute;n <em>'s</em> (<em>He's / Who's</em>) para distinguirla del genitivo posesivo.</p>
+        </div>
+        <div class="pnf-box">
+          <h3>[N] Recurso Nuevo</h3>
+          <p>Genitivo saj&oacute;n (<em>Name / Person + 's + noun</em>); preguntas <em>Whose is this? / Whose are these?</em> (y <em>Whose + noun + is this / are these?</em>); 6 objetos cotidianos + 4 Everyday Expressions.</p>
+        </div>
+        <div class="pnf-box is-f">
+          <h3>[F] L&iacute;mite Frontera (Prohibido)</h3>
+          <p>Doble genitivo (<em>a friend of mine's</em>); posesivos independientes (<em>mine, yours, hers, ours, theirs</em>); plural posesivo <em>s'</em> (<em>parents'</em>); <em>have / has</em> (L03); <em>there is / are</em> (U03); preposiciones de lugar productivas (<em>on, under, next to</em>); <em>that / those</em>; Present Simple (<em>borrow, take, ask, do/does</em>).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: AUDIO PRODUCTION SCRIPT -->
+    <section class="hub-card">
+      <div class="hub-kicker">Secci&oacute;n 03 &middot; Producci&oacute;n de Estudio</div>
+      <h2 class="hub-title">Guion de Producci&oacute;n de Audios (.mp3 &mdash; Sin TTS)</h2>
+      <p style="font-size: 0.87rem; color: var(--slate-600); margin-bottom: 12px;">Direcci&oacute;n general para locuci&oacute;n: ingl&eacute;s estadounidense natural y claro, articulaci&oacute;n n&iacute;tida en finales <em>-s / 's</em>, velocidad moderada para A1.1 y pausas de 1 segundo entre contrastes.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Archivo MP3 (<span class="font-mono">./audio/</span>)</th>
+            <th>Texto exacto para grabaci&oacute;n</th>
+            <th>Notas de locuci&oacute;n</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="font-mono">vocab-charger.mp3 / -ex.mp3</td><td>"Charger." / "My charger is white and very old."</td><td>Acento claro en CHAR-ger (/t&#643;/ n&iacute;tida).</td></tr>
+          <tr><td class="font-mono">vocab-jacket.mp3 / -ex.mp3</td><td>"Jacket." / "Her jacket is blue and very warm."</td><td>/d&#658;/ inicial clara; /t/ final audible.</td></tr>
+          <tr><td class="font-mono">vocab-wallet.mp3 / -ex.mp3</td><td>"Wallet." / "Your wallet is small and brown."</td><td>Vocal abierta americana en WA-llet.</td></tr>
+          <tr><td class="font-mono">vocab-keys.mp3 / -ex.mp3</td><td>"Keys." / "His car keys are silver and small."</td><td>Final sonoro /z/ bien marcado.</td></tr>
+          <tr><td class="font-mono">vocab-headphones.mp3 / -ex.mp3</td><td>"Headphones." / "Their headphones are black and modern."</td><td>Acento principal en HEAD; /z/ final.</td></tr>
+          <tr><td class="font-mono">vocab-sunglasses.mp3 / -ex.mp3</td><td>"Sunglasses." / "My sunglasses are new and black."</td><td>S&iacute;laba plural /&#618;z/ clara al final.</td></tr>
+          <tr><td class="font-mono">pron-whose-whos.mp3</td><td>"Whose jacket is this? [1s] Who's at home?"</td><td>Misma pronunciaci&oacute;n /hu&#720;z/; entonaci&oacute;n natural de pregunta Wh-.</td></tr>
+          <tr><td class="font-mono">pron-possessive-s.mp3</td><td>"Pat's jacket. [1s] Diego's keys. [1s] Luis's wallet."</td><td>Marcar claramente /s/, /z/ e /&#618;z/.</td></tr>
+          <tr><td class="font-mono">chunk-hands-off.mp3 / -ex.mp3</td><td>"Hands off!" / "Hey! My charger is new. Hands off!"</td><td>Tono juguet&oacute;n pero firme; &eacute;nfasis en OFF.</td></tr>
+          <tr><td class="font-mono">chunk-who-left.mp3 / -ex.mp3</td><td>"Who left this here?" / "A brown wallet in the kitchen? Who left this here?"</td><td>Entonaci&oacute;n de sorpresa cotidiana.</td></tr>
+          <tr><td class="font-mono">chunk-finders-keepers.mp3 / -ex.mp3</td><td>"Finders keepers!" / "No name in the jacket? Haha, finders keepers!"</td><td>Tono travieso e ir&oacute;nico.</td></tr>
+          <tr><td class="font-mono">chunk-my-bad.mp3 / -ex.mp3</td><td>"My bad!" / "Oh, is it your blue jacket? My bad!"</td><td>Disculpa breve y amistosa.</td></tr>
+          <tr>
+            <td class="font-mono">reading-apt-chat.mp3</td>
+            <td>
+              <strong>Diego:</strong> Hey, roommates! Four mystery items are in the living room. Who left this here?<br>
+              <strong>Valeria:</strong> Oh no! What is in the pile?<br>
+              <strong>Diego:</strong> First, a blue jacket. Whose jacket is this?<br>
+              <strong>Valeria:</strong> My bad! It's Camila's jacket &mdash; she is my sister. Hands off!<br>
+              <strong>Owen:</strong> Haha, OK! And whose charger is this? A white charger!<br>
+              <strong>Valeria:</strong> It isn't my charger. It's Diego's charger!<br>
+              <strong>Diego:</strong> Oh! Yes, it is! My bad! And whose keys are these? Silver car keys!<br>
+              <strong>Valeria:</strong> They're Owen's keys!<br>
+              <strong>Owen:</strong> No way! My car keys are in my bag. They're Pat's keys &mdash; Pat is my close friend.<br>
+              <strong>Diego:</strong> One last item: black headphones! Whose are these? No name... Finders keepers!<br>
+              <strong>Owen:</strong> Hey! Hands off! They're Luis's headphones. Luis is my partner!
+            </td>
+            <td>3 voces (Diego, Valeria, Owen). Tono de convivencia real entre adultos j&oacute;venes, cadencia clara para lectura post-comprensi&oacute;n.</td>
+          </tr>
+          <tr><td class="font-mono">explore-disc-01.mp3</td><td>"Whose wallet is this?"</td><td>Explore Part 02 &middot; voz clara.</td></tr>
+          <tr><td class="font-mono">explore-disc-02.mp3</td><td>"Who's your roommate?"</td><td>Explore Part 02 &middot; contraste con Whose.</td></tr>
+          <tr><td class="font-mono">explore-disc-03.mp3</td><td>"It's Pat's blue jacket."</td><td>Explore Part 02 &middot; /s/ final en Pat's.</td></tr>
+          <tr><td class="font-mono">explore-disc-04.mp3</td><td>"They're Diego's keys."</td><td>Explore Part 02 &middot; /z/ final en Diego's.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- SECTION 04: MEDIATION & RUBRIC -->
+    <section class="hub-card">
+      <div class="hub-kicker">Secci&oacute;n 04 &middot; Evaluaci&oacute;n y Avance</div>
+      <h2 class="hub-title">Protocolo de Mediaci&oacute;n y R&uacute;brica Cualitativa (E0&ndash;E3)</h2>
+      <div class="mediation-note">
+        <strong>Protocolo de mediaci&oacute;n docente:</strong> Si el alumno produce calco del espa&ntilde;ol (<em>"the charger of Diego"</em>), dibuja dos flechas r&aacute;pidas invirtiendo el orden: <strong>Owner + 's &rarr; Item</strong> (<em>Diego's charger</em>) y pide reformulaci&oacute;n inmediata con un objeto distinto. Si mezcla singular y plural (<em>"Whose keys is this?"</em>), se&ntilde;ala la <strong>-s</strong> final de <em>keys</em> y modela el par <em>keys &rarr; are these / They're</em>.
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Nivel</th>
+            <th>Descriptor de Evidencia Observable</th>
+            <th>Decisi&oacute;n Pedag&oacute;gica</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>E0</strong></td>
+            <td>Traduce literalmente con <em>of</em> (<em>"the jacket of Valeria"</em>) o no logra formular <em>Whose is this / are these?</em> aun con tabla visible.</td>
+            <td>Retomar el contraste visual <em>Owner + 's + item</em> y repetir <em>Tile Sentence Builder</em> antes de la canasta.</td>
+          </tr>
+          <tr>
+            <td><strong>E1</strong></td>
+            <td>Forma <em>Name + 's</em> con apoyo, pero omite el ap&oacute;strofe por escrito, confunde <em>Whose / Who's</em> o usa <em>is this</em> para objetos plurales.</td>
+            <td>Asignar <em>Explore</em> (Part 01 concordancia + Part 03 cl&iacute;nica de ap&oacute;strofe) y reobservar con 2 objetos nuevos.</td>
+          </tr>
+          <tr>
+            <td><strong>E2</strong></td>
+            <td>Resuelve los objetos de <em>The Lost &amp; Found Basket</em> alternando <em>Whose is this / are these?</em> y <em>Name + 's</em> con precisi&oacute;n, y entrega Exit Ticket con ortograf&iacute;a correcta.</td>
+            <td>Evidencia suficiente; listo para avanzar a <strong>A1.1-U02-L03 (The Meaning Behind the Object)</strong>.</td>
+          </tr>
+          <tr>
+            <td><strong>E3</strong></td>
+            <td>Combina con soltura <em>'s</em> (due&ntilde;o y contracci&oacute;n), formas negativas (<em>It isn't...</em>), 2+ expresiones y produce preguntas/respuestas originales sin apoyo.</td>
+            <td>Consolidaci&oacute;n plena; habilitar <strong>A1.1-U02-L03</strong> (<em>Have / Has</em> para posesi&oacute;n f&iacute;sica).</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer class="studio-site-footer">
+    <div class="footer-inner">
+      <div><strong>Learning &amp; Development Studio</strong> &middot; Educate &bull; Design &bull; Grow &middot; Teacher's Hub &middot; A1.1-U02-L02</div>
+      <div>Complete Lesson Plan &middot; The Borrowed Jacket</div>
+    </div>
+  </footer>
+</body>
+</html>

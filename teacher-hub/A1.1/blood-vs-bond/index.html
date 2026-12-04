@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher's Hub &middot; A1.1-U02-L01 Blood vs. Bond | Learning &amp; Development Studio</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="../../../assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-950: #071527; --navy-900: #001F54; --navy-700: #133E68;
+      --teal-800: #0F766E; --teal-700: #007A87; --teal-50: #F0FDFA;
+      --gold-600: #B57C00; --gold-500: #D4A843; --gold-400: #E5A922; --gold-100: #FEF8EB;
+      --white: #FFFFFF; --slate-50: #F8FAFC; --slate-200: #E2E8F0; --slate-600: #475569; --slate-800: #1E293B; --slate-900: #0A192F;
+      --danger-600: #DC2626; --danger-50: #FEF2F2;
+      --radius-sm: 8px; --radius-md: 12px; --radius-lg: 18px; --shadow-sm: 0 2px 6px rgba(10, 25, 47, 0.05);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; background: var(--slate-50); color: var(--slate-900); line-height: 1.62; -webkit-font-smoothing: antialiased; }
+    .font-mono { font-family: 'IBM Plex Mono', monospace; }
+
+    .site-header { background: var(--navy-950); border-bottom: 1px solid rgba(212, 168, 67, 0.25); color: var(--white); position: sticky; top: 0; z-index: 100; }
+    .header-inner { max-width: 1120px; margin: 0 auto; padding: 0 24px; height: 68px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .brand-lockup { display: inline-flex; align-items: center; gap: 14px; text-decoration: none; color: inherit; }
+    .brand-logo-wrap { display: inline-flex; align-items: center; height: 46px; overflow: hidden; }
+    .brand-logo-white { height: 84px; width: auto; object-fit: contain; margin: -19px 0; display: block; }
+    .brand-divider { width: 1px; height: 20px; background: rgba(255, 255, 255, 0.18); }
+    .brand-course-label { font-size: 13px; font-weight: 600; color: var(--slate-200); }
+    .header-actions { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .header-link { color: var(--gold-500); text-decoration: none; font-size: 13px; font-weight: 700; }
+    .header-back-link { color: var(--slate-200); text-decoration: none; font-size: 13px; font-weight: 600; }
+
+    .page-container { max-width: 1040px; margin: 0 auto; padding: 30px 24px 64px; }
+    .hub-hero { background: linear-gradient(135deg, #071527 0%, #001F54 65%, #133E68 100%); color: var(--white); border-radius: var(--radius-lg); padding: 32px 36px; margin-bottom: 22px; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 20px; border: 1px solid rgba(212, 168, 67, 0.25); }
+    .hub-hero h1 { font-size: 1.85rem; font-weight: 800; line-height: 1.2; margin-bottom: 6px; }
+    .hub-hero h1 span { color: var(--gold-500); }
+    .hub-hero p { color: var(--slate-200); font-size: 0.94rem; }
+    .btn-print { background: var(--gold-500); color: var(--navy-950); border: none; border-radius: var(--radius-sm); padding: 10px 18px; font-family: inherit; font-size: 0.86rem; font-weight: 700; cursor: pointer; }
+
+    .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 22px; }
+    .meta-item { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 14px 16px; }
+    .meta-label { font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; color: var(--teal-700); margin-bottom: 4px; }
+    .meta-val { font-size: 0.88rem; font-weight: 600; color: var(--navy-900); }
+
+    .hub-card { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-lg); padding: 26px 30px; margin-bottom: 20px; box-shadow: var(--shadow-sm); }
+    .hub-kicker { font-family: 'IBM Plex Mono', monospace; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; color: var(--teal-700); margin-bottom: 4px; }
+    .hub-title { font-size: 1.25rem; font-weight: 800; color: var(--navy-900); margin-bottom: 14px; }
+
+    .stage-block { border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 18px 20px; margin-bottom: 14px; background: var(--slate-50); }
+    .stage-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--slate-200); }
+    .stage-head h3 { font-size: 1rem; font-weight: 800; color: var(--navy-900); }
+    .stage-tag { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; font-weight: 700; color: var(--teal-800); background: var(--teal-50); border: 1px solid rgba(15, 118, 110, 0.22); padding: 2px 10px; border-radius: 999px; }
+    .stage-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; font-size: 0.86rem; }
+    .stage-col { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-sm); padding: 12px; }
+    .stage-col strong { display: block; font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; text-transform: uppercase; color: var(--gold-600); margin-bottom: 4px; }
+
+    .pnf-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+    .pnf-box { border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 16px; background: var(--slate-50); }
+    .pnf-box.is-f { background: var(--danger-50); border-color: rgba(220, 38, 38, 0.25); }
+    .pnf-box h3 { font-size: 0.92rem; font-weight: 800; color: var(--navy-900); margin-bottom: 6px; }
+    .pnf-box.is-f h3 { color: var(--danger-600); }
+    .pnf-box p { font-size: 0.87rem; color: var(--slate-800); }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; margin-top: 8px; }
+    th { background: var(--navy-900); color: var(--white); text-align: left; padding: 10px 14px; font-size: 0.77rem; text-transform: uppercase; }
+    td { padding: 10px 14px; border-bottom: 1px solid var(--slate-200); vertical-align: top; }
+    tr:nth-child(even) td { background: var(--slate-50); }
+
+    .mediation-note { background: var(--teal-50); border: 1px solid rgba(15, 118, 110, 0.22); border-radius: var(--radius-md); padding: 14px 18px; font-size: 0.88rem; color: var(--slate-800); margin-bottom: 14px; }
+
+    .studio-site-footer { background: var(--navy-950); border-top: 1px solid rgba(212, 168, 67, 0.25); color: var(--slate-200); padding: 22px 24px; }
+    .footer-inner { max-width: 1040px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 0.82rem; }
+
+    @media print {
+      .site-header, .btn-print, .studio-site-footer { display: none !important; }
+      body { background: #fff; font-size: 10.5pt; }
+      .page-container { padding: 0; max-width: 100%; }
+      .hub-hero { background: #001F54 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 18px 22px; }
+      .hub-card, .stage-block { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../../../A1.1/u02/index.html" class="brand-lockup">
+        <span class="brand-logo-wrap">
+          <img src="../../../assets/logo-white-lockup.webp" onerror="this.onerror=null;this.src='https://learning-development-studio.github.io/english-hub/assets/logo-white-lockup.webp';" alt="Learning &amp; Development Studio" class="brand-logo-white">
+        </span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-course-label">Teacher's Hub &middot; A1.1</span>
+      </a>
+      <div class="header-actions">
+        <a href="../../../A1.1/u02/blood-vs-bond/index.html?role=teacher" class="header-link">Open Live Lesson (Teacher Mode) &#8599;</a>
+        <a href="../../../A1.1/u02/blood-vs-bond/explore.html" class="header-back-link">Explore Worksheet</a>
+        <a href="../../../A1.1/u02/index.html" class="header-back-link">&larr; Back to Unit 02</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <header class="hub-hero">
+      <div>
+        <h1>Complete Lesson Plan: <span>Blood vs. Bond</span></h1>
+        <p>A1.1-U02-L01 &middot; Secuencia did&aacute;ctica completa, delimitaci&oacute;n P/N/F, guion de producci&oacute;n de audios y r&uacute;brica E0&ndash;E3.</p>
+      </div>
+      <button type="button" class="btn-print" onclick="window.print()">Print Teacher Guide</button>
+    </header>
+
+    <div class="meta-grid">
+      <div class="meta-item"><div class="meta-label">C&oacute;digo &amp; Curso</div><div class="meta-val">A1.1-U02-L01 &middot; Macro-Unit 02</div></div>
+      <div class="meta-item"><div class="meta-label">Resultado Comunicativo</div><div class="meta-val">Presentar a personas y mascotas del c&iacute;rculo &iacute;ntimo usando adjetivos posesivos (<em>my, your, his, her, our, their</em>).</div></div>
+      <div class="meta-item"><div class="meta-label">Principio de Tiempo</div><div class="meta-val">Flexible (<em>Understanding Comes Before Advancement</em>; 1&ndash;2 sesiones seg&uacute;n evidencia).</div></div>
+      <div class="meta-item"><div class="meta-label">Evidencia de Avance</div><div class="meta-val">Tour oral de <em>My Inner Circle Map</em> (4 figuras + 2 preguntas) y Exit Ticket de 4 l&iacute;neas sin errores <em>his/her</em>.</div></div>
+    </div>
+
+    <!-- SECTION 01: LESSON PLAN -->
+    <section class="hub-card">
+      <div class="hub-kicker">Secci&oacute;n 01 &middot; Did&aacute;ctica Paso a Paso</div>
+      <h2 class="hub-title">Complete Lesson Plan &amp; Answer Keys</h2>
+
+      <div class="stage-block">
+        <div class="stage-head">
+          <h3>01 &middot; Warm-Up: Blood or Bond? Real Dilemmas</h3>
+          <span class="stage-tag">Fase: Engage &middot; Strict [P]</span>
+        </div>
+        <div class="stage-cols">
+          <div class="stage-col"><strong>Setup &amp; Modelado</strong>Lee cada dilema (perro en fotos, amigo de escuela, primo distante vs. amigo c&aacute;lido) y pide al alumno elegir su postura. Modela en <em>To Be</em>: <em>"For me, yes! A dog is family."</em></div>
+          <div class="stage-col"><strong>Control [F]</strong>No uses <em>his/her/our/their</em>, <em>'s</em> ni verbos de acci&oacute;n (<em>have, live, love</em>). Cierra con las 3 preguntas breves de <em>Quick Talk</em>.</div>
+        </div>
+      </div>
+
+      <div class="stage-block">
+        <div class="stage-head">
+          <h3>02 &middot; Vocabulary: 6 Flip Cards, Visual Map, Sound Focus &amp; Tagging</h3>
+          <span class="stage-tag">Fase: Build &middot; MFP + Inteligibilidad</span>
+        </div>
+        <div class="stage-cols">
+          <div class="stage-col"><strong>MFP &amp; Pronunciaci&oacute;n</strong>Aclara el falso cognado <em>relative</em> (pariente de sangre). Apoya l&eacute;xico base (<em>mom, dad, cousin, aunt, uncle</em>) en el Mapa Visual. En Sound Focus contrasta <em>his</em> (/h&#618;z/) vs. <em>her</em> (/h&#604;&#720;r/) y <em>he's</em> (/hi&#720;z/) vs. <em>his</em> (/h&#618;z/).</div>
+          <div class="stage-col"><strong>Answer Keys (Tag the Sunday Table)</strong>1. Aunt Rosa = <em>relative</em> &middot; 2. Jorge = <em>stepparent</em> &middot; 3. Clara = <em>partner</em> &middot; 4. Camila = <em>close friend</em> &middot; 5. Kenji = <em>roommate</em> &middot; 6. Toby = <em>pet</em>.</div>
+        </div>
+      </div>
+
+      <div class="stage-block">
+        <div class="stage-head">
+          <h3>03 &middot; Everyday Expressions (4 USA Pragmatic Chunks)</h3>
+          <span class="stage-tag">Fase: Notice &middot; Bloques Fijos</span>
+        </div>
+        <div class="stage-cols">
+          <div class="stage-col"><strong>Regla Cr&iacute;tica</strong>Ense&ntilde;a <em>Blood is thicker than water / Like brother and sister / He's like family / We're super close</em> como bloques completos. No desgloses el comparativo <em>thicker than</em>.</div>
+          <div class="stage-col"><strong>Comprobaci&oacute;n r&aacute;pida</strong>Da 3 claves orales (un perro, un padrastro cercano, dos amigos de infancia) y pide al alumno reaccionar con la expresi&oacute;n m&aacute;s natural.</div>
+        </div>
+      </div>
+
+      <div class="stage-block">
+        <div class="stage-head">
+          <h3>04 &middot; Listening: Sunday Dinner Podcast</h3>
+          <span class="stage-tag">Fase: Notice in Context &middot; Transcript Hidden</span>
+        </div>
+        <div class="stage-cols">
+          <div class="stage-col"><strong>Pre / While / Post</strong>1.&ordf; escucha sin transcripci&oacute;n (gist: <em>blood, chosen, or both?</em>). 2.&ordf; escucha para responder las 5 preguntas Yes/No. Post-escucha: abrir transcripci&oacute;n y observar en negrita <em>my, your, his, her, our, their</em>.</div>
+          <div class="stage-col"><strong>Answer Keys (Listening)</strong>1. Yes (chef) &middot; 2. No (close friend) &middot; 3. No (their city is far) &middot; 4. Yes &middot; 5. No (small dog).</div>
+        </div>
+      </div>
+
+      <div class="stage-block">
+        <div class="stage-head">
+          <h3>05 &middot; Grammar: Possessive Adjectives + Context Labs</h3>
+          <span class="stage-tag">Fase: Understand &amp; Practice &middot; Strict [N]</span>
+        </div>
+        <div class="stage-cols">
+          <div class="stage-col"><strong>Interferencia L1 clave</strong>Insiste en que <em>his / her</em> dependen del <strong>due&ntilde;o</strong> (ej. <em>Mateo &rarr; his partner</em>) y son invariables en plural. En Actividad B el alumno debe detectar el error por s&iacute; mismo (cero resaltado en rojo).</div>
+          <div class="stage-col"><strong>Answer Keys (5A &amp; 5B)</strong><strong>5A Owner Radar:</strong> 1. Her &middot; 2. His &middot; 3. Their &middot; 4. Our &middot; 5. Your &middot; 6. His.<br><strong>5B Fix the Family Chat:</strong> 1. His &rarr; Her &middot; 2. Her &rarr; His &middot; 3. Our &rarr; Their &middot; 4. Their &rarr; Our &middot; 5. She &rarr; Her.</div>
+        </div>
+      </div>
+
+      <div class="stage-block">
+        <div class="stage-head">
+          <h3>06 &middot; Speaking (My Inner Circle Map) &amp; 07 &middot; Exit Ticket</h3>
+          <span class="stage-tag">Fase: Communicate &amp; Reflect</span>
+        </div>
+        <div class="stage-cols">
+          <div class="stage-col"><strong>6A Tour Oral &amp; Privacidad</strong>Permite datos reales o ficticios. Exige interacci&oacute;n real: el oyente debe formular 2 preguntas (<em>What is her job? / Where is his hometown?</em>) usando la informaci&oacute;n del mapa.</div>
+          <div class="stage-col"><strong>7A Exit Ticket + Claves de Explore</strong><strong>Explore P1:</strong> 1. relative &middot; 2. roommate &middot; 3. pet &middot; 4. stepparent &middot; 5. partner &middot; 6. close friend.<br><strong>Explore P2:</strong> 1. His hometown is Puebla. &middot; 2. He's a chef. &middot; 3. Her partner is polite. &middot; 4. His dog is small.<br><strong>Explore P3:</strong> 1. Her &rarr; His &middot; 2. His &rarr; Her &middot; 3. Our &rarr; Their &middot; 4. Their &rarr; Our &middot; 5. He &rarr; His.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: P / P? / N / F -->
+    <section class="hub-card">
+      <div class="hub-kicker">Secci&oacute;n 02 &middot; Control Ling&uuml;&iacute;stico</div>
+      <h2 class="hub-title">Delimitaci&oacute;n Curricular (P / P? / N / F)</h2>
+      <div class="pnf-grid">
+        <div class="pnf-box">
+          <h3>[P] Previamente Demostrado</h3>
+          <p>Pronombres sujeto (<em>I, you, he, she, it, we, they</em>); <em>To Be</em> (+, &minus;, Yes/No, Wh-); <em>a/an</em> para profesiones; posesivo <em>my</em> y f&oacute;rmulas con <em>your</em>; adjetivos b&aacute;sicos de U01 (<em>warm, friendly, kind, quiet, small, polite</em>).</p>
+        </div>
+        <div class="pnf-box">
+          <h3>[P?] Diagnosticar y Reforzar</h3>
+          <p>Concordancia <em>he/she is</em> vs. <em>we/they are</em> como puente hacia los posesivos; selecci&oacute;n de <em>he/she</em> seg&uacute;n datos expl&iacute;citos; t&eacute;rminos b&aacute;sicos de parentesco en el Mapa Visual.</p>
+        </div>
+        <div class="pnf-box">
+          <h3>[N] Recurso Nuevo</h3>
+          <p>Adjetivos posesivos completos (<em>my, your, his, her, our, their</em>) + sustantivo; contraste <em>his</em> vs. <em>her</em> y <em>he's</em> vs. <em>his</em>; 6 vocabulario clave + 4 Everyday Expressions.</p>
+        </div>
+        <div class="pnf-box is-f">
+          <h3>[F] L&iacute;mite Frontera (Prohibido)</h3>
+          <p>Posesivos independientes (<em>mine, yours, hers, ours, theirs</em>); genitivo saj&oacute;n <em>'s</em> y <em>Whose</em> (L02); <em>have/has</em> (L03); <em>there is/are</em> (U03); Present Simple (<em>live, love, work, do/does</em>); demostrativos <em>that/these/those</em>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: AUDIO PRODUCTION SCRIPT -->
+    <section class="hub-card">
+      <div class="hub-kicker">Secci&oacute;n 03 &middot; Producci&oacute;n de Estudio</div>
+      <h2 class="hub-title">Guion de Producci&oacute;n de Audios (.mp3 &mdash; Sin TTS)</h2>
+      <p style="font-size: 0.87rem; color: var(--slate-600); margin-bottom: 12px;">Direcci&oacute;n general para locuci&oacute;n: ingl&eacute;s estadounidense natural y claro, articulaci&oacute;n limpia para nivel A1.1, velocidad moderada y pausas de 1 segundo entre pares de contraste.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Archivo MP3 (<span class="font-mono">./audio/</span>)</th>
+            <th>Texto exacto para grabaci&oacute;n</th>
+            <th>Notas de locuci&oacute;n</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="font-mono">vocab-relative.mp3 / -ex.mp3</td><td>"Relative." / "Elena is my relative from Puebla."</td><td>Acento claro en primera s&iacute;laba: RE-la-tive.</td></tr>
+          <tr><td class="font-mono">vocab-stepparent.mp3 / -ex.mp3</td><td>"Stepparent." / "Jorge is my stepparent. He is very kind."</td><td>Tono c&aacute;lido; pausar leve entre oraciones.</td></tr>
+          <tr><td class="font-mono">vocab-partner.mp3 / -ex.mp3</td><td>"Partner." / "Daniela is my partner. She is an architect."</td><td>/r/ final americana suave y clara.</td></tr>
+          <tr><td class="font-mono">vocab-close-friend.mp3 / -ex.mp3</td><td>"Close friend." / "Camila is a close friend from my hometown."</td><td>/s/ sorda en <em>close</em> (/klo&#650;s/, no /klo&#650;z/).</td></tr>
+          <tr><td class="font-mono">vocab-roommate.mp3 / -ex.mp3</td><td>"Roommate." / "Kenji is my roommate. He is polite and quiet."</td><td>Vocal larga /u&#720;/ en <em>room</em>.</td></tr>
+          <tr><td class="font-mono">vocab-pet.mp3 / -ex.mp3</td><td>"Pet." / "Toby is my pet. He is a small, happy dog."</td><td>/t/ final n&iacute;tida.</td></tr>
+          <tr><td class="font-mono">pron-his-her.mp3</td><td>"His. [1s] Her. [1s] His name is Jorge. [1s] Her name is Camila."</td><td>Aspiraci&oacute;n /h/ audible; marcar contraste /&#618;z/ vs. /&#604;&#720;r/.</td></tr>
+          <tr><td class="font-mono">pron-hes-his.mp3</td><td>"He's. [1s] His. [1s] He's a chef. [1s] His food is awesome."</td><td>Alargar /i&#720;/ en <em>He's</em> vs. /&#618;/ breve en <em>His</em>.</td></tr>
+          <tr><td class="font-mono">chunk-blood-water.mp3 / -ex.mp3</td><td>"Blood is thicker than water." / "For my uncle, blood is thicker than water."</td><td>Entonaci&oacute;n de refr&aacute;n conversacional.</td></tr>
+          <tr><td class="font-mono">chunk-brother-sister.mp3 / -ex.mp3</td><td>"Like brother and sister." / "Camila and I are like brother and sister."</td><td>Enlace natural en <em>brother and sister</em>.</td></tr>
+          <tr><td class="font-mono">chunk-like-family.mp3 / -ex.mp3</td><td>"He's like family." / "Kenji is my roommate, and he's like family."</td><td>&Eacute;nfasis afectuoso en <em>family</em>.</td></tr>
+          <tr><td class="font-mono">chunk-super-close.mp3 / -ex.mp3</td><td>"We're super close." / "Jorge is my stepparent, and we're super close."</td><td>&Eacute;nfasis natural en <em>super</em>.</td></tr>
+          <tr>
+            <td class="font-mono">listening-sunday-dinner.mp3</td>
+            <td>
+              <strong>Nora:</strong> Welcome to <em>Real Homes, Real Bonds</em>! Today, my guest is Tom&aacute;s. Hi, Tom&aacute;s! Where are you from?<br>
+              <strong>Tom&aacute;s:</strong> Hi, Nora! I'm from Le&oacute;n, but my apartment is in Puebla now.<br>
+              <strong>Nora:</strong> Nice! Who is at your Sunday dinner table?<br>
+              <strong>Tom&aacute;s:</strong> Oh, our table is busy and warm! First, Jorge is my stepparent. He is a chef, and his food is awesome! He's not blood, but he's like family. We're super close.<br>
+              <strong>Nora:</strong> That's awesome! And who is the woman at the table?<br>
+              <strong>Tom&aacute;s:</strong> Camila! She is my close friend from my hometown. She is a nurse, and her smile is so friendly. We are like brother and sister!<br>
+              <strong>Nora:</strong> Wait &mdash; are your cousins at dinner too?<br>
+              <strong>Tom&aacute;s:</strong> No, they aren't. For my uncle, "blood is thicker than water." My cousins are nice, but their city is far, and we aren't close.<br>
+              <strong>Nora:</strong> And who is the other person in your apartment?<br>
+              <strong>Tom&aacute;s:</strong> Kenji is my roommate. He is an architect, and his hometown is Monterrey. He is very polite. And Toby! He is our small dog &mdash; our pet. Is he just a dog? No way! He's like family!<br>
+              <strong>Nora:</strong> What a warm circle! Thank you, Tom&aacute;s!
+            </td>
+            <td>2 voces (Nora: mujer c&aacute;lida; Tom&aacute;s: hombre amigable). Cadencia pausada y natural para A1.1, marcando suavemente <em>his, her, our, their</em> sin exagerar.</td>
+          </tr>
+          <tr><td class="font-mono">explore-disc-01.mp3</td><td>"His hometown is Puebla."</td><td>Explore Part 02 &middot; voz clara.</td></tr>
+          <tr><td class="font-mono">explore-disc-02.mp3</td><td>"He's a chef."</td><td>Explore Part 02 &middot; vocal larga /i&#720;/.</td></tr>
+          <tr><td class="font-mono">explore-disc-03.mp3</td><td>"Her partner is polite."</td><td>Explore Part 02 &middot; /h&#604;&#720;r/ n&iacute;tido.</td></tr>
+          <tr><td class="font-mono">explore-disc-04.mp3</td><td>"His dog is small."</td><td>Explore Part 02 &middot; /h&#618;z/ breve.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- SECTION 04: MEDIATION & RUBRIC -->
+    <section class="hub-card">
+      <div class="hub-kicker">Secci&oacute;n 04 &middot; Evaluaci&oacute;n y Avance</div>
+      <h2 class="hub-title">Protocolo de Mediaci&oacute;n y R&uacute;brica Cualitativa (E0&ndash;E3)</h2>
+      <div class="mediation-note">
+        <strong>Protocolo de mediaci&oacute;n docente:</strong> Cuando el alumno confunda <em>his</em> y <em>her</em>, no corrijas inmediatamente dando la respuesta; se&ntilde;ala al due&ntilde;o y pregunta <em>"He or she?"</em> para activar la asociaci&oacute;n <em>he &rarr; his / she &rarr; her</em>. Si el alumno emplea <em>he/she</em> antes de un sustantivo (<em>"She job is..."</em>), contrasta visualmente la fila <em>Subject &rarr; Possessive</em> y pide reformulaci&oacute;n inmediata con otra persona del mapa.
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Nivel</th>
+            <th>Descriptor de Evidencia Observable</th>
+            <th>Decisi&oacute;n Pedag&oacute;gica</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>E0</strong></td>
+            <td>Usa pronombres sujeto en lugar de posesivos (<em>"He name / She smile"</em>) o no logra distinguir due&ntilde;o hombre/mujer aun con el cuadro visible.</td>
+            <td>Retomar las 6 tarjetas <em>Subject &rarr; Possessive</em> y practicar pares orales cortos antes de repetir <em>Owner Radar</em>.</td>
+          </tr>
+          <tr>
+            <td><strong>E1</strong></td>
+            <td>Reconoce los posesivos con apoyo visual, pero confunde <em>his/her</em> al hablar del v&iacute;nculo opuesto (ej. <em>"Mateo... her partner"</em>) o requiere imitar el modelo.</td>
+            <td>Asignar <em>Explore</em> (Part 02 discriminaci&oacute;n auditiva + Part 03 cl&iacute;nica) y volver a observar con 2 perfiles nuevos.</td>
+          </tr>
+          <tr>
+            <td><strong>E2</strong></td>
+            <td>Presenta 4 figuras en <em>My Inner Circle Map</em> usando <em>my, his, her, our, their</em> con precisi&oacute;n, responde 2 preguntas y entrega Exit Ticket aut&oacute;nomo claro.</td>
+            <td>Evidencia suficiente; listo para avanzar a <strong>A1.1-U02-L02 (The Borrowed Jacket)</strong>.</td>
+          </tr>
+          <tr>
+            <td><strong>E3</strong></td>
+            <td>Alterna con soltura los 6 posesivos en afirmaci&oacute;n, negaci&oacute;n y preguntas <em>Wh-/Yes-No</em>, integra 2+ expresiones y distingue <em>he's/his/her</em> de forma inteligible.</td>
+            <td>Consolidaci&oacute;n plena; habilitar <strong>A1.1-U02-L02</strong> (genitivo saj&oacute;n <em>'s</em> y <em>Whose</em>).</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer class="studio-site-footer">
+    <div class="footer-inner">
+      <div><strong>Learning &amp; Development Studio</strong> &middot; Educate &bull; Design &bull; Grow &middot; Teacher's Hub &middot; A1.1-U02-L01</div>
+      <div>Complete Lesson Plan &middot; Blood vs. Bond</div>
+    </div>
+  </footer>
+</body>
+</html>

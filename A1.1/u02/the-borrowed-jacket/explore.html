@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore &middot; A1.1-U02-L02 The Borrowed Jacket | English Hub &middot; Learning &amp; Development Studio</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="../../../assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-950: #071527; --navy-900: #001F54; --navy-700: #133E68;
+      --teal-800: #0F766E; --teal-700: #007A87; --teal-50: #F0FDFA;
+      --gold-600: #B57C00; --gold-500: #D4A843; --gold-400: #E5A922; --gold-100: #FEF8EB;
+      --white: #FFFFFF; --slate-50: #F8FAFC; --slate-100: #F1F5F9; --slate-200: #E2E8F0;
+      --slate-300: #CBD5E1; --slate-500: #64748B; --slate-600: #475569; --slate-800: #1E293B; --slate-900: #0A192F;
+      --danger-600: #DC2626; --danger-50: #FEF2F2;
+      --radius-sm: 8px; --radius-md: 12px; --radius-lg: 18px; --radius-full: 9999px;
+      --shadow-sm: 0 2px 6px rgba(10, 25, 47, 0.05); --shadow-md: 0 10px 26px -6px rgba(10, 25, 47, 0.09);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; background: var(--slate-50); color: var(--slate-900); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    .font-mono { font-family: 'IBM Plex Mono', monospace; }
+
+    .site-header { background: var(--navy-950); border-bottom: 1px solid rgba(212, 168, 67, 0.25); color: var(--white); position: sticky; top: 0; z-index: 100; }
+    .header-inner { max-width: 1120px; margin: 0 auto; padding: 0 24px; height: 68px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .brand-lockup { display: inline-flex; align-items: center; gap: 14px; text-decoration: none; color: inherit; }
+    .brand-logo-wrap { display: inline-flex; align-items: center; height: 46px; overflow: hidden; }
+    .brand-logo-white { height: 84px; width: auto; object-fit: contain; margin: -19px 0; display: block; }
+    .brand-divider { width: 1px; height: 20px; background: rgba(255, 255, 255, 0.18); }
+    .brand-course-label { font-size: 13px; font-weight: 600; color: var(--slate-200); }
+    .header-actions { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .header-student-btn { color: var(--slate-200); font-size: 13px; }
+    .header-teacher-link { color: var(--gold-500); font-size: 13px; font-weight: 700; text-decoration: none; }
+    .header-back-link { color: var(--slate-200); text-decoration: none; font-size: 13px; font-weight: 600; }
+
+    .page-container { max-width: 980px; margin: 0 auto; padding: 28px 24px 64px; }
+    .workspace-hero-banner {
+      border-radius: var(--radius-lg); overflow: hidden; min-height: 190px; display: flex; align-items: flex-end;
+      justify-content: space-between; gap: 20px; flex-wrap: wrap; padding: 32px 36px; margin-bottom: 24px;
+      background-color: var(--navy-900);
+      background-image:
+        linear-gradient(120deg, rgba(7, 21, 39, 0.94) 0%, rgba(0, 31, 84, 0.84) 60%, rgba(15, 118, 110, 0.72) 100%),
+        url('https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=1400&q=80');
+      background-size: cover; background-position: center 40%; border: 1px solid rgba(212, 168, 67, 0.24); color: var(--white); box-shadow: var(--shadow-md);
+    }
+    .hero-title { font-size: clamp(1.55rem, 2.8vw, 2.15rem); font-weight: 800; line-height: 1.15; margin-bottom: 8px; }
+    .hero-title span { color: var(--gold-500); }
+    .hero-subtitle { font-size: 0.94rem; color: var(--slate-200); max-width: 56ch; }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-family: inherit; font-size: 0.85rem; font-weight: 700; padding: 10px 18px; border-radius: var(--radius-sm); border: 1px solid transparent; cursor: pointer; text-decoration: none; }
+    .btn-gold { background: var(--gold-500); color: var(--navy-950); }
+    .btn-teal { background: var(--teal-700); color: var(--white); }
+    .btn-sm { padding: 6px 12px; font-size: 0.78rem; }
+
+    .audio-btn { display: inline-flex; align-items: center; gap: 6px; background: var(--teal-50); color: var(--teal-800); border: 1px solid rgba(15, 118, 110, 0.25); border-radius: var(--radius-full); padding: 5px 12px; font-family: inherit; font-size: 0.76rem; font-weight: 700; cursor: pointer; }
+    .audio-btn:hover { background: var(--teal-700); color: var(--white); }
+    .audio-status-note { font-size: 0.78rem; color: var(--slate-500); min-height: 18px; margin-bottom: 12px; }
+
+    .worksheet-card { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-lg); padding: 28px; margin-bottom: 20px; box-shadow: var(--shadow-sm); }
+    .part-kicker { font-family: 'IBM Plex Mono', monospace; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; color: var(--teal-700); margin-bottom: 4px; }
+    .part-title { font-size: 1.22rem; font-weight: 800; color: var(--navy-900); margin-bottom: 6px; }
+    .part-desc { font-size: 0.9rem; color: var(--slate-600); margin-bottom: 18px; }
+
+    .drill-list { display: grid; gap: 12px; }
+    .drill-row { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-sm); padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .drill-prompt { font-weight: 600; color: var(--navy-900); font-size: 0.94rem; }
+    .select-input, .text-input { border: 1px solid var(--slate-300); border-radius: var(--radius-sm); padding: 7px 11px; font-family: inherit; font-size: 0.88rem; color: var(--navy-900); background: var(--white); }
+    .choice-btn { background: var(--white); border: 1px solid var(--slate-300); border-radius: var(--radius-full); padding: 5px 12px; font-family: inherit; font-size: 0.82rem; font-weight: 600; color: var(--slate-800); cursor: pointer; }
+    .choice-btn.selected { background: var(--navy-900); color: var(--white); border-color: var(--navy-900); }
+    .status-pill { font-size: 0.76rem; font-weight: 700; padding: 3px 10px; border-radius: var(--radius-full); }
+    .status-ok { background: var(--teal-50); color: var(--teal-800); }
+    .status-err { background: var(--danger-50); color: var(--danger-600); }
+
+    .clinic-card { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-sm); padding: 14px 16px; display: grid; gap: 8px; }
+    .clinic-line { font-size: 0.94rem; color: var(--navy-900); font-weight: 500; }
+    .clinic-inputs { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 0.84rem; color: var(--slate-600); }
+
+    .write-lines { display: grid; gap: 14px; }
+    .write-line-input { width: 100%; border: none; border-bottom: 1px solid var(--slate-300); padding: 8px 4px; font-family: inherit; font-size: 0.94rem; color: var(--navy-900); background: transparent; }
+
+    .studio-site-footer { background: var(--navy-950); border-top: 1px solid rgba(212, 168, 67, 0.25); color: var(--slate-200); padding: 24px; }
+    .footer-inner { max-width: 980px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; font-size: 0.82rem; }
+    .footer-brand-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .footer-logo-wrap { display: inline-flex; align-items: center; height: 34px; overflow: hidden; }
+    .footer-logo-white { height: 64px; width: auto; object-fit: contain; margin: -15px 0; display: block; }
+    .footer-teacher-portal { color: var(--gold-400); font-weight: 700; text-decoration: none; padding: 6px 12px; border-radius: var(--radius-full); border: 1px solid rgba(212, 168, 67, 0.4); }
+
+    @media print {
+      .site-header, .print-hide, .studio-site-footer, .audio-status-note { display: none !important; }
+      body { background: #fff; font-size: 11pt; }
+      .page-container { padding: 0; max-width: 100%; }
+      .workspace-hero-banner { background: #001F54 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; min-height: auto; padding: 18px 22px; }
+      .worksheet-card { box-shadow: none; break-inside: avoid; padding: 18px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../index.html?mode=explore" class="brand-lockup">
+        <span class="brand-logo-wrap">
+          <img src="../../../assets/logo-white-lockup.webp" onerror="this.onerror=null;this.src='https://learning-development-studio.github.io/english-hub/assets/logo-white-lockup.webp';" alt="Learning &amp; Development Studio" class="brand-logo-white">
+        </span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-course-label">English Hub &middot; A1.1 Explore</span>
+      </a>
+      <div class="header-actions">
+        <span class="header-student-btn" id="studentNameBtn">Student &middot; Guest</span>
+        <a href="./index.html" class="header-teacher-link">Experience Lesson &#8599;</a>
+        <a href="../index.html?mode=explore" class="header-back-link">&larr; Back to Menu</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <header class="workspace-hero-banner">
+      <div>
+        <h1 class="hero-title">Explore: <span>The Borrowed Jacket</span></h1>
+        <p class="hero-subtitle">Independent practice for apostrophe spelling (<strong>'s</strong>), <strong>Whose is this / are these?</strong>, and everyday household belongings.</p>
+      </div>
+      <button type="button" class="btn btn-gold print-hide" onclick="window.print()">Print Worksheet</button>
+    </header>
+
+    <div id="exploreAudioStatus" class="audio-status-note" aria-live="polite"></div>
+
+    <!-- PART 01 -->
+    <section class="worksheet-card">
+      <div class="part-kicker">Part 01 &middot; Singular vs. Plural Agreement</div>
+      <h2 class="part-title">Is This or Are These?</h2>
+      <p class="part-desc">Choose <strong>is this</strong> (1 item) or <strong>are these</strong> (2+ items) to complete each question.</p>
+      <div class="drill-list" id="agreeDrillList"></div>
+      <div class="print-hide" style="margin-top: 16px;">
+        <button type="button" class="btn btn-teal btn-sm" onclick="checkPart1()">Check Part 01</button>
+      </div>
+    </section>
+
+    <!-- PART 02 -->
+    <section class="worksheet-card">
+      <div class="part-kicker">Part 02 &middot; Sound Check (Whose / Who's &amp; 's)</div>
+      <h2 class="part-title">Listen and Choose the Exact Sentence</h2>
+      <p class="part-desc">Listen to each short audio clip and pick the sentence you hear.</p>
+      <div class="drill-list" id="audioDrillList"></div>
+      <div class="print-hide" style="margin-top: 16px;">
+        <button type="button" class="btn btn-teal btn-sm" onclick="checkPart2()">Check Part 02</button>
+      </div>
+    </section>
+
+    <!-- PART 03 -->
+    <section class="worksheet-card">
+      <div class="part-kicker">Part 03 &middot; Apostrophe Spelling Clinic</div>
+      <h2 class="part-title">Spot the Spelling Mistake and Fix It</h2>
+      <p class="part-desc">One word in each sentence is wrong (missing apostrophe or wrong <em>Whose / Who's</em>). Type the corrected word.</p>
+      <div class="drill-list" id="clinicDrillList"></div>
+      <div class="print-hide" style="margin-top: 16px;">
+        <button type="button" class="btn btn-teal btn-sm" onclick="checkPart3()">Check Part 03</button>
+      </div>
+    </section>
+
+    <!-- PART 04 -->
+    <section class="worksheet-card">
+      <div class="part-kicker">Part 04 &middot; Lost &amp; Found Notes</div>
+      <h2 class="part-title">Write 4 Short Sentences</h2>
+      <p class="part-desc">Write 2 questions with <strong>Whose</strong> (one with <strong>this</strong>, one with <strong>these</strong>) and 2 answers with <strong>Name + 's</strong> (real or fictional).</p>
+      <div class="write-lines">
+        <input type="text" class="write-line-input" id="wl-1" placeholder="1.">
+        <input type="text" class="write-line-input" id="wl-2" placeholder="2.">
+        <input type="text" class="write-line-input" id="wl-3" placeholder="3.">
+        <input type="text" class="write-line-input" id="wl-4" placeholder="4.">
+      </div>
+      <div class="print-hide" style="margin-top: 16px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+        <button type="button" class="btn btn-teal btn-sm" onclick="saveExploreLines()">Save My Sentences</button>
+        <span id="writeSaveNote" class="audio-status-note" style="margin: 0;"></span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="studio-site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand-row">
+        <span class="footer-logo-wrap">
+          <img src="../../../assets/logo-white-lockup.webp" onerror="this.onerror=null;this.src='https://learning-development-studio.github.io/english-hub/assets/logo-white-lockup.webp';" alt="Learning &amp; Development Studio" class="footer-logo-white">
+        </span>
+        <div>Learning &amp; Development Studio &middot; Educate &bull; Design &bull; Grow &middot; English Hub &middot; The Borrowed Jacket (A1.1 Explore)</div>
+      </div>
+      <a href="../../../teacher-hub/A1.1/the-borrowed-jacket/index.html" class="footer-teacher-portal">Teacher's Portal &amp; Printable Version &rarr;</a>
+    </div>
+  </footer>
+
+  <script>
+    let activeAudio = null;
+    function playExploreAudio(src, btn) {
+      const status = document.getElementById('exploreAudioStatus');
+      if (activeAudio) { activeAudio.pause(); activeAudio = null; }
+      const audio = new Audio(src);
+      activeAudio = audio;
+      const orig = btn.innerHTML;
+      btn.innerHTML = '&#9632; Playing...';
+      audio.play().then(() => { status.textContent = ''; }).catch(() => {
+        btn.innerHTML = orig;
+        status.textContent = 'Studio audio file queued: ' + src.split('/').pop();
+      });
+      audio.onended = () => { btn.innerHTML = orig; };
+    }
+
+    const agreeItems = [
+      { prompt: '1. Whose jacket ___?', ans: 'is this' },
+      { prompt: '2. Whose car keys ___?', ans: 'are these' },
+      { prompt: '3. Whose white charger ___?', ans: 'is this' },
+      { prompt: '4. Whose black headphones ___?', ans: 'are these' },
+      { prompt: '5. Whose brown wallet ___?', ans: 'is this' },
+      { prompt: '6. Whose sunglasses ___?', ans: 'are these' }
+    ];
+
+    const audioItems = [
+      { file: './audio/explore-disc-01.mp3', opts: ['Whose wallet is this?', "Who's in the kitchen?"], ans: 'Whose wallet is this?' },
+      { file: './audio/explore-disc-02.mp3', opts: ["Who's your roommate?", 'Whose roommate is this?'], ans: "Who's your roommate?" },
+      { file: './audio/explore-disc-03.mp3', opts: ["It's Pat's blue jacket.", "It's Luis's blue jacket."], ans: "It's Pat's blue jacket." },
+      { file: './audio/explore-disc-04.mp3', opts: ["They're Diego's keys.", "They're Valeria's keys."], ans: "They're Diego's keys." }
+    ];
+    const audioPicks = {};
+
+    const clinicItems = [
+      { text: '1. It is Diegos white charger.', answers: ["diego's"] },
+      { text: '2. Who’s jacket is this?', answers: ['whose'] },
+      { text: '3. They are my sisters car keys.', answers: ["sister's"] },
+      { text: '4. Whose at the door right now?', answers: ["who's", 'who is'] },
+      { text: '5. It is not Owens brown wallet.', answers: ["owen's"] }
+    ];
+
+    function renderAll() {
+      const a1 = document.getElementById('agreeDrillList');
+      a1.innerHTML = agreeItems.map((it, i) => `
+        <div class="drill-row">
+          <div class="drill-prompt">${it.prompt}</div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <select class="select-input" id="ag-${i}">
+              <option value="">Choose...</option>
+              <option value="is this">is this</option>
+              <option value="are these">are these</option>
+            </select>
+            <span id="ags-${i}"></span>
+          </div>
+        </div>
+      `).join('');
+
+      const a2 = document.getElementById('audioDrillList');
+      a2.innerHTML = audioItems.map((it, i) => `
+        <div class="drill-row">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <strong>${i + 1}.</strong>
+            <button type="button" class="audio-btn print-hide" onclick="playExploreAudio('${it.file}', this)">&#9654; Clip ${i + 1}</button>
+            ${it.opts.map(o => `<button type="button" class="choice-btn" onclick="pickAudio(${i}, &quot;${o.replace(/"/g, '&quot;')}&quot;, this)">${o}</button>`).join('')}
+          </div>
+          <span id="as-${i}"></span>
+        </div>
+      `).join('');
+
+      const c = document.getElementById('clinicDrillList');
+      c.innerHTML = clinicItems.map((it, i) => `
+        <div class="clinic-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <div class="clinic-line">${it.text}</div>
+            <span id="cs-${i}"></span>
+          </div>
+          <div class="clinic-inputs">
+            <span>Corrected word:</span>
+            <input type="text" class="text-input" id="cf-${i}" style="width: 150px;" placeholder="e.g., Diego's">
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function pickAudio(i, val, btn) {
+      audioPicks[i] = val;
+      btn.parentElement.querySelectorAll('.choice-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+    }
+
+    function checkPart1() {
+      agreeItems.forEach((it, i) => {
+        const ok = document.getElementById('ag-' + i).value === it.ans;
+        const s = document.getElementById('ags-' + i);
+        s.className = 'status-pill ' + (ok ? 'status-ok' : 'status-err');
+        s.textContent = ok ? 'OK' : 'Check';
+      });
+    }
+    function checkPart2() {
+      audioItems.forEach((it, i) => {
+        const ok = audioPicks[i] === it.ans;
+        const s = document.getElementById('as-' + i);
+        s.className = 'status-pill ' + (ok ? 'status-ok' : 'status-err');
+        s.textContent = ok ? 'OK' : 'Listen again';
+      });
+    }
+    function checkPart3() {
+      clinicItems.forEach((it, i) => {
+        const val = document.getElementById('cf-' + i).value.trim().toLowerCase().replace(/\u2019/g, "'");
+        const ok = it.answers.includes(val);
+        const s = document.getElementById('cs-' + i);
+        s.className = 'status-pill ' + (ok ? 'status-ok' : 'status-err');
+        s.textContent = ok ? 'Fixed!' : 'Check apostrophe';
+      });
+    }
+
+    function saveExploreLines() {
+      const vals = [1, 2, 3, 4].map(n => document.getElementById('wl-' + n).value.trim());
+      const note = document.getElementById('writeSaveNote');
+      if (vals.every(v => !v)) { note.style.color = 'var(--danger-600)'; note.textContent = 'Write at least one sentence first.'; return; }
+      try { localStorage.setItem('ld_a11_u02_l02_explore_lines', JSON.stringify(vals)); } catch (_) {}
+      note.style.color = 'var(--teal-800)';
+      note.textContent = 'Saved! You can print this worksheet or share it with your teacher.';
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAll();
+      try {
+        let n = localStorage.getItem('ld_student_name') || '';
+        if (!n) { const raw = localStorage.getItem('ld-english-hub'); if (raw) n = (JSON.parse(raw).studentName || ''); }
+        if (n) document.getElementById('studentNameBtn').textContent = 'Student · ' + n;
+        const saved = JSON.parse(localStorage.getItem('ld_a11_u02_l02_explore_lines') || '[]');
+        saved.forEach((val, idx) => { const el = document.getElementById('wl-' + (idx + 1)); if (el && val) el.value = val; });
+      } catch (_) {}
+    });
+  </script>
+</body>
+</html>

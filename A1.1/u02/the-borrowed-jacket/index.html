@@ -1,0 +1,1521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A1.1-U02-L02 &middot; The Borrowed Jacket | English Hub &middot; Learning &amp; Development Studio</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="../../../assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-950: #071527; --navy-900: #001F54; --navy-800: #0B2545; --navy-700: #133E68;
+      --teal-800: #0F766E; --teal-700: #007A87; --teal-500: #14B8A6; --teal-300: #4DD0E1; --teal-50: #F0FDFA;
+      --gold-600: #B57C00; --gold-500: #D4A843; --gold-400: #E5A922; --gold-100: #FEF8EB; --gold-border: rgba(212, 168, 67, 0.35);
+      --white: #FFFFFF; --slate-50: #F8FAFC; --slate-100: #F1F5F9; --slate-200: #E2E8F0; --slate-300: #CBD5E1;
+      --slate-400: #94A3B8; --slate-500: #64748B; --slate-600: #475569; --slate-700: #334155; --slate-800: #1E293B; --slate-900: #0A192F;
+      --danger-600: #DC2626; --danger-50: #FEF2F2;
+      --radius-sm: 8px; --radius-md: 12px; --radius-lg: 18px; --radius-full: 9999px;
+      --shadow-sm: 0 2px 6px rgba(10, 25, 47, 0.05); --shadow-md: 0 10px 26px -6px rgba(10, 25, 47, 0.09);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; background: var(--slate-50); color: var(--slate-900); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    .font-mono { font-family: 'IBM Plex Mono', monospace; }
+
+    /* === HEADER === */
+    .site-header { background: var(--navy-950); border-bottom: 1px solid rgba(212, 168, 67, 0.25); color: var(--white); position: sticky; top: 0; z-index: 100; }
+    .header-inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; height: 68px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .brand-lockup { display: inline-flex; align-items: center; gap: 14px; text-decoration: none; color: inherit; min-width: 0; }
+    .brand-logo-wrap { display: inline-flex; align-items: center; height: 46px; overflow: hidden; flex-shrink: 0; }
+    .brand-logo-white { height: 84px; width: auto; object-fit: contain; margin: -19px 0; display: block; }
+    .brand-divider { width: 1px; height: 20px; background: rgba(255, 255, 255, 0.18); flex-shrink: 0; }
+    .brand-course-label { font-size: 13px; font-weight: 600; color: var(--slate-200); white-space: nowrap; }
+    .header-actions { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .header-student-btn, .header-teacher-link { background: none; border: none; font-family: inherit; font-size: 13px; cursor: pointer; padding: 4px 0; transition: color 0.15s; }
+    .header-student-btn { color: var(--slate-200); font-weight: 500; }
+    .header-student-btn:hover { color: var(--white); }
+    .header-teacher-link { color: var(--gold-500); font-weight: 700; }
+    .header-teacher-link:hover { color: var(--gold-400); }
+    .header-teacher-link.is-active { color: var(--teal-300); }
+    .header-back-link { color: var(--slate-200); text-decoration: none; font-size: 13px; font-weight: 600; white-space: nowrap; }
+    .header-back-link:hover { color: var(--white); }
+
+    .page-container { max-width: 1120px; margin: 0 auto; padding: 28px 24px 64px; }
+
+    /* === HERO === */
+    .workspace-hero-banner {
+      position: relative; border-radius: var(--radius-lg); overflow: hidden; min-height: 215px;
+      display: flex; align-items: flex-end; padding: 36px 40px; margin-bottom: 24px;
+      background-color: var(--navy-900);
+      background-image:
+        linear-gradient(120deg, rgba(7, 21, 39, 0.93) 0%, rgba(0, 31, 84, 0.80) 55%, rgba(19, 62, 104, 0.68) 100%),
+        url('https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=1400&q=80');
+      background-size: cover; background-position: center 40%; border: 1px solid rgba(212, 168, 67, 0.24);
+      box-shadow: var(--shadow-md); color: var(--white);
+    }
+    .hero-content { max-width: 720px; position: relative; z-index: 2; }
+    .hero-title { font-size: clamp(1.75rem, 3.2vw, 2.45rem); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 10px; }
+    .hero-title span { color: var(--gold-500); }
+    .hero-subtitle { font-size: 0.98rem; color: var(--slate-200); max-width: 60ch; }
+
+    /* === SEGMENTED NAV === */
+    .module-nav-grid { display: flex; gap: 4px; background: var(--slate-100); border: 1px solid var(--slate-200); padding: 5px; border-radius: var(--radius-md); margin-bottom: 28px; overflow-x: auto; scrollbar-width: thin; }
+    .module-tab { flex: 1 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: transparent; border: 1px solid transparent; border-radius: var(--radius-sm); padding: 10px 14px; font-family: inherit; font-size: 0.85rem; font-weight: 600; color: var(--slate-600); cursor: pointer; transition: all 0.18s ease; white-space: nowrap; }
+    .module-tab:hover { color: var(--navy-900); background: rgba(255, 255, 255, 0.55); }
+    .module-tab .tab-num { font-family: 'IBM Plex Mono', monospace; font-size: 0.76rem; font-weight: 700; color: var(--slate-500); }
+    .module-tab.active { background: var(--white); color: var(--navy-900); box-shadow: var(--shadow-sm); border-color: var(--slate-200); font-weight: 700; }
+    .module-tab.active .tab-num { color: var(--teal-700); }
+
+    .module-panel { display: none; }
+    .module-panel.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .section-card { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-lg); padding: 32px; box-shadow: var(--shadow-sm); margin-bottom: 22px; }
+    .section-header { margin-bottom: 22px; }
+    .section-kicker { font-family: 'IBM Plex Mono', monospace; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal-700); margin-bottom: 6px; }
+    .section-title { font-size: 1.45rem; font-weight: 800; color: var(--navy-900); line-height: 1.25; margin-bottom: 6px; }
+    .section-lead { font-size: 0.95rem; color: var(--slate-600); }
+
+    /* === TEACHER NOTE BOX === */
+    .teacher-note-box { display: none; background: var(--gold-100); border: 1px solid var(--gold-border); border-radius: var(--radius-md); margin-bottom: 18px; overflow: hidden; }
+    body.teacher-mode .teacher-note-box { display: block; }
+    .teacher-note-box summary { padding: 12px 16px; font-size: 0.85rem; font-weight: 700; color: var(--navy-900); cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .teacher-note-box summary::-webkit-details-marker { display: none; }
+    .teacher-note-badge { font-family: 'IBM Plex Mono', monospace; font-size: 0.71rem; font-weight: 700; text-transform: uppercase; color: var(--gold-600); background: var(--white); border: 1px solid var(--gold-border); padding: 2px 9px; border-radius: var(--radius-full); }
+    .teacher-note-body { padding: 12px 16px 16px; font-size: 0.84rem; color: var(--slate-800); border-top: 1px solid rgba(212, 168, 67, 0.24); }
+    .teacher-meta-line { font-size: 0.82rem; color: var(--navy-900); margin-bottom: 10px; background: var(--white); border: 1px solid rgba(212, 168, 67, 0.28); border-radius: var(--radius-sm); padding: 8px 12px; }
+    .teacher-steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+    .teacher-step-item { background: var(--white); border: 1px solid rgba(212, 168, 67, 0.28); border-radius: var(--radius-sm); padding: 10px 12px; line-height: 1.5; }
+    .teacher-step-item strong { display: block; font-size: 0.75rem; font-family: 'IBM Plex Mono', monospace; color: var(--gold-600); margin-bottom: 4px; text-transform: uppercase; }
+
+    /* === BUTTONS & AUDIO === */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-family: inherit; font-size: 0.86rem; font-weight: 700; padding: 10px 18px; border-radius: var(--radius-sm); border: 1px solid transparent; cursor: pointer; transition: all 0.16s ease; text-decoration: none; }
+    .btn-primary { background: var(--navy-900); color: var(--white); }
+    .btn-primary:hover { background: var(--navy-700); }
+    .btn-teal { background: var(--teal-700); color: var(--white); }
+    .btn-teal:hover { background: var(--teal-800); }
+    .btn-outline { background: var(--white); color: var(--navy-900); border-color: var(--slate-300); }
+    .btn-outline:hover { border-color: var(--navy-900); background: var(--slate-50); }
+    .btn-sm { padding: 6px 12px; font-size: 0.78rem; }
+
+    .audio-btn { display: inline-flex; align-items: center; gap: 6px; background: var(--teal-50); color: var(--teal-800); border: 1px solid rgba(15, 118, 110, 0.25); border-radius: var(--radius-full); padding: 5px 12px; font-family: inherit; font-size: 0.76rem; font-weight: 700; cursor: pointer; transition: all 0.15s; }
+    .audio-btn:hover { background: var(--teal-700); color: var(--white); border-color: var(--teal-700); }
+    .audio-status-note { font-size: 0.78rem; color: var(--slate-500); margin-top: 8px; min-height: 18px; }
+
+    .choice-btn { background: var(--white); border: 1px solid var(--slate-300); border-radius: var(--radius-full); padding: 6px 13px; font-family: inherit; font-size: 0.81rem; font-weight: 600; color: var(--slate-700); cursor: pointer; transition: all 0.15s; }
+    .choice-btn:hover { border-color: var(--teal-700); color: var(--teal-800); }
+    .choice-btn.selected { background: var(--navy-900); color: var(--white); border-color: var(--navy-900); }
+
+    .status-pill { font-size: 0.76rem; font-weight: 700; padding: 4px 10px; border-radius: var(--radius-full); display: inline-block; }
+    .status-ok { background: var(--teal-50); color: var(--teal-800); }
+    .status-err { background: var(--danger-50); color: var(--danger-600); }
+    .select-input, .text-input { border: 1px solid var(--slate-300); border-radius: var(--radius-sm); padding: 8px 12px; font-family: inherit; font-size: 0.88rem; color: var(--navy-900); background: var(--white); }
+
+    /* === 01 WARM-UP: HOUSE RULES BOARD === */
+    .rules-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .rule-card { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+    .rule-kicker { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; color: var(--teal-700); }
+    .rule-text { font-size: 0.93rem; font-weight: 600; color: var(--navy-900); }
+    .rule-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+    .rule-reply { font-size: 0.82rem; font-weight: 600; color: var(--teal-800); min-height: 20px; }
+
+    .prompt-strip { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 20px; }
+    .prompt-strip h3 { font-size: 1rem; font-weight: 800; color: var(--navy-900); margin-bottom: 10px; }
+    .prompt-questions { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .prompt-q-card { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-sm); padding: 12px 14px; font-size: 0.9rem; font-weight: 600; color: var(--navy-900); }
+    .prompt-q-num { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; color: var(--gold-600); display: block; margin-bottom: 4px; }
+
+    /* === 02 & 03 FLIP CARDS === */
+    .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; margin-bottom: 26px; }
+    .flip-card { perspective: 1000px; height: 238px; cursor: pointer; }
+    .flip-card-inner { position: relative; width: 100%; height: 100%; transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1); transform-style: preserve-3d; }
+    .flip-card.is-flipped .flip-card-inner { transform: rotateY(180deg); }
+    .flip-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: var(--radius-md); border: 1px solid var(--slate-200); padding: 18px 20px; display: flex; flex-direction: column; justify-content: space-between; align-items: stretch; text-align: center; background: var(--white); box-shadow: var(--shadow-sm); }
+    .flip-front-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; text-align: left; }
+    .flip-word-group { flex: 1; min-width: 0; padding-right: 6px; }
+    .flip-back { transform: rotateY(180deg); background: var(--navy-950); color: var(--white); border-color: var(--navy-800); justify-content: center; align-items: center; gap: 12px; }
+    .flip-pos { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; font-weight: 700; text-transform: lowercase; color: var(--teal-700); background: var(--teal-50); padding: 3px 10px; border-radius: var(--radius-full); flex-shrink: 0; margin-top: 2px; }
+    .flip-word { font-size: 1.5rem; font-weight: 800; color: var(--navy-900); line-height: 1.18; letter-spacing: -0.015em; }
+    .flip-word-chunk { font-size: 1.18rem; font-weight: 800; color: var(--navy-900); line-height: 1.25; }
+    .flip-ipa { font-family: 'IBM Plex Mono', monospace; font-size: 0.79rem; color: var(--slate-500); margin-top: 4px; }
+    .flip-example { font-size: 0.9rem; color: var(--slate-700); font-weight: 500; text-align: center; }
+    .flip-audio-row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+    .flip-back-word { font-size: 1.38rem; font-weight: 800; color: var(--gold-400); }
+    .flip-back-meaning { font-size: 0.93rem; color: var(--slate-100); max-width: 30ch; }
+    .flip-hint { font-size: 0.72rem; color: var(--slate-400); }
+
+    .shelf-box, .pron-contrast-box, .activity-box { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 22px; margin-bottom: 22px; }
+    .shelf-box h3, .pron-contrast-box h3, .activity-box h3 { font-size: 1.04rem; font-weight: 800; color: var(--navy-900); margin-bottom: 6px; }
+    .shelf-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 14px; }
+    .shelf-zone { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 16px; }
+    .shelf-title { font-family: 'IBM Plex Mono', monospace; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; color: var(--teal-700); margin-bottom: 10px; }
+    .shelf-zone.is-plural .shelf-title { color: var(--gold-600); }
+    .shelf-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .shelf-pill { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-full); padding: 5px 12px; font-size: 0.84rem; font-weight: 600; color: var(--navy-900); }
+    .shelf-pill.is-new { background: var(--teal-50); border-color: rgba(15, 118, 110, 0.28); color: var(--teal-800); }
+
+    .pron-pairs { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 14px; }
+    .pron-pair-card { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-sm); padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+    .pron-pair-label { font-weight: 800; color: var(--navy-900); font-size: 0.96rem; }
+
+    /* === 02 SPELL & UNLOCK (HANGMAN-STYLE SAFE REVEAL) === */
+    .spell-stage { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 20px; margin-top: 14px; }
+    .spell-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+    .spell-meta { font-family: 'IBM Plex Mono', monospace; font-size: 0.76rem; font-weight: 700; color: var(--teal-700); text-transform: uppercase; }
+    .spell-clue { font-size: 0.96rem; font-weight: 700; color: var(--navy-900); margin-bottom: 16px; }
+    .spell-slots { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 18px; }
+    .spell-letter-box { width: 38px; height: 44px; border-radius: var(--radius-sm); border: 1px solid var(--slate-300); background: var(--slate-50); display: inline-flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', monospace; font-size: 1.25rem; font-weight: 800; color: var(--navy-900); text-transform: uppercase; }
+    .spell-letter-box.revealed { background: var(--teal-50); border-color: var(--teal-700); color: var(--teal-800); }
+    .kbd-grid { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 14px; }
+    .kbd-key { width: 36px; height: 36px; border-radius: var(--radius-sm); border: 1px solid var(--slate-300); background: var(--white); font-family: 'IBM Plex Mono', monospace; font-size: 0.86rem; font-weight: 700; color: var(--navy-900); cursor: pointer; transition: all 0.14s; }
+    .kbd-key:hover:not(:disabled) { border-color: var(--teal-700); color: var(--teal-800); }
+    .kbd-key.hit { background: var(--teal-700); color: var(--white); border-color: var(--teal-700); }
+    .kbd-key.miss { background: var(--slate-100); color: var(--slate-400); border-color: var(--slate-200); }
+
+    /* === 04 READING: APT 4B GROUP CHAT === */
+    .chat-header-bar { background: var(--navy-950); color: var(--white); border-radius: var(--radius-md) var(--radius-md) 0 0; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .chat-room-title { font-size: 1.02rem; font-weight: 800; }
+    .chat-room-sub { font-size: 0.8rem; color: var(--slate-300); }
+    .chat-feed { background: var(--slate-50); border: 1px solid var(--slate-200); border-top: none; border-radius: 0 0 var(--radius-md) var(--radius-md); padding: 20px; display: grid; gap: 12px; margin-bottom: 22px; }
+    .chat-msg { display: flex; align-items: flex-start; gap: 12px; max-width: 780px; }
+    .chat-avatar { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; object-position: center top; flex-shrink: 0; }
+    .chat-msg-bubble { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 10px 14px; font-size: 0.92rem; color: var(--slate-800); flex: 1; }
+    .chat-sender { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; font-weight: 700; color: var(--teal-700); margin-bottom: 2px; }
+    .comp-list { display: grid; gap: 12px; margin-bottom: 18px; }
+    .comp-item { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-sm); padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .comp-q { font-weight: 600; color: var(--navy-900); font-size: 0.94rem; }
+    .comp-btns { display: flex; gap: 8px; align-items: center; }
+    .notice-bar { background: var(--teal-50); border: 1px solid rgba(15, 118, 110, 0.22); border-radius: var(--radius-md); padding: 16px 18px; font-size: 0.9rem; color: var(--slate-800); }
+
+    /* === 05 GRAMMAR === */
+    .split-guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .split-guide-card { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 16px; }
+    .split-guide-kicker { font-family: 'IBM Plex Mono', monospace; font-size: 0.73rem; font-weight: 700; text-transform: uppercase; color: var(--teal-700); margin-bottom: 4px; }
+    .split-guide-card.is-gold .split-guide-kicker { color: var(--gold-600); }
+    .split-guide-ex { font-size: 0.94rem; font-weight: 700; color: var(--navy-900); margin-bottom: 4px; }
+    .grammar-table-wrap { overflow-x: auto; margin-bottom: 24px; border: 1px solid var(--slate-200); border-radius: var(--radius-md); }
+    .grammar-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; text-align: left; }
+    .grammar-table th { background: var(--navy-900); color: var(--white); padding: 12px 16px; font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .grammar-table td { padding: 12px 16px; border-top: 1px solid var(--slate-200); color: var(--slate-800); background: var(--white); }
+    .grammar-table tr:nth-child(even) td { background: var(--slate-50); }
+    .grammar-highlight { font-weight: 700; color: var(--teal-800); }
+
+    /* Grammar A: 's Detective */
+    .detective-list { display: grid; gap: 10px; margin-top: 14px; }
+    .detective-row { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-sm); padding: 13px 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .detective-sent { font-size: 0.94rem; font-weight: 600; color: var(--navy-900); }
+
+    /* Grammar B: Tile Sentence Builder */
+    .tile-list { display: grid; gap: 14px; margin-top: 14px; }
+    .tile-card { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+    .tile-answer-zone { min-height: 44px; padding: 8px 10px; border-radius: var(--radius-sm); background: var(--slate-50); border: 1px dashed var(--slate-300); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .tile-bank { display: flex; flex-wrap: wrap; gap: 6px; }
+    .word-tile { background: var(--white); border: 1px solid var(--slate-300); border-radius: var(--radius-sm); padding: 5px 11px; font-family: inherit; font-size: 0.86rem; font-weight: 700; color: var(--navy-900); cursor: pointer; transition: all 0.14s; }
+    .word-tile:hover { border-color: var(--teal-700); color: var(--teal-800); }
+    .word-tile.placed { background: var(--navy-900); color: var(--white); border-color: var(--navy-900); }
+    .word-tile.used { opacity: 0.35; pointer-events: none; }
+
+    /* === 06 SPEAKING: LOST & FOUND BASKET === */
+    .roommate-clues { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .clue-card { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 16px; display: flex; align-items: center; gap: 12px; }
+    .clue-avatar { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; object-position: center top; flex-shrink: 0; }
+    .clue-name { font-weight: 800; font-size: 0.96rem; color: var(--navy-900); }
+    .clue-meta { font-size: 0.82rem; color: var(--slate-600); }
+
+    .basket-stage { background: var(--navy-950); color: var(--white); border-radius: var(--radius-md); padding: 22px; margin-bottom: 20px; border: 1px solid rgba(212, 168, 67, 0.28); }
+    .basket-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 14px; }
+    .basket-item-btn { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.18); border-radius: var(--radius-sm); padding: 12px; color: var(--white); font-family: inherit; text-align: left; cursor: pointer; transition: all 0.16s; }
+    .basket-item-btn:hover { border-color: var(--gold-400); background: rgba(212, 168, 67, 0.14); }
+    .basket-item-btn.active { border-color: var(--gold-400); background: rgba(212, 168, 67, 0.22); }
+    .basket-item-num { font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; color: var(--gold-400); display: block; margin-bottom: 2px; }
+    .basket-item-name { font-size: 0.9rem; font-weight: 800; }
+    .basket-reveal-card { margin-top: 16px; background: var(--white); color: var(--navy-900); border-radius: var(--radius-sm); padding: 16px 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
+    .basket-reveal-title { font-size: 1.06rem; font-weight: 800; color: var(--navy-900); }
+    .basket-reveal-clue { font-size: 0.88rem; color: var(--slate-600); margin-top: 2px; }
+
+    .checklist-box { background: var(--teal-50); border: 1px solid rgba(15, 118, 110, 0.22); border-radius: var(--radius-md); padding: 20px; }
+    .checklist-box h3 { font-size: 0.98rem; font-weight: 800; color: var(--navy-900); margin-bottom: 10px; }
+    .checklist-items { display: grid; gap: 8px; font-size: 0.9rem; color: var(--slate-800); }
+
+    /* === 07 EXIT TICKET === */
+    .exit-textarea { width: 100%; min-height: 135px; border: 1px solid var(--slate-300); border-radius: var(--radius-md); padding: 14px; font-family: inherit; font-size: 0.95rem; color: var(--navy-900); resize: vertical; margin-bottom: 14px; }
+    .cando-list { display: grid; gap: 10px; margin-top: 18px; }
+    .cando-item { display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-sm); font-size: 0.9rem; color: var(--slate-800); cursor: pointer; }
+    .cando-item input { margin-top: 4px; accent-color: var(--teal-700); }
+
+    .module-footer-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--slate-200); flex-wrap: wrap; gap: 10px; }
+
+    /* === FOOTER === */
+    .studio-site-footer { background: var(--navy-950); border-top: 1px solid rgba(212, 168, 67, 0.28); color: var(--slate-200); padding: 28px 24px; margin-top: 24px; }
+    .footer-inner { max-width: 1120px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; font-size: 0.84rem; }
+    .footer-brand-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .footer-logo-wrap { display: inline-flex; align-items: center; height: 36px; overflow: hidden; }
+    .footer-logo-white { height: 68px; width: auto; object-fit: contain; margin: -16px 0; display: block; }
+    .footer-links { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .footer-explore-link { color: var(--slate-200); font-weight: 700; text-decoration: none; padding: 7px 14px; border-radius: var(--radius-full); border: 1px solid rgba(255, 255, 255, 0.22); transition: all 0.16s; }
+    .footer-explore-link:hover { background: rgba(255, 255, 255, 0.1); color: var(--white); }
+    .footer-teacher-portal { color: var(--gold-400); font-weight: 700; text-decoration: none; padding: 7px 14px; border-radius: var(--radius-full); border: 1px solid rgba(212, 168, 67, 0.4); transition: all 0.16s; }
+    .footer-teacher-portal:hover { background: rgba(212, 168, 67, 0.14); color: var(--white); }
+
+    /* === PIN MODAL === */
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(7, 21, 39, 0.65); z-index: 300; align-items: center; justify-content: center; padding: 20px; }
+    .modal-backdrop.is-open { display: flex; }
+    .modal-card { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-lg); padding: 26px; width: 100%; max-width: 380px; box-shadow: var(--shadow-md); }
+    .modal-card h3 { font-size: 1.1rem; font-weight: 800; color: var(--navy-900); margin-bottom: 6px; }
+    .modal-card p { font-size: 0.86rem; color: var(--slate-600); margin-bottom: 14px; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
+
+    @media (max-width: 780px) {
+      .workspace-hero-banner { padding: 26px 22px; min-height: 180px; }
+      .section-card { padding: 22px 18px; }
+      .header-inner { height: auto; padding: 12px 16px; flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../index.html" class="brand-lockup">
+        <span class="brand-logo-wrap">
+          <img src="../../../assets/logo-white-lockup.webp" onerror="this.onerror=null;this.src='https://learning-development-studio.github.io/english-hub/assets/logo-white-lockup.webp';" alt="Learning &amp; Development Studio" class="brand-logo-white">
+        </span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-course-label">English Hub &middot; A1.1</span>
+      </a>
+      <div class="header-actions">
+        <button type="button" class="header-student-btn" id="studentNameBtn" onclick="editStudentName()">Student &middot; Guest</button>
+        <button type="button" class="header-teacher-link" id="teacherToggleBtn" onclick="openTeacherModal()">Teacher's Version &#8599;</button>
+        <a href="../index.html" class="header-back-link">&larr; Back to Menu</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <header class="workspace-hero-banner">
+      <div class="hero-content">
+        <h1 class="hero-title">The <span>Borrowed</span> Jacket</h1>
+        <p class="hero-subtitle">A phone charger in another room, a favorite jacket from your closet, and mystery keys at home. Where are the boundaries in a shared house?</p>
+      </div>
+    </header>
+
+    <nav class="module-nav-grid" role="tablist" aria-label="Lesson sections">
+      <button type="button" class="module-tab active" data-tab="m1" role="tab" aria-selected="true"><span class="tab-num">01</span> Warm-Up</button>
+      <button type="button" class="module-tab" data-tab="m2" role="tab" aria-selected="false"><span class="tab-num">02</span> Vocabulary</button>
+      <button type="button" class="module-tab" data-tab="m3" role="tab" aria-selected="false"><span class="tab-num">03</span> Expressions</button>
+      <button type="button" class="module-tab" data-tab="m4" role="tab" aria-selected="false"><span class="tab-num">04</span> Reading</button>
+      <button type="button" class="module-tab" data-tab="m5" role="tab" aria-selected="false"><span class="tab-num">05</span> Grammar</button>
+      <button type="button" class="module-tab" data-tab="m6" role="tab" aria-selected="false"><span class="tab-num">06</span> Speaking</button>
+      <button type="button" class="module-tab" data-tab="m7" role="tab" aria-selected="false"><span class="tab-num">07</span> Exit Ticket</button>
+    </nav>
+
+    <div id="audioStatusGlobal" class="audio-status-note" style="margin-top: -16px; margin-bottom: 14px;" aria-live="polite"></div>
+
+    <!-- ==================== 01 WARM-UP ==================== -->
+    <section class="module-panel active" id="m1">
+      <div class="section-card">
+        <details class="teacher-note-box">
+          <summary>Teacher Sequence &middot; 01 Warm-Up: House Rules Board <span class="teacher-note-badge">Strict [P] Activation</span></summary>
+          <div class="teacher-note-body">
+            <div class="teacher-meta-line"><strong>Objetivo:</strong> Activar el dilema de l&iacute;mites en casa usando solo <em>To Be</em> y posesivos de L01 (<em>my, your, his, her</em>). <strong>Cero</strong> genitivo saj&oacute;n (<em>'s</em>) y <strong>cero</strong> <em>Whose</em> todav&iacute;a.</div>
+            <div class="teacher-steps-grid">
+              <div class="teacher-step-item"><strong>1. Setup</strong>Lee cada situaci&oacute;n con el alumno y p&iacute;dele marcar su regla en casa (<em>Totally OK / Ask first! / Big NO!</em>).</div>
+              <div class="teacher-step-item"><strong>2. Modeling</strong>Modela en <em>To Be</em>: <em>"For me, a phone charger is OK, but car keys are a big NO!"</em></div>
+              <div class="teacher-step-item"><strong>3. Check</strong>Abre las 3 preguntas de <em>Quick Talk</em> evitando verbos de acci&oacute;n en Present Simple (<em>borrow, take, ask</em>).</div>
+              <div class="teacher-step-item"><strong>4. Keys</strong>Respuestas personales abiertas; no hay porcentajes inventados ni respuestas correctas.</div>
+            </div>
+          </div>
+        </details>
+
+        <div class="section-header">
+          <div class="section-kicker">01 &middot; Warm-Up</div>
+          <h2 class="section-title">House Rules: OK or Not OK?</h2>
+          <p class="section-lead">In a shared home, things disappear fast. Choose your real boundary for each situation.</p>
+        </div>
+
+        <div class="rules-grid">
+          <article class="rule-card">
+            <div>
+              <div class="rule-kicker">Situation 01 &middot; Phone Charger</div>
+              <p class="rule-text">Marco is your roommate. Your white charger is now in his bedroom &mdash; with no permission! Is it OK, or not OK?</p>
+            </div>
+            <div>
+              <div class="rule-btns">
+                <button type="button" class="choice-btn" onclick="pickRule(this, 'Relaxed rule! A charger is easy to share.')">Totally OK</button>
+                <button type="button" class="choice-btn" onclick="pickRule(this, 'Fair rule! A quick message first is polite.')">Ask first!</button>
+                <button type="button" class="choice-btn" onclick="pickRule(this, 'Clear boundary! Battery power is serious.')">Big NO!</button>
+              </div>
+              <div class="rule-reply"></div>
+            </div>
+          </article>
+
+          <article class="rule-card">
+            <div>
+              <div class="rule-kicker">Situation 02 &middot; Warm Jacket</div>
+              <p class="rule-text">Sof&iacute;a is your sister. She is at a caf&eacute; with her friends &mdash; in your favorite blue jacket! Is it OK, or not OK?</p>
+            </div>
+            <div>
+              <div class="rule-btns">
+                <button type="button" class="choice-btn" onclick="pickRule(this, 'Warm bond! Close family is welcome to it.')">Totally OK</button>
+                <button type="button" class="choice-btn" onclick="pickRule(this, 'Good rule! Ask first, then no problem.')">Ask first!</button>
+                <button type="button" class="choice-btn" onclick="pickRule(this, 'Strict closet rule! Clothes are personal.')">Big NO!</button>
+              </div>
+              <div class="rule-reply"></div>
+            </div>
+          </article>
+
+          <article class="rule-card">
+            <div>
+              <div class="rule-kicker">Situation 03 &middot; Car Keys</div>
+              <p class="rule-text">Luis is your partner. Your silver car keys are now in his bag, and your car is not at home! Is it OK, or not OK?</p>
+            </div>
+            <div>
+              <div class="rule-btns">
+                <button type="button" class="choice-btn" onclick="pickRule(this, 'High trust in your house!')">Totally OK</button>
+                <button type="button" class="choice-btn" onclick="pickRule(this, 'Smart boundary! Car keys are important.')">Ask first!</button>
+                <button type="button" class="choice-btn" onclick="pickRule(this, 'Zero surprise! Car keys are personal.')">Big NO!</button>
+              </div>
+              <div class="rule-reply"></div>
+            </div>
+          </article>
+
+          <article class="rule-card">
+            <div>
+              <div class="rule-kicker">Situation 04 &middot; New Headphones</div>
+              <p class="rule-text">Mateo is your brother. He is at school with your new black headphones! Is it OK, or not OK?</p>
+            </div>
+            <div>
+              <div class="rule-btns">
+                <button type="button" class="choice-btn" onclick="pickRule(this, 'Very generous! You are super relaxed.')">Totally OK</button>
+                <button type="button" class="choice-btn" onclick="pickRule(this, 'Polite rule! Communication is key.')">Ask first!</button>
+                <button type="button" class="choice-btn" onclick="pickRule(this, 'Clear limit! New audio gear is off limits.')">Big NO!</button>
+              </div>
+              <div class="rule-reply"></div>
+            </div>
+          </article>
+        </div>
+
+        <div class="prompt-strip">
+          <h3>Quick Talk</h3>
+          <div class="prompt-questions">
+            <div class="prompt-q-card"><span class="prompt-q-num">01</span>Are your things safe at home?</div>
+            <div class="prompt-q-card"><span class="prompt-q-num">02</span>Who is in your house or apartment?</div>
+            <div class="prompt-q-card"><span class="prompt-q-num">03</span>Are house rules easy or hard for you?</div>
+          </div>
+        </div>
+
+        <div class="module-footer-nav">
+          <span></span>
+          <button type="button" class="btn btn-primary" onclick="goToTab('m2')">Next: Vocabulary &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 02 VOCABULARY ==================== -->
+    <section class="module-panel" id="m2">
+      <div class="section-card">
+        <details class="teacher-note-box">
+          <summary>Teacher Sequence &middot; 02 Vocabulary, Shelf, Sound Focus &amp; Spell &amp; Unlock <span class="teacher-note-badge">3 Singular + 3 Plural</span></summary>
+          <div class="teacher-note-body">
+            <div class="teacher-meta-line"><strong>Dise&ntilde;o intencional:</strong> Las 6 palabras combinan 3 sustantivos singulares (<em>charger, jacket, wallet</em>) y 3 plurales (<em>keys, headphones, sunglasses</em>) para preparar de forma natural el contraste <em>Whose is this?</em> vs. <em>Whose are these?</em></div>
+            <div class="teacher-steps-grid">
+              <div class="teacher-step-item"><strong>1. Setup</strong>Reproduce palabra y ejemplo en cada tarjeta antes de voltear. Verifica la diferencia singular/plural en el Estante Visual.</div>
+              <div class="teacher-step-item"><strong>2. Modeling</strong>En Sound Focus contrasta <em>Whose</em> vs. <em>Who's</em> (mismo sonido /hu&#720;z/, distinta funci&oacute;n) y los 3 finales del genitivo <em>'s</em> (/s/, /z/, /&#618;z/).</div>
+              <div class="teacher-step-item"><strong>3. Check</strong>En <em>Spell &amp; Unlock</em> el alumno adivina letra por letra cada objeto usando la pista. Permite 1 clic en <em>Hint</em> si se atora.</div>
+              <div class="teacher-step-item"><strong>4. Keys (Spell &amp; Unlock)</strong>1. CHARGER &middot; 2. JACKET &middot; 3. WALLET &middot; 4. KEYS &middot; 5. HEADPHONES &middot; 6. SUNGLASSES.</div>
+            </div>
+          </div>
+        </details>
+
+        <div class="section-header">
+          <div class="section-kicker">02 &middot; Vocabulary</div>
+          <h2 class="section-title">Things People Borrow at Home</h2>
+          <p class="section-lead">Listen to each word and example, then click a card to check the meaning.</p>
+        </div>
+
+        <div class="flip-grid">
+          <div class="flip-card" onclick="this.classList.toggle('is-flipped')">
+            <div class="flip-card-inner">
+              <div class="flip-face">
+                <div class="flip-front-top">
+                  <div class="flip-word-group">
+                    <div class="flip-word">charger</div>
+                    <div class="flip-ipa">/&#712;t&#643;&#593;&#720;r.d&#658;&#601;r/</div>
+                  </div>
+                  <span class="flip-pos">singular</span>
+                </div>
+                <div class="flip-example">"My charger is white and very old."</div>
+                <div class="flip-audio-row" onclick="event.stopPropagation()">
+                  <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/vocab-charger.mp3', this)">&#9654; Word</button>
+                  <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/vocab-charger-ex.mp3', this)">&#9654; Example</button>
+                </div>
+              </div>
+              <div class="flip-face flip-back">
+                <div class="flip-back-word">charger</div>
+                <div class="flip-back-meaning">A cable and plug for phone battery power.</div>
+                <div class="flip-hint">Click to flip back</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('is-flipped')">
+            <div class="flip-card-inner">
+              <div class="flip-face">
+                <div class="flip-front-top">
+                  <div class="flip-word-group">
+                    <div class="flip-word">jacket</div>
+                    <div class="flip-ipa">/&#712;d&#658;&aelig;k.&#618;t/</div>
+                  </div>
+                  <span class="flip-pos">singular</span>
+                </div>
+                <div class="flip-example">"Her jacket is blue and very warm."</div>
+                <div class="flip-audio-row" onclick="event.stopPropagation()">
+                  <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/vocab-jacket.mp3', this)">&#9654; Word</button>
+                  <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/vocab-jacket-ex.mp3', this)">&#9654; Example</button>
+                </div>
+              </div>
+              <div class="flip-face flip-back">
+                <div class="flip-back-word">jacket</div>
+                <div class="flip-back-meaning">A warm coat for cool weather.</div>
+                <div class="flip-hint">Click to flip back</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('is-flipped')">
+            <div class="flip-card-inner">
+              <div class="flip-face">
+                <div class="flip-front-top">
+                  <div class="flip-word-group">
+                    <div class="flip-word">wallet</div>
+                    <div class="flip-ipa">/&#712;w&#594;l.&#618;t/</div>
+                  </div>
+                  <span class="flip-pos">singular</span>
+                </div>
+                <div class="flip-example">"Your wallet is small and brown."</div>
+                <div class="flip-audio-row" onclick="event.stopPropagation()">
+                  <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/vocab-wallet.mp3', this)">&#9654; Word</button>
+                  <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/vocab-wallet-ex.mp3', this)">&#9654; Example</button>
+                </div>
+              </div>
+              <div class="flip-face flip-back">
+                <div class="flip-back-word">wallet</div>
+                <div class="flip-back-meaning">A small folding case for money and ID cards.</div>
+                <div class="flip-hint">Click to flip back</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('is-flipped')">
+            <div class="flip-card-inner">
+              <div class="flip-face">
+                <div class="flip-front-top">
+                  <div class="flip-word-group">
+                    <div class="flip-word">keys</div>
+                    <div class="flip-ipa">/ki&#720;z/</div>
+                  </div>
+                  <span class="flip-pos">plural</span>
+                </div>
+                <div class="flip-example">"His car keys are silver and small."</div>
+                <div class="flip-audio-row" onclick="event.stopPropagation()">
+                  <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/vocab-keys.mp3', this)">&#9654; Word</button>
+                  <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/vocab-keys-ex.mp3', this)">&#9654; Example</button>
+                </div>
+              </div>
+              <div class="flip-face flip-back">
+                <div class="flip-back-word">keys</div>
+                <div class="flip-back-meaning">Metal pieces for a house door or a car.</div>
+                <div class="flip-hint">Click to flip back</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('is-flipped')">
+            <div class="flip-card-inner">
+              <div class="flip-face">
+                <div class="flip-front-top">
+                  <div class="flip-word-group">
+                    <div class="flip-word">headphones</div>
+                    <div class="flip-ipa">/&#712;hed.fo&#650;nz/</div>
+                  </div>
+                  <span class="flip-pos">plural</span>
+                </div>
+                <div class="flip-example">"Their headphones are black and modern."</div>
+                <div class="flip-audio-row" onclick="event.stopPropagation()">
+                  <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/vocab-headphones.mp3', this)">&#9654; Word</button>
+                  <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/vocab-headphones-ex.mp3', this)">&#9654; Example</button>
+                </div>
+              </div>
+              <div class="flip-face flip-back">
+                <div class="flip-back-word">headphones</div>
+                <div class="flip-back-meaning">Audio gear for music or calls for your ears.</div>
+                <div class="flip-hint">Click to flip back</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('is-flipped')">
+            <div class="flip-card-inner">
+              <div class="flip-face">
+                <div class="flip-front-top">
+                  <div class="flip-word-group">
+                    <div class="flip-word">sunglasses</div>
+                    <div class="flip-ipa">/&#712;s&#652;n&#716;&#609;l&aelig;s.&#618;z/</div>
+                  </div>
+                  <span class="flip-pos">plural</span>
+                </div>
+                <div class="flip-example">"My sunglasses are new and black."</div>
+                <div class="flip-audio-row" onclick="event.stopPropagation()">
+                  <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/vocab-sunglasses.mp3', this)">&#9654; Word</button>
+                  <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/vocab-sunglasses-ex.mp3', this)">&#9654; Example</button>
+                </div>
+              </div>
+              <div class="flip-face flip-back">
+                <div class="flip-back-word">sunglasses</div>
+                <div class="flip-back-meaning">Dark glasses for sunny days.</div>
+                <div class="flip-hint">Click to flip back</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="shelf-box">
+          <h3>Visual Reference Shelf: Everyday Belongings</h3>
+          <p class="section-lead" style="font-size: 0.88rem;">Notice which items are <strong>singular (1 item &rarr; is)</strong> and which items are <strong>plural (2+ items &rarr; are)</strong>.</p>
+          <div class="shelf-grid">
+            <div class="shelf-zone">
+              <div class="shelf-title">Singular Items (is / It's)</div>
+              <div class="shelf-pills">
+                <span class="shelf-pill is-new">charger</span>
+                <span class="shelf-pill is-new">jacket</span>
+                <span class="shelf-pill is-new">wallet</span>
+                <span class="shelf-pill">phone</span>
+                <span class="shelf-pill">bag</span>
+                <span class="shelf-pill">notebook</span>
+                <span class="shelf-pill">watch</span>
+                <span class="shelf-pill">cap</span>
+                <span class="shelf-pill">umbrella</span>
+              </div>
+            </div>
+            <div class="shelf-zone is-plural">
+              <div class="shelf-title">Plural Items (are / They're)</div>
+              <div class="shelf-pills">
+                <span class="shelf-pill is-new">keys</span>
+                <span class="shelf-pill is-new">headphones</span>
+                <span class="shelf-pill is-new">sunglasses</span>
+                <span class="shelf-pill">glasses</span>
+                <span class="shelf-pill">books</span>
+                <span class="shelf-pill">pens</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pron-contrast-box">
+          <h3>Sound Focus: Owner Questions &amp; Final 's</h3>
+          <p class="section-lead" style="font-size: 0.88rem;">Listen to how <strong>Whose</strong> and <strong>Who's</strong> sound identical, and hear the 3 natural sounds of possessive <strong>'s</strong>.</p>
+          <div class="pron-pairs">
+            <div class="pron-pair-card">
+              <div class="pron-pair-label">Whose <span class="font-mono" style="color: var(--teal-700); font-size: 0.82rem;">/hu&#720;z/</span> vs. Who's <span class="font-mono" style="color: var(--gold-600); font-size: 0.82rem;">/hu&#720;z/</span></div>
+              <p style="font-size: 0.85rem; color: var(--slate-600);">"<strong>Whose</strong> jacket is this?" (owner) &middot; "<strong>Who's</strong> at home?" (Who is)</p>
+              <div><button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pron-whose-whos.mp3', this)">&#9654; Listen to Pair 1</button></div>
+            </div>
+            <div class="pron-pair-card">
+              <div class="pron-pair-label">Possessive 's: <span class="font-mono" style="color: var(--teal-700); font-size: 0.82rem;">/s/ &middot; /z/ &middot; /&#618;z/</span></div>
+              <p style="font-size: 0.85rem; color: var(--slate-600);">"Pat<strong>'s</strong> jacket" (/s/) &middot; "Diego<strong>'s</strong> keys" (/z/) &middot; "Luis<strong>'s</strong> wallet" (/&#618;z/)</p>
+              <div><button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pron-possessive-s.mp3', this)">&#9654; Listen to Pair 2</button></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="activity-box">
+          <h3>Vocabulary Activity: Spell &amp; Unlock</h3>
+          <p class="section-lead" style="font-size: 0.88rem;">Read the clue and tap letters to unlock all 6 everyday items.</p>
+          <div class="spell-stage">
+            <div class="spell-top">
+              <span class="spell-meta" id="spellProgress">Word 1 / 6 &middot; Singular</span>
+              <span id="spellStatusPill"></span>
+            </div>
+            <div class="spell-clue" id="spellClue"></div>
+            <div class="spell-slots" id="spellSlots"></div>
+            <div class="kbd-grid" id="spellKeyboard"></div>
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+              <div style="display: flex; gap: 8px;">
+                <button type="button" class="btn btn-outline btn-sm" onclick="giveSpellHint()">Reveal 1 Letter</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="resetSpellRound()">Reset Word</button>
+              </div>
+              <button type="button" class="btn btn-teal btn-sm" id="spellNextBtn" onclick="nextSpellWord()">Next Word &rarr;</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="module-footer-nav">
+          <button type="button" class="btn btn-outline" onclick="goToTab('m1')">&larr; Previous</button>
+          <button type="button" class="btn btn-primary" onclick="goToTab('m3')">Next: Expressions &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 03 EXPRESSIONS ==================== -->
+    <section class="module-panel" id="m3">
+      <div class="section-card">
+        <details class="teacher-note-box">
+          <summary>Teacher Sequence &middot; 03 Everyday Expressions <span class="teacher-note-badge">4 Whole Chunks</span></summary>
+          <div class="teacher-note-body">
+            <div class="teacher-meta-line"><strong>Regla cr&iacute;tica:</strong> Ense&ntilde;a las 4 frases como bloques completos. <strong>No</strong> analices el pasado <em>left</em> en <em>Who left this here?</em> ni el sustantivo <em>finders</em> en <em>Finders keepers!</em></div>
+            <div class="teacher-steps-grid">
+              <div class="teacher-step-item"><strong>1. Setup</strong>Reproduce frase y ejemplo antes de voltear. Pregunta en qu&eacute; tono se dice cada una (broma, advertencia, disculpa).</div>
+              <div class="teacher-step-item"><strong>2. Modeling</strong>Modela expresividad real: <em>"Hands OFF!"</em> / <em>"My BAD!"</em> / <em>"FIN-ders KEE-pers!"</em></div>
+              <div class="teacher-step-item"><strong>3. Check</strong>Act&uacute;a tomando un objeto del escritorio (ej. una pluma o cuaderno) y pide al alumno reaccionar al instante con la frase correcta.</div>
+              <div class="teacher-step-item"><strong>4. Keys</strong>Verifica que distinga el tono ir&oacute;nico/juguet&oacute;n de <em>Finders keepers!</em>.</div>
+            </div>
+          </div>
+        </details>
+
+        <div class="section-header">
+          <div class="section-kicker">03 &middot; Everyday Expressions</div>
+          <h2 class="section-title">Household Boundary Expressions</h2>
+          <p class="section-lead">Learn the four expressions as complete phrases. Click each card to see when people say it.</p>
+        </div>
+
+        <div class="flip-grid">
+          <div class="flip-card" onclick="this.classList.toggle('is-flipped')">
+            <div class="flip-card-inner">
+              <div class="flip-face">
+                <div class="flip-front-top">
+                  <div class="flip-word-group">
+                    <div class="flip-word-chunk">Hands off!</div>
+                    <div class="flip-ipa">/h&aelig;ndz &#596;&#720;f/</div>
+                  </div>
+                  <span class="flip-pos">warning</span>
+                </div>
+                <div class="flip-example">"Hey! My charger is new. Hands off!"</div>
+                <div class="flip-audio-row" onclick="event.stopPropagation()">
+                  <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/chunk-hands-off.mp3', this)">&#9654; Phrase</button>
+                  <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/chunk-hands-off-ex.mp3', this)">&#9654; Example</button>
+                </div>
+              </div>
+              <div class="flip-face flip-back">
+                <div class="flip-back-word">Hands off!</div>
+                <div class="flip-back-meaning">Friendly or firm warning: do not touch my things!</div>
+                <div class="flip-hint">Click to flip back</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('is-flipped')">
+            <div class="flip-card-inner">
+              <div class="flip-face">
+                <div class="flip-front-top">
+                  <div class="flip-word-group">
+                    <div class="flip-word-chunk">Who left this here?</div>
+                    <div class="flip-ipa">/hu&#720; left &eth;&#618;s h&#618;r/</div>
+                  </div>
+                  <span class="flip-pos">question</span>
+                </div>
+                <div class="flip-example">"A brown wallet in the kitchen? Who left this here?"</div>
+                <div class="flip-audio-row" onclick="event.stopPropagation()">
+                  <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/chunk-who-left.mp3', this)">&#9654; Phrase</button>
+                  <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/chunk-who-left-ex.mp3', this)">&#9654; Example</button>
+                </div>
+              </div>
+              <div class="flip-face flip-back">
+                <div class="flip-back-word">Who left this here?</div>
+                <div class="flip-back-meaning">A natural phrase for a forgotten item in a shared room.</div>
+                <div class="flip-hint">Click to flip back</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('is-flipped')">
+            <div class="flip-card-inner">
+              <div class="flip-face">
+                <div class="flip-front-top">
+                  <div class="flip-word-group">
+                    <div class="flip-word-chunk">Finders keepers!</div>
+                    <div class="flip-ipa">/&#712;fa&#618;n.d&#601;rz &#712;ki&#720;.p&#601;rz/</div>
+                  </div>
+                  <span class="flip-pos">playful</span>
+                </div>
+                <div class="flip-example">"No name in the jacket? Haha, finders keepers!"</div>
+                <div class="flip-audio-row" onclick="event.stopPropagation()">
+                  <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/chunk-finders-keepers.mp3', this)">&#9654; Phrase</button>
+                  <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/chunk-finders-keepers-ex.mp3', this)">&#9654; Example</button>
+                </div>
+              </div>
+              <div class="flip-face flip-back">
+                <div class="flip-back-word">Finders keepers!</div>
+                <div class="flip-back-meaning">A playful joke when an item is forgotten at home.</div>
+                <div class="flip-hint">Click to flip back</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('is-flipped')">
+            <div class="flip-card-inner">
+              <div class="flip-face">
+                <div class="flip-front-top">
+                  <div class="flip-word-group">
+                    <div class="flip-word-chunk">My bad!</div>
+                    <div class="flip-ipa">/ma&#618; b&aelig;d/</div>
+                  </div>
+                  <span class="flip-pos">apology</span>
+                </div>
+                <div class="flip-example">"Oh, is it your blue jacket? My bad!"</div>
+                <div class="flip-audio-row" onclick="event.stopPropagation()">
+                  <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/chunk-my-bad.mp3', this)">&#9654; Phrase</button>
+                  <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/chunk-my-bad-ex.mp3', this)">&#9654; Example</button>
+                </div>
+              </div>
+              <div class="flip-face flip-back">
+                <div class="flip-back-word">My bad!</div>
+                <div class="flip-back-meaning">A casual way to say "Sorry, it is my mistake!"</div>
+                <div class="flip-hint">Click to flip back</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="module-footer-nav">
+          <button type="button" class="btn btn-outline" onclick="goToTab('m2')">&larr; Previous</button>
+          <button type="button" class="btn btn-primary" onclick="goToTab('m4')">Next: Reading &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 04 READING ==================== -->
+    <section class="module-panel" id="m4">
+      <div class="section-card">
+        <details class="teacher-note-box">
+          <summary>Teacher Sequence &middot; 04 Reading: Apt 4B Group Chat <span class="teacher-note-badge">Notice in Context</span></summary>
+          <div class="teacher-note-body">
+            <div class="teacher-meta-line"><strong>Lectura silenciosa primero:</strong> Pide al alumno leer el chat en silencio antes de pulsar <em>Listen (after reading)</em>. El di&aacute;logo integra de forma natural <em>Whose is this / are these?</em>, genitivo <em>'s</em> (<em>Camila's, Diego's, Owen's, Pat's, Luis's</em>) y las 4 expresiones de 03 sin fugas [F].</div>
+            <div class="teacher-steps-grid">
+              <div class="teacher-step-item"><strong>1. Setup</strong>Identifica a los 3 roommates (Diego, Valeria, Owen) y pregunta: <em>"Where are the four items?"</em> (In the living room).</div>
+              <div class="teacher-step-item"><strong>2. Modeling</strong>Tras resolver las 5 preguntas Yes/No, reproduce el audio opcional para escuchar el ritmo real de <em>Whose</em> y <em>'s</em>.</div>
+              <div class="teacher-step-item"><strong>3. Check (Notice)</strong>Se&ntilde;ala con el alumno c&oacute;mo cambia la pregunta entre 1 objeto (<em>Whose jacket is this?</em>) y 2+ objetos (<em>Whose keys are these?</em>).</div>
+              <div class="teacher-step-item"><strong>4. Keys</strong>1. Yes &middot; 2. No (Diego) &middot; 3. No (Pat) &middot; 4. Yes &middot; 5. Yes.</div>
+            </div>
+          </div>
+        </details>
+
+        <div class="section-header">
+          <div class="section-kicker">04 &middot; Reading</div>
+          <h2 class="section-title">Apt 4B Group Chat</h2>
+          <p class="section-lead">Read the apartment chat quietly first. Then check your understanding and listen to the conversation.</p>
+        </div>
+
+        <div class="chat-header-bar">
+          <div>
+            <div class="chat-room-title">Roommates &middot; Apt 4B</div>
+            <div class="chat-room-sub">Diego, Valeria, Owen &middot; Sunday Morning</div>
+          </div>
+          <button type="button" class="btn btn-teal btn-sm" onclick="playLessonAudio('./audio/reading-apt-chat.mp3', this)">&#9654; Listen (after reading)</button>
+        </div>
+
+        <div class="chat-feed">
+          <div class="chat-msg">
+            <img class="chat-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=160&q=80" alt="Diego">
+            <div class="chat-msg-bubble">
+              <div class="chat-sender">Diego</div>
+              Hey, roommates! Four mystery items are in the living room. <em>Who left this here?</em>
+            </div>
+          </div>
+
+          <div class="chat-msg">
+            <img class="chat-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=160&q=80" alt="Valeria">
+            <div class="chat-msg-bubble">
+              <div class="chat-sender">Valeria</div>
+              Oh no! What is in the pile?
+            </div>
+          </div>
+
+          <div class="chat-msg">
+            <img class="chat-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=160&q=80" alt="Diego">
+            <div class="chat-msg-bubble">
+              <div class="chat-sender">Diego</div>
+              First, a blue jacket. <strong>Whose jacket is this?</strong>
+            </div>
+          </div>
+
+          <div class="chat-msg">
+            <img class="chat-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=160&q=80" alt="Valeria">
+            <div class="chat-msg-bubble">
+              <div class="chat-sender">Valeria</div>
+              <em>My bad!</em> It's <strong>Camila's</strong> jacket &mdash; she is my sister. <em>Hands off!</em>
+            </div>
+          </div>
+
+          <div class="chat-msg">
+            <img class="chat-avatar" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=160&q=80" alt="Owen">
+            <div class="chat-msg-bubble">
+              <div class="chat-sender">Owen</div>
+              Haha, OK! And <strong>whose charger is this?</strong> A white charger!
+            </div>
+          </div>
+
+          <div class="chat-msg">
+            <img class="chat-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=160&q=80" alt="Valeria">
+            <div class="chat-msg-bubble">
+              <div class="chat-sender">Valeria</div>
+              It isn't my charger. It's <strong>Diego's</strong> charger!
+            </div>
+          </div>
+
+          <div class="chat-msg">
+            <img class="chat-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=160&q=80" alt="Diego">
+            <div class="chat-msg-bubble">
+              <div class="chat-sender">Diego</div>
+              Oh! Yes, it is! <em>My bad!</em> And <strong>whose keys are these?</strong> Silver car keys!
+            </div>
+          </div>
+
+          <div class="chat-msg">
+            <img class="chat-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=160&q=80" alt="Valeria">
+            <div class="chat-msg-bubble">
+              <div class="chat-sender">Valeria</div>
+              They're <strong>Owen's</strong> keys!
+            </div>
+          </div>
+
+          <div class="chat-msg">
+            <img class="chat-avatar" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=160&q=80" alt="Owen">
+            <div class="chat-msg-bubble">
+              <div class="chat-sender">Owen</div>
+              No way! My car keys are in my bag. They're <strong>Pat's</strong> keys &mdash; Pat is my close friend.
+            </div>
+          </div>
+
+          <div class="chat-msg">
+            <img class="chat-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=160&q=80" alt="Diego">
+            <div class="chat-msg-bubble">
+              <div class="chat-sender">Diego</div>
+              One last item: black headphones! <strong>Whose are these?</strong> No name... <em>Finders keepers!</em>
+            </div>
+          </div>
+
+          <div class="chat-msg">
+            <img class="chat-avatar" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=160&q=80" alt="Owen">
+            <div class="chat-msg-bubble">
+              <div class="chat-sender">Owen</div>
+              Hey! <em>Hands off!</em> They're <strong>Luis's</strong> headphones. Luis is my partner!
+            </div>
+          </div>
+        </div>
+
+        <h3 style="font-size: 1rem; font-weight: 800; color: var(--navy-900); margin-bottom: 12px;">Comprehension Check</h3>
+        <div class="comp-list" id="readingCompList"></div>
+
+        <div class="notice-bar">
+          <strong>Notice before Grammar:</strong> Look at the bold patterns in the chat: <strong>Camila's jacket</strong>, <strong>Pat's keys</strong>, <strong>Whose jacket is this?</strong>, and <strong>Whose keys are these?</strong>
+        </div>
+
+        <div class="module-footer-nav">
+          <button type="button" class="btn btn-outline" onclick="goToTab('m3')">&larr; Previous</button>
+          <button type="button" class="btn btn-primary" onclick="goToTab('m5')">Next: Grammar &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 05 GRAMMAR ==================== -->
+    <section class="module-panel" id="m5">
+      <div class="section-card">
+        <details class="teacher-note-box">
+          <summary>Teacher Sequence &middot; 05 Grammar: Possessive 's &amp; Whose <span class="teacher-note-badge">Strict [N]</span></summary>
+          <div class="teacher-note-body">
+            <div class="teacher-meta-line"><strong>Control [N] y [F]:</strong> Ense&ntilde;a exactamente <em>Name/Person + 's + noun</em> y <em>Whose is this? / Whose are these?</em>. <strong>Prohibido</strong> doble genitivo (<em>a friend of mine's</em>), posesivos independientes (<em>mine/yours</em>) o plural posesivo <em>s'</em>.</div>
+            <div class="teacher-steps-grid">
+              <div class="teacher-step-item"><strong>1. Setup</strong>Contrasta las dos tarjetas superiores: <em>'s = owner</em> (seguido de sustantivo: <em>Diego's charger</em>) vs. <em>'s = is</em> (<em>Diego's a chef</em>).</div>
+              <div class="teacher-step-item"><strong>2. Modeling</strong>Se&ntilde;ala 1 objeto (<em>"Whose charger is this? It's Valeria's charger."</em>) y luego 2 objetos (<em>"Whose keys are these? They're Pat's keys."</em>).</div>
+              <div class="teacher-step-item"><strong>3. Check</strong>En Actividad A (<em>'s Detective</em>) el alumno discrimina funci&oacute;n; en Actividad B (<em>Tile Sentence Builder</em>) arma las 5 oraciones tocando fichas mezcladas.</div>
+              <div class="teacher-step-item"><strong>4. Keys</strong>5A: 1. is &middot; 2. Owner &middot; 3. Owner &middot; 4. is &middot; 5. Owner &middot; 6. is.<br>5B: 1. Whose jacket is this? &middot; 2. It's my sister's charger. &middot; 3. Whose keys are these? &middot; 4. They're Owen's sunglasses. &middot; 5. It isn't Diego's wallet.</div>
+            </div>
+          </div>
+        </details>
+
+        <div class="section-header">
+          <div class="section-kicker">05 &middot; Grammar</div>
+          <h2 class="section-title">Possessive 's &amp; Whose Questions</h2>
+          <p class="section-lead">Add <strong>'s</strong> to a person's name or role to show the owner (<em>Diego's charger</em>, <em>my sister's jacket</em>). Use <strong>Whose is this?</strong> for one item and <strong>Whose are these?</strong> for plural items (2+).</p>
+        </div>
+
+        <div class="split-guide-grid">
+          <div class="split-guide-card">
+            <div class="split-guide-kicker">1. 's = Owner (Possessive)</div>
+            <div class="split-guide-ex">Valeria<span style="color: var(--teal-700);">'s</span> jacket is blue.</div>
+            <p style="font-size: 0.85rem; color: var(--slate-600);">Person + <strong>'s</strong> + item &rarr; shows who owns the item.</p>
+          </div>
+          <div class="split-guide-card is-gold">
+            <div class="split-guide-kicker">2. 's = is (Contraction)</div>
+            <div class="split-guide-ex">Valeria<span style="color: var(--gold-600);">'s</span> an architect.</div>
+            <p style="font-size: 0.85rem; color: var(--slate-600);"><strong>Valeria is</strong> an architect. (Not an owner!)</p>
+          </div>
+        </div>
+
+        <div class="grammar-table-wrap">
+          <table class="grammar-table">
+            <thead>
+              <tr>
+                <th>Form</th>
+                <th>Singular (1 item)</th>
+                <th>Plural (2+ items)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Affirmative (+)</strong></td>
+                <td>It's <span class="grammar-highlight">Diego's</span> charger. / This is <span class="grammar-highlight">my sister's</span> jacket.</td>
+                <td>They're <span class="grammar-highlight">Pat's</span> keys. / These are <span class="grammar-highlight">Luis's</span> headphones.</td>
+              </tr>
+              <tr>
+                <td><strong>Negative (&minus;)</strong></td>
+                <td>It isn't <span class="grammar-highlight">Owen's</span> wallet.</td>
+                <td>They aren't <span class="grammar-highlight">Valeria's</span> sunglasses.</td>
+              </tr>
+              <tr>
+                <td><strong>Yes / No Questions (?)</strong></td>
+                <td>Is this <span class="grammar-highlight">Camila's</span> jacket? &mdash; Yes, it is. / No, it isn't.</td>
+                <td>Are these <span class="grammar-highlight">Owen's</span> keys? &mdash; Yes, they are. / No, they aren't.</td>
+              </tr>
+              <tr>
+                <td><strong>Whose Questions (?)</strong></td>
+                <td><span class="grammar-highlight">Whose</span> is this? / <span class="grammar-highlight">Whose</span> jacket is this?</td>
+                <td><span class="grammar-highlight">Whose</span> are these? / <span class="grammar-highlight">Whose</span> keys are these?</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="activity-box">
+          <h3>Grammar in Context A: 's Detective (is or Owner?)</h3>
+          <p class="section-lead" style="font-size: 0.88rem;">Read each sentence carefully. Is <strong>'s</strong> equal to <strong>is</strong>, or is it an <strong>Owner</strong>?</p>
+          <div class="detective-list" id="detectiveList"></div>
+          <div style="margin-top: 16px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+            <button type="button" class="btn btn-teal btn-sm" onclick="checkDetective()">Check Detective</button>
+            <span id="detectiveScoreNote" class="audio-status-note" style="margin: 0;"></span>
+          </div>
+        </div>
+
+        <div class="activity-box">
+          <h3>Grammar in Context B: Tile Sentence Builder</h3>
+          <p class="section-lead" style="font-size: 0.88rem;">Tap the word tiles in the right order to build each question or answer. Click a placed tile to remove it.</p>
+          <div class="tile-list" id="tileBuilderList"></div>
+          <div style="margin-top: 16px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+            <button type="button" class="btn btn-teal btn-sm" onclick="checkTileBuilder()">Check All Sentences</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="resetTileBuilder()">Reset Tiles</button>
+            <span id="tileScoreNote" class="audio-status-note" style="margin: 0;"></span>
+          </div>
+        </div>
+
+        <div class="module-footer-nav">
+          <button type="button" class="btn btn-outline" onclick="goToTab('m4')">&larr; Previous</button>
+          <button type="button" class="btn btn-primary" onclick="goToTab('m6')">Next: Speaking &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 06 SPEAKING ==================== -->
+    <section class="module-panel" id="m6">
+      <div class="section-card">
+        <details class="teacher-note-box">
+          <summary>Teacher Sequence &middot; 06 Speaking: The Lost &amp; Found Basket <span class="teacher-note-badge">Interactive Mystery Basket</span></summary>
+          <div class="teacher-note-body">
+            <div class="teacher-meta-line"><strong>Din&aacute;mica viva (cero tarjetas Partner A/B):</strong> Los alumnos sacan uno por uno los 6 objetos de la canasta en pantalla, contrastan las pistas de los 3 roommates y resuelven la pertenencia en voz alta con <em>Whose is this / are these?</em> y <em>Name + 's</em>.</div>
+            <div class="teacher-steps-grid">
+              <div class="teacher-step-item"><strong>1. Setup (Ronda 1)</strong>Revisa las 3 fichas de pistas de Diego, Valeria y Owen. Pide al alumno elegir un objeto de la canasta.</div>
+              <div class="teacher-step-item"><strong>2. Modeling</strong>Saca el &iacute;tem 01 y modela: <em>"Who left this here? Whose jacket is this? &rarr; It's Valeria's jacket! Hands off!"</em></div>
+              <div class="teacher-step-item"><strong>3. Check (Ronda 2 real/ficticia)</strong>Al cerrar la canasta, cada participante muestra o nombra 2 objetos reales o ficticios (1 singular, 1 plural) para que su compa&ntilde;ero o docente adivine el due&ntilde;o.</div>
+              <div class="teacher-step-item"><strong>4. Keys (Canasta)</strong>01 Blue Jacket = Valeria &middot; 02 White Charger = Diego &middot; 03 Silver Car Keys = Owen &middot; 04 Black Headphones = Diego &middot; 05 Brown Wallet = Owen &middot; 06 Dark Sunglasses = Valeria.</div>
+            </div>
+          </div>
+        </details>
+
+        <div class="section-header">
+          <div class="section-kicker">06 &middot; Speaking</div>
+          <h2 class="section-title">The Lost &amp; Found Basket</h2>
+          <p class="section-lead">Six mystery items are in the Apt 4B basket. Pull an item, ask your partner <strong>Whose is this?</strong> or <strong>Whose are these?</strong>, and use the roommate clues to name the owner!</p>
+        </div>
+
+        <div class="roommate-clues">
+          <div class="clue-card">
+            <img class="clue-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=160&q=80" alt="Valeria">
+            <div>
+              <div class="clue-name">Valeria (V)</div>
+              <div class="clue-meta">Nurse &middot; Blue clothes &middot; Sunny bike ride</div>
+            </div>
+          </div>
+          <div class="clue-card">
+            <img class="clue-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=160&q=80" alt="Diego">
+            <div>
+              <div class="clue-name">Diego (D)</div>
+              <div class="clue-meta">Chef &middot; Music fan &middot; Old white phone cable</div>
+            </div>
+          </div>
+          <div class="clue-card">
+            <img class="clue-avatar" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=160&q=80" alt="Owen">
+            <div>
+              <div class="clue-name">Owen (O)</div>
+              <div class="clue-meta">Driver &middot; Silver car &middot; Brown leather style</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="basket-stage">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+            <div>
+              <div class="font-mono" style="font-size: 0.72rem; color: var(--gold-400); text-transform: uppercase;">Apt 4B Mystery Basket</div>
+              <div style="font-size: 1.08rem; font-weight: 800;">Click an Item to Pull It Out</div>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" onclick="pullRandomBasketItem()" style="background: rgba(255,255,255,0.08); color: #fff; border-color: rgba(255,255,255,0.28);">Pull Random Item</button>
+          </div>
+          <div class="basket-grid" id="basketGrid"></div>
+          <div class="basket-reveal-card" id="basketRevealCard">
+            <div>
+              <div class="basket-reveal-title" id="basketItemTitle">Select an item from the basket above</div>
+              <div class="basket-reveal-clue" id="basketItemClue">Look at the clue, ask "Whose ... is this / are these?", and name the owner aloud.</div>
+            </div>
+            <button type="button" class="btn btn-teal btn-sm" id="revealOwnerBtn" onclick="toggleBasketOwner()" style="display: none;">Check Owner</button>
+          </div>
+        </div>
+
+        <div class="checklist-box">
+          <h3>Speaking Checklist</h3>
+          <div class="checklist-items">
+            <div>&#9744; I ask clear singular and plural questions (<strong>Whose is this?</strong> / <strong>Whose are these?</strong>).</div>
+            <div>&#9744; I name the owner accurately using <strong>Name + 's</strong> (<em>It's Valeria's jacket / They're Owen's keys</em>).</div>
+            <div>&#9744; I use at least <strong>2 everyday expressions</strong> (<em>Hands off!, Who left this here?, Finders keepers!, My bad!</em>).</div>
+            <div>&#9744; I finish with <strong>2 extra items</strong> (real or fictional) for my partner or teacher to guess.</div>
+          </div>
+        </div>
+
+        <div class="module-footer-nav">
+          <button type="button" class="btn btn-outline" onclick="goToTab('m5')">&larr; Previous</button>
+          <button type="button" class="btn btn-primary" onclick="goToTab('m7')">Next: Exit Ticket &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 07 EXIT TICKET ==================== -->
+    <section class="module-panel" id="m7">
+      <div class="section-card">
+        <details class="teacher-note-box">
+          <summary>Teacher Sequence &middot; 07 Exit Ticket &amp; Advancement Check <span class="teacher-note-badge">Understanding Before Advancement</span></summary>
+          <div class="teacher-note-body">
+            <div class="teacher-meta-line"><strong>Prop&oacute;sito pedag&oacute;gico:</strong> Comprobar ortograf&iacute;a del ap&oacute;strofe (<em>Name + 's</em>) y concordancia <em>this/these</em> en producci&oacute;n aut&oacute;noma (espacio totalmente en blanco) antes de avanzar a <strong>A1.1-U02-L03 (The Meaning Behind the Object)</strong>.</div>
+            <div class="teacher-steps-grid">
+              <div class="teacher-step-item"><strong>1. Qu&eacute; observar</strong>Uso correcto de <em>Whose</em> (no <em>Who's</em>), concordancia <em>is this / are these</em>, posici&oacute;n del ap&oacute;strofe <em>'s</em> y ausencia de <em>mine/yours</em>.</div>
+              <div class="teacher-step-item"><strong>2. Decisi&oacute;n</strong>Si omite el ap&oacute;strofe o confunde <em>Whose/Who's</em>, refuerza con <em>Explore</em> antes de abrir L03.</div>
+            </div>
+          </div>
+        </details>
+
+        <div class="section-header">
+          <div class="section-kicker">07 &middot; Reflect</div>
+          <h2 class="section-title">Exit Ticket &middot; Mystery Items Check</h2>
+          <p class="section-lead">Write <strong>2 Whose questions</strong> (one singular with <strong>this</strong> and one plural with <strong>these</strong>), write <strong>2 answers using 's</strong> (real or fictional owners), and include <strong>1 expression</strong> from today.</p>
+        </div>
+
+        <textarea class="exit-textarea" id="exitTicketInput" aria-label="Exit Ticket response"></textarea>
+        <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+          <button type="button" class="btn btn-teal" onclick="saveExitTicket()">Save My Exit Ticket</button>
+          <span id="exitTicketStatus" class="audio-status-note" style="margin: 0;"></span>
+        </div>
+
+        <div class="cando-list">
+          <label class="cando-item"><input type="checkbox"> <span>I can name 6 common borrowed items (<em>charger, jacket, wallet, keys, headphones, sunglasses</em>) and distinguish singular from plural.</span></label>
+          <label class="cando-item"><input type="checkbox"> <span>I can ask about owners using <strong>Whose is this?</strong> and <strong>Whose are these?</strong></span></label>
+          <label class="cando-item"><input type="checkbox"> <span>I can identify owners accurately using <strong>Name / Person + 's</strong> and separate <strong>'s (owner)</strong> from <strong>'s (is)</strong>.</span></label>
+          <label class="cando-item"><input type="checkbox"> <span>I can react naturally to household boundaries using <em>Hands off!, Who left this here?, Finders keepers!,</em> and <em>My bad!</em></span></label>
+        </div>
+
+        <div class="module-footer-nav">
+          <button type="button" class="btn btn-outline" onclick="goToTab('m6')">&larr; Previous</button>
+          <a href="./explore.html" class="btn btn-primary">Go to Explore &rarr;</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="studio-site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand-row">
+        <span class="footer-logo-wrap">
+          <img src="../../../assets/logo-white-lockup.webp" onerror="this.onerror=null;this.src='https://learning-development-studio.github.io/english-hub/assets/logo-white-lockup.webp';" alt="Learning &amp; Development Studio" class="footer-logo-white">
+        </span>
+        <div>Learning &amp; Development Studio &middot; Educate &bull; Design &bull; Grow &middot; English Hub &middot; The Borrowed Jacket (A1.1)</div>
+      </div>
+      <div class="footer-links">
+        <a href="./explore.html" class="footer-explore-link">Explore Worksheet &rarr;</a>
+        <a href="../../../teacher-hub/A1.1/the-borrowed-jacket/index.html" class="footer-teacher-portal">Teacher's Portal &amp; Printable Version &rarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PIN MODAL -->
+  <div class="modal-backdrop" id="pinModal" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle">
+    <div class="modal-card">
+      <h3 id="pinModalTitle">Teacher's Version</h3>
+      <p>Enter your authorized faculty PIN to unlock step-by-step didactic sequences and answer keys.</p>
+      <input type="password" id="pinInput" class="text-input" style="width: 100%;" placeholder="Faculty PIN" onkeydown="if(event.key==='Enter')submitPin()">
+      <div class="audio-status-note" id="pinError" style="color: var(--danger-600);"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeTeacherModal()">Cancel</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="submitPin()">Unlock</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* === STUDENT NAME & TEACHER PIN === */
+    function loadStudentName() {
+      let name = '';
+      try {
+        name = localStorage.getItem('ld_student_name') || '';
+        if (!name) { const raw = localStorage.getItem('ld-english-hub'); if (raw) name = (JSON.parse(raw).studentName || ''); }
+      } catch (_) {}
+      const btn = document.getElementById('studentNameBtn');
+      if (btn) btn.textContent = 'Student · ' + (name.trim() || 'Guest');
+    }
+    function editStudentName() {
+      const current = localStorage.getItem('ld_student_name') || '';
+      const next = prompt('Enter your name:', current);
+      if (next === null) return;
+      const clean = next.trim();
+      try {
+        localStorage.setItem('ld_student_name', clean);
+        const raw = localStorage.getItem('ld-english-hub');
+        const data = raw ? JSON.parse(raw) : {};
+        data.studentName = clean;
+        localStorage.setItem('ld-english-hub', JSON.stringify(data));
+      } catch (_) {}
+      loadStudentName();
+    }
+
+    const VALID_PINS = ['2064', '0410'];
+    function setTeacherMode(active) {
+      document.body.classList.toggle('teacher-mode', active);
+      const btn = document.getElementById('teacherToggleBtn');
+      if (btn) {
+        btn.classList.toggle('is-active', active);
+        btn.textContent = active ? "Teacher's Version (On) ×" : "Teacher's Version ↗";
+      }
+    }
+    function openTeacherModal() {
+      if (document.body.classList.contains('teacher-mode')) {
+        try { sessionStorage.removeItem('ld-coordinator-auth'); } catch (_) {}
+        setTeacherMode(false);
+        return;
+      }
+      document.getElementById('pinError').textContent = '';
+      document.getElementById('pinInput').value = '';
+      document.getElementById('pinModal').classList.add('is-open');
+      setTimeout(() => document.getElementById('pinInput').focus(), 50);
+    }
+    function closeTeacherModal() { document.getElementById('pinModal').classList.remove('is-open'); }
+    function submitPin() {
+      const val = document.getElementById('pinInput').value.trim();
+      if (VALID_PINS.includes(val)) {
+        try { sessionStorage.setItem('ld-coordinator-auth', 'granted'); } catch (_) {}
+        setTeacherMode(true);
+        closeTeacherModal();
+      } else {
+        document.getElementById('pinError').textContent = 'Incorrect PIN. Please try again.';
+      }
+    }
+
+    /* === TABS === */
+    const tabs = document.querySelectorAll('.module-tab');
+    const panels = document.querySelectorAll('.module-panel');
+    function goToTab(tabId) {
+      tabs.forEach(t => {
+        const match = t.dataset.tab === tabId;
+        t.classList.toggle('active', match);
+        t.setAttribute('aria-selected', match ? 'true' : 'false');
+      });
+      panels.forEach(p => p.classList.toggle('active', p.id === tabId));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    tabs.forEach(t => t.addEventListener('click', () => goToTab(t.dataset.tab)));
+
+    /* === EXTERNAL MP3 AUDIO (ZERO BROWSER TTS) === */
+    let currentAudio = null;
+    function playLessonAudio(src, btn) {
+      const statusEl = document.getElementById('audioStatusGlobal');
+      if (currentAudio) { currentAudio.pause(); currentAudio = null; }
+      const audio = new Audio(src);
+      currentAudio = audio;
+      const orig = btn.innerHTML;
+      btn.innerHTML = '&#9632; Playing...';
+      audio.play().then(() => { if (statusEl) statusEl.textContent = ''; }).catch(() => {
+        btn.innerHTML = orig;
+        const fileName = src.split('/').pop();
+        if (statusEl) statusEl.textContent = 'Studio audio file queued: ' + fileName;
+      });
+      audio.onended = () => { btn.innerHTML = orig; };
+    }
+
+    /* === 01 WARM-UP === */
+    function pickRule(btn, msg) {
+      const card = btn.closest('.rule-card');
+      card.querySelectorAll('.choice-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      card.querySelector('.rule-reply').textContent = msg;
+    }
+
+    /* === 02 VOCAB: SPELL & UNLOCK === */
+    const spellWords = [
+      { word: 'CHARGER', type: 'Singular', clue: 'A white cable and plug for phone battery power.' },
+      { word: 'JACKET', type: 'Singular', clue: 'A warm coat for cool weather.' },
+      { word: 'WALLET', type: 'Singular', clue: 'A small folding case for money and ID cards.' },
+      { word: 'KEYS', type: 'Plural', clue: 'Small silver metal pieces for a house door or a car.' },
+      { word: 'HEADPHONES', type: 'Plural', clue: 'Modern audio gear for music or calls for your ears.' },
+      { word: 'SUNGLASSES', type: 'Plural', clue: 'Dark glasses for sunny days.' }
+    ];
+    let spellIdx = 0;
+    let guessedLetters = new Set();
+
+    function renderSpellGame() {
+      const item = spellWords[spellIdx];
+      document.getElementById('spellProgress').textContent = `Word ${spellIdx + 1} / ${spellWords.length} · ${item.type}`;
+      document.getElementById('spellClue').textContent = item.clue;
+      const allFound = item.word.split('').every(ch => guessedLetters.has(ch));
+
+      document.getElementById('spellSlots').innerHTML = item.word.split('').map(ch => {
+        const show = guessedLetters.has(ch);
+        return `<span class="spell-letter-box ${show ? 'revealed' : ''}">${show ? ch : ''}</span>`;
+      }).join('');
+
+      const pill = document.getElementById('spellStatusPill');
+      if (allFound) {
+        pill.className = 'status-pill status-ok';
+        pill.textContent = 'Unlocked!';
+      } else {
+        pill.className = '';
+        pill.textContent = '';
+      }
+
+      const alpha = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+      document.getElementById('spellKeyboard').innerHTML = alpha.map(ch => {
+        const tried = guessedLetters.has(ch);
+        const isHit = tried && item.word.includes(ch);
+        const cls = ['kbd-key', isHit ? 'hit' : (tried ? 'miss' : '')].join(' ').trim();
+        return `<button type="button" class="${cls}" ${tried || allFound ? 'disabled' : ''} onclick="guessSpellLetter('${ch}')">${ch}</button>`;
+      }).join('');
+
+      document.getElementById('spellNextBtn').textContent = (spellIdx === spellWords.length - 1) ? 'Play Again ↺' : 'Next Word →';
+    }
+    function guessSpellLetter(ch) {
+      guessedLetters.add(ch);
+      renderSpellGame();
+    }
+    function giveSpellHint() {
+      const item = spellWords[spellIdx];
+      const missing = item.word.split('').find(ch => !guessedLetters.has(ch));
+      if (missing) {
+        guessedLetters.add(missing);
+        renderSpellGame();
+      }
+    }
+    function resetSpellRound() {
+      guessedLetters = new Set();
+      renderSpellGame();
+    }
+    function nextSpellWord() {
+      spellIdx = (spellIdx + 1) % spellWords.length;
+      guessedLetters = new Set();
+      renderSpellGame();
+    }
+
+    /* === 04 READING COMPREHENSION === */
+    const readComp = [
+      { q: '1. Is the blue jacket from Camila?', ans: 'Yes' },
+      { q: '2. Is the white charger from Valeria?', ans: 'No' },
+      { q: '3. Are the silver car keys from Owen?', ans: 'No' },
+      { q: '4. Are the black headphones from Luis?', ans: 'Yes' },
+      { q: '5. Are the mystery items in the living room?', ans: 'Yes' }
+    ];
+    function renderReadingComp() {
+      const list = document.getElementById('readingCompList');
+      list.innerHTML = readComp.map((it, i) => `<div class="comp-item"><div class="comp-q">${it.q}</div><div class="comp-btns"><button type="button" class="choice-btn" onclick="checkRC(${i},'Yes',this)">Yes</button><button type="button" class="choice-btn" onclick="checkRC(${i},'No',this)">No</button><span id="rc-st-${i}"></span></div></div>`).join('');
+    }
+    function checkRC(i, pick, btn) {
+      btn.closest('.comp-btns').querySelectorAll('.choice-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      const st = document.getElementById('rc-st-' + i);
+      const ok = pick === readComp[i].ans;
+      st.className = 'status-pill ' + (ok ? 'status-ok' : 'status-err');
+      st.textContent = ok ? 'Correct' : 'Read again';
+    }
+
+    /* === 05 GRAMMAR A: 's DETECTIVE === */
+    const detectiveItems = [
+      { sent: "1. Valeria's an architect.", ans: 'is' },
+      { sent: "2. Valeria's jacket is blue.", ans: 'Owner' },
+      { sent: "3. Pat's keys are silver.", ans: 'Owner' },
+      { sent: "4. Who's at the door?", ans: 'is' },
+      { sent: "5. Diego's charger is white.", ans: 'Owner' },
+      { sent: "6. He's my close friend.", ans: 'is' }
+    ];
+    const detectivePicks = {};
+    function renderDetective() {
+      const list = document.getElementById('detectiveList');
+      list.innerHTML = detectiveItems.map((it, i) => `
+        <div class="detective-row">
+          <div class="detective-sent">${it.sent}</div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="choice-btn" onclick="pickDetective(${i}, 'is', this)">'s = is</button>
+            <button type="button" class="choice-btn" onclick="pickDetective(${i}, 'Owner', this)">'s = Owner</button>
+            <span id="det-st-${i}"></span>
+          </div>
+        </div>
+      `).join('');
+    }
+    function pickDetective(i, val, btn) {
+      detectivePicks[i] = val;
+      btn.parentElement.querySelectorAll('.choice-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+    }
+    function checkDetective() {
+      let okCount = 0;
+      detectiveItems.forEach((it, i) => {
+        const ok = detectivePicks[i] === it.ans;
+        if (ok) okCount++;
+        const st = document.getElementById('det-st-' + i);
+        st.className = 'status-pill ' + (ok ? 'status-ok' : 'status-err');
+        st.textContent = ok ? 'Correct' : 'Check word after \'s';
+      });
+      document.getElementById('detectiveScoreNote').textContent = okCount + ' / ' + detectiveItems.length + ' accurate.';
+    }
+
+    /* === 05 GRAMMAR B: TILE SENTENCE BUILDER === */
+    const tilePuzzles = [
+      { label: 'Singular question (jacket)', tiles: ['this?', 'jacket', 'Whose', 'is'], answer: 'Whose jacket is this?' },
+      { label: 'Singular answer (sister + charger)', tiles: ["sister's", "It's", 'charger.', 'my'], answer: "It's my sister's charger." },
+      { label: 'Plural question (keys)', tiles: ['keys', 'these?', 'are', 'Whose'], answer: 'Whose keys are these?' },
+      { label: 'Plural answer (Owen + sunglasses)', tiles: ['sunglasses.', "Owen's", "They're"], answer: "They're Owen's sunglasses." },
+      { label: 'Negative sentence (Diego + wallet)', tiles: ["Diego's", 'It', 'wallet.', "isn't"], answer: "It isn't Diego's wallet." }
+    ];
+    let tileSelections = tilePuzzles.map(() => []);
+
+    function renderTileBuilder() {
+      const list = document.getElementById('tileBuilderList');
+      list.innerHTML = tilePuzzles.map((p, i) => {
+        const chosen = tileSelections[i];
+        return `
+          <div class="tile-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+              <span class="font-mono" style="font-size:0.73rem;font-weight:700;color:var(--slate-500);text-transform:uppercase;">${i + 1}. ${p.label}</span>
+              <span id="tile-st-${i}"></span>
+            </div>
+            <div class="tile-answer-zone">
+              ${chosen.length
+                ? chosen.map((ti, pos) => `<button type="button" class="word-tile placed" onclick="removeTile(${i}, ${pos})">${p.tiles[ti]}</button>`).join('')
+                : '<span style="font-size:0.82rem;color:var(--slate-400);">Tap word tiles below to build the sentence...</span>'}
+            </div>
+            <div class="tile-bank">
+              ${p.tiles.map((word, ti) => `<button type="button" class="word-tile ${chosen.includes(ti) ? 'used' : ''}" onclick="addTile(${i}, ${ti})">${word}</button>`).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+    function addTile(puzzleIdx, tileIdx) {
+      if (!tileSelections[puzzleIdx].includes(tileIdx)) {
+        tileSelections[puzzleIdx].push(tileIdx);
+        renderTileBuilder();
+      }
+    }
+    function removeTile(puzzleIdx, pos) {
+      tileSelections[puzzleIdx].splice(pos, 1);
+      renderTileBuilder();
+    }
+    function checkTileBuilder() {
+      let okCount = 0;
+      tilePuzzles.forEach((p, i) => {
+        const built = tileSelections[i].map(ti => p.tiles[ti]).join(' ');
+        const ok = built === p.answer;
+        if (ok) okCount++;
+        const st = document.getElementById('tile-st-' + i);
+        st.className = 'status-pill ' + (ok ? 'status-ok' : 'status-err');
+        st.textContent = ok ? 'Correct!' : 'Check order';
+      });
+      document.getElementById('tileScoreNote').textContent = okCount + ' / ' + tilePuzzles.length + ' sentences built accurately.';
+    }
+    function resetTileBuilder() {
+      tileSelections = tilePuzzles.map(() => []);
+      document.getElementById('tileScoreNote').textContent = '';
+      renderTileBuilder();
+    }
+
+    /* === 06 SPEAKING: LOST & FOUND BASKET === */
+    const basketItems = [
+      { code: 'ITEM 01', name: 'Blue Jacket', type: 'Singular (is this?)', clue: 'Tag initial: V · Color: Blue · Warm coat for morning hospital work.', owner: "It's Valeria's jacket!" },
+      { code: 'ITEM 02', name: 'White Charger', type: 'Singular (is this?)', clue: 'Tag initial: D · Old white phone cable from the kitchen.', owner: "It's Diego's charger!" },
+      { code: 'ITEM 03', name: 'Silver Car Keys', type: 'Plural (are these?)', clue: 'Tag initial: O · Metal car keys for a silver city car.', owner: "They're Owen's car keys!" },
+      { code: 'ITEM 04', name: 'Black Headphones', type: 'Plural (are these?)', clue: 'Tag initial: D · Modern audio gear for a chef and music fan.', owner: "They're Diego's headphones!" },
+      { code: 'ITEM 05', name: 'Brown Wallet', type: 'Singular (is this?)', clue: 'Tag initial: O · Small brown leather case for a driver ID.', owner: "It's Owen's wallet!" },
+      { code: 'ITEM 06', name: 'Dark Sunglasses', type: 'Plural (are these?)', clue: 'Tag initial: V · Dark glasses for a sunny morning bike ride.', owner: "They're Valeria's sunglasses!" }
+    ];
+    let activeBasketIdx = -1;
+    let ownerRevealed = false;
+
+    function renderBasket() {
+      const grid = document.getElementById('basketGrid');
+      grid.innerHTML = basketItems.map((it, i) => `
+        <button type="button" class="basket-item-btn ${activeBasketIdx === i ? 'active' : ''}" onclick="selectBasketItem(${i})">
+          <span class="basket-item-num">${it.code}</span>
+          <span class="basket-item-name">${it.name}</span>
+        </button>
+      `).join('');
+    }
+    function selectBasketItem(i) {
+      activeBasketIdx = i;
+      ownerRevealed = false;
+      const it = basketItems[i];
+      document.getElementById('basketItemTitle').textContent = `${it.name} · ${it.type}`;
+      document.getElementById('basketItemClue').textContent = it.clue;
+      const btn = document.getElementById('revealOwnerBtn');
+      btn.style.display = 'inline-flex';
+      btn.textContent = 'Check Owner';
+      renderBasket();
+    }
+    function pullRandomBasketItem() {
+      let next = Math.floor(Math.random() * basketItems.length);
+      if (next === activeBasketIdx) next = (next + 1) % basketItems.length;
+      selectBasketItem(next);
+    }
+    function toggleBasketOwner() {
+      if (activeBasketIdx < 0) return;
+      ownerRevealed = !ownerRevealed;
+      const it = basketItems[activeBasketIdx];
+      document.getElementById('basketItemClue').textContent = ownerRevealed ? `${it.clue}  —  Answer: ${it.owner}` : it.clue;
+      document.getElementById('revealOwnerBtn').textContent = ownerRevealed ? 'Hide Owner' : 'Check Owner';
+    }
+
+    /* === 07 EXIT TICKET === */
+    function saveExitTicket() {
+      const val = document.getElementById('exitTicketInput').value.trim();
+      const st = document.getElementById('exitTicketStatus');
+      if (!val) { st.style.color = 'var(--danger-600)'; st.textContent = 'Write your 2 questions and 2 answers first.'; return; }
+      try { localStorage.setItem('ld_a11_u02_l02_exit', val); } catch (_) {}
+      st.style.color = 'var(--teal-800)';
+      st.textContent = 'Saved! Share your questions and answers with your teacher.';
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadStudentName();
+      const params = new URLSearchParams(window.location.search);
+      let hasAuth = false;
+      try { hasAuth = sessionStorage.getItem('ld-coordinator-auth') === 'granted'; } catch (_) {}
+      if (params.get('role') === 'teacher' || hasAuth) setTeacherMode(true);
+      renderSpellGame();
+      renderReadingComp();
+      renderDetective();
+      renderTileBuilder();
+      renderBasket();
+      try { const saved = localStorage.getItem('ld_a11_u02_l02_exit'); if (saved) document.getElementById('exitTicketInput').value = saved; } catch (_) {}
+    });
+  </script>
+</body>
+</html>

@@ -331,6 +331,26 @@
       height: 14px;
       flex-shrink: 0;
     }
+    .btn-open {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      background: var(--navy-900);
+      border: 1px solid var(--navy-900);
+      color: var(--white);
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+    .btn-open:hover {
+      background: var(--teal-700);
+      border-color: var(--teal-700);
+    }
     .site-footer {
       border-top: 1px solid var(--slate-200);
       padding: 22px 24px;
@@ -375,9 +395,9 @@
     </div>
 
     <section class="lessons-grid">
-      <article class="lesson-card is-soon">
+      <article class="lesson-card">
         <div class="card-visual">
-          <img class="card-photo" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80" alt="Blood vs. Bond">
+          <img class="card-photo" src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=800&q=80" alt="Blood vs. Bond">
           <div class="card-visual-gradient"></div>
           <div class="card-badges">
             <span class="lesson-code font-mono">A1.1-U02-L01</span>
@@ -391,13 +411,13 @@
               <span class="pill">Blood is thicker than water</span>
             </div>
           </div>
-          <span class="btn-soon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg> Soon</span>
+          <a href="./blood-vs-bond/index.html" class="btn-open" id="link-u02-l01">Open Lesson &rarr;</a>
         </div>
       </article>
 
-      <article class="lesson-card is-soon">
+      <article class="lesson-card">
         <div class="card-visual">
-          <img class="card-photo" src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80" alt="The Borrowed Jacket">
+          <img class="card-photo" src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=800&q=80" alt="The Borrowed Jacket">
           <div class="card-visual-gradient"></div>
           <div class="card-badges">
             <span class="lesson-code font-mono">A1.1-U02-L02</span>
@@ -411,7 +431,7 @@
               <span class="pill">Hands off!</span>
             </div>
           </div>
-          <span class="btn-soon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg> Soon</span>
+          <a href="./the-borrowed-jacket/index.html" class="btn-open" id="link-u02-l02">Open Lesson &rarr;</a>
         </div>
       </article>
 
@@ -461,12 +481,22 @@
         }
         if (hint) {
           hint.textContent = isExplore
-            ? 'Mode: Explore (Workbook &amp; Practice)'
+            ? 'Mode: Explore (Workbook & Practice)'
             : 'Mode: Experience (Communicative Lesson)';
         }
         backLinks.forEach((a) => {
           a.href = isExplore ? '../../a1-1_workspace.html?mode=explore' : '../../a1-1_workspace.html';
         });
+        const l01 = document.getElementById('link-u02-l01');
+        if (l01) {
+          l01.href = isExplore ? './blood-vs-bond/explore.html' : './blood-vs-bond/index.html';
+          l01.innerHTML = isExplore ? 'Open Explore &rarr;' : 'Open Lesson &rarr;';
+        }
+        const l02 = document.getElementById('link-u02-l02');
+        if (l02) {
+          l02.href = isExplore ? './the-borrowed-jacket/explore.html' : './the-borrowed-jacket/index.html';
+          l02.innerHTML = isExplore ? 'Open Explore &rarr;' : 'Open Lesson &rarr;';
+        }
       }
 
       if (btnExp) btnExp.addEventListener('click', () => applyMode('experience'));
