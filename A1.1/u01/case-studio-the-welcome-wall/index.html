@@ -350,8 +350,8 @@
           <div class="warmup-q-row">
             <div class="warmup-q-text">1. Is a profile photo the complete story of a person?</div>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button type="button" class="poll-opt-btn" onclick="pickWarmup(1, this, 'Yes, first impressions matter — and a quick conversation is important too!')">Yes, it is</button>
-              <button type="button" class="poll-opt-btn" onclick="pickWarmup(1, this, 'No, it is not! Don&#39;t judge too fast — people are full of surprises.')">No, it isn't</button>
+              <button type="button" class="poll-opt-btn" onclick="pickWarmup(1, 'q1_yes', this)">Yes, it is</button>
+              <button type="button" class="poll-opt-btn" onclick="pickWarmup(1, 'q1_no', this)">No, it isn't</button>
             </div>
           </div>
           <div class="warmup-reply" id="warmupReply1"></div>
@@ -359,9 +359,9 @@
           <div class="warmup-q-row" style="padding-top:10px; border-top:1px solid var(--slate-200);">
             <div class="warmup-q-text">2. On a first hello, are you shy or confident?</div>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button type="button" class="poll-opt-btn" onclick="pickWarmup(2, this, 'Shy at first? No problem — a warm smile is a great start!')">Shy at first</button>
-              <button type="button" class="poll-opt-btn" onclick="pickWarmup(2, this, 'Confident! Ready for the studio microphone today.')">Confident</button>
-              <button type="button" class="poll-opt-btn" onclick="pickWarmup(2, this, 'Quiet and polite — a calm first impression!')">Quiet &amp; polite</button>
+              <button type="button" class="poll-opt-btn" onclick="pickWarmup(2, 'q2_shy', this)">Shy at first</button>
+              <button type="button" class="poll-opt-btn" onclick="pickWarmup(2, 'q2_conf', this)">Confident</button>
+              <button type="button" class="poll-opt-btn" onclick="pickWarmup(2, 'q2_quiet', this)">Quiet &amp; polite</button>
             </div>
           </div>
           <div class="warmup-reply" id="warmupReply2"></div>
@@ -597,10 +597,11 @@
               <div style="font-weight:700; font-size:1rem;">Valeria: Architect by Day, Artist in Real Life</div>
             </div>
             <div style="display:flex; gap:10px; flex-wrap:wrap;">
-              <button type="button" class="btn btn-teal btn-sm" onclick="playLessonAudio('audio/u01-case-podcast.mp3', this)">&#9654; Play Podcast</button>
+              <button type="button" class="btn btn-teal btn-sm" onclick="playLessonAudio('audio/u01-case-podcast.mp3', this, 'podcastAudioStatus')">&#9654; Play Podcast</button>
               <button type="button" class="btn btn-outline btn-sm" id="toggleTranscriptBtn" onclick="toggleTranscript()">Show Transcript (after listening)</button>
             </div>
           </div>
+          <div class="audio-status-note" id="podcastAudioStatus" style="color:var(--gold-400);"></div>
           <div class="transcript-panel" id="transcriptPanel">
             <p><strong>Marco:</strong> Hello, everyone! Welcome to <em>Behind the Name</em>. Guest number one is Valeria. Nice to finally put a face to the name!</p>
             <p><strong>Valeria:</strong> Thank you, Marco! Glad to be here. My first name is Valeria, and you can call me Val.</p>
@@ -877,26 +878,46 @@
 
     /* === EXTERNAL MP3 PLAYER (ZERO TTS) === */
     let currentAudio = null;
-    function playLessonAudio(src, btn) {
-      const statusEl = document.getElementById('audioStatusGlobal');
-      if (currentAudio) { currentAudio.pause(); currentAudio = null; }
+    let currentAudioBtn = null;
+    let currentAudioOrig = '';
+    function playLessonAudio(src, btn, statusId) {
+      const statusEl = document.getElementById(statusId || 'audioStatusGlobal');
+      if (currentAudio) {
+        currentAudio.pause();
+        currentAudio = null;
+        if (currentAudioBtn) currentAudioBtn.innerHTML = currentAudioOrig;
+      }
       const audio = new Audio(src);
       currentAudio = audio;
-      const orig = btn.innerHTML;
+      currentAudioBtn = btn;
+      currentAudioOrig = btn.innerHTML;
       btn.innerHTML = '&#9632; Playing...';
       audio.play().then(() => { if (statusEl) statusEl.textContent = ''; }).catch(() => {
-        btn.innerHTML = orig;
+        btn.innerHTML = currentAudioOrig;
+        currentAudio = null;
+        currentAudioBtn = null;
         const fileName = src.split('/').pop();
         if (statusEl) statusEl.textContent = 'Studio audio file queued: ' + fileName;
       });
-      audio.onended = () => { btn.innerHTML = orig; };
+      audio.onended = () => {
+        btn.innerHTML = currentAudioOrig;
+        currentAudio = null;
+        currentAudioBtn = null;
+      };
     }
 
     /* === 01 WARM-UP & CASE MODE === */
-    function pickWarmup(num, btn, msg) {
+    const warmupReplies = {
+      q1_yes: 'Yes, first impressions matter — and a quick conversation is important too!',
+      q1_no: "No, it is not! Don't judge too fast — people are full of surprises.",
+      q2_shy: 'Shy at first? No problem — a warm smile is a great start!',
+      q2_conf: 'Confident! Ready for the studio microphone today.',
+      q2_quiet: 'Quiet and polite — a calm first impression!'
+    };
+    function pickWarmup(num, key, btn) {
       btn.parentElement.querySelectorAll('.poll-opt-btn').forEach(b => b.classList.remove('selected'));
       btn.classList.add('selected');
-      document.getElementById('warmupReply' + num).textContent = msg;
+      document.getElementById('warmupReply' + num).textContent = warmupReplies[key] || '';
     }
 
     const guestDossiers = [
@@ -1115,7 +1136,7 @@
       list.innerHTML = bioFixes.map((it, i) => `
         <div class="clinic-row">
           <div style="font-weight:600; color:var(--navy-900);">${it.draft}</div>
-          <input type="text" class="text-input" id="be-${i}" placeholder="Type the clean sentence...">
+          <input type="text" class="text-input" id="be-${i}" placeholder="Type the clean sentence..." onkeydown="if(event.key==='Enter') checkBioFix(${i})">
           <div style="display:flex; gap:8px; align-items:center;">
             <button type="button" class="btn btn-outline btn-sm" onclick="checkBioFix(${i})">Check</button>
             <span id="be-st-${i}"></span>
