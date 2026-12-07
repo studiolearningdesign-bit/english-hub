@@ -686,7 +686,7 @@
   <main>
     <header class="workspace-hero-banner">
       <h1>The Welcome Kit <span>Audit</span></h1>
-      <p>Three new hires start at 9:00 AM, and half of their equipment is still missing. Check each desk and report what is ready — and what is not.</p>
+      <p>It is 8:45 AM on Day 1, and half of the new-hire equipment is still missing. Check each desk and report what is ready — and what is not.</p>
     </header>
 
     <nav class="module-nav-grid" id="nav" aria-label="Lesson modules"></nav>
@@ -745,18 +745,41 @@
 
     const VALID_PINS = ['0410', '2064'];
 
+    const STORAGE_KEY = 'ld_bf_u01_l03_inputs';
     let current = 0;
     let isTeacher = false;
     let selectedAudit = 0;
-    const savedInputs = {};
+    const savedInputs = (() => {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') || {}; }
+      catch (_) { return {}; }
+    })();
     const warmupKit = new Set(['Laptop', 'Office ID']);
 
     const $ = (id) => document.getElementById(id);
 
+    function getStoredStudentName() {
+      try {
+        const direct = localStorage.getItem('ld_student_name');
+        if (direct && direct.trim()) return direct.trim();
+        const raw = localStorage.getItem('ld-english-hub');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && (parsed.studentName || parsed.name)) {
+            return String(parsed.studentName || parsed.name).trim();
+          }
+        }
+      } catch (_) {}
+      return '';
+    }
+
+    function persistSavedInputs() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(savedInputs)); } catch (_) {}
+    }
+
     (function initSession() {
       try {
         const params = new URLSearchParams(window.location.search);
-        const student = params.get('name') || localStorage.getItem('ld_student_name') || 'Guest';
+        const student = params.get('name') || getStoredStudentName() || 'Guest';
         $('studentName').textContent = 'Student · ' + student;
         if (params.get('role') === 'teacher') isTeacher = true;
       } catch (_) {
@@ -772,7 +795,7 @@
       { word: 'pending', pos: 'adjective', ipa: '/ˈpɛndɪŋ/', example: 'His parking pass is pending.', meaning: 'Not finished or approved yet; waiting.', clue: 'Waiting for approval or delivery; not done yet.' },
       { word: 'replacement', pos: 'noun', ipa: '/rɪˈpleɪsmənt/', example: 'Her replacement charger is here.', meaning: 'A new item that takes the place of a lost or broken one.', clue: 'A new device that takes the place of a broken one.' },
       { word: 'checklist', pos: 'noun', ipa: '/ˈtʃɛklɪst/', example: 'My onboarding checklist is short.', meaning: 'A structured list of items or steps to verify.', clue: 'A list of items you verify one by one.' },
-      { word: 'spare', pos: 'adjective', ipa: '/spɛər/', example: 'We have a spare headset.', meaning: 'Extra; kept ready in case someone needs one.', clue: 'An extra item kept ready for emergencies.' }
+      { word: 'spare', pos: 'adjective', ipa: '/spɛər/', example: 'This is a spare headset.', meaning: 'Extra; kept ready in case someone needs one.', clue: 'An extra item kept ready for emergencies.' }
     ];
 
     const EXPRESSIONS = [
@@ -794,7 +817,7 @@
         name: 'Tomas Vega',
         role: 'New Hire · Financial Analyst · Floor 4',
         photo: 'photo-1506794778202-cad84cf45f1d',
-        text: "Tomas has his laptop, his password, and a spare headset. He doesn't have a replacement charger yet, and he doesn't have an access card. IT says: 'No problem at all — they're on the way.'",
+        text: "Tomas has his laptop, his password, and a spare headset. He doesn't have a replacement charger yet, and he doesn't have an access card. His IT note is clear: 'No problem at all — they're on the way.'",
         audio: 'reading-02-tomas'
       },
       {
@@ -1138,10 +1161,10 @@
           `).join('')}
 
           <h3>Audit Status Check</h3>
-          ${renderChoice('1. Who already has a new monitor?', ['Nadia', 'Tomas', 'Leo & Priya'], 'Nadia')}
-          ${renderChoice("2. Who doesn't have an access card yet?", ['Nadia', 'Tomas', 'Leo & Priya'], 'Tomas')}
-          ${renderChoice('3. Whose parking pass is on the way?', ['Nadia', 'Tomas', 'Leo & Priya'], 'Nadia')}
-          ${renderChoice('4. Who is all set for orientation despite having no monitors?', ['Nadia', 'Tomas', 'Leo & Priya'], 'Leo & Priya')}
+          ${renderChoice('1. Whose new monitor is ready on Floor 3?', ['Nadia', 'Tomas', 'Leo & Priya'], 'Nadia')}
+          ${renderChoice('2. Whose replacement charger and access card are on the way?', ['Nadia', 'Tomas', 'Leo & Priya'], 'Tomas')}
+          ${renderChoice('3. Whose parking pass is still missing and on the way?', ['Nadia', 'Tomas', 'Leo & Priya'], 'Nadia')}
+          ${renderChoice('4. Who is all set for orientation on Floor 2?', ['Nadia', 'Tomas', 'Leo & Priya'], 'Leo & Priya')}
         </article>
       `,
 
@@ -1256,7 +1279,14 @@
     ];
 
     function saveCurrentInputs() {
-      document.querySelectorAll('[data-save]').forEach(el => { savedInputs[el.dataset.save] = el.value; });
+      let changed = false;
+      document.querySelectorAll('[data-save]').forEach(el => {
+        if (savedInputs[el.dataset.save] !== el.value) {
+          savedInputs[el.dataset.save] = el.value;
+          changed = true;
+        }
+      });
+      if (changed) persistSavedInputs();
     }
 
     function restoreCurrentInputs() {
@@ -1291,11 +1321,18 @@
     }
 
     function editStudentName() {
-      const currentName = localStorage.getItem('ld_student_name') || '';
+      const currentName = getStoredStudentName();
       const next = prompt('Enter your name:', currentName);
       if (next === null) return;
       const clean = next.trim();
-      try { localStorage.setItem('ld_student_name', clean); } catch (_) {}
+      try {
+        localStorage.setItem('ld_student_name', clean);
+        const raw = localStorage.getItem('ld-english-hub');
+        const data = raw ? JSON.parse(raw) : {};
+        data.studentName = clean;
+        data.name = clean;
+        localStorage.setItem('ld-english-hub', JSON.stringify(data));
+      } catch (_) {}
       $('studentName').textContent = 'Student · ' + (clean || 'Guest');
     }
 
@@ -1334,6 +1371,14 @@
 
     $('pinInput').addEventListener('keydown', (e) => {
       if (e.key === 'Enter') { e.preventDefault(); authorizeTeacher(); }
+    });
+
+    $('screen').addEventListener('input', (e) => {
+      const target = e.target;
+      if (target && target.dataset && target.dataset.save) {
+        savedInputs[target.dataset.save] = target.value;
+        persistSavedInputs();
+      }
     });
 
     $('prev').onclick = () => go(current - 1);

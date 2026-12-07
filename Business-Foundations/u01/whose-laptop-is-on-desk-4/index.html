@@ -1010,19 +1010,42 @@
 
     const VALID_PINS = ['0410', '2064'];
 
+    const STORAGE_KEY = 'ld_bf_u01_l02_inputs';
     let current = 0;
     let isTeacher = false;
     let transcriptOpen = false;
     let selectedClaim = 0;
-    const savedInputs = {};
+    const savedInputs = (() => {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') || {}; }
+      catch (_) { return {}; }
+    })();
     const pollSelections = {};
 
     const $ = (id) => document.getElementById(id);
 
+    function getStoredStudentName() {
+      try {
+        const direct = localStorage.getItem('ld_student_name');
+        if (direct && direct.trim()) return direct.trim();
+        const raw = localStorage.getItem('ld-english-hub');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && (parsed.studentName || parsed.name)) {
+            return String(parsed.studentName || parsed.name).trim();
+          }
+        }
+      } catch (_) {}
+      return '';
+    }
+
+    function persistSavedInputs() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(savedInputs)); } catch (_) {}
+    }
+
     (function initSession() {
       try {
         const params = new URLSearchParams(window.location.search);
-        const student = params.get('name') || localStorage.getItem('ld_student_name') || 'Guest';
+        const student = params.get('name') || getStoredStudentName() || 'Guest';
         $('studentName').textContent = 'Student · ' + student;
         if (params.get('role') === 'teacher') isTeacher = true;
       } catch (_) {
@@ -1548,9 +1571,14 @@
     ];
 
     function saveCurrentInputs() {
+      let changed = false;
       document.querySelectorAll('[data-save]').forEach(el => {
-        savedInputs[el.dataset.save] = el.value;
+        if (savedInputs[el.dataset.save] !== el.value) {
+          savedInputs[el.dataset.save] = el.value;
+          changed = true;
+        }
       });
+      if (changed) persistSavedInputs();
     }
 
     function restoreCurrentInputs() {
@@ -1585,11 +1613,18 @@
     }
 
     function editStudentName() {
-      const currentName = localStorage.getItem('ld_student_name') || '';
+      const currentName = getStoredStudentName();
       const next = prompt('Enter your name:', currentName);
       if (next === null) return;
       const clean = next.trim();
-      try { localStorage.setItem('ld_student_name', clean); } catch (_) {}
+      try {
+        localStorage.setItem('ld_student_name', clean);
+        const raw = localStorage.getItem('ld-english-hub');
+        const data = raw ? JSON.parse(raw) : {};
+        data.studentName = clean;
+        data.name = clean;
+        localStorage.setItem('ld-english-hub', JSON.stringify(data));
+      } catch (_) {}
       $('studentName').textContent = 'Student · ' + (clean || 'Guest');
     }
 
@@ -1628,6 +1663,14 @@
 
     $('pinInput').addEventListener('keydown', (e) => {
       if (e.key === 'Enter') { e.preventDefault(); authorizeTeacher(); }
+    });
+
+    $('screen').addEventListener('input', (e) => {
+      const target = e.target;
+      if (target && target.dataset && target.dataset.save) {
+        savedInputs[target.dataset.save] = target.value;
+        persistSavedInputs();
+      }
     });
 
     $('prev').onclick = () => go(current - 1);

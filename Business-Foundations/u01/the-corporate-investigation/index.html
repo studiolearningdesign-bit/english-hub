@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>The Corporate Investigation — Business Foundations | Learning &amp; Development Studio</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="../../../assets/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -1087,10 +1088,14 @@
 
     const VALID_PINS = ['0410', '2064'];
 
+    const STORAGE_KEY = 'ld_bf_u01_l01_inputs';
     let current = 0;
     let isTeacher = false;
     let interviewIdx = 0;
-    const savedInputs = {};
+    const savedInputs = (() => {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') || {}; }
+      catch (_) { return {}; }
+    })();
 
     // Match activity state
     let matchSelectedCue = null;
@@ -1098,11 +1103,30 @@
 
     const $ = (id) => document.getElementById(id);
 
+    function getStoredStudentName() {
+      try {
+        const direct = localStorage.getItem('ld_student_name');
+        if (direct && direct.trim()) return direct.trim();
+        const raw = localStorage.getItem('ld-english-hub');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && (parsed.studentName || parsed.name)) {
+            return String(parsed.studentName || parsed.name).trim();
+          }
+        }
+      } catch (_) {}
+      return '';
+    }
+
+    function persistSavedInputs() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(savedInputs)); } catch (_) {}
+    }
+
     // Initialize student name and optional ?role=teacher
     (function initSession() {
       try {
         const params = new URLSearchParams(window.location.search);
-        const student = params.get('name') || localStorage.getItem('ld_student_name') || 'Guest';
+        const student = params.get('name') || getStoredStudentName() || 'Guest';
         $('studentName').textContent = 'Student · ' + student;
         if (params.get('role') === 'teacher') {
           isTeacher = true;
@@ -1778,9 +1802,14 @@
     }
 
     function saveCurrentInputs() {
+      let changed = false;
       document.querySelectorAll('[data-save]').forEach(el => {
-        savedInputs[el.dataset.save] = el.value;
+        if (savedInputs[el.dataset.save] !== el.value) {
+          savedInputs[el.dataset.save] = el.value;
+          changed = true;
+        }
       });
+      if (changed) persistSavedInputs();
     }
 
     function restoreCurrentInputs() {
@@ -1819,12 +1848,17 @@
     }
 
     function editStudentName() {
-      const currentName = localStorage.getItem('ld_student_name') || '';
+      const currentName = getStoredStudentName();
       const next = prompt('Enter your name:', currentName);
       if (next === null) return;
       const clean = next.trim();
       try {
         localStorage.setItem('ld_student_name', clean);
+        const raw = localStorage.getItem('ld-english-hub');
+        const data = raw ? JSON.parse(raw) : {};
+        data.studentName = clean;
+        data.name = clean;
+        localStorage.setItem('ld-english-hub', JSON.stringify(data));
       } catch (_) {}
       $('studentName').textContent = 'Student · ' + (clean || 'Guest');
     }
@@ -1868,6 +1902,14 @@
       if (e.key === 'Enter') {
         e.preventDefault();
         authorizeTeacher();
+      }
+    });
+
+    $('screen').addEventListener('input', (e) => {
+      const target = e.target;
+      if (target && target.dataset && target.dataset.save) {
+        savedInputs[target.dataset.save] = target.value;
+        persistSavedInputs();
       }
     });
 

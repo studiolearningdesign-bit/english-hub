@@ -326,10 +326,38 @@
   </footer>
 
   <script>
-    try {
-      const saved = localStorage.getItem('ld_student_name');
-      if (saved) document.getElementById('studentField').value = saved;
-    } catch (_) {}
+    (function () {
+      const STORAGE_KEY = 'ld_bf_u01_l03_explore';
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') || {}; } catch (_) {}
+
+      const fields = document.querySelectorAll('main input[type="text"], main textarea');
+      fields.forEach((el, idx) => {
+        const key = el.id || ('field-' + idx);
+        if (saved[key] !== undefined && saved[key] !== '') {
+          el.value = saved[key];
+        }
+        el.addEventListener('input', () => {
+          saved[key] = el.value;
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saved)); } catch (_) {}
+        });
+      });
+
+      const studentField = document.getElementById('studentField');
+      if (studentField && !studentField.value) {
+        try {
+          let name = localStorage.getItem('ld_student_name') || '';
+          if (!name) {
+            const raw = localStorage.getItem('ld-english-hub');
+            if (raw) {
+              const parsed = JSON.parse(raw);
+              name = (parsed && (parsed.studentName || parsed.name)) ? String(parsed.studentName || parsed.name) : '';
+            }
+          }
+          if (name.trim()) studentField.value = name.trim();
+        } catch (_) {}
+      }
+    })();
   </script>
 </body>
 </html>
