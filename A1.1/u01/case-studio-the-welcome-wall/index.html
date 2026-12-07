@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A1.1-U01-CASE · Case Studio: The Studio Welcome Wall | English Hub · Learning &amp; Development Studio</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="../../../assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-950: #071527;
+      --navy-900: #001F54;
+      --navy-800: #0B2545;
+      --navy-700: #133E68;
+      --teal-800: #0F766E;
+      --teal-700: #007A87;
+      --teal-500: #14B8A6;
+      --teal-300: #4DD0E1;
+      --teal-50: #F0FDFA;
+      --gold-600: #B57C00;
+      --gold-500: #D4A843;
+      --gold-400: #E5A922;
+      --gold-100: #FEF8EB;
+      --gold-border: rgba(212, 168, 67, 0.35);
+      --white: #FFFFFF;
+      --slate-50: #F8FAFC;
+      --slate-100: #F1F5F9;
+      --slate-200: #E2E8F0;
+      --slate-300: #CBD5E1;
+      --slate-400: #94A3B8;
+      --slate-500: #64748B;
+      --slate-600: #475569;
+      --slate-700: #334155;
+      --slate-800: #1E293B;
+      --slate-900: #0A192F;
+      --danger-600: #DC2626;
+      --danger-50: #FEF2F2;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-full: 9999px;
+      --shadow-sm: 0 2px 6px rgba(10, 25, 47, 0.05);
+      --shadow-md: 0 10px 26px -6px rgba(10, 25, 47, 0.09);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--slate-50);
+      color: var(--slate-900);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-mono { font-family: 'IBM Plex Mono', monospace; }
+
+    /* === HEADER === */
+    .site-header { background: var(--navy-950); border-bottom: 1px solid rgba(212, 168, 67, 0.25); color: var(--white); position: sticky; top: 0; z-index: 100; }
+    .header-inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; height: 68px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .brand-lockup { display: inline-flex; align-items: center; gap: 14px; text-decoration: none; color: inherit; min-width: 0; }
+    .brand-logo-wrap { display: inline-flex; align-items: center; height: 46px; overflow: hidden; flex-shrink: 0; }
+    .brand-logo-white { height: 84px; width: auto; object-fit: contain; margin: -19px 0; display: block; }
+    .brand-divider { width: 1px; height: 20px; background: rgba(255, 255, 255, 0.18); flex-shrink: 0; }
+    .brand-course-label { font-size: 13px; font-weight: 600; color: var(--slate-200); white-space: nowrap; }
+    .header-actions { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .header-student-btn, .header-teacher-link { background: none; border: none; font-family: inherit; font-size: 13px; cursor: pointer; padding: 4px 0; transition: color 0.15s; }
+    .header-student-btn { color: var(--slate-200); font-weight: 500; }
+    .header-student-btn:hover { color: var(--white); }
+    .header-teacher-link { color: var(--gold-500); font-weight: 700; }
+    .header-teacher-link:hover { color: var(--gold-400); }
+    .header-teacher-link.is-active { color: var(--teal-300); }
+    .header-back-link { color: var(--slate-200); text-decoration: none; font-size: 13px; font-weight: 600; white-space: nowrap; }
+    .header-back-link:hover { color: var(--white); }
+
+    .page-container { max-width: 1120px; margin: 0 auto; padding: 28px 24px 64px; }
+
+    /* === HERO === */
+    .workspace-hero-banner {
+      position: relative; border-radius: var(--radius-lg); overflow: hidden; min-height: 215px;
+      display: flex; align-items: flex-end; padding: 36px 40px; margin-bottom: 24px;
+      background-color: var(--navy-900);
+      background-image:
+        linear-gradient(120deg, rgba(7, 21, 39, 0.93) 0%, rgba(0, 31, 84, 0.82) 55%, rgba(19, 62, 104, 0.68) 100%),
+        url('https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=1400&q=80');
+      background-size: cover; background-position: center; border: 1px solid rgba(212, 168, 67, 0.24);
+      box-shadow: var(--shadow-md); color: var(--white);
+    }
+    .hero-content { max-width: 720px; position: relative; z-index: 2; }
+    .hero-title { font-size: clamp(1.75rem, 3.2vw, 2.45rem); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 10px; }
+    .hero-title span { color: var(--gold-500); }
+    .hero-subtitle { font-size: 0.98rem; color: var(--slate-200); max-width: 60ch; }
+
+    /* === SEGMENTED NAV === */
+    .module-nav-grid {
+      display: flex; gap: 4px; background: var(--slate-100); border: 1px solid var(--slate-200);
+      padding: 5px; border-radius: var(--radius-md); margin-bottom: 28px; overflow-x: auto; scrollbar-width: thin;
+    }
+    .module-tab {
+      flex: 1 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background: transparent; border: 1px solid transparent; border-radius: var(--radius-sm);
+      padding: 10px 14px; font-family: inherit; font-size: 0.85rem; font-weight: 600;
+      color: var(--slate-600); cursor: pointer; transition: all 0.18s ease; white-space: nowrap;
+    }
+    .module-tab:hover { color: var(--navy-900); background: rgba(255, 255, 255, 0.55); }
+    .module-tab .tab-num { font-family: 'IBM Plex Mono', monospace; font-size: 0.76rem; font-weight: 700; color: var(--slate-500); }
+    .module-tab.active { background: var(--white); color: var(--navy-900); box-shadow: var(--shadow-sm); border-color: var(--slate-200); font-weight: 700; }
+    .module-tab.active .tab-num { color: var(--teal-700); }
+
+    .module-panel { display: none; }
+    .module-panel.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .section-card { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-lg); padding: 32px; box-shadow: var(--shadow-sm); margin-bottom: 22px; }
+    .section-header { margin-bottom: 22px; }
+    .section-kicker { font-family: 'IBM Plex Mono', monospace; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal-700); margin-bottom: 6px; }
+    .section-title { font-size: 1.45rem; font-weight: 800; color: var(--navy-900); line-height: 1.25; margin-bottom: 6px; }
+    .section-lead { font-size: 0.95rem; color: var(--slate-600); }
+
+    /* === TEACHER NOTE BOX === */
+    .teacher-note-box { display: none; background: var(--gold-100); border: 1px solid var(--gold-border); border-radius: var(--radius-md); margin-bottom: 18px; overflow: hidden; }
+    body.teacher-mode .teacher-note-box { display: block; }
+    .teacher-note-box summary { padding: 12px 16px; font-size: 0.85rem; font-weight: 700; color: var(--navy-900); cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .teacher-note-box summary::-webkit-details-marker { display: none; }
+    .teacher-note-badge { font-family: 'IBM Plex Mono', monospace; font-size: 0.71rem; font-weight: 700; text-transform: uppercase; color: var(--gold-600); background: var(--white); border: 1px solid var(--gold-border); padding: 2px 9px; border-radius: var(--radius-full); }
+    .teacher-note-body { padding: 12px 16px 16px; font-size: 0.84rem; color: var(--slate-800); border-top: 1px solid rgba(212, 168, 67, 0.24); }
+    .teacher-meta-line { font-size: 0.82rem; color: var(--navy-900); margin-bottom: 10px; background: var(--white); border: 1px solid rgba(212, 168, 67, 0.28); border-radius: var(--radius-sm); padding: 8px 12px; }
+    .teacher-steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+    .teacher-step-item { background: var(--white); border: 1px solid rgba(212, 168, 67, 0.28); border-radius: var(--radius-sm); padding: 10px 12px; line-height: 1.5; }
+    .teacher-step-item strong { display: block; font-size: 0.75rem; font-family: 'IBM Plex Mono', monospace; color: var(--gold-600); margin-bottom: 4px; text-transform: uppercase; }
+
+    /* === BUTTONS & CONTROLS === */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-family: inherit; font-size: 0.86rem; font-weight: 700; padding: 10px 18px; border-radius: var(--radius-sm); border: 1px solid transparent; cursor: pointer; transition: all 0.16s ease; text-decoration: none; }
+    .btn-primary { background: var(--navy-900); color: var(--white); }
+    .btn-primary:hover { background: var(--navy-700); }
+    .btn-teal { background: var(--teal-700); color: var(--white); }
+    .btn-teal:hover { background: var(--teal-800); }
+    .btn-outline { background: var(--white); color: var(--navy-900); border-color: var(--slate-300); }
+    .btn-outline:hover { border-color: var(--navy-900); background: var(--slate-50); }
+    .btn-sm { padding: 6px 12px; font-size: 0.78rem; }
+
+    .audio-btn { display: inline-flex; align-items: center; gap: 6px; background: var(--teal-50); color: var(--teal-800); border: 1px solid rgba(15, 118, 110, 0.25); border-radius: var(--radius-full); padding: 5px 12px; font-family: inherit; font-size: 0.76rem; font-weight: 700; cursor: pointer; transition: all 0.15s; }
+    .audio-btn:hover { background: var(--teal-700); color: var(--white); border-color: var(--teal-700); }
+    .audio-status-note { font-size: 0.78rem; color: var(--slate-500); margin-top: 8px; min-height: 18px; }
+
+    .poll-opt-btn { background: var(--white); border: 1px solid var(--slate-300); border-radius: var(--radius-full); padding: 6px 14px; font-family: inherit; font-size: 0.82rem; font-weight: 600; color: var(--slate-700); cursor: pointer; transition: all 0.15s; }
+    .poll-opt-btn:hover { border-color: var(--teal-700); color: var(--teal-800); }
+    .poll-opt-btn.selected { background: var(--navy-900); color: var(--white); border-color: var(--navy-900); }
+
+    .text-input { border: 1px solid var(--slate-300); border-radius: var(--radius-sm); padding: 8px 12px; font-family: inherit; font-size: 0.88rem; color: var(--navy-900); background: var(--white); width: 100%; }
+    .status-pill { font-size: 0.76rem; font-weight: 700; padding: 4px 10px; border-radius: var(--radius-full); display: inline-block; }
+    .status-ok { background: var(--teal-50); color: var(--teal-800); }
+    .status-err { background: var(--danger-50); color: var(--danger-600); }
+
+    /* === 01 WELCOME WALL & MODE SELECTOR === */
+    .wall-warmup-box { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 20px; margin-bottom: 24px; display: grid; gap: 14px; }
+    .warmup-q-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .warmup-q-text { font-weight: 700; color: var(--navy-900); font-size: 0.94rem; }
+    .warmup-reply { font-size: 0.84rem; font-weight: 600; color: var(--teal-800); min-height: 20px; }
+
+    .mode-switch-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 22px; }
+    .mode-card-btn { text-align: left; background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 18px 20px; cursor: pointer; font-family: inherit; transition: all 0.16s ease; }
+    .mode-card-btn:hover { border-color: var(--teal-700); background: var(--white); }
+    .mode-card-btn.is-active { background: var(--white); border-color: var(--navy-900); box-shadow: var(--shadow-md); }
+    .mode-badge { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; font-weight: 700; color: var(--teal-700); text-transform: uppercase; margin-bottom: 4px; display: block; }
+    .mode-card-btn h3 { font-size: 1.02rem; font-weight: 800; color: var(--navy-900); margin-bottom: 4px; }
+    .mode-card-btn p { font-size: 0.86rem; color: var(--slate-600); }
+
+    .dossier-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+    .dossier-card { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); overflow: hidden; cursor: pointer; transition: all 0.16s ease; display: flex; flex-direction: column; }
+    .dossier-card:hover { border-color: var(--teal-700); }
+    .dossier-card.is-selected { background: var(--white); border-color: var(--navy-900); box-shadow: var(--shadow-md); }
+    .dossier-top { display: flex; align-items: center; gap: 14px; padding: 16px; border-bottom: 1px solid var(--slate-200); background: var(--white); }
+    .dossier-avatar { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; object-position: center top; flex-shrink: 0; }
+    .dossier-id { font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; font-weight: 700; color: var(--teal-700); text-transform: uppercase; }
+    .dossier-name { font-size: 1.06rem; font-weight: 800; color: var(--navy-900); }
+    .dossier-nick { font-size: 0.82rem; color: var(--slate-600); }
+    .dossier-tags { padding: 16px; display: grid; gap: 8px; font-size: 0.85rem; }
+    .tag-row { display: flex; justify-content: space-between; gap: 10px; border-bottom: 1px solid var(--slate-100); padding-bottom: 6px; }
+    .tag-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .tag-label { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; font-weight: 700; color: var(--slate-500); text-transform: uppercase; }
+    .tag-val { font-weight: 600; color: var(--navy-900); text-align: right; }
+
+    .builder-box { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 22px; }
+    .builder-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 14px; }
+    .builder-field label { display: block; font-family: 'IBM Plex Mono', monospace; font-size: 0.73rem; font-weight: 700; color: var(--navy-900); text-transform: uppercase; margin-bottom: 5px; }
+
+    /* === 02 TOOLKIT === */
+    .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-bottom: 26px; }
+    .flip-card { perspective: 1000px; height: 230px; cursor: pointer; }
+    .flip-card-inner { position: relative; width: 100%; height: 100%; transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1); transform-style: preserve-3d; }
+    .flip-card.is-flipped .flip-card-inner { transform: rotateY(180deg); }
+    .flip-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: var(--radius-md); border: 1px solid var(--slate-200); padding: 18px; display: flex; flex-direction: column; justify-content: space-between; align-items: stretch; text-align: center; background: var(--white); box-shadow: var(--shadow-sm); }
+    .flip-front-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; text-align: left; }
+    .flip-back { transform: rotateY(180deg); background: var(--navy-950); color: var(--white); border-color: var(--navy-800); justify-content: center; align-items: center; gap: 10px; }
+    .flip-pos { font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; font-weight: 700; color: var(--teal-700); background: var(--teal-50); padding: 3px 9px; border-radius: var(--radius-full); flex-shrink: 0; }
+    .flip-word-chunk { font-size: 1.18rem; font-weight: 800; color: var(--navy-900); line-height: 1.25; }
+    .flip-ipa { font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem; color: var(--slate-500); margin-top: 3px; }
+    .flip-example { font-size: 0.88rem; color: var(--slate-700); font-weight: 500; text-align: center; }
+    .flip-audio-row { display: flex; gap: 8px; justify-content: center; }
+    .flip-back-word { font-size: 1.32rem; font-weight: 800; color: var(--gold-400); }
+    .flip-back-meaning { font-size: 0.9rem; color: var(--slate-100); max-width: 26ch; }
+    .flip-hint { font-size: 0.72rem; color: var(--slate-400); }
+
+    .pron-contrast-box, .activity-box { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 22px; margin-bottom: 22px; }
+    .pron-contrast-box h3, .activity-box h3 { font-size: 1.02rem; font-weight: 800; color: var(--navy-900); margin-bottom: 6px; }
+    .pron-pairs { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 14px; }
+    .pron-pair-card { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-sm); padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+    .pron-pair-label { font-weight: 700; color: var(--navy-900); font-size: 0.92rem; }
+
+    .sort-list { display: grid; gap: 10px; margin-top: 14px; }
+    .sort-row { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-sm); padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+
+    /* === 03 LIVE PODCAST === */
+    .listening-stage { background: var(--navy-950); color: var(--white); border-radius: var(--radius-md); padding: 24px; margin-bottom: 22px; border: 1px solid rgba(212, 168, 67, 0.25); }
+    .listening-speakers { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; flex-wrap: wrap; }
+    .speaker-pill { display: inline-flex; align-items: center; gap: 10px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: var(--radius-full); padding: 6px 14px 6px 6px; }
+    .speaker-avatar { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; object-position: center top; }
+    .listening-stage-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .transcript-panel { display: none; margin-top: 16px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.14); font-size: 0.92rem; color: var(--slate-100); line-height: 1.72; }
+    .transcript-panel.is-open { display: block; }
+    .comp-list { display: grid; gap: 10px; margin-bottom: 24px; }
+    .comp-item { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-sm); padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .comp-q { font-weight: 600; color: var(--navy-900); font-size: 0.93rem; }
+    .comp-btns { display: flex; gap: 8px; align-items: center; }
+
+    .clinic-list { display: grid; gap: 12px; margin-top: 14px; }
+    .clinic-row { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-sm); padding: 14px 16px; display: grid; grid-template-columns: 1fr 1fr auto; gap: 12px; align-items: center; }
+
+    /* === 04 ON THE MIC (HOT SEAT MINI-PODCAST) === */
+    .studio-console { background: var(--navy-950); color: var(--white); border-radius: var(--radius-lg); padding: 26px; border: 1px solid rgba(212, 168, 67, 0.28); margin-bottom: 22px; }
+    .console-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid rgba(255, 255, 255, 0.12); margin-bottom: 18px; }
+    .on-air-pill { display: inline-flex; align-items: center; gap: 8px; font-family: 'IBM Plex Mono', monospace; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gold-400); background: rgba(212, 168, 67, 0.14); border: 1px solid rgba(212, 168, 67, 0.35); padding: 4px 12px; border-radius: var(--radius-full); }
+    .round-stepper { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+    .round-btn { background: rgba(255, 255, 255, 0.06); color: var(--slate-200); border: 1px solid rgba(255, 255, 255, 0.16); border-radius: var(--radius-sm); padding: 8px 14px; font-family: inherit; font-size: 0.82rem; font-weight: 700; cursor: pointer; transition: all 0.16s; }
+    .round-btn:hover { border-color: var(--gold-400); color: var(--white); }
+    .round-btn.active { background: var(--gold-500); color: var(--navy-950); border-color: var(--gold-500); }
+    .mic-stage-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 18px; }
+    .mic-question-card { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: var(--radius-md); padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+    .mic-kicker { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; font-weight: 700; color: var(--teal-300); text-transform: uppercase; }
+    .mic-prompt-q { font-size: 1.24rem; font-weight: 800; line-height: 1.35; color: var(--white); }
+    .mic-cue-card { background: var(--white); color: var(--navy-900); border-radius: var(--radius-md); padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+    .cue-tags-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+    .cue-tag { background: var(--slate-100); border: 1px solid var(--slate-200); border-radius: var(--radius-sm); padding: 7px 12px; font-size: 0.86rem; font-weight: 700; color: var(--navy-900); }
+    .cue-tag span { font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; color: var(--teal-700); display: block; text-transform: uppercase; }
+    .framing-bank { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .framing-chip { background: rgba(20, 184, 166, 0.14); color: var(--teal-300); border: 1px solid rgba(77, 208, 225, 0.3); border-radius: var(--radius-full); padding: 5px 12px; font-size: 0.8rem; font-weight: 700; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    .framing-chip.used { background: var(--teal-700); color: var(--white); border-color: var(--teal-500); }
+
+    .checklist-box { background: var(--teal-50); border: 1px solid rgba(15, 118, 110, 0.22); border-radius: var(--radius-md); padding: 20px; }
+    .checklist-box h3 { font-size: 0.98rem; font-weight: 800; color: var(--navy-900); margin-bottom: 10px; }
+    .checklist-items { display: grid; gap: 8px; font-size: 0.9rem; color: var(--slate-800); }
+
+    /* === 05 WALL CARD === */
+    .wall-prompt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-bottom: 16px; }
+    .wall-prompt-chip { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-sm); padding: 12px 14px; font-size: 0.85rem; color: var(--slate-700); }
+    .wall-prompt-chip strong { display: block; font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; color: var(--teal-700); text-transform: uppercase; margin-bottom: 3px; }
+    .exit-textarea { width: 100%; min-height: 150px; border: 1px solid var(--slate-300); border-radius: var(--radius-md); padding: 16px; font-family: inherit; font-size: 0.95rem; color: var(--navy-900); resize: vertical; margin-bottom: 14px; }
+    .cando-list { display: grid; gap: 10px; margin-top: 18px; }
+    .cando-item { display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-sm); font-size: 0.9rem; color: var(--slate-800); cursor: pointer; }
+    .cando-item input { margin-top: 4px; accent-color: var(--teal-700); }
+
+    .module-footer-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--slate-200); }
+
+    /* === FOOTER === */
+    .studio-site-footer { background: var(--navy-950); border-top: 1px solid rgba(212, 168, 67, 0.28); color: var(--slate-200); padding: 28px 24px; margin-top: 24px; }
+    .footer-inner { max-width: 1120px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; font-size: 0.84rem; }
+    .footer-brand-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .footer-logo-wrap { display: inline-flex; align-items: center; height: 36px; overflow: hidden; }
+    .footer-logo-white { height: 68px; width: auto; object-fit: contain; margin: -16px 0; display: block; }
+    .footer-links { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .footer-explore-link { color: var(--teal-300); font-weight: 700; text-decoration: none; padding: 7px 14px; border-radius: var(--radius-full); border: 1px solid rgba(77, 208, 225, 0.38); transition: all 0.16s; }
+    .footer-explore-link:hover { background: rgba(77, 208, 225, 0.14); color: var(--white); }
+    .footer-teacher-portal { color: var(--gold-400); font-weight: 700; text-decoration: none; padding: 7px 14px; border-radius: var(--radius-full); border: 1px solid rgba(212, 168, 67, 0.4); transition: all 0.16s; }
+    .footer-teacher-portal:hover { background: rgba(212, 168, 67, 0.14); color: var(--white); }
+
+    /* === PIN MODAL === */
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(7, 21, 39, 0.65); z-index: 300; align-items: center; justify-content: center; padding: 20px; }
+    .modal-backdrop.is-open { display: flex; }
+    .modal-card { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-lg); padding: 26px; width: 100%; max-width: 380px; box-shadow: var(--shadow-md); }
+    .modal-card h3 { font-size: 1.1rem; font-weight: 800; color: var(--navy-900); margin-bottom: 6px; }
+    .modal-card p { font-size: 0.86rem; color: var(--slate-600); margin-bottom: 14px; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
+
+    @media (max-width: 820px) {
+      .workspace-hero-banner { padding: 26px 22px; min-height: 180px; }
+      .section-card { padding: 22px 18px; }
+      .mode-switch-row, .mic-stage-grid, .clinic-row { grid-template-columns: 1fr; }
+      .header-inner { height: auto; padding: 12px 16px; flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../index.html" class="brand-lockup">
+        <span class="brand-logo-wrap">
+          <img src="../../../assets/logo-white-lockup.webp" onerror="this.onerror=null;this.src='https://learning-development-studio.github.io/english-hub/assets/logo-white-lockup.webp';" alt="Learning &amp; Development Studio" class="brand-logo-white">
+        </span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-course-label">English Hub &middot; A1.1</span>
+      </a>
+      <div class="header-actions">
+        <button type="button" class="header-student-btn" id="studentNameBtn" onclick="editStudentName()">Student &middot; Guest</button>
+        <button type="button" class="header-teacher-link" id="teacherToggleBtn" onclick="openTeacherModal()">Teacher's Version &#8599;</button>
+        <a href="../index.html" class="header-back-link">&larr; Back to Menu</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <header class="workspace-hero-banner">
+      <div class="hero-content">
+        <h1 class="hero-title">Case Studio: The Studio <span>Welcome Wall</span></h1>
+        <p class="hero-subtitle">One live microphone, a photo on the wall, and the real story behind the first impression.</p>
+      </div>
+    </header>
+
+    <nav class="module-nav-grid" role="tablist" aria-label="Case Studio Stages">
+      <button type="button" class="module-tab active" data-tab="m1" role="tab" aria-selected="true"><span class="tab-num">01</span> Welcome Wall</button>
+      <button type="button" class="module-tab" data-tab="m2" role="tab" aria-selected="false"><span class="tab-num">02</span> Studio Toolkit</button>
+      <button type="button" class="module-tab" data-tab="m3" role="tab" aria-selected="false"><span class="tab-num">03</span> Live Podcast</button>
+      <button type="button" class="module-tab" data-tab="m4" role="tab" aria-selected="false"><span class="tab-num">04</span> On the Mic</button>
+      <button type="button" class="module-tab" data-tab="m5" role="tab" aria-selected="false"><span class="tab-num">05</span> Wall Card</button>
+    </nav>
+
+    <!-- ==================== 01 WELCOME WALL ==================== -->
+    <section class="module-panel active" id="m1">
+      <div class="section-card">
+        <details class="teacher-note-box">
+          <summary><span>Teacher's Guide &middot; 01 Welcome Wall (Warm-Up &amp; Mode Selection)</span><span class="teacher-note-badge">Teacher Only</span></summary>
+          <div class="teacher-note-body">
+            <div class="teacher-meta-line"><strong>Goal:</strong> Activate Macro-Unit 01 language (strict [P]) and let the learner choose Mode A (Guest Dossier) or Mode B (My Real Story) before the live podcast interview.</div>
+            <div class="teacher-steps-grid">
+              <div class="teacher-step-item"><strong>1. Setup</strong>Read both short warm-up questions aloud. Invite a quick, spontaneous answer using <em>Yes, it is / No, it isn't / I'm...</em></div>
+              <div class="teacher-step-item"><strong>2. Modeling</strong>Compare Mode A (three ready-made guest cards with keywords only) and Mode B (the learner's own real keywords).</div>
+              <div class="teacher-step-item"><strong>3. Check</strong>In Mode B, check that the student enters short keywords only (never full copied paragraphs) and respects [F] limits (no <em>his/her</em>, no action verbs).</div>
+              <div class="teacher-step-item"><strong>4. Keys</strong>Open-ended warm-up; all selections automatically sync to Stage 04 (<em>On the Mic</em>).</div>
+            </div>
+          </div>
+        </details>
+
+        <div class="section-header">
+          <div class="section-kicker">01 &middot; The Brief</div>
+          <h2 class="section-title">Meet the Welcome Wall</h2>
+          <p class="section-lead">The Studio Welcome Wall is for real people&mdash;not just a name tag or a job title. Answer two quick questions, then choose your case mode.</p>
+        </div>
+
+        <div class="wall-warmup-box">
+          <div class="warmup-q-row">
+            <div class="warmup-q-text">1. Is a profile photo the complete story of a person?</div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="poll-opt-btn" onclick="pickWarmup(1, this, 'Yes, first impressions matter — and a quick conversation is important too!')">Yes, it is</button>
+              <button type="button" class="poll-opt-btn" onclick="pickWarmup(1, this, 'No, it is not! Don&#39;t judge too fast — people are full of surprises.')">No, it isn't</button>
+            </div>
+          </div>
+          <div class="warmup-reply" id="warmupReply1"></div>
+
+          <div class="warmup-q-row" style="padding-top:10px; border-top:1px solid var(--slate-200);">
+            <div class="warmup-q-text">2. On a first hello, are you shy or confident?</div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="poll-opt-btn" onclick="pickWarmup(2, this, 'Shy at first? No problem — a warm smile is a great start!')">Shy at first</button>
+              <button type="button" class="poll-opt-btn" onclick="pickWarmup(2, this, 'Confident! Ready for the studio microphone today.')">Confident</button>
+              <button type="button" class="poll-opt-btn" onclick="pickWarmup(2, this, 'Quiet and polite — a calm first impression!')">Quiet &amp; polite</button>
+            </div>
+          </div>
+          <div class="warmup-reply" id="warmupReply2"></div>
+        </div>
+
+        <div class="mode-switch-row">
+          <button type="button" class="mode-card-btn is-active" id="modeBtnA" onclick="setCaseMode('A')">
+            <span class="mode-badge">Mode A &middot; Guest Dossier</span>
+            <h3>Choose a Studio Guest</h3>
+            <p>Pick one guest card with keywords only. Speak as that guest in the live mini-podcast.</p>
+          </button>
+          <button type="button" class="mode-card-btn" id="modeBtnB" onclick="setCaseMode('B')">
+            <span class="mode-badge">Mode B &middot; My Real Story</span>
+            <h3>Use My Own Profile</h3>
+            <p>Enter your own short keywords (saved in this browser) and go live as yourself.</p>
+          </button>
+        </div>
+
+        <div id="modeAPanel">
+          <div class="dossier-grid" id="dossierGrid"></div>
+        </div>
+
+        <div id="modeBPanel" style="display:none;">
+          <div class="builder-box">
+            <h3 style="font-size:1rem; font-weight:800; color:var(--navy-900); margin-bottom:4px;">My Real Story &middot; Keyword Board</h3>
+            <p style="font-size:0.86rem; color:var(--slate-600);">Write 1 or 2 keywords in each box (no full sentences). Your cues appear automatically in Stage 04.</p>
+            <div class="builder-grid">
+              <div class="builder-field"><label for="mbFirstName">First Name</label><input type="text" class="text-input" id="mbFirstName" placeholder="e.g. Carlos" oninput="saveModeB()"></div>
+              <div class="builder-field"><label for="mbNickname">Nickname</label><input type="text" class="text-input" id="mbNickname" placeholder="e.g. Charly" oninput="saveModeB()"></div>
+              <div class="builder-field"><label for="mbAge">Age</label><input type="text" class="text-input" id="mbAge" placeholder="e.g. 31" oninput="saveModeB()"></div>
+              <div class="builder-field"><label for="mbFrom">Hometown (from)</label><input type="text" class="text-input" id="mbFrom" placeholder="e.g. Puebla" oninput="saveModeB()"></div>
+              <div class="builder-field"><label for="mbNow">City Now (in)</label><input type="text" class="text-input" id="mbNow" placeholder="e.g. Monterrey" oninput="saveModeB()"></div>
+              <div class="builder-field"><label for="mbJob">Day Job / Role</label><input type="text" class="text-input" id="mbJob" placeholder="e.g. engineer" oninput="saveModeB()"></div>
+              <div class="builder-field"><label for="mbPassion">Real Passion</label><input type="text" class="text-input" id="mbPassion" placeholder="e.g. chef / artist" oninput="saveModeB()"></div>
+              <div class="builder-field"><label for="mbPhoto">Photo Impression</label><input type="text" class="text-input" id="mbPhoto" placeholder="e.g. serious" oninput="saveModeB()"></div>
+              <div class="builder-field"><label for="mbReal">In Real Life</label><input type="text" class="text-input" id="mbReal" placeholder="e.g. warm, friendly" oninput="saveModeB()"></div>
+            </div>
+            <div class="audio-status-note" id="modeBSaveNote" style="color:var(--teal-800); font-weight:600;"></div>
+          </div>
+        </div>
+
+        <div class="module-footer-nav">
+          <span></span>
+          <button type="button" class="btn btn-primary" onclick="goToTab('m2')">Next: Studio Toolkit &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 02 STUDIO TOOLKIT ==================== -->
+    <section class="module-panel" id="m2">
+      <div class="section-card">
+        <details class="teacher-note-box">
+          <summary><span>Teacher's Guide &middot; 02 Studio Toolkit (Framing Chunks, Sound &amp; Shuffled Sort)</span><span class="teacher-note-badge">Teacher Only</span></summary>
+          <div class="teacher-note-body">
+            <div class="teacher-meta-line"><strong>Goal:</strong> Teach 4 fixed framing expressions for a live interview, calibrate natural contraction + article + intonation flow, and reactivate all 4 U01 pillars.</div>
+            <div class="teacher-steps-grid">
+              <div class="teacher-step-item"><strong>1. Setup</strong>Present the 4 Framing Flip Cards as fixed blocks (do not dissect grammar inside <em>Glad to be here!</em> or <em>By the way...</em>).</div>
+              <div class="teacher-step-item"><strong>2. Modeling</strong>Play both Sound Check tracks. Have the student echo contractions (<em>I'm an architect</em>) and pitch contrast (<em>Where are you from? ↘</em> vs. <em>Are you from Oaxaca? ↗</em>).</div>
+              <div class="teacher-step-item"><strong>3. Check</strong>In Activity 2C, let the student sort all 8 mixed cards into the 4 pillars independently before discussing any error.</div>
+              <div class="teacher-step-item"><strong>4. Keys (2C)</strong>1. Roots &middot; 2. Job &middot; 3. Impression &middot; 4. Name &middot; 5. Job &middot; 6. Impression &middot; 7. Roots &middot; 8. Name.</div>
+            </div>
+          </div>
+        </details>
+
+        <div class="section-header">
+          <div class="section-kicker">02 &middot; Studio Toolkit</div>
+          <h2 class="section-title">Framing Phrases &amp; Sound Flow</h2>
+          <p class="section-lead">Click each card to flip and check meaning. Use these four phrases to open, connect, and close your live interview.</p>
+        </div>
+
+        <div class="flip-grid">
+          <div class="flip-card" onclick="this.classList.toggle('is-flipped')">
+            <div class="flip-card-inner">
+              <div class="flip-face">
+                <div class="flip-front-top">
+                  <div>
+                    <div class="flip-word-chunk">Hello, everyone!</div>
+                    <div class="flip-ipa">/həˈloʊ ˈɛvriˌwʌn/</div>
+                  </div>
+                  <span class="flip-pos">opening</span>
+                </div>
+                <p class="flip-example">"Hello, everyone! I'm Valeria. You can call me Val."</p>
+                <div class="flip-audio-row">
+                  <button type="button" class="audio-btn" onclick="event.stopPropagation(); playLessonAudio('audio/chunk-hello-everyone.mp3', this)">&#9654; Listen</button>
+                </div>
+              </div>
+              <div class="flip-face flip-back">
+                <div class="flip-back-word">Hello, everyone!</div>
+                <div class="flip-back-meaning">A warm, natural greeting for a group or live audience.</div>
+                <div class="flip-hint">Click to flip back</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('is-flipped')">
+            <div class="flip-card-inner">
+              <div class="flip-face">
+                <div class="flip-front-top">
+                  <div>
+                    <div class="flip-word-chunk">By the way...</div>
+                    <div class="flip-ipa">/baɪ ðə weɪ/</div>
+                  </div>
+                  <span class="flip-pos">extra detail</span>
+                </div>
+                <p class="flip-example">"I'm an architect. By the way, I'm an artist too!"</p>
+                <div class="flip-audio-row">
+                  <button type="button" class="audio-btn" onclick="event.stopPropagation(); playLessonAudio('audio/chunk-by-the-way.mp3', this)">&#9654; Listen</button>
+                </div>
+              </div>
+              <div class="flip-face flip-back">
+                <div class="flip-back-word">By the way...</div>
+                <div class="flip-back-meaning">Use this to add a fun or surprising extra fact.</div>
+                <div class="flip-hint">Click to flip back</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('is-flipped')">
+            <div class="flip-card-inner">
+              <div class="flip-face">
+                <div class="flip-front-top">
+                  <div>
+                    <div class="flip-word-chunk">In real life...</div>
+                    <div class="flip-ipa">/ɪn riːəl laɪf/</div>
+                  </div>
+                  <span class="flip-pos">contrast</span>
+                </div>
+                <p class="flip-example">"In the photo, I'm serious. In real life, I'm warm and friendly."</p>
+                <div class="flip-audio-row">
+                  <button type="button" class="audio-btn" onclick="event.stopPropagation(); playLessonAudio('audio/chunk-in-real-life.mp3', this)">&#9654; Listen</button>
+                </div>
+              </div>
+              <div class="flip-face flip-back">
+                <div class="flip-back-word">In real life...</div>
+                <div class="flip-back-meaning">Shows the true person beyond a photo or job title.</div>
+                <div class="flip-hint">Click to flip back</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('is-flipped')">
+            <div class="flip-card-inner">
+              <div class="flip-face">
+                <div class="flip-front-top">
+                  <div>
+                    <div class="flip-word-chunk">Glad to be here!</div>
+                    <div class="flip-ipa">/ɡlæd tuː biː hɪər/</div>
+                  </div>
+                  <span class="flip-pos">warm close</span>
+                </div>
+                <p class="flip-example">"Thank you, Marco! I'm happy today. Glad to be here!"</p>
+                <div class="flip-audio-row">
+                  <button type="button" class="audio-btn" onclick="event.stopPropagation(); playLessonAudio('audio/chunk-glad-to-be-here.mp3', this)">&#9654; Listen</button>
+                </div>
+              </div>
+              <div class="flip-face flip-back">
+                <div class="flip-back-word">Glad to be here!</div>
+                <div class="flip-back-meaning">Polite, friendly way to thank a host at the start or end.</div>
+                <div class="flip-hint">Click to flip back</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pron-contrast-box">
+          <h3>Sound Check: Natural Intro Flow</h3>
+          <p style="font-size:0.88rem; color:var(--slate-600);">Listen for smooth contractions (<strong>I'm / He's / She's</strong>), clear <strong>a / an</strong> linking, and question voice direction.</p>
+          <div class="pron-pairs">
+            <div class="pron-pair-card">
+              <div class="pron-pair-label">Contractions + a / an Linking</div>
+              <p style="font-size:0.85rem; color:var(--slate-600);">"<strong>I'm a</strong> chef. &middot; <strong>I'm an</strong> architect. &middot; <strong>She's a</strong> nurse. &middot; <strong>He's an</strong> engineer."</p>
+              <div><button type="button" class="audio-btn" onclick="playLessonAudio('audio/pron-flow-statement.mp3', this)">&#9654; Play Flow</button></div>
+            </div>
+            <div class="pron-pair-card">
+              <div class="pron-pair-label">Wh- (Down &#8600;) vs. Yes/No (Up &#8599;)</div>
+              <p style="font-size:0.85rem; color:var(--slate-600);">"Where are you from? &#8600; &middot; Are you from Oaxaca? &#8599; &middot; How old is she? &#8600; &middot; Is she shy? &#8599;"</p>
+              <div><button type="button" class="audio-btn" onclick="playLessonAudio('audio/pron-flow-questions.mp3', this)">&#9654; Play Intonation</button></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="activity-box">
+          <h3>Identity Board Sort</h3>
+          <p style="font-size:0.88rem; color:var(--slate-600);">Match each sentence to the right part of a Welcome Wall profile: <strong>Name</strong>, <strong>Roots</strong>, <strong>Job</strong>, or <strong>Impression</strong>.</p>
+          <div class="sort-list" id="identitySortList"></div>
+        </div>
+
+        <div class="audio-status-note" id="audioStatusGlobal"></div>
+
+        <div class="module-footer-nav">
+          <button type="button" class="btn btn-outline" onclick="goToTab('m1')">&larr; Previous</button>
+          <button type="button" class="btn btn-primary" onclick="goToTab('m3')">Next: Live Podcast &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 03 LIVE PODCAST ==================== -->
+    <section class="module-panel" id="m3">
+      <div class="section-card">
+        <details class="teacher-note-box">
+          <summary><span>Teacher's Guide &middot; 03 Live Podcast (Listening &amp; Clean Bio Editor)</span><span class="teacher-note-badge">Teacher Only</span></summary>
+          <div class="teacher-note-body">
+            <div class="teacher-meta-line"><strong>Goal:</strong> Observe independent listening comprehension (transcript hidden first) and calibrate 4 common U01 errors without visual red highlights.</div>
+            <div class="teacher-steps-grid">
+              <div class="teacher-step-item"><strong>1. Setup</strong>Keep the transcript closed. Ask one gist question first: <em>"Is Valeria only an architect?"</em></div>
+              <div class="teacher-step-item"><strong>2. Modeling</strong>Play <code>u01-case-podcast.mp3</code> once for gist and a second time for Activity 3A (True or Myth). Open the transcript only after checking 3A.</div>
+              <div class="teacher-step-item"><strong>3. Check</strong>In 3B (Clean Bio Editor), do NOT point out the slip immediately. Ask the student to read each line aloud and fix it independently.</div>
+              <div class="teacher-step-item"><strong>4. Keys</strong>3A: 1. Myth (from Oaxaca) &middot; 2. True &middot; 3. True &middot; 4. Myth (confident &amp; happy). 3B: 1. She is/She's an architect. &middot; 2. Where are you from? &middot; 3. They are/They're from Colombia. &middot; 4. Is she confident?</div>
+            </div>
+          </div>
+        </details>
+
+        <div class="section-header">
+          <div class="section-kicker">03 &middot; Live Podcast</div>
+          <h2 class="section-title">Behind the Name &middot; Episode 01</h2>
+          <p class="section-lead">Listen to Marco and Valeria first. Keep the transcript closed until you complete the True or Myth check.</p>
+        </div>
+
+        <div class="listening-stage">
+          <div class="listening-speakers">
+            <div class="speaker-pill">
+              <img class="speaker-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=240&q=80" alt="Marco">
+              <div><div style="font-weight:700; font-size:0.9rem;">Marco</div><div style="font-size:0.75rem; color:var(--slate-300);">Podcast Host</div></div>
+            </div>
+            <div class="speaker-pill">
+              <img class="speaker-avatar" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=240&q=80" alt="Valeria">
+              <div><div style="font-weight:700; font-size:0.9rem;">Valeria ("Val")</div><div style="font-size:0.75rem; color:var(--slate-300);">Studio Guest</div></div>
+            </div>
+          </div>
+          <div class="listening-stage-top">
+            <div>
+              <div class="font-mono" style="font-size:0.74rem; color:var(--gold-400); text-transform:uppercase;">Studio Track &middot; Episode 01</div>
+              <div style="font-weight:700; font-size:1rem;">Valeria: Architect by Day, Artist in Real Life</div>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-teal btn-sm" onclick="playLessonAudio('audio/u01-case-podcast.mp3', this)">&#9654; Play Podcast</button>
+              <button type="button" class="btn btn-outline btn-sm" id="toggleTranscriptBtn" onclick="toggleTranscript()">Show Transcript (after listening)</button>
+            </div>
+          </div>
+          <div class="transcript-panel" id="transcriptPanel">
+            <p><strong>Marco:</strong> Hello, everyone! Welcome to <em>Behind the Name</em>. Guest number one is Valeria. Nice to finally put a face to the name!</p>
+            <p><strong>Valeria:</strong> Thank you, Marco! Glad to be here. My first name is Valeria, and you can call me Val.</p>
+            <p><strong>Marco:</strong> Where are you from, Val?</p>
+            <p><strong>Valeria:</strong> Born and raised in Oaxaca! It's a warm, friendly city. Now I'm in Guadalajara.</p>
+            <p><strong>Marco:</strong> No way! Small world&mdash;I'm from Oaxaca too! What is your job in Guadalajara?</p>
+            <p><strong>Valeria:</strong> I'm an architect. It pays the bills! By the way, I'm an artist too&mdash;that's my passion.</p>
+            <p><strong>Marco:</strong> That's awesome! One more question: in the profile photo, you're very serious. Are you shy?</p>
+            <p><strong>Valeria:</strong> Don't judge too fast! In real life, I'm confident and happy. And how old am I? I'm 34&mdash;age is just a number!</p>
+            <p><strong>Marco:</strong> Good for you, Val! Tell me more after the break!</p>
+          </div>
+        </div>
+
+        <h3 style="font-size:1.02rem; font-weight:800; color:var(--navy-900); margin-bottom:10px;">3A &middot; True or Myth?</h3>
+        <div class="comp-list" id="podcastCompList"></div>
+
+        <div class="activity-box">
+          <h3>3B &middot; Clean Bio Editor</h3>
+          <p style="font-size:0.88rem; color:var(--slate-600);">One detail is wrong in each draft line below. Find it yourself and type the clean sentence.</p>
+          <div class="clinic-list" id="bioEditorList"></div>
+        </div>
+
+        <div class="module-footer-nav">
+          <button type="button" class="btn btn-outline" onclick="goToTab('m2')">&larr; Previous</button>
+          <button type="button" class="btn btn-primary" onclick="goToTab('m4')">Next: On the Mic &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 04 ON THE MIC (SPEAKING) ==================== -->
+    <section class="module-panel" id="m4">
+      <div class="section-card">
+        <details class="teacher-note-box">
+          <summary><span>Teacher's Guide &middot; 04 On the Mic (Hot Seat / Mini-Podcast Interview)</span><span class="teacher-note-badge">Teacher Only</span></summary>
+          <div class="teacher-note-body">
+            <div class="teacher-meta-line"><strong>Goal:</strong> Conduct a live 4-round mini-podcast interview. Observe real-time comprehension and spontaneous answers (no memorized script).</div>
+            <div class="teacher-steps-grid">
+              <div class="teacher-step-item"><strong>1. Setup</strong>Play the role of Podcast Host. Start with: <em>"Hello, everyone! Welcome to Behind the Name!"</em> Move through Rounds 1&ndash;4 live.</div>
+              <div class="teacher-step-item"><strong>2. Modeling</strong>After each answer, react naturally (<em>Small world! / No way! / That's awesome!</em>) and ask 1 unscripted follow-up using <em>Is...? / Are you...? / Where...?</em></div>
+              <div class="teacher-step-item"><strong>3. Check</strong>In Round 4, invite the student to ask YOU 2 questions back using <em>Wh- + To Be</em> or <em>Yes/No</em> (<em>What about you? Where are you from?</em>).</div>
+              <div class="teacher-step-item"><strong>4. Keys</strong>Observe E0&ndash;E3 across all 4 dimensions in <code>teacher-hub/</code>: To Be + my/from/in, a/an/&#216;, live questions + chunks, and clear intelligibility.</div>
+            </div>
+          </div>
+        </details>
+
+        <div class="section-header">
+          <div class="section-kicker">04 &middot; Live Studio Interview</div>
+          <h2 class="section-title">On the Mic: Behind the Name</h2>
+          <p class="section-lead">You are the live guest! Use only your keyword cues below, answer all four rounds aloud, and ask your host two questions back.</p>
+        </div>
+
+        <div class="studio-console">
+          <div class="console-top">
+            <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+              <span class="on-air-pill">&#9679; On Air &middot; Studio Live</span>
+              <span id="activeGuestLabel" style="font-size:0.9rem; font-weight:700; color:var(--white);">Guest: Tom&aacute;s ("Tomi")</span>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" style="background:rgba(255,255,255,0.08); color:var(--white); border-color:rgba(255,255,255,0.25);" onclick="goToTab('m1')">Change Mode / Guest</button>
+          </div>
+
+          <div class="round-stepper" id="roundStepper">
+            <button type="button" class="round-btn active" data-round="0" onclick="selectRound(0)">Round 1 &middot; Name</button>
+            <button type="button" class="round-btn" data-round="1" onclick="selectRound(1)">Round 2 &middot; Roots</button>
+            <button type="button" class="round-btn" data-round="2" onclick="selectRound(2)">Round 3 &middot; Job &amp; Human</button>
+            <button type="button" class="round-btn" data-round="3" onclick="selectRound(3)">Round 4 &middot; Beyond the Photo</button>
+          </div>
+
+          <div class="mic-stage-grid">
+            <div class="mic-question-card">
+              <div>
+                <div class="mic-kicker" id="micRoundKicker">Round 1 of 4 &middot; Name &amp; Greeting</div>
+                <div class="mic-prompt-q" id="micHostQuestion"></div>
+                <p style="font-size:0.86rem; color:var(--slate-300); margin-top:10px;" id="micHostTip"></p>
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; padding-top:12px; border-top:1px solid rgba(255,255,255,0.12);">
+                <button type="button" class="btn btn-outline btn-sm" style="background:rgba(255,255,255,0.08); color:var(--white); border-color:rgba(255,255,255,0.22);" onclick="stepRound(-1)">&larr; Prev Round</button>
+                <button type="button" class="btn btn-teal btn-sm" onclick="stepRound(1)">Next Round &rarr;</button>
+              </div>
+            </div>
+
+            <div class="mic-cue-card">
+              <div class="font-mono" style="font-size:0.72rem; font-weight:700; color:var(--teal-700); text-transform:uppercase;">Your Live Keyword Cues (No Script)</div>
+              <div class="cue-tags-wrap" id="micCueTags"></div>
+              <p style="font-size:0.82rem; color:var(--slate-500); margin-top:auto;">Speak in your own words. Click any phrase below as you use it live:</p>
+            </div>
+          </div>
+
+          <div class="framing-bank" id="framingBank">
+            <button type="button" class="framing-chip" onclick="this.classList.toggle('used')">Hello, everyone!</button>
+            <button type="button" class="framing-chip" onclick="this.classList.toggle('used')">You can call me...</button>
+            <button type="button" class="framing-chip" onclick="this.classList.toggle('used')">Born and raised in...</button>
+            <button type="button" class="framing-chip" onclick="this.classList.toggle('used')">It pays the bills</button>
+            <button type="button" class="framing-chip" onclick="this.classList.toggle('used')">By the way...</button>
+            <button type="button" class="framing-chip" onclick="this.classList.toggle('used')">Don't judge too fast!</button>
+            <button type="button" class="framing-chip" onclick="this.classList.toggle('used')">In real life...</button>
+            <button type="button" class="framing-chip" onclick="this.classList.toggle('used')">Glad to be here!</button>
+          </div>
+        </div>
+
+        <div class="checklist-box">
+          <h3>Speaking Checklist</h3>
+          <div class="checklist-items">
+            <div>&#10003; Share your name, nickname, hometown (<strong>from</strong>), and city today (<strong>in</strong>).</div>
+            <div>&#10003; Name your job and passion clearly using <strong>a / an</strong> (and no article before adjectives).</div>
+            <div>&#10003; Use at least <strong>2 studio phrases</strong> (e.g., <em>By the way...</em>, <em>In real life...</em>, <em>Glad to be here!</em>).</div>
+            <div>&#10003; Ask your host at least <strong>2 real questions</strong> back (e.g., <em>Where are you from? / Are you...? / How old...?</em>).</div>
+          </div>
+        </div>
+
+        <div class="module-footer-nav">
+          <button type="button" class="btn btn-outline" onclick="goToTab('m3')">&larr; Previous</button>
+          <button type="button" class="btn btn-primary" onclick="goToTab('m5')">Next: Wall Card &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 05 WALL CARD ==================== -->
+    <section class="module-panel" id="m5">
+      <div class="section-card">
+        <details class="teacher-note-box">
+          <summary><span>Teacher's Guide &middot; 05 Wall Card (Independent Deliverable &amp; Advancement Gate)</span><span class="teacher-note-badge">Teacher Only</span></summary>
+          <div class="teacher-note-body">
+            <div class="teacher-meta-line"><strong>Goal:</strong> Collect independent written evidence (blank canvas, no copyable script) to support the advancement decision to A1.1 Macro-Unit 02.</div>
+            <div class="teacher-steps-grid">
+              <div class="teacher-step-item"><strong>1. Setup</strong>Give quiet independent writing time (5&ndash;6 short sentences). Students may write about themselves or a Mode A guest in first or third person.</div>
+              <div class="teacher-step-item"><strong>2. Modeling</strong>Do not supply a sentence-by-sentence template. Point only to the four cue boxes (Name, Roots, Job, First Impression).</div>
+              <div class="teacher-step-item"><strong>3. Check</strong>Check for zero [F] leakage (no action verbs, no <em>his/her</em>) and accurate <em>To Be</em>, <em>from/in</em>, and <em>a/an</em>.</div>
+              <div class="teacher-step-item"><strong>4. Keys</strong>Record E0&ndash;E3 judgment in <code>teacher-hub/</code>. E2/E3 across oral + written evidence clears progression to <strong>A1.1 Macro-Unit 02</strong>.</div>
+            </div>
+          </div>
+        </details>
+
+        <div class="section-header">
+          <div class="section-kicker">05 &middot; Final Deliverable</div>
+          <h2 class="section-title">Your Studio Welcome Wall Card</h2>
+          <p class="section-lead">Write 5 or 6 clean sentences for the Studio Welcome Wall. Include all four points below in your own words.</p>
+        </div>
+
+        <div class="wall-prompt-grid">
+          <div class="wall-prompt-chip"><strong>1. Name</strong>First name &amp; nickname</div>
+          <div class="wall-prompt-chip"><strong>2. Roots</strong>Hometown (from) &amp; city now (in)</div>
+          <div class="wall-prompt-chip"><strong>3. Job &amp; Human</strong>Job with <em>a / an</em> + real passion</div>
+          <div class="wall-prompt-chip"><strong>4. Real Life</strong>Photo vs. real life + 1 studio phrase</div>
+        </div>
+
+        <textarea class="exit-textarea" id="wallCardInput" placeholder="Write your Welcome Wall card here..."></textarea>
+        <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-teal" onclick="saveWallCard()">Save Wall Card</button>
+          <span id="wallCardStatus" style="font-size:0.86rem; font-weight:600;"></span>
+        </div>
+
+        <div class="cando-list">
+          <label class="cando-item"><input type="checkbox" class="cando-cb" data-id="c1" onchange="saveCanDo()"><span>I can introduce myself and confirm names, nicknames, and ages clearly with <strong>To Be</strong>.</span></label>
+          <label class="cando-item"><input type="checkbox" class="cando-cb" data-id="c2" onchange="saveCanDo()"><span>I can talk about my hometown (<strong>from</strong>) and my city today (<strong>in</strong>) using simple descriptive words.</span></label>
+          <label class="cando-item"><input type="checkbox" class="cando-cb" data-id="c3" onchange="saveCanDo()"><span>I can name jobs with <strong>a / an</strong> and describe personal qualities without an article.</span></label>
+          <label class="cando-item"><input type="checkbox" class="cando-cb" data-id="c4" onchange="saveCanDo()"><span>I can ask and answer real <strong>Yes/No</strong> and <strong>Wh-</strong> questions in a live conversation and write a clear Welcome Wall profile.</span></label>
+        </div>
+
+        <div class="module-footer-nav">
+          <button type="button" class="btn btn-outline" onclick="goToTab('m4')">&larr; Previous</button>
+          <a href="./explore.html" class="btn btn-primary">Continue to Explore Practice &rarr;</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="studio-site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand-row">
+        <span class="footer-logo-wrap">
+          <img src="../../../assets/logo-white-lockup.webp" onerror="this.onerror=null;this.src='https://learning-development-studio.github.io/english-hub/assets/logo-white-lockup.webp';" alt="Learning &amp; Development Studio" class="footer-logo-white">
+        </span>
+        <div>Learning &amp; Development Studio &middot; Educate &bull; Design &bull; Grow &middot; English Hub &middot; Case Studio: The Studio Welcome Wall (A1.1)</div>
+      </div>
+      <div class="footer-links">
+        <a href="./explore.html" class="footer-explore-link">Explore Practice &rarr;</a>
+        <a href="../../../teacher-hub/A1.1/case-studio-the-welcome-wall/index.html" class="footer-teacher-portal">Teacher's Portal &amp; Printable Version &rarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PIN MODAL -->
+  <div class="modal-backdrop" id="pinModal" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle">
+    <div class="modal-card">
+      <h3 id="pinModalTitle">Teacher's Version Access</h3>
+      <p>Enter your coordinator PIN to unlock live step-by-step teacher notes and answer keys.</p>
+      <input type="password" class="text-input" id="pinInput" placeholder="Enter PIN..." onkeydown="if(event.key==='Enter') submitPin()">
+      <div id="pinError" style="color:var(--danger-600); font-size:0.8rem; margin-top:6px; min-height:18px;"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeTeacherModal()">Cancel</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="submitPin()">Unlock</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* === STUDENT NAME SYNC === */
+    function loadStudentName() {
+      let name = '';
+      try {
+        name = localStorage.getItem('ld_student_name') || '';
+        if (!name) {
+          const hub = JSON.parse(localStorage.getItem('ld-english-hub') || '{}');
+          if (hub && hub.studentName) name = hub.studentName;
+        }
+      } catch (_) {}
+      const btn = document.getElementById('studentNameBtn');
+      if (btn) btn.textContent = name ? ('Student · ' + name) : 'Student · Guest';
+    }
+    function editStudentName() {
+      let cur = '';
+      try { cur = localStorage.getItem('ld_student_name') || ''; } catch (_) {}
+      const next = prompt('Enter student name:', cur);
+      if (next !== null) {
+        const clean = next.trim();
+        try {
+          if (clean) localStorage.setItem('ld_student_name', clean);
+          else localStorage.removeItem('ld_student_name');
+          const hub = JSON.parse(localStorage.getItem('ld-english-hub') || '{}');
+          hub.studentName = clean;
+          localStorage.setItem('ld-english-hub', JSON.stringify(hub));
+        } catch (_) {}
+        loadStudentName();
+      }
+    }
+
+    /* === TEACHER MODE === */
+    const VALID_PINS = ['2064', '0410'];
+    function setTeacherMode(active) {
+      document.body.classList.toggle('teacher-mode', active);
+      const btn = document.getElementById('teacherToggleBtn');
+      if (btn) {
+        btn.classList.toggle('is-active', active);
+        btn.textContent = active ? "Teacher's Version (On) ×" : "Teacher's Version ↗";
+      }
+    }
+    function openTeacherModal() {
+      if (document.body.classList.contains('teacher-mode')) {
+        try { sessionStorage.removeItem('ld-coordinator-auth'); } catch (_) {}
+        setTeacherMode(false);
+        return;
+      }
+      document.getElementById('pinError').textContent = '';
+      document.getElementById('pinInput').value = '';
+      document.getElementById('pinModal').classList.add('is-open');
+      setTimeout(() => document.getElementById('pinInput').focus(), 50);
+    }
+    function closeTeacherModal() { document.getElementById('pinModal').classList.remove('is-open'); }
+    function submitPin() {
+      const val = document.getElementById('pinInput').value.trim();
+      if (VALID_PINS.includes(val)) {
+        try { sessionStorage.setItem('ld-coordinator-auth', 'granted'); } catch (_) {}
+        setTeacherMode(true);
+        closeTeacherModal();
+      } else {
+        document.getElementById('pinError').textContent = 'Incorrect PIN. Please try again.';
+      }
+    }
+
+    /* === MODULE TABS === */
+    const tabs = document.querySelectorAll('.module-tab');
+    const panels = document.querySelectorAll('.module-panel');
+    function goToTab(tabId) {
+      tabs.forEach(t => {
+        const match = t.dataset.tab === tabId;
+        t.classList.toggle('active', match);
+        t.setAttribute('aria-selected', match ? 'true' : 'false');
+      });
+      panels.forEach(p => p.classList.toggle('active', p.id === tabId));
+      if (tabId === 'm4') renderMicRound();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    tabs.forEach(t => t.addEventListener('click', () => goToTab(t.dataset.tab)));
+
+    /* === EXTERNAL MP3 PLAYER (ZERO TTS) === */
+    let currentAudio = null;
+    function playLessonAudio(src, btn) {
+      const statusEl = document.getElementById('audioStatusGlobal');
+      if (currentAudio) { currentAudio.pause(); currentAudio = null; }
+      const audio = new Audio(src);
+      currentAudio = audio;
+      const orig = btn.innerHTML;
+      btn.innerHTML = '&#9632; Playing...';
+      audio.play().then(() => { if (statusEl) statusEl.textContent = ''; }).catch(() => {
+        btn.innerHTML = orig;
+        const fileName = src.split('/').pop();
+        if (statusEl) statusEl.textContent = 'Studio audio file queued: ' + fileName;
+      });
+      audio.onended = () => { btn.innerHTML = orig; };
+    }
+
+    /* === 01 WARM-UP & CASE MODE === */
+    function pickWarmup(num, btn, msg) {
+      btn.parentElement.querySelectorAll('.poll-opt-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      document.getElementById('warmupReply' + num).textContent = msg;
+    }
+
+    const guestDossiers = [
+      {
+        id: 'tomas',
+        code: 'Guest 01',
+        firstName: 'Tomás',
+        nickname: 'Tomi',
+        age: '29',
+        from: 'Morelia, Mexico',
+        now: 'Querétaro',
+        job: 'Driver (just for now)',
+        passion: 'Chef',
+        photo: 'Serious',
+        real: 'Warm & friendly',
+        img: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=320&q=80'
+      },
+      {
+        id: 'sofia',
+        code: 'Guest 02',
+        firstName: 'Sofía',
+        nickname: 'Sofi',
+        age: '42',
+        from: 'Medellín, Colombia',
+        now: 'Lima',
+        job: 'Nurse',
+        passion: 'Architect',
+        photo: 'Shy',
+        real: 'Confident & polite',
+        img: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=320&q=80'
+      },
+      {
+        id: 'kenji',
+        code: 'Guest 03',
+        firstName: 'Kenji',
+        nickname: 'Ken',
+        age: '55',
+        from: 'Osaka, Japan',
+        now: 'Vancouver',
+        job: 'Engineer',
+        passion: 'Teacher & Artist',
+        photo: 'Quiet',
+        real: 'Happy & creative',
+        img: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=320&q=80'
+      }
+    ];
+
+    let caseMode = 'A';
+    let selectedGuestId = 'tomas';
+
+    function renderDossiers() {
+      const grid = document.getElementById('dossierGrid');
+      grid.innerHTML = guestDossiers.map(g => `
+        <article class="dossier-card ${g.id === selectedGuestId ? 'is-selected' : ''}" onclick="selectGuest('${g.id}')">
+          <div class="dossier-top">
+            <img class="dossier-avatar" src="${g.img}" alt="${g.firstName}">
+            <div>
+              <div class="dossier-id">${g.code}</div>
+              <div class="dossier-name">${g.firstName}</div>
+              <div class="dossier-nick">Nickname: "${g.nickname}" &middot; Age ${g.age}</div>
+            </div>
+          </div>
+          <div class="dossier-tags">
+            <div class="tag-row"><span class="tag-label">From</span><span class="tag-val">${g.from}</span></div>
+            <div class="tag-row"><span class="tag-label">Now in</span><span class="tag-val">${g.now}</span></div>
+            <div class="tag-row"><span class="tag-label">Day Job</span><span class="tag-val">${g.job}</span></div>
+            <div class="tag-row"><span class="tag-label">Passion</span><span class="tag-val">${g.passion}</span></div>
+            <div class="tag-row"><span class="tag-label">Photo</span><span class="tag-val">${g.photo}</span></div>
+            <div class="tag-row"><span class="tag-label">Real Life</span><span class="tag-val">${g.real}</span></div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function selectGuest(id) {
+      selectedGuestId = id;
+      try { localStorage.setItem('ld_a11_u01_case_guest', id); } catch (_) {}
+      renderDossiers();
+      renderMicRound();
+    }
+
+    function setCaseMode(mode) {
+      caseMode = mode;
+      try { localStorage.setItem('ld_a11_u01_case_mode', mode); } catch (_) {}
+      document.getElementById('modeBtnA').classList.toggle('is-active', mode === 'A');
+      document.getElementById('modeBtnB').classList.toggle('is-active', mode === 'B');
+      document.getElementById('modeAPanel').style.display = mode === 'A' ? 'block' : 'none';
+      document.getElementById('modeBPanel').style.display = mode === 'B' ? 'block' : 'none';
+      renderMicRound();
+    }
+
+    function getModeBData() {
+      return {
+        firstName: (document.getElementById('mbFirstName').value || '').trim() || 'Your First Name',
+        nickname: (document.getElementById('mbNickname').value || '').trim() || 'Your Nickname',
+        age: (document.getElementById('mbAge').value || '').trim() || 'Your Age',
+        from: (document.getElementById('mbFrom').value || '').trim() || 'Your Hometown',
+        now: (document.getElementById('mbNow').value || '').trim() || 'City Now',
+        job: (document.getElementById('mbJob').value || '').trim() || 'Your Job / Role',
+        passion: (document.getElementById('mbPassion').value || '').trim() || 'Your Passion',
+        photo: (document.getElementById('mbPhoto').value || '').trim() || 'Photo Word',
+        real: (document.getElementById('mbReal').value || '').trim() || 'Real-Life Word'
+      };
+    }
+
+    function saveModeB() {
+      const data = {
+        firstName: document.getElementById('mbFirstName').value,
+        nickname: document.getElementById('mbNickname').value,
+        age: document.getElementById('mbAge').value,
+        from: document.getElementById('mbFrom').value,
+        now: document.getElementById('mbNow').value,
+        job: document.getElementById('mbJob').value,
+        passion: document.getElementById('mbPassion').value,
+        photo: document.getElementById('mbPhoto').value,
+        real: document.getElementById('mbReal').value
+      };
+      try { localStorage.setItem('ld_a11_u01_case_modeb', JSON.stringify(data)); } catch (_) {}
+      const note = document.getElementById('modeBSaveNote');
+      if (note) note.textContent = 'Keywords saved automatically for Stage 04.';
+      renderMicRound();
+    }
+
+    function loadModeB() {
+      try {
+        const saved = JSON.parse(localStorage.getItem('ld_a11_u01_case_modeb') || 'null');
+        if (!saved) return;
+        document.getElementById('mbFirstName').value = saved.firstName || '';
+        document.getElementById('mbNickname').value = saved.nickname || '';
+        document.getElementById('mbAge').value = saved.age || '';
+        document.getElementById('mbFrom').value = saved.from || '';
+        document.getElementById('mbNow').value = saved.now || '';
+        document.getElementById('mbJob').value = saved.job || '';
+        document.getElementById('mbPassion').value = saved.passion || '';
+        document.getElementById('mbPhoto').value = saved.photo || '';
+        document.getElementById('mbReal').value = saved.real || '';
+      } catch (_) {}
+    }
+
+    /* === 02 SHUFFLED IDENTITY BOARD SORT (ZERO CONSECUTIVE REPEATS) === */
+    const identitySortItems = [
+      { text: '1. "Born and raised in Oaxaca."', ans: 'Roots' },
+      { text: '2. "I\'m an architect, just for now."', ans: 'Job' },
+      { text: '3. "In the photo, he\'s very serious."', ans: 'Impression' },
+      { text: '4. "My nickname is Tomi."', ans: 'Name' },
+      { text: '5. "She\'s a nurse and an artist."', ans: 'Job' },
+      { text: '6. "Don\'t judge too fast!"', ans: 'Impression' },
+      { text: '7. "Is your hometown quiet or busy?"', ans: 'Roots' },
+      { text: '8. "You can call me Val."', ans: 'Name' }
+    ];
+    const sortCats = ['Name', 'Roots', 'Job', 'Impression'];
+    function renderIdentitySort() {
+      const list = document.getElementById('identitySortList');
+      list.innerHTML = identitySortItems.map((it, i) => `
+        <div class="sort-row">
+          <div style="font-weight:600; color:var(--navy-900);">${it.text}</div>
+          <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+            ${sortCats.map(cat => `<button type="button" class="poll-opt-btn" onclick="checkIdentitySort(${i}, '${cat}', this)">${cat}</button>`).join('')}
+            <span id="ids-st-${i}"></span>
+          </div>
+        </div>
+      `).join('');
+    }
+    function checkIdentitySort(i, pick, btn) {
+      btn.parentElement.querySelectorAll('.poll-opt-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      const st = document.getElementById('ids-st-' + i);
+      const ok = pick === identitySortItems[i].ans;
+      st.className = 'status-pill ' + (ok ? 'status-ok' : 'status-err');
+      st.textContent = ok ? 'Correct' : 'Try again';
+    }
+
+    /* === 03 LIVE PODCAST CHECK & CLEAN BIO EDITOR === */
+    const podcastComp = [
+      { q: '1. Valeria is from Guadalajara.', ans: 'Myth' },
+      { q: '2. Valeria is an architect and an artist.', ans: 'True' },
+      { q: '3. Marco is from Oaxaca too.', ans: 'True' },
+      { q: '4. In real life, Valeria is very shy.', ans: 'Myth' }
+    ];
+    function renderPodcastComp() {
+      const box = document.getElementById('podcastCompList');
+      box.innerHTML = podcastComp.map((it, i) => `
+        <div class="comp-item">
+          <div class="comp-q">${it.q}</div>
+          <div class="comp-btns">
+            <button type="button" class="poll-opt-btn" onclick="checkPodcastComp(${i}, 'True', this)">True</button>
+            <button type="button" class="poll-opt-btn" onclick="checkPodcastComp(${i}, 'Myth', this)">Myth</button>
+            <span id="pc-st-${i}"></span>
+          </div>
+        </div>
+      `).join('');
+    }
+    function checkPodcastComp(i, pick, btn) {
+      btn.closest('.comp-btns').querySelectorAll('.poll-opt-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      const st = document.getElementById('pc-st-' + i);
+      const ok = pick === podcastComp[i].ans;
+      st.className = 'status-pill ' + (ok ? 'status-ok' : 'status-err');
+      st.textContent = ok ? 'Correct' : 'Listen again';
+    }
+    function toggleTranscript() {
+      const p = document.getElementById('transcriptPanel');
+      const b = document.getElementById('toggleTranscriptBtn');
+      const open = p.classList.toggle('is-open');
+      b.textContent = open ? 'Hide Transcript' : 'Show Transcript (after listening)';
+    }
+
+    const bioFixes = [
+      { draft: '1. She is architect.', accepts: ['she is an architect.', "she's an architect.", 'she is an architect', "she's an architect"] },
+      { draft: '2. Where you are from?', accepts: ['where are you from?', 'where are you from'] },
+      { draft: '3. They is from Colombia.', accepts: ['they are from colombia.', "they're from colombia.", 'they are from colombia', "they're from colombia"] },
+      { draft: '4. Is she a confident?', accepts: ['is she confident?', 'is she confident'] }
+    ];
+    function renderBioEditor() {
+      const list = document.getElementById('bioEditorList');
+      list.innerHTML = bioFixes.map((it, i) => `
+        <div class="clinic-row">
+          <div style="font-weight:600; color:var(--navy-900);">${it.draft}</div>
+          <input type="text" class="text-input" id="be-${i}" placeholder="Type the clean sentence...">
+          <div style="display:flex; gap:8px; align-items:center;">
+            <button type="button" class="btn btn-outline btn-sm" onclick="checkBioFix(${i})">Check</button>
+            <span id="be-st-${i}"></span>
+          </div>
+        </div>
+      `).join('');
+    }
+    function checkBioFix(i) {
+      const val = document.getElementById('be-' + i).value.trim().toLowerCase().replace(/\s+/g, ' ');
+      const st = document.getElementById('be-st-' + i);
+      const ok = bioFixes[i].accepts.includes(val);
+      st.className = 'status-pill ' + (ok ? 'status-ok' : 'status-err');
+      st.textContent = ok ? 'Clean!' : 'Check again';
+    }
+
+    /* === 04 ON THE MIC (HOT SEAT MINI-PODCAST) === */
+    let currentRound = 0;
+    const micRounds = [
+      {
+        kicker: 'Round 1 of 4 · Name & Greeting',
+        q: '"Hello, everyone! Welcome to Behind the Name. What\'s your first name? Is it easy or hard? What\'s your nickname?"',
+        tip: 'Start with a warm greeting and share your real name + nickname.',
+        cues: p => [
+          { label: 'First Name', val: p.firstName },
+          { label: 'Nickname', val: p.nickname },
+          { label: 'Try', val: 'Hello, everyone! / You can call me...' }
+        ]
+      },
+      {
+        kicker: 'Round 2 of 4 · Roots vs. Home Today',
+        q: '"Where are you from? Is your hometown quiet or busy? Where are you right now?"',
+        tip: 'Contrast your hometown (from) and your city today (in).',
+        cues: p => [
+          { label: 'From', val: p.from },
+          { label: 'Now in', val: p.now },
+          { label: 'Try', val: 'Born and raised in... / Small world!' }
+        ]
+      },
+      {
+        kicker: 'Round 3 of 4 · The Job vs. The Human',
+        q: '"What\'s your job today? Are you an engineer, a nurse, a chef...? What\'s your real passion?"',
+        tip: 'Use a / an before singular jobs. Add an extra detail with By the way...',
+        cues: p => [
+          { label: 'Day Job', val: p.job },
+          { label: 'Real Passion', val: p.passion },
+          { label: 'Try', val: 'It pays the bills / By the way...' }
+        ]
+      },
+      {
+        kicker: 'Round 4 of 4 · Beyond the Photo & Your Questions',
+        q: '"How old are you? In your profile photo, are you serious or friendly? What about in real life? Now ask your host 2 questions!"',
+        tip: 'Contrast the photo with real life, close warmly, and ask your host 2 questions.',
+        cues: p => [
+          { label: 'Age', val: p.age },
+          { label: 'Photo', val: p.photo },
+          { label: 'Real Life', val: p.real },
+          { label: 'Ask Host', val: 'Where are you from? / Are you...?' }
+        ]
+      }
+    ];
+
+    function getActiveProfile() {
+      if (caseMode === 'B') return getModeBData();
+      return guestDossiers.find(g => g.id === selectedGuestId) || guestDossiers[0];
+    }
+
+    function selectRound(idx) {
+      currentRound = idx;
+      renderMicRound();
+    }
+    function stepRound(delta) {
+      currentRound = (currentRound + delta + micRounds.length) % micRounds.length;
+      renderMicRound();
+    }
+
+    function renderMicRound() {
+      const p = getActiveProfile();
+      const r = micRounds[currentRound];
+      document.getElementById('activeGuestLabel').textContent = (caseMode === 'B' ? 'My Real Story: ' : 'Guest Dossier: ') + p.firstName + ' ("' + p.nickname + '")';
+      document.querySelectorAll('.round-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.round) === currentRound));
+      document.getElementById('micRoundKicker').textContent = r.kicker;
+      document.getElementById('micHostQuestion').textContent = r.q;
+      document.getElementById('micHostTip').textContent = r.tip;
+      document.getElementById('micCueTags').innerHTML = r.cues(p).map(c => `<div class="cue-tag"><span>${c.label}</span>${c.val}</div>`).join('');
+    }
+
+    /* === 05 WALL CARD & CAN-DO === */
+    function saveWallCard() {
+      const val = document.getElementById('wallCardInput').value.trim();
+      const st = document.getElementById('wallCardStatus');
+      if (!val) {
+        st.style.color = 'var(--danger-600)';
+        st.textContent = 'Write 5 or 6 sentences first.';
+        return;
+      }
+      try { localStorage.setItem('ld_a11_u01_case_wallcard', val); } catch (_) {}
+      st.style.color = 'var(--teal-800)';
+      st.textContent = 'Saved! Share your Welcome Wall card with your teacher.';
+    }
+
+    function saveCanDo() {
+      const state = {};
+      document.querySelectorAll('.cando-cb').forEach(cb => { state[cb.dataset.id] = cb.checked; });
+      try { localStorage.setItem('ld_a11_u01_case_cando', JSON.stringify(state)); } catch (_) {}
+    }
+
+    function loadCanDo() {
+      try {
+        const state = JSON.parse(localStorage.getItem('ld_a11_u01_case_cando') || '{}');
+        document.querySelectorAll('.cando-cb').forEach(cb => { cb.checked = !!state[cb.dataset.id]; });
+      } catch (_) {}
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadStudentName();
+      const params = new URLSearchParams(window.location.search);
+      let hasAuth = false;
+      try { hasAuth = sessionStorage.getItem('ld-coordinator-auth') === 'granted'; } catch (_) {}
+      if (params.get('role') === 'teacher' || hasAuth) setTeacherMode(true);
+
+      try {
+        const savedGuest = localStorage.getItem('ld_a11_u01_case_guest');
+        if (savedGuest && guestDossiers.some(g => g.id === savedGuest)) selectedGuestId = savedGuest;
+        const savedMode = localStorage.getItem('ld_a11_u01_case_mode');
+        if (savedMode === 'A' || savedMode === 'B') caseMode = savedMode;
+        const savedCard = localStorage.getItem('ld_a11_u01_case_wallcard');
+        if (savedCard) document.getElementById('wallCardInput').value = savedCard;
+      } catch (_) {}
+
+      loadModeB();
+      loadCanDo();
+      renderDossiers();
+      setCaseMode(caseMode);
+      renderIdentitySort();
+      renderPodcastComp();
+      renderBioEditor();
+      renderMicRound();
+    });
+  </script>
+</body>
+</html>

@@ -381,9 +381,9 @@
 
   <main class="content-wrapper">
     <header class="workspace-hero-banner">
-      <div class="hero-pill">A1.1 &middot; Macro-Unit 01 &middot; 4 Lessons</div>
+      <div class="hero-pill">A1.1 &middot; Macro-Unit 01 &middot; 4 Lessons + Case Studio</div>
       <h1 class="hero-title">The Name We Carry &amp; <span>First Impressions</span></h1>
-      <p class="hero-desc">Talk about your name, roots, close relationships, personal belongings, and everyday spaces in real-life situations.</p>
+      <p class="hero-desc">Talk about your name, roots, hometown vs. city life, jobs vs. human passions, and real first impressions.</p>
     </header>
 
     <div class="mode-switch-bar">
@@ -474,6 +474,26 @@
           <a href="./the-first-30-seconds/index.html" class="btn-open" id="link-u01-l04">Open Lesson &rarr;</a>
         </div>
       </article>
+
+      <article class="lesson-card">
+        <div class="card-visual">
+          <img class="card-photo" src="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=800&q=80" alt="Case Studio: The Studio Welcome Wall">
+          <div class="card-visual-gradient"></div>
+          <div class="card-badges">
+            <span class="lesson-code font-mono">A1.1-U01-CASE</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <div>
+            <h2 class="lesson-title">Case Studio: The Studio Welcome Wall</h2>
+            <p class="lesson-desc">Go live on the studio microphone, share the story behind the photo, and write your Welcome Wall card.</p>
+            <div class="lesson-pills">
+              <span class="pill">By the way... &middot; In real life...</span>
+            </div>
+          </div>
+          <a href="./case-studio-the-welcome-wall/index.html" class="btn-open" id="link-u01-case">Open Case Studio &rarr;</a>
+        </div>
+      </article>
     </section>
   </main>
 
@@ -526,6 +546,11 @@
         if (l04) {
           l04.href = isExplore ? './the-first-30-seconds/explore.html' : './the-first-30-seconds/index.html';
           l04.innerHTML = isExplore ? 'Open Explore &rarr;' : 'Open Lesson &rarr;';
+        }
+        const cs = document.getElementById('link-u01-case');
+        if (cs) {
+          cs.href = isExplore ? './case-studio-the-welcome-wall/explore.html' : './case-studio-the-welcome-wall/index.html';
+          cs.innerHTML = isExplore ? 'Open Explore &rarr;' : 'Open Case Studio &rarr;';
         }
       }
 

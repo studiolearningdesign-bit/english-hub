@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher's Hub &middot; A1.1-U01-CASE The Studio Welcome Wall | Learning &amp; Development Studio</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="../../../assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-950: #071527; --navy-900: #001F54; --navy-700: #133E68;
+      --teal-800: #0F766E; --teal-700: #007A87; --teal-50: #F0FDFA;
+      --gold-600: #B57C00; --gold-500: #D4A843; --gold-400: #E5A922;
+      --white: #FFFFFF; --slate-50: #F8FAFC; --slate-200: #E2E8F0; --slate-600: #475569; --slate-800: #1E293B; --slate-900: #0A192F;
+      --danger-600: #DC2626; --danger-50: #FEF2F2;
+      --radius-sm: 8px; --radius-md: 12px; --radius-lg: 18px; --shadow-sm: 0 2px 6px rgba(10, 25, 47, 0.05);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; background: var(--slate-50); color: var(--slate-900); line-height: 1.62; }
+    .font-mono { font-family: 'IBM Plex Mono', monospace; }
+
+    .site-header { background: var(--navy-950); border-bottom: 1px solid rgba(212, 168, 67, 0.25); color: var(--white); position: sticky; top: 0; z-index: 100; }
+    .header-inner { max-width: 1120px; margin: 0 auto; padding: 0 24px; height: 68px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .brand-lockup { display: inline-flex; align-items: center; gap: 14px; text-decoration: none; color: inherit; }
+    .brand-logo-wrap { display: inline-flex; align-items: center; height: 46px; overflow: hidden; }
+    .brand-logo-white { height: 84px; width: auto; object-fit: contain; margin: -19px 0; display: block; }
+    .brand-divider { width: 1px; height: 20px; background: rgba(255, 255, 255, 0.18); }
+    .brand-course-label { font-size: 13px; font-weight: 600; color: var(--slate-200); }
+    .header-actions { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .header-link { color: var(--gold-500); text-decoration: none; font-size: 13px; font-weight: 700; }
+    .header-back-link { color: var(--slate-200); text-decoration: none; font-size: 13px; font-weight: 600; }
+
+    .page-container { max-width: 1040px; margin: 0 auto; padding: 30px 24px 64px; }
+    .hub-hero { background: linear-gradient(135deg, #071527 0%, #001F54 65%, #133E68 100%); color: var(--white); border-radius: var(--radius-lg); padding: 32px 36px; margin-bottom: 22px; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 20px; border: 1px solid rgba(212, 168, 67, 0.25); }
+    .hub-hero h1 { font-size: 1.85rem; font-weight: 800; line-height: 1.2; margin-bottom: 6px; }
+    .hub-hero h1 span { color: var(--gold-500); }
+    .hub-hero p { color: var(--slate-200); font-size: 0.94rem; }
+    .btn-print { background: var(--gold-500); color: var(--navy-950); border: none; border-radius: var(--radius-sm); padding: 10px 18px; font-family: inherit; font-size: 0.86rem; font-weight: 700; cursor: pointer; }
+
+    .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 22px; }
+    .meta-item { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 14px 16px; }
+    .meta-label { font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; color: var(--teal-700); margin-bottom: 4px; }
+    .meta-val { font-size: 0.88rem; font-weight: 600; color: var(--navy-900); }
+
+    .hub-card { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-lg); padding: 26px 30px; margin-bottom: 20px; box-shadow: var(--shadow-sm); }
+    .hub-kicker { font-family: 'IBM Plex Mono', monospace; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; color: var(--teal-700); margin-bottom: 4px; }
+    .hub-title { font-size: 1.25rem; font-weight: 800; color: var(--navy-900); margin-bottom: 14px; }
+
+    .stage-block { border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 18px 20px; margin-bottom: 14px; background: var(--slate-50); }
+    .stage-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--slate-200); }
+    .stage-head h3 { font-size: 1rem; font-weight: 800; color: var(--navy-900); }
+    .stage-tag { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; font-weight: 700; color: var(--teal-800); background: var(--teal-50); border: 1px solid rgba(15, 118, 110, 0.22); padding: 2px 10px; border-radius: 999px; }
+    .stage-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; font-size: 0.86rem; }
+    .stage-col { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-sm); padding: 12px; }
+    .stage-col strong { display: block; font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; text-transform: uppercase; color: var(--gold-600); margin-bottom: 4px; }
+
+    .pnf-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+    .pnf-box { border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 16px; background: var(--slate-50); }
+    .pnf-box.is-f { background: var(--danger-50); border-color: rgba(220, 38, 38, 0.25); }
+    .pnf-box h3 { font-size: 0.92rem; font-weight: 800; color: var(--navy-900); margin-bottom: 6px; }
+    .pnf-box.is-f h3 { color: var(--danger-600); }
+    .pnf-box p { font-size: 0.87rem; color: var(--slate-800); }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; margin-top: 8px; }
+    th { background: var(--navy-900); color: var(--white); text-align: left; padding: 10px 14px; font-size: 0.76rem; text-transform: uppercase; }
+    td { padding: 10px 14px; border-bottom: 1px solid var(--slate-200); vertical-align: top; }
+    tr:nth-child(even) td { background: var(--slate-50); }
+
+    .studio-site-footer { background: var(--navy-950); border-top: 1px solid rgba(212, 168, 67, 0.25); color: var(--slate-200); padding: 22px 24px; }
+    .footer-inner { max-width: 1040px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 0.82rem; }
+
+    @media print {
+      .site-header, .btn-print, .studio-site-footer { display: none !important; }
+      body { background: #fff; font-size: 10.5pt; }
+      .page-container { padding: 0; max-width: 100%; }
+      .hub-hero { background: #001F54 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 18px 22px; }
+      .hub-card, .stage-block { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../../../A1.1/u01/index.html" class="brand-lockup">
+        <span class="brand-logo-wrap">
+          <img src="../../../assets/logo-white-lockup.webp" onerror="this.onerror=null;this.src='https://learning-development-studio.github.io/english-hub/assets/logo-white-lockup.webp';" alt="Learning &amp; Development Studio" class="brand-logo-white">
+        </span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-course-label">Teacher's Hub &middot; A1.1</span>
+      </a>
+      <div class="header-actions">
+        <a href="../../../A1.1/u01/case-studio-the-welcome-wall/index.html?role=teacher" class="header-link">Open Live Case Studio (Teacher Mode) &#8599;</a>
+        <a href="../../../A1.1/u01/index.html" class="header-back-link">&larr; Back to Unit 01</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <header class="hub-hero">
+      <div>
+        <h1>Case Studio Guide: <span>The Studio Welcome Wall</span></h1>
+        <p>A1.1-U01-CASE &middot; Cierre integrador de Macro-Unidad 01, guion de audios MP3 y r&uacute;brica de pase a Macro-Unidad 02.</p>
+      </div>
+      <button type="button" class="btn-print" onclick="window.print()">Print Teacher Guide</button>
+    </header>
+
+    <div class="meta-grid">
+      <div class="meta-item"><div class="meta-label">C&oacute;digo &amp; Curso</div><div class="meta-val">A1.1-U01-CASE &middot; Cierre de Macro-Unit 01</div></div>
+      <div class="meta-item"><div class="meta-label">Prop&oacute;sito Integrador</div><div class="meta-val">Integrar los 4 pilares de U01 sin gram&aacute;tica nueva: entrevista en vivo (Hot Seat) + tarjeta escrita aut&oacute;noma.</div></div>
+      <div class="meta-item"><div class="meta-label">Principio de Tiempo</div><div class="meta-val">Flexible (Understanding Comes Before Advancement; tomar el tiempo necesario hasta observar evidencia real).</div></div>
+      <div class="meta-item"><div class="meta-label">Decisi&oacute;n de Avance</div><div class="meta-val">Evidencia oral + escrita en nivel E2/E3 abre el avance hacia <strong>A1.1 Macro-Unit 02</strong>.</div></div>
+    </div>
+
+    <section class="hub-card">
+      <div class="hub-kicker">Secci&oacute;n 01 &middot; Secuencia Did&aacute;ctica Completa</div>
+      <h2 class="hub-title">Complete Lesson Plan &amp; Claves de Respuesta</h2>
+
+      <div class="stage-block">
+        <div class="stage-head">
+          <h3>01 &middot; Welcome Wall (Activaci&oacute;n y Selecci&oacute;n de Modo A / B)</h3>
+          <span class="stage-tag">Fase: Brief &middot; Strict [P]</span>
+        </div>
+        <div class="stage-cols">
+          <div class="stage-col"><strong>Setup &amp; Modelado</strong>Lee en voz alta las 2 preguntas r&aacute;pidas sobre fotos de perfil y primer saludo. Invita a responder brevemente con <em>Yes, it is / No, it isn't / I'm confident</em>.</div>
+          <div class="stage-col"><strong>Mode A vs. Mode B</strong>Presenta las 3 fichas de invitados (Tom&aacute;s, Sof&iacute;a, Kenji &mdash; solo etiquetas clave, sin oraciones copiables) o invita al alumno a usar <strong>Mode B: My Real Story</strong> (palabras clave propias guardadas en el navegador).</div>
+        </div>
+      </div>
+
+      <div class="stage-block">
+        <div class="stage-head">
+          <h3>02 &middot; Studio Toolkit (4 Framing Chunks, Sound Check &amp; Identity Board Sort)</h3>
+          <span class="stage-tag">Fase: Calibrate &middot; Whole Chunks</span>
+        </div>
+        <div class="stage-cols">
+          <div class="stage-col"><strong>Framing &amp; Flujo Oral</strong>Ense&ntilde;a <em>Hello, everyone! / By the way... / In real life... / Glad to be here!</em> como bloques fijos sin desglose gramatical. Reproduce ambos tracks de Sound Check para calibrar contracciones + <em>a/an</em> + entonaci&oacute;n <em>Wh-</em> (&#8600;) vs. <em>Yes/No</em> (&#8599;).</div>
+          <div class="stage-col"><strong>Answer Keys (Identity Board Sort)</strong>1. Roots &middot; 2. Job &middot; 3. Impression &middot; 4. Name &middot; 5. Job &middot; 6. Impression &middot; 7. Roots &middot; 8. Name.</div>
+        </div>
+      </div>
+
+      <div class="stage-block">
+        <div class="stage-head">
+          <h3>03 &middot; Live Podcast: Behind the Name &middot; Episode 01 (Listening + Clean Bio Editor)</h3>
+          <span class="stage-tag">Fase: Model &amp; Audit &middot; Transcript Hidden</span>
+        </div>
+        <div class="stage-cols">
+          <div class="stage-col"><strong>Listening Independiente</strong>Mant&eacute;n la transcripci&oacute;n oculta durante las primeras 2 escuchas. Primera escucha (idea general): <em>"Is Valeria only an architect?"</em> Segunda escucha: responder 3A (True or Myth). Abrir texto solo al final.</div>
+          <div class="stage-col"><strong>Answer Keys (3A y 3B)</strong><strong>3A:</strong> 1. Myth (from Oaxaca) &middot; 2. True &middot; 3. True &middot; 4. Myth (confident and happy).<br><strong>3B (sin marcas rojas):</strong> 1. She is / She's an architect. &middot; 2. Where are you from? &middot; 3. They are / They're from Colombia. &middot; 4. Is she confident?</div>
+        </div>
+      </div>
+
+      <div class="stage-block">
+        <div class="stage-head">
+          <h3>04 &middot; On the Mic: Hot Seat / Mini-Podcast Interview</h3>
+          <span class="stage-tag">Fase: Perform Live &middot; Speaking #8</span>
+        </div>
+        <div class="stage-cols">
+          <div class="stage-col"><strong>Din&aacute;mica en Vivo</strong>El docente act&uacute;a como host del mini-podcast. Recorran las 4 rondas (Name &rarr; Roots &rarr; Job &amp; Human &rarr; Beyond the Photo). El alumno solo ve sus etiquetas-pista (cero guion).</div>
+          <div class="stage-col"><strong>Interacci&oacute;n Real</strong>Reacciona de forma natural (<em>No way! / Small world! / That's awesome!</em>) y agrega 1 pregunta espont&aacute;nea fuera de la pantalla. En Ronda 4, exige que el alumno te haga <strong>2 preguntas reales</strong> de vuelta.</div>
+        </div>
+      </div>
+
+      <div class="stage-block">
+        <div class="stage-head">
+          <h3>05 &middot; Wall Card (Entregable Escrito) + Claves de Explore</h3>
+          <span class="stage-tag">Fase: Transfer &amp; Advancement Gate</span>
+        </div>
+        <div class="stage-cols">
+          <div class="stage-col"><strong>Entregable 05 (En blanco)</strong>El alumno redacta 5&ndash;6 oraciones propias sin plantilla copiable. Verifica integraci&oacute;n de los 4 pilares de U01 y cero fugas [F] (sin verbos de acci&oacute;n, sin <em>his/her</em>).</div>
+          <div class="stage-col"><strong>Claves de Explore</strong><strong>Part 1:</strong> 1. Hello, everyone! &middot; 2. By the way... &middot; 3. In real life... &middot; 4. Glad to be here!<br><strong>Part 2:</strong> 1. He is/He's from Oaxaca. &middot; 2. She is/She's an engineer. &middot; 3. How old are you? &middot; 4. They are/They're friendly. &middot; 5. Where are you from? &middot; 6. I am/I'm a nurse.<br><strong>Part 3 (Luc&iacute;a):</strong> 1. No &middot; 2. Yes &middot; 3. No &middot; 4. Yes.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="hub-card">
+      <div class="hub-kicker">Secci&oacute;n 02 &middot; Control Ling&uuml;&iacute;stico (V1 / V2)</div>
+      <h2 class="hub-title">Delimitaci&oacute;n Curricular (P / P? / N / F)</h2>
+      <div class="pnf-grid">
+        <div class="pnf-box"><h3>[P] Integrado de U01 (L01&ndash;L04)</h3><p><em>To Be</em> completo (<em>I, you, he, she, we, they</em>) en +, &minus;, Yes/No y <em>Wh-</em> (<em>Who, What, Where, How old</em>); posesivo <em>my</em>; <em>from / in</em>; art&iacute;culos <em>a / an</em> para profesiones vs. &Oslash; con adjetivos; vocabulario y chunks de L01&ndash;L04.</p></div>
+        <div class="pnf-box"><h3>[P?] Calibrar en Vivo</h3><p>Omisi&oacute;n de <em>a / an</em> antes de profesiones, orden sujeto-verbo en preguntas <em>Wh-</em> y distinci&oacute;n oral entre origen (<em>from</em>) y residencia actual (<em>in</em>).</p></div>
+        <div class="pnf-box"><h3>[N] Cero Gram&aacute;tica Nueva</h3><p>Integraci&oacute;n comunicativa + 4 Framing Chunks fijos (<em>Hello, everyone! / By the way... / In real life... / Glad to be here!</em>) + micro-foco de inteligibilidad integrador.</p></div>
+        <div class="pnf-box is-f"><h3>[F] L&iacute;mite Frontera (0 % Fugas)</h3><p>Prohibido verbos de acci&oacute;n en Present Simple (<em>work, live, like, love, come from, look, seem</em>), auxiliares <em>do/does</em> (salvo chunk fijo <em>Don't judge too fast!</em>), posesivos <em>his/her/our/their</em>, genitivo <em>'s</em>, <em>have/has</em>, <em>there is/are</em> y tiempos pasados o continuos.</p></div>
+      </div>
+    </section>
+
+    <section class="hub-card">
+      <div class="hub-kicker">Secci&oacute;n 03 &middot; Producci&oacute;n de Estudio</div>
+      <h2 class="hub-title">Guion de Producci&oacute;n de Audios (Sin TTS del Navegador)</h2>
+      <table>
+        <thead><tr><th>Archivo MP3 (<span class="font-mono">./audio/</span>)</th><th>Notas de Voz y Velocidad</th><th>Texto Exacto para Grabaci&oacute;n</th></tr></thead>
+        <tbody>
+          <tr><td class="font-mono">chunk-hello-everyone.mp3</td><td>Voz femenina c&aacute;lida, ritmo claro A1.</td><td>"Hello, everyone! I'm Valeria. You can call me Val."</td></tr>
+          <tr><td class="font-mono">chunk-by-the-way.mp3</td><td>Voz femenina entusiasta, pausa breve tras <em>By the way</em>.</td><td>"I'm an architect. By the way, I'm an artist too!"</td></tr>
+          <tr><td class="font-mono">chunk-in-real-life.mp3</td><td>Voz femenina contrastando tono serio vs. amable.</td><td>"In the photo, I'm serious. In real life, I'm warm and friendly."</td></tr>
+          <tr><td class="font-mono">chunk-glad-to-be-here.mp3</td><td>Voz femenina cordial, cierre natural.</td><td>"Thank you, Marco! I'm happy today. Glad to be here!"</td></tr>
+          <tr><td class="font-mono">pron-flow-statement.mp3</td><td>Voz neutra clara, pausa de 1s entre oraciones; enfatizar enlace suave <em>I'm-a / I'm-an</em>.</td><td>"I'm a chef. [1s] I'm an architect. [1s] She's a nurse. [1s] He's an engineer."</td></tr>
+          <tr><td class="font-mono">pron-flow-questions.mp3</td><td>Voz neutra clara, pausa de 1s; marcar bajada en <em>Wh-</em> y subida en <em>Yes/No</em>.</td><td>"Where are you from? [1s] Are you from Oaxaca? [1s] How old is she? [1s] Is she shy?"</td></tr>
+          <tr>
+            <td class="font-mono">u01-case-podcast.mp3</td>
+            <td>2 voces (Marco: host c&aacute;lido; Valeria: invitada natural). Ritmo claro y cercano (~40 s).</td>
+            <td>
+              <strong>Marco:</strong> Hello, everyone! Welcome to Behind the Name. Guest number one is Valeria. Nice to finally put a face to the name!<br>
+              <strong>Valeria:</strong> Thank you, Marco! Glad to be here. My first name is Valeria, and you can call me Val.<br>
+              <strong>Marco:</strong> Where are you from, Val?<br>
+              <strong>Valeria:</strong> Born and raised in Oaxaca! It's a warm, friendly city. Now I'm in Guadalajara.<br>
+              <strong>Marco:</strong> No way! Small world&mdash;I'm from Oaxaca too! What is your job in Guadalajara?<br>
+              <strong>Valeria:</strong> I'm an architect. It pays the bills! By the way, I'm an artist too&mdash;that's my passion.<br>
+              <strong>Marco:</strong> That's awesome! One more question: in the profile photo, you're very serious. Are you shy?<br>
+              <strong>Valeria:</strong> Don't judge too fast! In real life, I'm confident and happy. And how old am I? I'm 34&mdash;age is just a number!<br>
+              <strong>Marco:</strong> Good for you, Val! Tell me more after the break!
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="hub-card">
+      <div class="hub-kicker">Secci&oacute;n 04 &middot; Evaluaci&oacute;n Cualitativa y Pase a Macro-Unidad 02</div>
+      <h2 class="hub-title">Protocolo de Mediaci&oacute;n y R&uacute;brica E0&ndash;E3 (4 Dimensiones)</h2>
+      <p style="font-size:0.88rem; color:var(--slate-600); margin-bottom:12px;">Registrar comprensi&oacute;n auditiva, interacci&oacute;n oral y producci&oacute;n escrita por separado. Si existe una brecha puntual, reforzar solo el pilar afectado (L01&ndash;L04) y volver a observar con otro invitado (Mode A o Mode B) antes de decidir el pase a <strong>A1.1 Macro-Unit 02</strong>.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Dimensi&oacute;n</th>
+            <th>E0 (A&uacute;n no logrado)</th>
+            <th>E1 (Parcial / Dependiente)</th>
+            <th>E2 (Logro con apoyos previstos)</th>
+            <th>E3 (Transferencia flexible)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Identity &amp; Origin</strong><br><em>To Be + my + from / in</em></td>
+            <td>No logra presentarse ni distinguir origen y ciudad actual con apoyo visible.</td>
+            <td>Produce frases sueltas o confunde <em>from / in</em> y concordancia <em>is / are</em> con frecuencia.</td>
+            <td>Usa <em>I'm / He's / She's</em>, <em>my</em> y <em>from / in</em> de forma comprensible con tarjetas-pista.</td>
+            <td>Alterna primera y tercera persona con naturalidad y se autocorrige sin perder fluidez.</td>
+          </tr>
+          <tr>
+            <td><strong>2. Jobs &amp; Impressions</strong><br><em>a / an / &Oslash; + L&eacute;xico U01</em></td>
+            <td>Omite <em>a / an</em> sistem&aacute;ticamente y no emplea adjetivos de impresi&oacute;n/lugar.</td>
+            <td>Usa <em>a</em> para todo (<em>*a engineer</em>) o inserta art&iacute;culo ante adjetivo (<em>*a friendly</em>).</td>
+            <td>Aplica correctamente <em>a / an</em> en profesiones singulares y &Oslash; en adjetivos en contexto.</td>
+            <td>Combina trabajo, pasi&oacute;n y contraste foto vs. vida real con precisi&oacute;n constante.</td>
+          </tr>
+          <tr>
+            <td><strong>3. Live Interaction</strong><br><em>Yes/No + Wh- + Chunks</em></td>
+            <td>Responde solo monos&iacute;labos y no formula preguntas al host.</td>
+            <td>Depende de leer preguntas literales o invierte el orden (<em>*Where you are from?</em>).</td>
+            <td>Responde las 4 rondas, integra 2+ chunks y formula 2 preguntas correctas al host.</td>
+            <td>Mantiene intercambio &aacute;gil, reacciona a lo que dice el host y usa chunks con oportunidad real.</td>
+          </tr>
+          <tr>
+            <td><strong>4. Intelligibility &amp; Wall Card</strong><br><em>Flujo oral + Escrito aut&oacute;nomo</em></td>
+            <td>Mensaje dif&iacute;cil de comprender o tarjeta escrita sin completar / copiada literalmente.</td>
+            <td>Se comprende con esfuerzo o la tarjeta escrita cubre menos de 3 pilares de U01.</td>
+            <td>Pronunciaci&oacute;n clara (contracciones, <em>a/an</em>, entonaci&oacute;n) y Wall Card propia de 5&ndash;6 oraciones.</td>
+            <td>Entrega fluida e inteligible y tarjeta escrita limpia, original y lista para avanzar a <strong>U02</strong>.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer class="studio-site-footer">
+    <div class="footer-inner">
+      <div><strong>Learning &amp; Development Studio</strong> &middot; Educate &bull; Design &bull; Grow &middot; Teacher's Hub &middot; A1.1-U01-CASE</div>
+      <div>Case Studio Teacher Guide &amp; Advancement Gate</div>
+    </div>
+  </footer>
+</body>
+</html>
