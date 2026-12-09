@@ -1,0 +1,1868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>First-Day Security &amp; Setup — Business Foundations | Learning &amp; Development Studio</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="../../../assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-950: #071527;
+      --navy-900: #001F54;
+      --navy-800: #0B2545;
+      --navy-700: #133E68;
+      --teal-800: #0F766E;
+      --teal-700: #007A87;
+      --teal-500: #14B8A6;
+      --teal-300: #4DD0E1;
+      --teal-50: #F0FDFA;
+      --gold-600: #B57C00;
+      --gold-500: #D4A843;
+      --gold-400: #E5A922;
+      --gold-100: #FEF8EB;
+      --gold-border: rgba(212, 168, 67, 0.35);
+      --white: #FFFFFF;
+      --slate-50: #F8FAFC;
+      --slate-100: #F1F5F9;
+      --slate-200: #E2E8F0;
+      --slate-300: #CBD5E1;
+      --slate-400: #94A3B8;
+      --slate-500: #64748B;
+      --slate-600: #475569;
+      --slate-700: #334155;
+      --slate-900: #0A192F;
+      --danger-600: #DC2626;
+      --danger-50: #FEF2F2;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-full: 9999px;
+      --shadow-sm: 0 2px 8px rgba(0, 31, 84, 0.06);
+      --shadow-md: 0 10px 28px rgba(7, 21, 39, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--slate-50);
+      color: var(--slate-900);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ==================== SITE HEADER ==================== */
+    header.site-header {
+      background: var(--navy-950);
+      border-bottom: 1px solid rgba(212, 168, 67, 0.25);
+      color: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .site-header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .header-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: inherit;
+      min-width: 0;
+    }
+
+    .brand-logo-wrap { display: inline-flex; align-items: center; height: 46px; overflow: hidden; flex-shrink: 0; }
+    .brand-logo-white { height: 84px; width: auto; object-fit: contain; margin: -19px 0; display: block; }
+    .brand-divider { width: 1px; height: 20px; background: rgba(255, 255, 255, 0.18); flex-shrink: 0; }
+    .header-course { font-size: 13px; font-weight: 600; color: var(--slate-200); white-space: nowrap; }
+
+    .header-links { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+
+    .header-student {
+      background: none;
+      border: 0;
+      padding: 4px 0;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--slate-200);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.15s;
+    }
+    .header-student:hover { color: var(--white); }
+
+    .header-teacher-btn {
+      background: none;
+      border: 0;
+      padding: 4px 0;
+      font: 700 13px/1.4 'Plus Jakarta Sans', sans-serif;
+      color: var(--gold-500);
+      cursor: pointer;
+      transition: color 0.15s ease;
+      white-space: nowrap;
+    }
+    .header-teacher-btn:hover { color: var(--gold-400); }
+    .header-teacher-btn.is-active { color: var(--teal-300); }
+
+    .header-back-link { font-size: 13px; font-weight: 600; color: var(--slate-200); text-decoration: none; white-space: nowrap; }
+    .header-back-link:hover { color: var(--white); }
+
+    /* ==================== MAIN & HERO ==================== */
+    main { max-width: 1120px; margin: 0 auto; padding: 28px 24px 56px; }
+
+    header.workspace-hero-banner {
+      min-height: 240px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 44px 48px;
+      color: var(--white);
+      border-radius: var(--radius-lg);
+      background:
+        linear-gradient(110deg, rgba(7, 21, 39, 0.95) 0%, rgba(11, 37, 69, 0.86) 54%, rgba(7, 21, 39, 0.45) 100%),
+        url('https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=1600&q=85') center/cover no-repeat;
+      border: 1px solid rgba(212, 168, 67, 0.24);
+      box-shadow: var(--shadow-md);
+    }
+
+    .workspace-hero-banner h1 {
+      font-size: clamp(30px, 4.4vw, 44px);
+      font-weight: 800;
+      line-height: 1.14;
+      letter-spacing: -0.02em;
+      max-width: 680px;
+      margin: 0 0 14px;
+      color: var(--white);
+    }
+
+    .workspace-hero-banner h1 span { color: var(--gold-500); }
+    .workspace-hero-banner p { max-width: 580px; margin: 0; font-size: 16.5px; color: rgba(248, 250, 252, 0.9); }
+
+    /* ==================== SEGMENTED NAV ==================== */
+    nav.module-nav-grid {
+      display: flex;
+      overflow-x: auto;
+      background: var(--slate-100);
+      border: 1px solid var(--slate-200);
+      padding: 5px;
+      border-radius: var(--radius-md);
+      margin: 26px 0 24px;
+      gap: 4px;
+      scrollbar-width: thin;
+    }
+
+    nav.module-nav-grid button {
+      flex: 1 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      white-space: nowrap;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--slate-600);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    nav.module-nav-grid button:hover { color: var(--navy-900); }
+    nav.module-nav-grid button .nav-idx { font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 700; color: var(--slate-500); }
+    nav.module-nav-grid button.active { background: var(--white); color: var(--navy-900); box-shadow: var(--shadow-sm); border-color: var(--slate-200); font-weight: 700; }
+    nav.module-nav-grid button.active .nav-idx { color: var(--teal-700); }
+
+    /* ==================== CARDS & TYPOGRAPHY ==================== */
+    article.card-block {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 28px 30px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .kicker {
+      display: inline-block;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--teal-700);
+      margin-bottom: 6px;
+    }
+
+    h2 { font-size: 25px; font-weight: 800; color: var(--navy-900); line-height: 1.25; margin: 0 0 10px; }
+    h3 { font-size: 18px; font-weight: 700; color: var(--navy-900); line-height: 1.3; margin: 22px 0 10px; }
+    h3:first-child { margin-top: 0; }
+    p.lead { color: var(--slate-600); margin: 0 0 18px; }
+    .mono { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--teal-700); }
+
+    /* ==================== TEACHER NOTE ACCORDION ==================== */
+    details.teacher-note-box {
+      background: var(--gold-100);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin-bottom: 20px;
+    }
+
+    details.teacher-note-box summary {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--gold-600);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    details.teacher-note-box summary::-webkit-details-marker { display: none; }
+    details.teacher-note-box summary::after { content: '+'; font-size: 16px; }
+    details.teacher-note-box[open] summary::after { content: '−'; }
+
+    .teacher-steps {
+      margin: 12px 0 0;
+      padding: 12px 0 0;
+      border-top: 1px solid var(--gold-border);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      font-size: 13.5px;
+      color: var(--slate-900);
+    }
+
+    .teacher-step-item {
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+    }
+
+    .teacher-step-item strong {
+      display: block;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--gold-600);
+      margin-bottom: 4px;
+    }
+
+    /* ==================== BUTTONS ==================== */
+    .btn {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--slate-300);
+      background: var(--white);
+      color: var(--navy-900);
+      border-radius: var(--radius-sm);
+      padding: 9px 15px;
+      transition: all 0.16s ease;
+    }
+    .btn:hover:not(:disabled) { border-color: var(--teal-700); color: var(--teal-700); }
+    .btn:disabled { opacity: 0.45; cursor: default; }
+
+    .btn-primary { background: var(--navy-900); color: var(--white); border-color: var(--navy-900); }
+    .btn-primary:hover:not(:disabled) { background: var(--navy-700); border-color: var(--navy-700); color: var(--white); }
+
+    .btn-teal { background: var(--teal-700); color: var(--white); border-color: var(--teal-700); }
+    .btn-teal:hover:not(:disabled) { background: var(--teal-800); border-color: var(--teal-800); color: var(--white); }
+
+    .btn-audio {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: var(--radius-full);
+      background: var(--teal-50);
+      border: 1px solid rgba(15, 118, 110, 0.25);
+      color: var(--teal-800);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-audio:hover { background: var(--teal-700); color: var(--white); border-color: var(--teal-700); }
+
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+
+    /* ==================== 01 WARM-UP: FIRST-DAY DESK REALITY CHECK ==================== */
+    .audit-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 14px 0 22px;
+    }
+
+    .audit-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 18px;
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      flex-wrap: wrap;
+    }
+
+    .audit-row-text {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--navy-900);
+      flex: 1 1 280px;
+    }
+
+    .audit-num {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--teal-700);
+      background: var(--teal-50);
+      border: 1px solid rgba(15, 118, 110, 0.2);
+      padding: 3px 8px;
+      border-radius: var(--radius-full);
+      flex-shrink: 0;
+    }
+
+    .status-group {
+      display: inline-flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .status-pill {
+      border: 1px solid var(--slate-300);
+      background: var(--white);
+      color: var(--slate-600);
+      font: 700 12.5px 'Plus Jakarta Sans', sans-serif;
+      padding: 6px 13px;
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .status-pill:hover { border-color: var(--navy-900); color: var(--navy-900); }
+    .status-pill.sel-yes { background: var(--teal-700); border-color: var(--teal-700); color: var(--white); }
+    .status-pill.sel-no { background: var(--navy-900); border-color: var(--navy-900); color: var(--white); }
+    .status-pill.sel-pending { background: var(--gold-500); border-color: var(--gold-500); color: var(--navy-950); }
+
+    .prompt-panel {
+      background: var(--navy-950);
+      color: var(--white);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      border: 1px solid rgba(212, 168, 67, 0.28);
+    }
+
+    .prompt-panel h3 { color: var(--gold-400); margin: 0 0 10px; font-size: 16px; }
+    .prompt-panel ul { margin: 0; padding-left: 20px; color: var(--slate-100); font-size: 15px; }
+    .prompt-panel li { margin: 6px 0; }
+
+    /* ==================== FLIP CARDS ==================== */
+    .flip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+      margin: 14px 0 26px;
+    }
+
+    .flip-card { perspective: 1000px; height: 235px; cursor: pointer; }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.is-flipped .flip-card-inner { transform: rotateY(180deg); }
+
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: space-between;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .flip-front-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; text-align: left; }
+    .flip-word-group { flex: 1; min-width: 0; padding-right: 6px; }
+
+    .flip-back {
+      transform: rotateY(180deg);
+      background: var(--navy-950);
+      border-color: var(--navy-800);
+      color: var(--white);
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .flip-pos {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: lowercase;
+      color: var(--teal-700);
+      background: var(--teal-50);
+      padding: 3px 10px;
+      border-radius: var(--radius-full);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .flip-word { font-size: 1.45rem; font-weight: 800; color: var(--navy-900); line-height: 1.18; letter-spacing: -0.015em; }
+    .flip-word-chunk { font-size: 1.2rem; font-weight: 800; color: var(--navy-900); line-height: 1.25; }
+    .flip-ipa { font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem; color: var(--slate-500); margin-top: 4px; }
+    .flip-example { font-size: 0.9rem; color: var(--slate-700); font-weight: 500; text-align: center; margin: 0; }
+    .flip-audio-row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+    .flip-back-word { font-size: 1.4rem; font-weight: 800; color: var(--gold-400); line-height: 1.2; }
+    .flip-back-meaning { font-size: 0.94rem; color: var(--slate-100); max-width: 28ch; margin: 0; }
+    .flip-hint { font-size: 0.72rem; color: var(--slate-400); }
+
+    /* ==================== 02 VOCAB PRACTICE: IT TICKET DISPATCH ==================== */
+    .gear-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 14px 16px;
+      background: var(--slate-100);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      margin: 12px 0 18px;
+    }
+
+    .gear-chip {
+      padding: 8px 14px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--slate-300);
+      background: var(--white);
+      color: var(--navy-900);
+      font: 700 13.5px 'Plus Jakarta Sans', sans-serif;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .gear-chip:hover { border-color: var(--teal-700); color: var(--teal-800); }
+    .gear-chip.is-selected { background: var(--navy-900); border-color: var(--navy-900); color: var(--gold-400); }
+    .gear-chip.is-used { opacity: 0.55; }
+
+    .ticket-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .ticket-card {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.16s, background 0.16s, box-shadow 0.16s;
+    }
+    .ticket-card:hover { border-color: var(--teal-700); box-shadow: var(--shadow-sm); }
+    .ticket-card.is-filled { background: var(--white); border-color: var(--navy-700); }
+
+    .ticket-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ticket-id {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--slate-500);
+    }
+
+    .ticket-slot {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      background: var(--slate-200);
+      color: var(--slate-600);
+    }
+    .ticket-card.is-filled .ticket-slot {
+      background: var(--teal-50);
+      border: 1px solid rgba(15, 118, 110, 0.28);
+      color: var(--teal-800);
+    }
+
+    .ticket-desc { font-size: 14px; color: var(--slate-700); margin: 0; line-height: 1.5; }
+
+    /* ==================== INTELLIGIBILITY ==================== */
+    .pron-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 12px; }
+    .pron-card { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; }
+
+    /* ==================== 04 READING: IT DESK GUIDE ==================== */
+    .reading-shell {
+      background: var(--navy-950);
+      color: var(--white);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      border: 1px solid rgba(212, 168, 67, 0.25);
+      margin-bottom: 22px;
+    }
+
+    .author-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .author-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .author-avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .guide-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .guide-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+    }
+
+    .guide-card-label {
+      display: inline-block;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gold-400);
+      margin-bottom: 8px;
+    }
+
+    .guide-card p {
+      margin: 0 0 10px;
+      font-size: 15px;
+      color: var(--slate-100);
+      line-height: 1.7;
+    }
+    .guide-card p:last-child { margin-bottom: 0; }
+
+    /* ==================== 05 GRAMMAR: DISTANCE TRIAGE & SIGN CLINIC ==================== */
+    .table-scroll { overflow-x: auto; margin: 14px 0 22px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+    th, td { padding: 11px 14px; border: 1px solid var(--slate-200); text-align: left; vertical-align: top; }
+    th { background: var(--navy-900); color: var(--white); font-weight: 600; }
+    tbody tr:nth-child(even) { background: var(--slate-50); }
+
+    .triage-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin: 14px 0 24px;
+    }
+
+    .triage-card {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .distance-badge {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      gap: 8px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      background: var(--navy-900);
+      color: var(--gold-400);
+    }
+
+    .sign-row {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .office-sign-plate {
+      background: var(--white);
+      border: 1px solid var(--slate-300);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--navy-900);
+    }
+
+    .sign-input-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .text-input {
+      border: 1px solid var(--slate-300);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      font: 500 14.5px 'Plus Jakarta Sans', sans-serif;
+      color: var(--navy-900);
+      background: var(--white);
+      width: 100%;
+    }
+
+    /* ==================== 06 SPEAKING: INSTANT REACTION PROMPTS ==================== */
+    .alert-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 12px 0 16px;
+    }
+
+    .alert-tab-btn {
+      padding: 8px 14px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--slate-300);
+      background: var(--white);
+      color: var(--slate-600);
+      font: 700 13px 'Plus Jakarta Sans', sans-serif;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .alert-tab-btn:hover { border-color: var(--navy-900); color: var(--navy-900); }
+    .alert-tab-btn.active { background: var(--navy-900); border-color: var(--navy-900); color: var(--gold-400); }
+
+    .alert-stage {
+      background: var(--navy-950);
+      color: var(--white);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      border: 1px solid rgba(212, 168, 67, 0.28);
+      margin-bottom: 18px;
+    }
+
+    .alert-stage-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 22px;
+      align-items: center;
+    }
+
+    .artifact-frame {
+      background: var(--navy-800);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .artifact-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: var(--radius-sm);
+    }
+
+    .cue-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 16px;
+    }
+
+    .cue-pill {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: var(--radius-full);
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(212, 168, 67, 0.4);
+      color: var(--gold-400);
+    }
+
+    .mission-box {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      font-size: 14px;
+      color: var(--slate-100);
+    }
+
+    .mission-box strong { color: var(--teal-300); display: block; margin-bottom: 6px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; font-family: 'IBM Plex Mono', monospace; }
+
+    /* ==================== GENERAL LISTS, CHECKLIST & INPUTS ==================== */
+    .line { padding: 15px 0; border-bottom: 1px solid var(--slate-200); }
+    .line:last-child { border-bottom: 0; }
+
+    .checklist-box {
+      background: var(--teal-50);
+      border: 1px solid rgba(15, 118, 110, 0.22);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      margin-top: 16px;
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 9px 0;
+      font-size: 14.5px;
+      color: var(--slate-900);
+      cursor: pointer;
+    }
+    .checklist-item input { margin-top: 4px; accent-color: var(--teal-700); }
+
+    label.field-label { display: block; font-weight: 600; color: var(--navy-900); margin: 14px 0; }
+
+    textarea, input[type="password"] {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 15px;
+      border: 1px solid var(--slate-300);
+      border-radius: var(--radius-sm);
+      padding: 11px 13px;
+      width: 100%;
+      margin-top: 6px;
+      color: var(--slate-900);
+      background: var(--white);
+    }
+    textarea { min-height: 82px; resize: vertical; }
+
+    .feedback-msg { margin: 8px 0 0; font-size: 13.5px; font-weight: 600; min-height: 20px; }
+    .good { color: var(--teal-800); }
+    .bad { color: var(--danger-600); }
+
+    .end-nav { display: flex; justify-content: space-between; align-items: center; margin: 26px 0 8px; gap: 12px; }
+
+    /* ==================== FOOTER ==================== */
+    footer.studio-site-footer {
+      background: var(--navy-950);
+      border-top: 1px solid rgba(212, 168, 67, 0.28);
+      color: var(--slate-200);
+      padding: 24px 24px;
+      margin-top: 24px;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.82rem;
+    }
+
+    .footer-brand-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+
+    .footer-logo-wrap { display: inline-flex; align-items: center; height: 34px; overflow: hidden; flex-shrink: 0; }
+    .footer-logo-white { height: 64px; width: auto; object-fit: contain; margin: -15px 0; display: block; }
+
+    .footer-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .footer-link-pill {
+      color: var(--slate-200);
+      font-weight: 600;
+      text-decoration: none;
+      padding: 7px 14px;
+      border-radius: var(--radius-full);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      white-space: nowrap;
+      transition: all 0.16s;
+    }
+    .footer-link-pill:hover { border-color: var(--teal-300); color: var(--white); }
+
+    .footer-teacher-portal {
+      color: var(--gold-400);
+      font-weight: 700;
+      text-decoration: none;
+      padding: 7px 14px;
+      border-radius: var(--radius-full);
+      border: 1px solid rgba(212, 168, 67, 0.4);
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.16s;
+    }
+    .footer-teacher-portal:hover { background: rgba(212, 168, 67, 0.14); color: var(--white); }
+
+    dialog {
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 26px 28px;
+      max-width: 400px;
+      width: 92%;
+      box-shadow: var(--shadow-md);
+    }
+    dialog::backdrop { background: rgba(7, 21, 39, 0.58); backdrop-filter: blur(4px); }
+
+    @media (max-width: 820px) {
+      .site-header-inner { height: auto; padding: 12px 16px; flex-wrap: wrap; }
+      header.workspace-hero-banner { padding: 30px 22px; min-height: 200px; }
+      article.card-block { padding: 20px; }
+      .guide-grid, .alert-stage-grid, .sign-input-row { grid-template-columns: 1fr; }
+      .footer-inner { justify-content: center; text-align: center; }
+    }
+
+    @media print {
+      header.site-header, nav.module-nav-grid, .end-nav, footer.studio-site-footer, button, dialog { display: none !important; }
+      body { background: #fff; }
+      article.card-block { break-inside: avoid; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="../index.html" class="header-brand">
+        <span class="brand-logo-wrap">
+          <img
+            src="../../../assets/logo-white-lockup.webp"
+            onerror="this.onerror=null;this.src='https://learning-development-studio.github.io/english-hub/assets/logo-white-lockup.webp';"
+            alt="Learning &amp; Development Studio"
+            class="brand-logo-white"
+          >
+        </span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="header-course">English Hub &middot; Business Foundations</span>
+      </a>
+      <div class="header-links">
+        <button type="button" class="header-student" id="studentName" onclick="editStudentName()">Student &middot; Guest</button>
+        <button type="button" class="header-teacher-btn" id="teacherToggleBtn" onclick="openTeacherModal()">Teacher's Version &#8599;</button>
+        <a class="header-back-link" href="../index.html">&larr; Back to Menu</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <header class="workspace-hero-banner">
+      <h1>First-Day Security &amp; <span>Setup</span></h1>
+      <p>New equipment, strict office rules, and a busy first morning. Point out the right gear and give clear setup instructions without hesitation.</p>
+    </header>
+
+    <nav class="module-nav-grid" id="nav" aria-label="Lesson modules"></nav>
+
+    <div id="screen"></div>
+
+    <div class="end-nav">
+      <button type="button" class="btn" id="prev">&larr; Previous</button>
+      <span id="count" class="mono"></span>
+      <button type="button" class="btn btn-primary" id="next">Next &rarr;</button>
+    </div>
+  </main>
+
+  <footer class="studio-site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand-row">
+        <span class="footer-logo-wrap">
+          <img
+            src="../../../assets/logo-white-lockup.webp"
+            onerror="this.onerror=null;this.src='https://learning-development-studio.github.io/english-hub/assets/logo-white-lockup.webp';"
+            alt="Learning &amp; Development Studio"
+            class="footer-logo-white"
+          >
+        </span>
+        <div>Learning &amp; Development Studio &middot; Educate &bull; Design &bull; Grow &middot; English Hub &middot; First-Day Security &amp; Setup (Business Foundations)</div>
+      </div>
+      <div class="footer-actions">
+        <a href="./explore.html" class="footer-link-pill">Explore Worksheet &rarr;</a>
+        <a href="../../../teacher-hub/Business-Foundations/first-day-security-and-setup/index.html" class="footer-teacher-portal">Teacher's Portal &amp; Printable Version &rarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="teacherDialog">
+    <span class="kicker">Faculty Access</span>
+    <h3 style="margin-top: 4px;">Teacher's Version</h3>
+    <p class="lead" style="font-size: 14px;">Enter your authorized faculty PIN to unlock live teaching sequences and answer keys.</p>
+    <input id="pinInput" type="password" placeholder="Enter PIN" aria-label="Teacher PIN" autocomplete="off">
+    <p id="pinMessage" class="feedback-msg bad"></p>
+    <div class="actions" style="margin-top: 14px; justify-content: flex-end;">
+      <button type="button" class="btn" onclick="document.getElementById('teacherDialog').close()">Cancel</button>
+      <button type="button" class="btn btn-primary" onclick="authorizeTeacher()">Unlock</button>
+    </div>
+  </dialog>
+
+  <script>
+    const MODULE_NAMES = [
+      'Warm-up',
+      'Vocabulary',
+      'Workplace Expressions',
+      'Reading',
+      'Grammar',
+      'Speaking',
+      'Exit Ticket'
+    ];
+
+    const VALID_PINS = ['0410', '2064'];
+    const STORAGE_KEY = 'bf_u02_l02_state';
+
+    let current = 0;
+    let isTeacher = false;
+    let activeGear = '';
+    let activeAlert = 0;
+
+    const savedState = (() => {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') || {}; }
+      catch (_) { return {}; }
+    })();
+
+    const savedInputs = savedState.inputs || {};
+    const auditChoices = savedState.audit || {};
+    const ticketAssignments = savedState.tickets || {};
+
+    const $ = (id) => document.getElementById(id);
+
+    function persistState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          inputs: savedInputs,
+          audit: auditChoices,
+          tickets: ticketAssignments
+        }));
+      } catch (_) {}
+    }
+
+    function getStoredStudentName() {
+      try {
+        const direct = localStorage.getItem('ld_student_name');
+        if (direct && direct.trim()) return direct.trim();
+        const raw = localStorage.getItem('ld-english-hub');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && (parsed.studentName || parsed.name)) {
+            return String(parsed.studentName || parsed.name).trim();
+          }
+        }
+      } catch (_) {}
+      return '';
+    }
+
+    (function initSession() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const student = params.get('name') || getStoredStudentName() || 'Guest';
+        $('studentName').textContent = 'Student · ' + student;
+        if (params.get('role') === 'teacher') isTeacher = true;
+      } catch (_) {
+        $('studentName').textContent = 'Student · Guest';
+      }
+    })();
+
+    const WARMUP_ITEMS = [
+      { id: 'a1', num: '01', text: 'There is a laptop or computer on my desk.' },
+      { id: 'a2', num: '02', text: 'My monitor is ready on my workstation.' },
+      { id: 'a3', num: '03', text: 'There are spare cables in my desk drawer.' },
+      { id: 'a4', num: '04', text: 'My office badge is on my desk or lanyard.' },
+      { id: 'a5', num: '05', text: 'There is a quiet space near my desk for calls.' }
+    ];
+
+    const VOCAB = [
+      { word: 'keycard', pos: 'noun', ipa: '/ˈkiːkɑːrd/', example: 'Her keycard is on her lanyard.', meaning: 'A plastic access card for office doors and elevators.' },
+      { word: 'power strip', pos: 'noun', ipa: '/ˈpaʊər strɪp/', example: 'There is a power strip under the workstation.', meaning: 'A multi-outlet bar for laptop and monitor plugs.' },
+      { word: 'docking station', pos: 'noun', ipa: '/ˈdɒkɪŋ ˈsteɪʃən/', example: 'My workstation has a docking station for two monitors.', meaning: 'A desk hub that links a laptop to screens and cables.' },
+      { word: 'shredder', pos: 'noun', ipa: '/ˈʃrɛdər/', example: 'There is a shredder behind the main printer.', meaning: 'A machine that cuts confidential paper into tiny strips.' },
+      { word: 'headset', pos: 'noun', ipa: '/ˈhɛdsɛt/', example: 'His spare headset is in the desk drawer.', meaning: 'Headphones with a built-in microphone for work calls.' },
+      { word: 'sticky note', pos: 'noun', ipa: '/ˈstɪki noʊt/', example: 'There is a yellow sticky note on the monitor.', meaning: 'A small square paper with light glue for quick reminders.' }
+    ];
+
+    // Shuffled bank order (never matching ticket order 1:1)
+    const GEAR_BANK = ['sticky note', 'headset', 'docking station', 'shredder', 'keycard', 'power strip'];
+
+    const IT_TICKETS = [
+      { id: 't1', code: 'TICKET #101', desc: 'Floor 3, Desk 9: Two monitors are on the desk, and there is no desk hub for the laptop.', answer: 'docking station' },
+      { id: 't2', code: 'TICKET #102', desc: 'Front desk: Elena is a new hire, and her plastic door access card is still pending.', answer: 'keycard' },
+      { id: 't3', code: 'TICKET #103', desc: 'Finance corner: There are old confidential pages behind the printer, and there is no paper cutter machine.', answer: 'shredder' },
+      { id: 't4', code: 'TICKET #104', desc: 'Workstation 12: There is only one wall outlet under the desk for four plugs.', answer: 'power strip' },
+      { id: 't5', code: 'TICKET #105', desc: 'Security check on Desk 6: There is a small yellow paper square with a password on the monitor.', answer: 'sticky note' },
+      { id: 't6', code: 'TICKET #106', desc: 'Operations desk: Marcus has a laptop, and his microphone headphones for calls are still pending.', answer: 'headset' }
+    ];
+
+    const EXPRESSIONS = [
+      { phrase: 'Over here.', use: 'pointing near', ipa: '/ˌoʊvər ˈhɪər/', example: 'Your workstation is over here, next to the window.', meaning: 'Right here, close to the speaker.' },
+      { phrase: 'Over there.', use: 'pointing far', ipa: '/ˌoʊvər ˈðɛər/', example: 'The shredder is over there, behind the printer.', meaning: 'In that spot across the room, far from the speaker.' },
+      { phrase: 'Watch out!', use: 'warning', ipa: '/wɒtʃ ˈaʊt/', example: 'Watch out! There is a power strip under your chair.', meaning: 'Be careful right now; a quick safety alert.' },
+      { phrase: 'Got it, thanks!', use: 'confirming', ipa: '/ˈɡɒt ɪt θæŋks/', example: 'The front desk is by the elevators. — Got it, thanks!', meaning: 'I understand clearly; thank you.' }
+    ];
+
+    const TRIAGE_ITEMS = [
+      {
+        badge: 'FAR · 1 ITEM',
+        sentence: '_____ shredder over there _____ behind the printer.',
+        options: ['This ... is', 'That ... is', 'Those ... are', 'These ... are'],
+        correct: 'That ... is'
+      },
+      {
+        badge: 'NEAR · 2 ITEMS',
+        sentence: '_____ spare cables over here _____ for your docking station.',
+        options: ['That ... is', 'Those ... are', 'These ... are', 'This ... is'],
+        correct: 'These ... are'
+      },
+      {
+        badge: 'FAR · 4 ITEMS',
+        sentence: '_____ lockers behind the front desk _____ for visitors.',
+        options: ['Those ... are', 'These ... are', 'That ... is', 'This ... is'],
+        correct: 'Those ... are'
+      },
+      {
+        badge: 'NEAR · 1 ITEM',
+        sentence: '_____ keycard in my hand _____ for Floor 3.',
+        options: ['These ... are', 'This ... is', 'Those ... are', 'That ... is'],
+        correct: 'This ... is'
+      }
+    ];
+
+    const SIGN_CLINIC = [
+      {
+        code: 'SIGN 01',
+        broken: 'These keycard is for Floor 3.',
+        answers: ['this keycard is for floor 3.']
+      },
+      {
+        code: 'SIGN 02',
+        broken: 'No share your password with coworkers.',
+        answers: ["don't share your password with coworkers.", "do not share your password with coworkers.", "please don't share your password with coworkers."]
+      },
+      {
+        code: 'SIGN 03',
+        broken: 'That headsets over there are for team calls.',
+        answers: ['those headsets over there are for team calls.']
+      },
+      {
+        code: 'SIGN 04',
+        broken: 'Not leave confidential folders on the printer.',
+        answers: ["don't leave confidential folders on the printer.", "do not leave confidential folders on the printer.", "please don't leave confidential folders on the printer."]
+      }
+    ];
+
+    const SPEAKING_ALERTS = [
+      {
+        id: 'al1',
+        label: 'Alert 01 · Monitor Note',
+        title: 'Password on a Sticky Note',
+        distance: 'NEAR (1 sticky note) · FAR (shredder)',
+        cues: ['sticky note (near)', 'password', 'lock screen', 'shredder (far)'],
+        situation: 'A new colleague is at Desk 4 right next to you. There is a yellow sticky note with their login password on the monitor.',
+        svg: `
+          <svg class="artifact-svg" viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Monitor with a yellow sticky note showing a password">
+            <rect width="400" height="220" rx="8" fill="#071527"/>
+            <rect x="70" y="24" width="260" height="142" rx="8" fill="#133E68" stroke="#4DD0E1" stroke-width="2"/>
+            <rect x="84" y="38" width="232" height="114" rx="4" fill="#0B2545"/>
+            <rect x="178" y="166" width="44" height="24" fill="#334155"/>
+            <rect x="142" y="190" width="116" height="10" rx="4" fill="#64748B"/>
+            <rect x="228" y="66" width="84" height="74" rx="3" fill="#FEF08A" stroke="#D4A843" stroke-width="1.5"/>
+            <text x="238" y="88" fill="#0A192F" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="700">LOGIN PIN</text>
+            <text x="238" y="108" fill="#DC2626" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700">4829#Pass</text>
+            <text x="238" y="128" fill="#475569" font-family="IBM Plex Mono, monospace" font-size="9">Floor 3 Wi-Fi</text>
+            <text x="98" y="72" fill="#4DD0E1" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700">DESK 04 · UNLOCKED</text>
+            <rect x="98" y="86" width="110" height="8" rx="3" fill="#1E3A8A"/>
+            <rect x="98" y="102" width="86" height="8" rx="3" fill="#1E3A8A"/>
+            <rect x="98" y="118" width="96" height="8" rx="3" fill="#1E3A8A"/>
+          </svg>
+        `
+      },
+      {
+        id: 'al2',
+        label: 'Alert 02 · Floor Cables',
+        title: 'Loose Cables & Power Strip',
+        distance: 'NEAR (3 loose cables + 1 power strip)',
+        cues: ['cables (near)', 'power strip (near)', 'main switch', 'Watch out!'],
+        situation: 'Your coworker is right beside you with a rolling chair. There are three loose cables and an open power strip directly under the wheels.',
+        svg: `
+          <svg class="artifact-svg" viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Power strip on floor with loose cables">
+            <rect width="400" height="220" rx="8" fill="#071527"/>
+            <rect x="44" y="138" width="210" height="44" rx="8" fill="#E2E8F0" stroke="#94A3B8" stroke-width="2"/>
+            <circle cx="72" cy="160" r="9" fill="#DC2626"/>
+            <text x="58" y="128" fill="#E5A922" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="700">MAIN SWITCH</text>
+            <rect x="102" y="150" width="24" height="20" rx="3" fill="#0B2545"/>
+            <rect x="142" y="150" width="24" height="20" rx="3" fill="#0B2545"/>
+            <rect x="182" y="150" width="24" height="20" rx="3" fill="#0B2545"/>
+            <rect x="220" y="150" width="20" height="20" rx="3" fill="#0B2545"/>
+            <path d="M114 150 C114 90, 210 104, 290 66" fill="none" stroke="#4DD0E1" stroke-width="4" stroke-linecap="round"/>
+            <path d="M154 150 C154 102, 260 124, 344 92" fill="none" stroke="#D4A843" stroke-width="4" stroke-linecap="round"/>
+            <path d="M194 150 C205 112, 295 148, 360 132" fill="none" stroke="#14B8A6" stroke-width="4" stroke-linecap="round"/>
+            <rect x="256" y="24" width="120" height="26" rx="13" fill="rgba(220,38,38,0.22)" stroke="#DC2626"/>
+            <text x="316" y="41" text-anchor="middle" fill="#FCA5A5" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700">3 LOOSE CABLES</text>
+          </svg>
+        `
+      },
+      {
+        id: 'al3',
+        label: 'Alert 03 · Printer Tray',
+        title: 'Confidential Folders Across the Room',
+        distance: 'FAR (2 folders + 1 shredder)',
+        cues: ['folders (far)', 'printer (far)', 'shredder (far)', 'Over there.'],
+        situation: 'Across the room on the shared printer, there are two confidential client folders next to the shredder. Nobody is at the printer.',
+        svg: `
+          <svg class="artifact-svg" viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Shared printer across the room with confidential folders and a shredder">
+            <rect width="400" height="220" rx="8" fill="#071527"/>
+            <rect x="40" y="88" width="190" height="92" rx="8" fill="#133E68" stroke="#4DD0E1" stroke-width="1.5"/>
+            <text x="58" y="114" fill="#CBD5E1" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700">SHARED PRINTER</text>
+            <rect x="64" y="42" width="136" height="46" rx="4" fill="#FEF8EB" stroke="#D4A843" stroke-width="2"/>
+            <rect x="78" y="54" width="136" height="46" rx="4" fill="#FFFFFF" stroke="#D4A843" stroke-width="2"/>
+            <text x="146" y="81" text-anchor="middle" fill="#DC2626" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700">CONFIDENTIAL (x2)</text>
+            <rect x="266" y="76" width="96" height="104" rx="8" fill="#0B2545" stroke="#D4A843" stroke-width="1.5"/>
+            <rect x="282" y="92" width="64" height="10" rx="3" fill="#071527" stroke="#4DD0E1"/>
+            <text x="314" y="136" text-anchor="middle" fill="#E5A922" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700">SHREDDER</text>
+            <text x="314" y="156" text-anchor="middle" fill="#94A3B8" font-family="Plus Jakarta Sans, sans-serif" font-size="10">Across the room</text>
+          </svg>
+        `
+      },
+      {
+        id: 'al4',
+        label: 'Alert 04 · First-Day Kit',
+        title: 'Keycard, Docking Station & Staff Scanner',
+        distance: 'NEAR (1 keycard + 1 docking station) · FAR (1 scanner)',
+        cues: ['keycard (near)', 'docking station (near)', 'scanner (far)', 'tap / plug in'],
+        situation: 'A new hire is next to Desk 2 with a keycard in hand. There is a docking station on the desk and a staff door scanner at the end of the hallway.',
+        svg: `
+          <svg class="artifact-svg" viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Keycard and docking station near the desk, scanner across the hall">
+            <rect width="400" height="220" rx="8" fill="#071527"/>
+            <rect x="28" y="34" width="170" height="152" rx="8" fill="#133E68" stroke="#14B8A6" stroke-width="1.5"/>
+            <text x="44" y="58" fill="#4DD0E1" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700">NEAR · DESK 02</text>
+            <rect x="44" y="72" width="138" height="40" rx="5" fill="#FFFFFF"/>
+            <text x="58" y="96" fill="#001F54" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700">KEYCARD · FL 3</text>
+            <rect x="44" y="124" width="138" height="44" rx="5" fill="#0B2545" stroke="#D4A843"/>
+            <text x="113" y="150" text-anchor="middle" fill="#E5A922" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="700">DOCKING STATION</text>
+
+            <rect x="234" y="34" width="138" height="152" rx="8" fill="#0B2545" stroke="#D4A843" stroke-dasharray="5 3"/>
+            <text x="250" y="58" fill="#E5A922" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700">FAR · HALLWAY</text>
+            <rect x="266" y="84" width="74" height="72" rx="8" fill="#133E68" stroke="#4DD0E1" stroke-width="2"/>
+            <circle cx="303" cy="112" r="14" fill="rgba(20,184,166,0.28)" stroke="#14B8A6" stroke-width="2"/>
+            <text x="303" y="144" text-anchor="middle" fill="#E2E8F0" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="700">DOOR SCANNER</text>
+          </svg>
+        `
+      }
+    ];
+
+    const TEACHER_NOTES = [
+      {
+        setup: 'Run the First-Day Desk Reality Check strictly in [P] (To Be, There is/are, have/has, prepositions). Do NOT introduce demonstratives or imperatives yet.',
+        modeling: 'Model two items aloud from your own desk: "There is a laptop on my desk. My office badge is on my lanyard."',
+        check: 'Ask the two oral prompt questions below the checklist to diagnose readiness and basic office nouns.',
+        keys: 'Diagnostic [P] only. No right/wrong answers.'
+      },
+      {
+        setup: 'Present the 6 Flip Cards with real studio MP3 files first, then drill the intelligibility pair (this /ðɪs/ vs. these /ðiːz/ and DON\'T + verb).',
+        modeling: 'Exaggerate the short /ɪ/ + /s/ in "this" vs. the long /iː/ + /z/ in "these". Click one gear chip and one ticket to model IT Ticket Dispatch.',
+        check: 'Have the learner assign all 6 IT Tickets from the shuffled bank and click Check Dispatch.',
+        keys: '#101 docking station · #102 keycard · #103 shredder · #104 power strip · #105 sticky note · #106 headset.'
+      },
+      {
+        setup: 'Teach all 4 Workplace Expressions as fixed pragmatic blocks (no grammar breakdown of "Watch out" or "Got it").',
+        modeling: 'Pair "Over here" with a close gesture and "Over there" with a far gesture. Practice quick tone on "Watch out!" and warm tone on "Got it, thanks!".',
+        check: 'Point to one near object and one far object in the room; elicit "Over here" / "Over there" + "Got it, thanks!".',
+        keys: 'Fixed blocks: Over here. / Over there. / Watch out! / Got it, thanks!'
+      },
+      {
+        setup: 'Have the learner read David\'s First-Day Desk Guide silently first. Keep the optional audio for AFTER silent reading.',
+        modeling: 'Ask a quick gist question before checking: "Is David\'s guide about office lunch or desk setup & security?"',
+        check: 'Complete the 4 Quick Checks, then highlight how David uses this/that/these/those and imperatives (+ / −).',
+        keys: '1. Over here (at the workstation) · 2. Over there (across the room) · 3. Not allowed · 4. Approved.'
+      },
+      {
+        setup: 'Use Table 1 (Near/Far × Singular/Plural) and Table 2 (Imperatives + / −). Neutralize Spanish L1 errors ("No share" ❌ → "Don\'t share" ✅; "These keycard" ❌ → "This keycard" ✅).',
+        modeling: 'Hold up 1 pen ("This pen is blue") and 2 pens ("These pens are blue"), then point across the room ("That door / Those chairs").',
+        check: 'Run Practice A (Distance Triage) and Practice B (Security Sign Clinic — let the learner spot each error independently).',
+        keys: 'Part A: 1. That ... is · 2. These ... are · 3. Those ... are · 4. This ... is. Part B: 1. This keycard is for Floor 3. · 2. Don\'t share your password with coworkers. · 3. Those headsets over there are for team calls. · 4. Don\'t leave confidential folders on the printer.'
+      },
+      {
+        setup: 'Run Mechanic #12 (Instant Reaction Prompts). Show Alerts 01–04 one by one; the learner reacts spontaneously aloud without a script.',
+        modeling: 'Model Alert 01 briefly: "Watch out! This sticky note has your password. Put it in that shredder over there. Don\'t write passwords on sticky notes!"',
+        check: 'After each reaction, ask 1 live follow-up question ("Is that shredder behind the printer? / Are these cables for the monitor?") so the learner answers naturally.',
+        keys: 'Assess live: demonstrative distance/number, base verb imperatives (+), Don\'t imperatives (−), and 2+ Workplace Expressions.'
+      },
+      {
+        setup: 'Close earlier tabs so the learner writes independently with zero copyable template text.',
+        modeling: 'Confirm all 4 prompts are saved automatically to localStorage and represent real first-day rules for their own workplace or Floor 3.',
+        check: 'Check agreement (this/that + singular, these/those + plural) and clean imperative structure (no "You lock" or "No share").',
+        keys: 'Record E0–E3 separately for: demonstratives, affirmative imperatives, negative imperatives, and vocabulary precision.'
+      }
+    ];
+
+    function renderTeacherAccordion(idx) {
+      if (!isTeacher) return '';
+      const n = TEACHER_NOTES[idx];
+      return `
+        <details class="teacher-note-box">
+          <summary>Teacher's Live Sequence &middot; Module ${String(idx + 1).padStart(2, '0')}</summary>
+          <div class="teacher-steps">
+            <div class="teacher-step-item"><strong>1. Setup</strong>${n.setup}</div>
+            <div class="teacher-step-item"><strong>2. Modeling</strong>${n.modeling}</div>
+            <div class="teacher-step-item"><strong>3. Check</strong>${n.check}</div>
+            <div class="teacher-step-item"><strong>4. Keys</strong>${n.keys}</div>
+          </div>
+        </details>
+      `;
+    }
+
+    function audioBtn(file, label) {
+      return `<button type="button" class="btn-audio" onclick="event.stopPropagation(); playAudio(this, '${file}')">&#9654; ${label}</button>`;
+    }
+
+    function playAudio(btn, file) {
+      const original = btn.dataset.label || btn.textContent;
+      btn.dataset.label = original;
+      const audio = new Audio('audio/' + file + '.mp3');
+      audio.play().catch(() => {
+        btn.textContent = 'Audio pending studio file';
+        setTimeout(() => { btn.textContent = original; }, 2200);
+      });
+    }
+
+    function renderFlipCard(item, idx, type) {
+      const num = String(idx + 1).padStart(2, '0');
+      const isVocab = type === 'vocab';
+      const term = isVocab ? item.word : item.phrase;
+      const badge = isVocab ? item.pos : item.use.toLowerCase();
+      const termClass = isVocab ? 'flip-word' : 'flip-word-chunk';
+      const mainFile = isVocab ? `vocab-${num}-word` : `expr-${num}-phrase`;
+      const exFile = isVocab ? `vocab-${num}-example` : `expr-${num}-example`;
+      const mainLabel = isVocab ? 'Word' : 'Phrase';
+
+      return `
+        <div class="flip-card" role="button" tabindex="0" aria-label="Flip card for ${term}"
+             onclick="this.classList.toggle('is-flipped')"
+             onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('is-flipped');}">
+          <div class="flip-card-inner">
+            <div class="flip-face">
+              <div class="flip-front-top">
+                <div class="flip-word-group">
+                  <div class="${termClass}">${term}</div>
+                  <div class="flip-ipa">${item.ipa}</div>
+                </div>
+                <span class="flip-pos">${badge}</span>
+              </div>
+              <div class="flip-example">"${item.example}"</div>
+              <div class="flip-audio-row" onclick="event.stopPropagation()">
+                ${audioBtn(mainFile, mainLabel)}
+                ${audioBtn(exFile, 'Example')}
+              </div>
+            </div>
+            <div class="flip-face flip-back">
+              <div class="flip-back-word">${term}</div>
+              <div class="flip-back-meaning">${item.meaning}</div>
+              <div class="flip-hint">Click to flip back</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function setAudit(id, val) {
+      auditChoices[id] = val;
+      persistState();
+      render();
+    }
+
+    function pickGear(word) {
+      activeGear = activeGear === word ? '' : word;
+      render();
+    }
+
+    function assignTicket(ticketId) {
+      if (activeGear) {
+        ticketAssignments[ticketId] = activeGear;
+        activeGear = '';
+      } else if (ticketAssignments[ticketId]) {
+        delete ticketAssignments[ticketId];
+      }
+      persistState();
+      render();
+    }
+
+    function resetTickets() {
+      Object.keys(ticketAssignments).forEach(k => delete ticketAssignments[k]);
+      activeGear = '';
+      persistState();
+      render();
+    }
+
+    function checkTickets() {
+      let score = 0;
+      IT_TICKETS.forEach(t => { if (ticketAssignments[t.id] === t.answer) score++; });
+      const fb = $('ticketFeedback');
+      if (!fb) return;
+      fb.className = 'feedback-msg ' + (score === IT_TICKETS.length ? 'good' : 'bad');
+      fb.textContent = score === IT_TICKETS.length
+        ? 'All 6 IT tickets dispatched with the exact equipment!'
+        : `${score} / ${IT_TICKETS.length} correct — review the ticket clues and reassign any mismatch.`;
+    }
+
+    function checkChoice(btn) {
+      const fb = btn.parentElement.nextElementSibling;
+      const ok = btn.dataset.answer === 'true';
+      fb.className = 'feedback-msg ' + (ok ? 'good' : 'bad');
+      fb.textContent = ok ? 'Correct.' : 'Review the clue (near/far or singular/plural) and try again.';
+    }
+
+    function renderChoice(question, options, correct) {
+      return `
+        <div class="line">
+          <div style="font-weight: 600; color: var(--navy-900); margin-bottom: 10px;">${question}</div>
+          <div class="actions">
+            ${options.map(opt => `<button type="button" class="btn" data-answer="${opt === correct}" onclick="checkChoice(this)">${opt}</button>`).join('')}
+          </div>
+          <p class="feedback-msg" aria-live="polite"></p>
+        </div>
+      `;
+    }
+
+    function checkSign(idx) {
+      const inp = $('sign' + idx);
+      const fb = $('signFb' + idx);
+      if (!inp || !fb) return;
+      const clean = s => s.trim().toLowerCase().replace(/[’']/g, "'").replace(/\s+/g, ' ').replace(/[.!?]+$/, '') + '.';
+      const val = clean(inp.value);
+      const ok = SIGN_CLINIC[idx].answers.includes(val);
+      fb.className = 'feedback-msg ' + (ok ? 'good' : 'bad');
+      fb.textContent = ok ? 'Clean and accurate!' : 'Check demonstrative agreement (this/that/these/those) or negative imperative form (Don\'t + verb).';
+    }
+
+    function setAlert(idx) {
+      activeAlert = idx;
+      render();
+    }
+
+    function renderTextboxes(labels) {
+      return labels.map((lbl, i) => `
+        <label class="field-label">
+          ${lbl}
+          <textarea data-save="exit-${i}" placeholder="Write your response here..."></textarea>
+        </label>
+      `).join('');
+    }
+
+    const MODULES = [
+      // 01 Warm-up (Strictly [P] only!)
+      () => `
+        <article class="card-block">
+          <span class="kicker">01 &middot; Warm-up</span>
+          <h2>First-Day Desk Reality Check</h2>
+          <p class="lead">Check your real workstation right now. Select <strong>Yes</strong>, <strong>No</strong>, or <strong>Not yet</strong> for each item, then share two answers aloud with your teacher.</p>
+
+          <div class="audit-list">
+            ${WARMUP_ITEMS.map(item => {
+              const cur = auditChoices[item.id] || '';
+              return `
+                <div class="audit-row">
+                  <div class="audit-row-text">
+                    <span class="audit-num">${item.num}</span>
+                    <span>${item.text}</span>
+                  </div>
+                  <div class="status-group" role="group" aria-label="Status for item ${item.num}">
+                    <button type="button" class="status-pill ${cur === 'Yes' ? 'sel-yes' : ''}" onclick="setAudit('${item.id}', 'Yes')">Yes</button>
+                    <button type="button" class="status-pill ${cur === 'No' ? 'sel-no' : ''}" onclick="setAudit('${item.id}', 'No')">No</button>
+                    <button type="button" class="status-pill ${cur === 'Not yet' ? 'sel-pending' : ''}" onclick="setAudit('${item.id}', 'Not yet')">Not yet</button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <div class="prompt-panel">
+            <h3>Quick Oral Exchange</h3>
+            <ul>
+              <li>Is your workstation ready for a busy morning? Why or why not?</li>
+              <li>What equipment is on your desk today, and what is still pending?</li>
+            </ul>
+          </div>
+        </article>
+      `,
+
+      // 02 Vocabulary + Intelligibility + IT Ticket Dispatch Match
+      () => `
+        <article class="card-block">
+          <span class="kicker">02 &middot; Core Vocabulary</span>
+          <h2>First-Day Tech &amp; Security Kit</h2>
+          <p class="lead">Listen to each word and contextual example first, then click any card to flip and confirm the meaning.</p>
+
+          <div class="flip-grid">
+            ${VOCAB.map((v, i) => renderFlipCard(v, i, 'vocab')).join('')}
+          </div>
+        </article>
+
+        <article class="card-block">
+          <span class="kicker">Intelligibility Micro-Focus</span>
+          <h3>Clear Distance &amp; Warning Stress</h3>
+          <p class="lead">Notice the short vowel + /s/ in <strong>this</strong> vs. the long vowel + /z/ in <strong>these</strong>, and the strong warning beat on <strong>DON'T</strong>.</p>
+          <div class="pron-grid">
+            <div class="pron-card">
+              <span class="mono">VOWEL LENGTH &amp; VOICING</span>
+              <div style="font-size:17px; font-weight:800; color:var(--navy-900);">this /ðɪs/ &nbsp;vs.&nbsp; these /ðiːz/</div>
+              <div style="font-size:13.5px; color:var(--slate-600);">"This keycard is new. These keycards are for visitors."</div>
+              <div>${audioBtn('pron-01-this-these', 'Listen & Compare')}</div>
+            </div>
+            <div class="pron-card">
+              <span class="mono">IMPERATIVE STRESS</span>
+              <div style="font-size:17px; font-weight:800; color:var(--navy-900);">LOCK your screen &nbsp;&middot;&nbsp; DON'T share</div>
+              <div style="font-size:13.5px; color:var(--slate-600);">"Lock your screen. Don't share your password."</div>
+              <div>${audioBtn('pron-02-imperatives-dont', 'Listen & Compare')}</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card-block">
+          <span class="kicker">Vocabulary Practice</span>
+          <h3>IT Ticket Dispatch Match</h3>
+          <p class="lead">Select an item from the equipment bank, then click the matching First-Day IT Ticket below. Click a filled ticket without a selected item to clear it.</p>
+
+          <div class="gear-bank" role="group" aria-label="Equipment bank">
+            ${GEAR_BANK.map(word => {
+              const used = Object.values(ticketAssignments).includes(word);
+              const sel = activeGear === word;
+              return `<button type="button" class="gear-chip ${sel ? 'is-selected' : ''} ${used && !sel ? 'is-used' : ''}" onclick="pickGear('${word}')">${word}</button>`;
+            }).join('')}
+          </div>
+
+          <div class="ticket-grid">
+            ${IT_TICKETS.map(t => {
+              const assigned = ticketAssignments[t.id] || '';
+              return `
+                <button type="button" class="ticket-card ${assigned ? 'is-filled' : ''}" onclick="assignTicket('${t.id}')">
+                  <div class="ticket-top">
+                    <span class="ticket-id">${t.code}</span>
+                    <span class="ticket-slot">${assigned || '+ Assign item'}</span>
+                  </div>
+                  <p class="ticket-desc">${t.desc}</p>
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <div class="actions" style="justify-content: space-between;">
+            <p id="ticketFeedback" class="feedback-msg" style="margin:0;" aria-live="polite">Assign all 6 items to their IT tickets, then check your dispatch.</p>
+            <div class="actions">
+              <button type="button" class="btn" onclick="resetTickets()">Reset</button>
+              <button type="button" class="btn btn-primary" onclick="checkTickets()">Check Dispatch</button>
+            </div>
+          </div>
+        </article>
+      `,
+
+      // 03 Workplace Expressions
+      () => `
+        <article class="card-block">
+          <span class="kicker">03 &middot; Workplace Expressions</span>
+          <h2>Pointing &amp; Alerting on Day 1</h2>
+          <p class="lead">Learn these four high-frequency expressions as complete blocks for pointing out office gear, giving quick alerts, and confirming instructions.</p>
+          <div class="flip-grid">
+            ${EXPRESSIONS.map((e, i) => renderFlipCard(e, i, 'expr')).join('')}
+          </div>
+        </article>
+      `,
+
+      // 04 Reading in Context
+      () => `
+        <article class="card-block">
+          <span class="kicker">04 &middot; Reading in Context</span>
+          <h2>David's First-Day Desk Guide</h2>
+          <p class="lead">Read the onboarding guide from IT Support first. Use the optional audio button <strong>after</strong> reading to hear natural rhythm and stress.</p>
+
+          <div class="reading-shell">
+            <div class="author-bar">
+              <div class="author-pill">
+                <img class="author-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80" alt="David Lin">
+                <div>
+                  <strong style="display:block; font-size:15.5px;">David Lin</strong>
+                  <span style="font-size:13px; color:var(--slate-300);">IT Support Lead &middot; Floor 3 Onboarding</span>
+                </div>
+              </div>
+              <button type="button" class="btn btn-teal" onclick="playAudio(this, 'reading-01-david-setup')">&#9654; Listen (after reading)</button>
+            </div>
+
+            <div class="guide-grid">
+              <div class="guide-card">
+                <span class="guide-card-label">Part 1 &middot; Your Desk Setup (Over Here)</span>
+                <p>Welcome to Floor 3! Your workstation is <strong>over here</strong>, next to the glass wall. <strong>This</strong> docking station on your desk is for your laptop and two monitors. <strong>Plug in</strong> your laptop cable here, please.</p>
+                <p><strong>These</strong> headsets in the top drawer are for team calls. <strong>Keep</strong> your spare charger in the drawer. <strong>Don't leave</strong> loose cables on the floor. <strong>Watch out!</strong> There is a power strip under your chair &mdash; <strong>don't unplug</strong> the main switch.</p>
+              </div>
+              <div class="guide-card">
+                <span class="guide-card-label">Part 2 &middot; Access &amp; Security (Over There)</span>
+                <p>Now <strong>look</strong> at the other side of the hallway. <strong>That</strong> scanner <strong>over there</strong>, next to the boardroom, is for staff only. <strong>Tap</strong> this keycard on the scanner. <strong>Those</strong> lockers <strong>over there</strong>, behind the front desk, are for visitor bags.</p>
+                <p><strong>Please lock</strong> your screen before lunch. <strong>Don't share</strong> your password with coworkers or visitors. <strong>Don't write</strong> passwords on a sticky note! <strong>Put</strong> old confidential pages in <strong>that</strong> shredder behind the printer.</p>
+                <p style="color:var(--gold-400); font-weight:600; margin-top:12px;">New hire reply: &ldquo;Got it, thanks!&rdquo;</p>
+              </div>
+            </div>
+          </div>
+
+          <h3>Desk &amp; Security Verification</h3>
+          ${renderChoice('1. Where are the docking station and the headsets?', ['Over here (at the workstation)', 'Over there (behind the front desk)'], 'Over here (at the workstation)')}
+          ${renderChoice('2. Where are the staff scanner and the shredder?', ['Over here (in the top drawer)', 'Over there (on the other side of the hallway)'], 'Over there (on the other side of the hallway)')}
+          ${renderChoice('3. A password on a yellow sticky note on the monitor:', ['Approved', 'Not allowed'], 'Not allowed')}
+          ${renderChoice('4. Old confidential pages in the shredder behind the printer:', ['Approved', 'Not allowed'], 'Approved')}
+        </article>
+      `,
+
+      // 05 Grammar in Context
+      () => `
+        <article class="card-block">
+          <span class="kicker">05 &middot; Grammar in Context</span>
+          <h2>Demonstratives &amp; Workplace Imperatives</h2>
+          <p class="lead">Use <strong>this / that / these / those</strong> to point out equipment near or far from you, and use <strong>imperatives</strong> to give crisp, direct setup and security instructions.</p>
+
+          <h3>1. Demonstratives (Near vs. Far &times; Singular vs. Plural)</h3>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr><th>Distance &amp; Form</th><th>Singular (1 item)</th><th>Plural (2+ items)</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Near &middot; Over here (+)</strong></td>
+                  <td><strong>This</strong> keycard is active.<br><strong>This</strong> is my docking station.</td>
+                  <td><strong>These</strong> cables are new.<br><strong>These</strong> are spare headsets.</td>
+                </tr>
+                <tr>
+                  <td><strong>Far &middot; Over there (+)</strong></td>
+                  <td><strong>That</strong> shredder is behind the printer.<br><strong>That</strong> is the staff scanner.</td>
+                  <td><strong>Those</strong> lockers are for visitors.<br><strong>Those</strong> are confidential folders.</td>
+                </tr>
+                <tr>
+                  <td><strong>Negative (&minus;)</strong></td>
+                  <td><strong>This / That</strong> badge <strong>isn't</strong> active.</td>
+                  <td><strong>These / Those</strong> headsets <strong>aren't</strong> for visitors.</td>
+                </tr>
+                <tr>
+                  <td><strong>Yes/No Question (?)</strong></td>
+                  <td><strong>Is this / that</strong> your keycard?<br>Yes, it is. / No, it isn't.</td>
+                  <td><strong>Are these / those</strong> spare cables?<br>Yes, they are. / No, they aren't.</td>
+                </tr>
+                <tr>
+                  <td><strong>Wh- Question (?)</strong></td>
+                  <td><strong>What is this / that?</strong><br>It's a power strip.</td>
+                  <td><strong>What are these / those?</strong><br>They're visitor badges.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>2. Workplace Imperatives (Direct Instructions &amp; Rules)</h3>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr><th>Form</th><th>Structure</th><th>Workplace Examples</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Affirmative (+)</strong></td>
+                  <td><strong>Base verb</strong> (+ object)<br>Add <strong>Please</strong> for a polite tone</td>
+                  <td><strong>Tap</strong> your keycard here.<br><strong>Plug in</strong> the monitor cable.<br><strong>Please lock</strong> your screen. / <strong>Lock</strong> your screen, <strong>please</strong>.</td>
+                </tr>
+                <tr>
+                  <td><strong>Negative (&minus;)</strong></td>
+                  <td><strong>Don't</strong> + <strong>base verb</strong><br><em>(Never "No share" or "Not leave")</em></td>
+                  <td><strong>Don't share</strong> your password.<br><strong>Don't unplug</strong> the main switch.<br><strong>Please don't leave</strong> folders on the printer.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Practice A &middot; Near / Far Distance Triage</h3>
+          <p class="lead">Check each distance and quantity badge, then select the exact demonstrative + verb pair.</p>
+          <div class="triage-grid">
+            ${TRIAGE_ITEMS.map((item, idx) => `
+              <div class="triage-card">
+                <span class="distance-badge">${item.badge}</span>
+                <div style="font-weight:700; color:var(--navy-900); font-size:15px;">${idx + 1}. ${item.sentence}</div>
+                <div class="actions">
+                  ${item.options.map(opt => `<button type="button" class="btn" style="padding:7px 11px; font-size:13px;" data-answer="${opt === item.correct}" onclick="checkChoice(this)">${opt}</button>`).join('')}
+                </div>
+                <p class="feedback-msg" style="margin:2px 0 0;" aria-live="polite"></p>
+              </div>
+            `).join('')}
+          </div>
+
+          <h3>Practice B &middot; Security Sign Clinic</h3>
+          <p class="lead">Each office sign below has one grammar error. Spot the problem on your own and rewrite the corrected sign.</p>
+          ${SIGN_CLINIC.map((item, i) => `
+            <div class="sign-row">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                <span class="mono">${item.code}</span>
+              </div>
+              <div class="office-sign-plate">${item.broken}</div>
+              <div class="sign-input-row">
+                <input type="text" class="text-input" id="sign${i}" data-save="sign-${i}" placeholder="Rewrite the corrected office sign..." onkeydown="if(event.key==='Enter')checkSign(${i})">
+                <button type="button" class="btn btn-primary" onclick="checkSign(${i})">Check</button>
+              </div>
+              <p id="signFb${i}" class="feedback-msg" style="margin:0;" aria-live="polite"></p>
+            </div>
+          `).join('')}
+        </article>
+      `,
+
+      // 06 Speaking: Mechanic #12 — Instant Reaction Prompts
+      () => {
+        const al = SPEAKING_ALERTS[activeAlert];
+        return `
+          <article class="card-block">
+            <span class="kicker">06 &middot; Speaking Challenge</span>
+            <h2>First-Day Desk Alerts (Instant Reaction)</h2>
+            <p class="lead">Four workplace situations appear one by one. React aloud immediately: point out the near or far gear, give one positive instruction and one negative warning, and respond to your teacher's live follow-up question.</p>
+
+            <div class="alert-tabs" role="tablist" aria-label="Desk alerts">
+              ${SPEAKING_ALERTS.map((item, idx) => `
+                <button type="button" class="alert-tab-btn ${idx === activeAlert ? 'active' : ''}" onclick="setAlert(${idx})">${item.label}</button>
+              `).join('')}
+            </div>
+
+            <div class="alert-stage">
+              <div class="actions" style="justify-content:space-between; margin-bottom:14px;">
+                <span class="mono" style="color:var(--gold-400);">ALERT ${String(activeAlert + 1).padStart(2, '0')} / 04 &middot; ${al.distance}</span>
+                <div class="actions">
+                  <button type="button" class="btn" style="padding:6px 12px; font-size:12.5px;" ${activeAlert === 0 ? 'disabled' : ''} onclick="setAlert(${activeAlert - 1})">&larr; Previous Alert</button>
+                  <button type="button" class="btn btn-teal" style="padding:6px 12px; font-size:12.5px;" ${activeAlert === SPEAKING_ALERTS.length - 1 ? 'disabled' : ''} onclick="setAlert(${activeAlert + 1})">Next Alert &rarr;</button>
+                </div>
+              </div>
+
+              <div class="alert-stage-grid">
+                <div class="artifact-frame">
+                  ${al.svg}
+                </div>
+                <div>
+                  <h3 style="color:var(--white); margin-top:0; font-size:21px;">${al.title}</h3>
+                  <p style="color:var(--slate-200); font-size:14.5px; margin:8px 0 0;">${al.situation}</p>
+                  <div class="cue-list">
+                    ${al.cues.map(c => `<span class="cue-pill">${c}</span>`).join('')}
+                  </div>
+                  <div class="mission-box">
+                    <strong>Your Live Spoken Reaction</strong>
+                    1. Point to the item(s) using <em>this / that / these / those</em>.<br>
+                    2. Give 1 affirmative instruction (<em>Tap / Lock / Put / Plug in...</em>).<br>
+                    3. Give 1 negative warning (<em>Don't...</em>).<br>
+                    4. Use a Workplace Expression (<em>Watch out! / Over here. / Over there.</em>).
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="checklist-box">
+              <span class="kicker">Speaking Checklist</span>
+              ${[
+                'I point to near and far items accurately using this, that, these, and those.',
+                'I give clear positive setup or security instructions with base verbs.',
+                'I give clear negative warnings using Don\'t + base verb.',
+                'I include at least two Workplace Expressions (Over here. / Over there. / Watch out! / Got it, thanks!).'
+              ].map(t => `<label class="checklist-item"><input type="checkbox"> <span>${t}</span></label>`).join('')}
+            </div>
+          </article>
+        `;
+      },
+
+      // 07 Exit Ticket & Can-Do
+      () => `
+        <article class="card-block">
+          <span class="kicker">07 &middot; Exit Ticket</span>
+          <h2>First-Day Desk Note</h2>
+          <p class="lead">Without looking back at previous modules, write four short onboarding notes for a new colleague starting at your desk today.</p>
+
+          ${renderTextboxes([
+            '1. Point to one item or group of items near the desk (this or these):',
+            '2. Point to one item or group of items across the room (that or those):',
+            '3. Write one affirmative setup or security instruction (Imperative +):',
+            '4. Write one negative security warning with Don\'t (Imperative −):'
+          ])}
+
+          <div class="checklist-box">
+            <span class="kicker">My Can-Do Statements</span>
+            ${[
+              'I can point out office equipment near and far using this, that, these, and those.',
+              'I can ask and answer simple questions about office gear (What is this? / Are those...?).',
+              'I can give clear affirmative and negative instructions for desk setup and office security.',
+              'I can use natural expressions to point, warn, and confirm instructions on Day 1.'
+            ].map(t => `<label class="checklist-item"><input type="checkbox"> <span>${t}</span></label>`).join('')}
+          </div>
+
+          <div class="actions" style="margin-top: 18px; justify-content: flex-end;">
+            <a href="./explore.html" class="btn btn-primary" style="text-decoration:none;">Go to Explore (Workbook) &rarr;</a>
+          </div>
+        </article>
+      `
+    ];
+
+    function saveCurrentInputs() {
+      document.querySelectorAll('[data-save]').forEach(el => { savedInputs[el.dataset.save] = el.value; });
+      persistState();
+    }
+
+    function restoreCurrentInputs() {
+      document.querySelectorAll('[data-save]').forEach(el => {
+        if (savedInputs[el.dataset.save] !== undefined) el.value = savedInputs[el.dataset.save];
+        el.addEventListener('input', () => {
+          savedInputs[el.dataset.save] = el.value;
+          persistState();
+        });
+      });
+    }
+
+    function render() {
+      saveCurrentInputs();
+      $('nav').innerHTML = MODULE_NAMES.map((name, idx) => `
+        <button type="button" class="${current === idx ? 'active' : ''}" onclick="go(${idx})">
+          <span class="nav-idx">${String(idx + 1).padStart(2, '0')}</span>
+          <span>${name}</span>
+        </button>
+      `).join('');
+
+      $('screen').innerHTML = renderTeacherAccordion(current) + MODULES[current]();
+      restoreCurrentInputs();
+
+      $('prev').disabled = current === 0;
+      $('next').disabled = current === MODULE_NAMES.length - 1;
+      $('count').textContent = `${String(current + 1).padStart(2, '0')} / ${String(MODULE_NAMES.length).padStart(2, '0')}`;
+    }
+
+    function go(idx) {
+      current = idx;
+      render();
+      $('nav').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const activeBtn = $('nav').children[idx];
+      if (activeBtn) activeBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+    }
+
+    function editStudentName() {
+      const currentName = getStoredStudentName();
+      const next = prompt('Enter your name:', currentName);
+      if (next === null) return;
+      const clean = next.trim();
+      try {
+        localStorage.setItem('ld_student_name', clean);
+        const raw = localStorage.getItem('ld-english-hub');
+        const data = raw ? JSON.parse(raw) : {};
+        data.studentName = clean;
+        data.name = clean;
+        localStorage.setItem('ld-english-hub', JSON.stringify(data));
+      } catch (_) {}
+      $('studentName').textContent = 'Student · ' + (clean || 'Guest');
+    }
+
+    function updateTeacherButton() {
+      const btn = $('teacherToggleBtn');
+      if (!btn) return;
+      btn.classList.toggle('is-active', isTeacher);
+      btn.textContent = isTeacher ? "Teacher's Version (On) ×" : "Teacher's Version ↗";
+    }
+
+    function openTeacherModal() {
+      if (isTeacher) {
+        isTeacher = false;
+        updateTeacherButton();
+        render();
+        return;
+      }
+      $('pinMessage').textContent = '';
+      $('pinInput').value = '';
+      $('teacherDialog').showModal();
+      setTimeout(() => $('pinInput').focus(), 60);
+    }
+
+    function authorizeTeacher() {
+      const pin = ($('pinInput').value || '').trim();
+      if (VALID_PINS.includes(pin)) {
+        isTeacher = true;
+        $('teacherDialog').close();
+        updateTeacherButton();
+        render();
+      } else {
+        $('pinMessage').textContent = 'Incorrect PIN. Please verify with Academic Coordination.';
+        $('pinInput').focus();
+      }
+    }
+
+    $('pinInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); authorizeTeacher(); }
+    });
+
+    $('prev').onclick = () => go(current - 1);
+    $('next').onclick = () => go(current + 1);
+
+    updateTeacherButton();
+    render();
+  </script>
+</body>
+</html>

@@ -904,6 +904,7 @@
     ];
 
     const VALID_PINS = ['0410', '2064'];
+    const STORAGE_KEY = 'bf_u02_l01_inputs';
 
     let current = 0;
     let isTeacher = false;
@@ -911,16 +912,38 @@
     let hidePlanB = false;
     let activePaletteRoom = 'Boardroom';
     const floor5Slots = { s1: 'Front Desk', s2: '', s3: '', s4: '', s5: '', s6: '' };
-    const savedInputs = {};
+    const savedInputs = (() => {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') || {}; }
+      catch (_) { return {}; }
+    })();
     const prefChoices = {};
     const zoneAnswers = {};
 
     const $ = (id) => document.getElementById(id);
 
+    function getStoredStudentName() {
+      try {
+        const direct = localStorage.getItem('ld_student_name');
+        if (direct && direct.trim()) return direct.trim();
+        const raw = localStorage.getItem('ld-english-hub');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && (parsed.studentName || parsed.name)) {
+            return String(parsed.studentName || parsed.name).trim();
+          }
+        }
+      } catch (_) {}
+      return '';
+    }
+
+    function persistSavedInputs() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(savedInputs)); } catch (_) {}
+    }
+
     (function initSession() {
       try {
         const params = new URLSearchParams(window.location.search);
-        const student = params.get('name') || localStorage.getItem('ld_student_name') || 'Guest';
+        const student = params.get('name') || getStoredStudentName() || 'Guest';
         $('studentName').textContent = 'Student · ' + student;
         if (params.get('role') === 'teacher') isTeacher = true;
       } catch (_) {
@@ -1003,7 +1026,7 @@
     const TEACHER_NOTES = [
       {
         setup: 'Use the 3 visual Photo Showdowns to activate [P] only (To Be + basic office words).',
-        modeling: 'Pick one photo first: "I prefer the quiet private room — open floors are noisy!"',
+        modeling: 'Pick one photo first using [P] only: "My ideal office is quiet and private — open floors are noisy!"',
         check: 'Elicit brief oral reasons without introducing There is/are or [N] room names yet.',
         keys: 'Diagnostic [P] only.'
       },
@@ -1265,7 +1288,7 @@
         <article class="card-block">
           <span class="kicker">01 &middot; Visual Warm-up</span>
           <h2>Choose Your Ideal Office</h2>
-          <p class="lead">Look at each pair of real office photos. Click the space you prefer and tell your teacher why.</p>
+          <p class="lead">Look at each pair of real office photos. Click your ideal space and tell your teacher why.</p>
 
           ${[
             {
@@ -1276,7 +1299,7 @@
             },
             {
               key: 'w2',
-              title: '2. Best Desk Location',
+              title: '2. Desk Location',
               a: { label: 'Desk by the Window', img: 'photo-1497215728101-856f4ea42174' },
               b: { label: 'Team Table Together', img: 'photo-1522071820081-009f0129c71c' }
             },
@@ -1597,11 +1620,16 @@
 
     function saveCurrentInputs() {
       document.querySelectorAll('[data-save]').forEach(el => { savedInputs[el.dataset.save] = el.value; });
+      persistSavedInputs();
     }
 
     function restoreCurrentInputs() {
       document.querySelectorAll('[data-save]').forEach(el => {
         if (savedInputs[el.dataset.save] !== undefined) el.value = savedInputs[el.dataset.save];
+        el.addEventListener('input', () => {
+          savedInputs[el.dataset.save] = el.value;
+          persistSavedInputs();
+        });
       });
     }
 
@@ -1631,11 +1659,18 @@
     }
 
     function editStudentName() {
-      const currentName = localStorage.getItem('ld_student_name') || '';
+      const currentName = getStoredStudentName();
       const next = prompt('Enter your name:', currentName);
       if (next === null) return;
       const clean = next.trim();
-      try { localStorage.setItem('ld_student_name', clean); } catch (_) {}
+      try {
+        localStorage.setItem('ld_student_name', clean);
+        const raw = localStorage.getItem('ld-english-hub');
+        const data = raw ? JSON.parse(raw) : {};
+        data.studentName = clean;
+        data.name = clean;
+        localStorage.setItem('ld-english-hub', JSON.stringify(data));
+      } catch (_) {}
       $('studentName').textContent = 'Student · ' + (clean || 'Guest');
     }
 

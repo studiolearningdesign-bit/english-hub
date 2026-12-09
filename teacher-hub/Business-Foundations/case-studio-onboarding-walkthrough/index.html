@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher Guide · Case Studio: The Day-1 Onboarding Walkthrough — Business Foundations | Learning &amp; Development Studio</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="../../../assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-950: #071527;
+      --navy-900: #001F54;
+      --teal-800: #0F766E;
+      --teal-700: #007A87;
+      --gold-600: #B57C00;
+      --gold-500: #D4A843;
+      --gold-100: #FEF8EB;
+      --gold-border: rgba(212, 168, 67, 0.35);
+      --white: #FFFFFF;
+      --slate-50: #F8FAFC;
+      --slate-100: #F1F5F9;
+      --slate-200: #E2E8F0;
+      --slate-300: #CBD5E1;
+      --slate-600: #475569;
+      --slate-900: #0A192F;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--slate-50);
+      color: var(--slate-900);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15.5px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header.site-header { background: var(--navy-950); color: var(--white); border-bottom: 1px solid rgba(212, 168, 67, 0.25); }
+
+    .site-header-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .header-brand { display: inline-flex; align-items: center; gap: 14px; }
+    .brand-logo-wrap { display: inline-flex; align-items: center; height: 46px; overflow: hidden; flex-shrink: 0; }
+    .brand-logo-white { height: 84px; width: auto; object-fit: contain; margin: -19px 0; display: block; }
+    .brand-divider { width: 1px; height: 20px; background: rgba(255, 255, 255, 0.18); flex-shrink: 0; }
+    .header-course { font-size: 13px; font-weight: 600; color: var(--gold-500); }
+
+    .header-actions { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .header-link { font-size: 13px; font-weight: 500; color: var(--slate-200); text-decoration: none; }
+    .header-link:hover { color: var(--white); }
+
+    .btn-print {
+      background: var(--gold-500);
+      color: var(--navy-950);
+      border: 1px solid var(--gold-500);
+      border-radius: var(--radius-sm);
+      padding: 8px 14px;
+      font: 700 13px/1.3 'Plus Jakarta Sans', sans-serif;
+      cursor: pointer;
+    }
+
+    main { max-width: 1080px; margin: 0 auto; padding: 28px 22px 48px; }
+
+    .doc-hero { background: var(--navy-950); color: var(--white); border-radius: var(--radius-lg); padding: 36px 40px; margin-bottom: 22px; border: 1px solid rgba(212, 168, 67, 0.25); }
+    .doc-hero .mono-kicker { font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold-500); display: block; margin-bottom: 8px; }
+    .doc-hero h1 { margin: 0 0 10px; font-size: clamp(26px, 4vw, 36px); font-weight: 800; line-height: 1.18; }
+    .doc-hero p { margin: 0; color: rgba(248, 250, 252, 0.88); max-width: 760px; }
+
+    section.card-block { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-lg); padding: 26px 28px; margin-bottom: 20px; }
+    .kicker { display: inline-block; font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal-700); margin-bottom: 4px; }
+    h2 { font-size: 22px; font-weight: 700; color: var(--navy-900); margin: 0 0 12px; }
+    h3 { font-size: 17px; font-weight: 700; color: var(--navy-900); margin: 18px 0 8px; }
+
+    .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 12px; }
+    .meta-card { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 14px 16px; }
+    .meta-card strong { display: block; font-family: 'IBM Plex Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--teal-700); margin-bottom: 4px; }
+
+    .table-scroll { overflow-x: auto; margin-top: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 10px 12px; border: 1px solid var(--slate-200); text-align: left; vertical-align: top; }
+    th { background: var(--navy-900); color: var(--white); font-weight: 600; }
+    tbody tr:nth-child(even) { background: var(--slate-50); }
+
+    code { font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; background: var(--slate-100); padding: 2px 6px; border-radius: 4px; color: var(--navy-900); }
+    .notice-box { background: var(--gold-100); border: 1px solid var(--gold-border); border-radius: var(--radius-md); padding: 14px 16px; margin-top: 12px; font-size: 14px; }
+    textarea { width: 100%; min-height: 110px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14.5px; padding: 12px; border: 1px solid var(--slate-300); border-radius: var(--radius-sm); margin-top: 8px; }
+
+    footer.studio-site-footer { background: var(--navy-950); border-top: 1px solid rgba(212, 168, 67, 0.28); color: var(--slate-200); padding: 28px 24px; margin-top: 24px; }
+    .footer-inner { max-width: 1080px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; font-size: 0.84rem; }
+    .footer-brand-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .footer-logo-wrap { display: inline-flex; align-items: center; height: 36px; overflow: hidden; }
+    .footer-logo-white { height: 68px; width: auto; object-fit: contain; margin: -16px 0; display: block; }
+
+    @media print {
+      header.site-header, footer.studio-site-footer, .btn-print { display: none !important; }
+      body { background: #fff; font-size: 13px; }
+      main { padding: 0; max-width: 100%; }
+      .doc-hero { background: #001F54 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 20px 24px; }
+      section.card-block { break-inside: avoid; padding: 16px 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <div class="header-brand">
+        <span class="brand-logo-wrap">
+          <img src="../../../assets/logo-white-lockup.webp" onerror="this.onerror=null;this.src='https://learning-development-studio.github.io/english-hub/assets/logo-white-lockup.webp';" alt="Learning &amp; Development Studio" class="brand-logo-white">
+        </span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="header-course">Teacher Hub &middot; Business Foundations</span>
+      </div>
+      <div class="header-actions">
+        <a class="header-link" href="../../../Business-Foundations/u02/case-studio-onboarding-walkthrough/index.html?role=teacher">Abrir Case Studio (Modo Docente) &#8599;</a>
+        <a class="header-link" href="../../../Business-Foundations/u02/case-studio-onboarding-walkthrough/explore.html">Ver Explore &#8599;</a>
+        <button type="button" class="btn-print" onclick="window.print()">Print Teacher Guide</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="doc-hero">
+      <span class="mono-kicker">Teacher Guide &middot; BF-U02-CASE &middot; Cierre Integrador Macro-Unidad 02</span>
+      <h1>Case Studio: The Day-1 Onboarding Walkthrough</h1>
+      <p>Guía completa de facilitación, delimitación curricular P / P? / N / F (cero gramática nueva; integración de L01 + L02 + L03), claves de respuesta para Experience y Explore, guion literal de producción de 11 audios MP3 en estudio y rúbrica de 4 dimensiones E0–E3 para autorizar el pase a Macro-Unidad 03.</p>
+    </div>
+
+    <section class="card-block">
+      <span class="kicker">01 &middot; Delimitación Curricular</span>
+      <h2>Alcance Integrador y Repertorio P / P? / N / F</h2>
+      <div class="meta-grid">
+        <div class="meta-card">
+          <strong>Código y Alcance</strong>
+          Business Foundations &middot; Cierre de Macro-Unidad 02 (<code>BF-U02-CASE</code>). Referencia interna: A1.1.
+        </div>
+        <div class="meta-card">
+          <strong>Cero Gramática Nueva</strong>
+          Integra únicamente recursos <code>[P]</code> demostrados en <code>U01</code> y <code>U02 (L01–L03)</code> + 4 <em>Buddy Framing Chunks</em> fijos.
+        </div>
+        <div class="meta-card">
+          <strong>Acceso Docente en Vivo</strong>
+          PINs autorizados en <code>index.html</code>: <code>0410</code> y <code>2064</code> (o mediante enlace <code>?role=teacher</code>).
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>Categoría</th><th>Repertorio Exacto</th><th>Regla de Aplicación</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>P (Base integrada U01 + U02)</strong></td>
+              <td>• <strong>Base U01:</strong> <code>To Be</code>, <code>a/an</code>, posesivos (<code>my–their</code>), <code>'s / Whose...?</code>, <code>have/has</code> (<code>don't/doesn't have</code>).<br>• <strong>Stop 1 (L01):</strong> <code>There is/are/isn't/aren't</code>, <code>Is/Are there...?</code>, 7 preposiciones de lugar, 6 zonas + 4 expresiones de orientación.<br>• <strong>Stop 2 (L02):</strong> <code>this/that/these/those</code>, imperativos (<code>+</code> / <code>Please...</code> / <code>Don't...</code>), 6 equipos de escritorio/seguridad + 4 expresiones de alerta.<br>• <strong>Stop 3 (L03):</strong> <code>To Be + adj</code> vs. <code>have/has + (a/an) + adj + noun</code> (sin <code>-s</code> plural) + <code>and / but</code>, 6 rasgos laborales + 4 expresiones de equipo.</td>
+              <td>Todo el Case Studio moviliza estos recursos de forma integrada en lectura, preparación por palabras clave, tour ramificado y tarjeta escrita.</td>
+            </tr>
+            <tr>
+              <td><strong>P? (Foco de monitoreo)</strong></td>
+              <td>Transición fluida entre los tres pilares dentro de un mismo turno oral sin recaer en calcos del español (<em>"Have a breakroom"</em>, <em>"These keycard"</em>, <em>"No write"</em>, <em>"lead reliable"</em>, <em>"stricts rules"</em>).</td>
+              <td>Corregir con modelado breve antes de pasar a la evaluación final de pase.</td>
+            </tr>
+            <tr>
+              <td><strong>N (Integración + Chunks)</strong></td>
+              <td><strong>0 gramática nueva.</strong> Solo integración comunicativa + 4 <em>Buddy Framing Chunks</em> fijos (<em>Welcome aboard! / First, look at... / One quick rule: / Let's meet...</em>) + micro-foco de ritmo y contrastes (<code>pron-01</code> y <code>pron-02</code>).</td>
+              <td>Enseñar los 4 <em>chunks</em> como bloques fijos de apertura y transición entre paradas.</td>
+            </tr>
+            <tr>
+              <td><strong>F (Frontera prohibida — 0 % fugas)</strong></td>
+              <td>Present Simple de rutinas (<code>works, helps, opens, uses, needs, Do you...?</code>), adverbios de frecuencia (<code>always, usually, often, sometimes, rarely, never</code>), modales (<code>should, must, have to, would, could, can/can't</code> fuera del bloque previo <code>You can't miss it</code>), Present Continuous, pasado, comparativos/superlativos, conectores complejos (<code>because, however, although, so</code>), posesivos independientes (<code>mine, yours</code>) y preposiciones de movimiento (<code>through, past, across, along, towards</code>).</td>
+              <td>Excluidos estrictamente de consignas, textos, audios, ejemplos, distractores e interfaz.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card-block">
+      <span class="kicker">02 &middot; Complete Facilitation Plan</span>
+      <h2>Secuencia Didáctica en 6 Etapas y Claves</h2>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>Etapa</th><th>1. Setup &amp; 2. Modeling</th><th>3. Check &amp; 4. Claves</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>01 &middot; Arrival Snapshot</strong><br>Three-Stop Onboarding Triage</td>
+              <td>Reactivar el léxico de las 3 lecciones sin introducir gramática nueva. Modelar colocando 1 ficha (<code>shredder</code> → <em>Stop 2</em>).</td>
+              <td><strong>Stop 1:</strong> <em>boardroom, hallway, supply closet</em><br><strong>Stop 2:</strong> <em>shredder, power strip, docking station</em><br><strong>Stop 3:</strong> <em>reliable, calm, friendly</em></td>
+            </tr>
+            <tr>
+              <td><strong>02 &middot; Buddy Toolkit</strong><br>Framing Chunks &amp; Rhythm</td>
+              <td>Enseñar los 4 <em>Buddy Framing Chunks</em> con audios reales como transiciones fijas del tour. Practicar <code>pron-01</code> (flujo de 3 paradas) y <code>pron-02</code> (contrastes críticos).</td>
+              <td><em>Welcome aboard! / First, look at... / One quick rule: / Let's meet...</em></td>
+            </tr>
+            <tr>
+              <td><strong>03 &middot; Model Walkthrough</strong><br>Daniela's Floor 6 Tour</td>
+              <td>Leer en silencio las 3 tarjetas de Daniela Ortiz antes de pulsar <em>Listen (after reading)</em>. Observar cómo conecta espacios, reglas y perfiles.</td>
+              <td><strong>Cross-Pillar Verification:</strong> 1. <em>Right across from IT, down the hall</em> &middot; 2. <em>Lock your screen before lunch and put confidential pages in that shredder</em> &middot; 3. <em>Skilled and reliable with strict rules, but calm under pressure</em>.</td>
+            </tr>
+            <tr>
+              <td><strong>04 &middot; Route Builder</strong><br>Mode A / Mode B Cue Board</td>
+              <td>Elegir <strong>Mode A</strong> (<em>Horizon Floor 6</em>) o <strong>Mode B</strong> (<em>My Real Office Walkthrough</em>). Vigilar que en Mode B el alumno escriba solo palabras clave, nunca oraciones redactadas para leer.</td>
+              <td>Tablero de preparación guardado automáticamente en <code>localStorage</code>.</td>
+            </tr>
+            <tr>
+              <td><strong>05 &middot; Live Guided Tour</strong><br>3-Stop Branching Tour</td>
+              <td>El docente interpreta al nuevo ingreso. En cada parada, activar en vivo <strong>Fork A</strong> o <strong>Fork B</strong> para interrumpir el tour con una pregunta práctica y observar la respuesta espontánea apoyada solo en palabras clave.</td>
+              <td>Evaluar con el <em>Speaking Checklist</em> de 4 criterios y añadir 1 pregunta breve imprevista por parada.</td>
+            </tr>
+            <tr>
+              <td><strong>06 &middot; Welcome Card</strong><br>Written Deliverable</td>
+              <td>Cerrar etapas previas para recoger la tarjeta escrita de 3 paradas de manera autónoma en los campos en blanco (sin modelos copiables).</td>
+              <td>Revisar precisión en los 3 pilares antes de emitir la decisión de avance en la rúbrica <code>E0–E3</code>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Claves de Respuesta &middot; Explore Worksheet (<code>explore.html</code>)</h3>
+      <ul>
+        <li><strong>02 &middot; 3-Stop Cross-Pillar Drill:</strong> 1. <em>These are two spare headsets. / These two spare headsets are on the desk.</em> &middot; 2. <em>There is a breakroom between Finance and HR.</em> &middot; 3. <em>Victor has strict rules, but he is calm.</em> &middot; 4. <em>Don't unplug the power strip.</em> &middot; 5. <em>There isn't a cafeteria on Floor 7.</em> &middot; 6. <em>Hana is friendly and helpful.</em></li>
+        <li><strong>03 &middot; Mixed Error Clinic:</strong> Note A: <em>Don't write your login password on a sticky note.</em> &middot; Note B: <em>Victor is a reliable lead with a busy schedule.</em> &middot; Note C: <em>There is a supply closet behind the main printer.</em></li>
+        <li><strong>04 &middot; Mini Welcome Card:</strong> Nota escrita libre integrando las 3 paradas de Floor 7 y al menos 2 <em>Buddy Framing Chunks</em>.</li>
+      </ul>
+    </section>
+
+    <section class="card-block">
+      <span class="kicker">03 &middot; Audio Production Script</span>
+      <h2>Guion de Producción de Audios en Estudio (11 Archivos MP3)</h2>
+      <p><strong>Regla absoluta:</strong> cero sintetizador de voz del navegador / TTS. Grabar con dicción clara y entonación natural profesional (inglés norteamericano estándar) y guardar todos los archivos en <code>Business-Foundations/u02/case-studio-onboarding-walkthrough/audio/</code>.</p>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>#</th><th>Archivo (<code>audio/</code>)</th><th>Sección</th><th>Guion Literal y Dirección de Voz</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>01</td><td><code>chunk-01-phrase.mp3</code></td><td>02 Buddy Toolkit</td><td>Welcome aboard! <em>(Tono cálido y entusiasta)</em></td></tr>
+            <tr><td>02</td><td><code>chunk-01-example.mp3</code></td><td>02 Buddy Toolkit</td><td>Welcome aboard! Your workstation is on Floor 6.</td></tr>
+            <tr><td>03</td><td><code>chunk-02-phrase.mp3</code></td><td>02 Buddy Toolkit</td><td>First, look at...</td></tr>
+            <tr><td>04</td><td><code>chunk-02-example.mp3</code></td><td>02 Buddy Toolkit</td><td>First, look at our main floor layout.</td></tr>
+            <tr><td>05</td><td><code>chunk-03-phrase.mp3</code></td><td>02 Buddy Toolkit</td><td>One quick rule:</td></tr>
+            <tr><td>06</td><td><code>chunk-03-example.mp3</code></td><td>02 Buddy Toolkit</td><td>One quick rule: don't share your keycard.</td></tr>
+            <tr><td>07</td><td><code>chunk-04-phrase.mp3</code></td><td>02 Buddy Toolkit</td><td>Let's meet...</td></tr>
+            <tr><td>08</td><td><code>chunk-04-example.mp3</code></td><td>02 Buddy Toolkit</td><td>Let's meet our IT lead on Floor 6.</td></tr>
+            <tr><td>09</td><td><code>pron-01-walkthrough-rhythm.mp3</code></td><td>02 Intelligibility</td><td>There's a breakroom right across from HR. This keycard is active, and don't leave it on the desk. He is strict, but he is calm and helpful. <em>(Lectura fluida continua conectando las 3 oraciones con pausas naturales)</em></td></tr>
+            <tr><td>10</td><td><code>pron-02-key-contrasts.mp3</code></td><td>02 Intelligibility</td><td>There's a boardroom. There are six workstations. This headset is new. These cables are spare. She is calm. The rules are strict. The team is skilled. <em>(Pausas cortas entre pares para repetición guiada)</em></td></tr>
+            <tr><td>11</td><td><code>reading-01-floor6-walkthrough.mp3</code></td><td>03 Model Walkthrough</td><td><em>(Voz femenina profesional y cercana — Daniela Ortiz, Onboarding Buddy)</em> Welcome aboard! First, look at our Floor 6 layout. Right here in front of the elevators, there's the front desk — you can't miss it. There are six workstations next to the big windows, and your desk is on your left. The breakroom is just down the hall, right across from IT. There is a boardroom behind the front desk, and there isn't a cafeteria on Floor 6. Now look at Desk 5 over here. This docking station is for your laptop and two monitors, and these headsets in the top drawer are for team calls. Plug in your laptop cable here, please. Watch out! There is a power strip under your chair — don't unplug the main switch. One quick rule: lock your screen before lunch, and don't write passwords on a sticky note. That shredder over there, behind the printer, is for old confidential pages. Finally, let's meet two key coworkers on Floor 6. This is Owen Park, our IT Lead. Owen is very skilled and reliable. He has strict security rules, but he is calm and great under pressure. Next to HR is Beatriz Silva. Beatriz is friendly and helpful, and she is good with people. She has a busy schedule, but she is a true team player and easy to work with.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card-block">
+      <span class="kicker">04 &middot; Evaluación de Cierre y Pase a Macro-Unidad 03</span>
+      <h2>Protocolo de Mediación y Rúbrica Cualitativa de 4 Dimensiones (E0–E3)</h2>
+      <div class="notice-box">
+        <strong>Compuerta de Avance (*Understanding Comes Before Advancement*):</strong> Para autorizar el pase a <strong>Macro-Unidad 03 (<em>Daily Operations &amp; Schedules</em>)</strong>, el alumno debe demostrar al menos <strong>E2</strong> en las cuatro dimensiones durante el tour en vivo (<code>05 Live Guided Tour</code>) y la tarjeta escrita (<code>06 Welcome Card</code>), sin leer guiones redactados.
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>Dimensión</th><th>E0 · No demostrado</th><th>E1 · En desarrollo</th><th>E2 · Demostrado (Pase)</th><th>E3 · Consolidado</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Spaces &amp; Prepositions (L01)</strong></td>
+              <td>Usa <em>"Have a..."</em> o no logra concordancia singular/plural tras modelado.</td>
+              <td>Usa <code>There is/are</code> con errores frecuentes en plurales o preposiciones.</td>
+              <td>Describe espacios existentes y ausentes con <code>There is/are/isn't</code> y preposiciones exactas.</td>
+              <td>Responde preguntas <code>Is/Are there...?</code> al vuelo integrando expresiones espaciales naturales.</td>
+            </tr>
+            <tr>
+              <td><strong>2. Demonstratives &amp; Imperatives (L02)</strong></td>
+              <td>Confunde <code>this/these</code> y usa calcos <em>"No write"</em>.</td>
+              <td>Produce imperativos básicos pero duda en distancia/número o plurales.</td>
+              <td>Señala equipo cercano y lejano con <code>this/that/these/those</code> y dicta reglas con <code>Please / Don't</code>.</td>
+              <td>Reacciona de inmediato ante alertas del recorrido con pronunciación clara de <code>this/these</code> y tono cordial.</td>
+            </tr>
+            <tr>
+              <td><strong>3. Team Profiles &amp; and/but (L03)</strong></td>
+              <td>Coloca el adjetivo después del sustantivo o añade <code>-s</code> plural a adjetivos.</td>
+              <td>Maneja <code>To Be + adj</code> pero falla en <code>have/has + adj + noun</code> o en <code>and/but</code>.</td>
+              <td>Describe perfiles con orden correcto del adjetivo y contrasta rasgos reales con <code>and / but</code>.</td>
+              <td>Integra con fluidez <em>Workplace Expressions</em> y pronunciación limpia de <em>calm, strict, skilled</em>.</td>
+            </tr>
+            <tr>
+              <td><strong>4. Flow, Framing &amp; Live Q&amp;A</strong></td>
+              <td>Lee etiquetas sueltas sin construir oraciones ni responder interrupciones.</td>
+              <td>Cubre las 3 paradas de forma fragmentada y requiere apoyo constante en las preguntas.</td>
+              <td>Conecta las 3 paradas usando <em>Buddy Framing Chunks</em> y responde las interrupciones del nuevo ingreso.</td>
+              <td>Conduce un tour autónomo, claro y natural de principio a fin ante preguntas inesperadas.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Registro de Decisión de Avance (Macro-Unidad 02 &rarr; Macro-Unidad 03)</h3>
+      <textarea placeholder="Registrar alumno, fecha, modalidad usada (Mode A / Mode B), nivel E0–E3 en las 4 dimensiones y decisión de avance a BF-U03..."></textarea>
+    </section>
+  </main>
+
+  <footer class="studio-site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand-row">
+        <span class="footer-logo-wrap">
+          <img src="../../../assets/logo-white-lockup.webp" onerror="this.onerror=null;this.src='https://learning-development-studio.github.io/english-hub/assets/logo-white-lockup.webp';" alt="Learning &amp; Development Studio" class="footer-logo-white">
+        </span>
+        <div>Learning &amp; Development Studio &middot; Educate &bull; Design &bull; Grow &middot; English Hub &middot; Teacher Guide &middot; Case Studio: The Day-1 Onboarding Walkthrough (Business Foundations)</div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

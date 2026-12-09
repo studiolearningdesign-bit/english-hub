@@ -339,7 +339,16 @@
 
   <script>
     try {
-      const saved = localStorage.getItem('ld_student_name');
+      let saved = localStorage.getItem('ld_student_name');
+      if (!saved) {
+        const raw = localStorage.getItem('ld-english-hub');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && (parsed.studentName || parsed.name)) {
+            saved = String(parsed.studentName || parsed.name).trim();
+          }
+        }
+      }
       if (saved) document.getElementById('studentField').value = saved;
     } catch (_) {}
   </script>

@@ -304,7 +304,7 @@
 
   <main class="content-wrapper">
     <header class="workspace-hero-banner">
-      <div class="hero-pill">Stage 1 &middot; Macro-Unit 02 &middot; 3 Lessons</div>
+      <div class="hero-pill">Stage 1 &middot; Macro-Unit 02 &middot; 3 Lessons + Case Studio</div>
       <h1 class="hero-title">Office Spaces, Tools &amp; <span>Onboarding</span></h1>
       <p class="hero-desc">Guide new colleagues through floor plans, pinpoint rooms and facilities, give crisp setup instructions, and describe team strengths.</p>
     </header>
@@ -339,7 +339,7 @@
         </div>
       </article>
 
-      <article class="lesson-card is-soon">
+      <article class="lesson-card">
         <div class="card-visual">
           <img class="card-photo" src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=800&q=80" alt="First-Day Security & Setup">
           <div class="card-visual-gradient"></div>
@@ -352,15 +352,15 @@
             <h2 class="lesson-title">First-Day Security &amp; Setup</h2>
             <p class="lesson-desc">Point out equipment near and far and give clear step-by-step instructions for office security and device setup.</p>
             <div class="lesson-pills">
-              <span class="pill">This / That / These / Those</span>
-              <span class="pill">Imperatives</span>
+              <span class="pill">Over here. / Over there.</span>
+              <span class="pill">Watch out!</span>
             </div>
           </div>
-          <span class="btn-soon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg> Soon</span>
+          <a href="./first-day-security-and-setup/index.html" class="btn-open" id="link-u02-l02">Open Lesson &rarr;</a>
         </div>
       </article>
 
-      <article class="lesson-card is-soon">
+      <article class="lesson-card">
         <div class="card-visual">
           <img class="card-photo" src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80" alt="The Team Profile Board">
           <div class="card-visual-gradient"></div>
@@ -373,11 +373,33 @@
             <h2 class="lesson-title">The Team Profile Board</h2>
             <p class="lesson-desc">Describe colleagues, work styles, and team strengths accurately with natural adjective order and connectors.</p>
             <div class="lesson-pills">
-              <span class="pill">Adjective Order</span>
-              <span class="pill">And / But</span>
+              <span class="pill">A team player</span>
+              <span class="pill">Great under pressure</span>
             </div>
           </div>
-          <span class="btn-soon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg> Soon</span>
+          <a href="./the-team-profile-board/index.html" class="btn-open" id="link-u02-l03">Open Lesson &rarr;</a>
+        </div>
+      </article>
+
+      <article class="lesson-card">
+        <div class="card-visual">
+          <img class="card-photo" src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=800&q=80" alt="Case Studio: The Day-1 Onboarding Walkthrough">
+          <div class="card-visual-gradient"></div>
+          <div class="card-badges">
+            <span class="lesson-code font-mono">BF-U02-CASE</span>
+            <span class="lesson-code font-mono" style="color: #fef08a;">CASE STUDIO</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <div>
+            <h2 class="lesson-title">Case Studio: The Day-1 Onboarding Walkthrough</h2>
+            <p class="lesson-desc">Bring together floor spaces, security setup rules, and key teammates in a live three-stop onboarding walkthrough and welcome card.</p>
+            <div class="lesson-pills">
+              <span class="pill">Welcome aboard!</span>
+              <span class="pill">One quick rule:</span>
+            </div>
+          </div>
+          <a href="./case-studio-onboarding-walkthrough/index.html" class="btn-open" id="link-u02-case">Open Case Studio &rarr;</a>
         </div>
       </article>
     </section>
@@ -424,6 +446,21 @@
         if (l01) {
           l01.href = isExplore ? './the-floor-plan-walkthrough/explore.html' : './the-floor-plan-walkthrough/index.html';
           l01.innerHTML = isExplore ? 'Open Explore &rarr;' : 'Open Lesson &rarr;';
+        }
+        const l02 = document.getElementById('link-u02-l02');
+        if (l02) {
+          l02.href = isExplore ? './first-day-security-and-setup/explore.html' : './first-day-security-and-setup/index.html';
+          l02.innerHTML = isExplore ? 'Open Explore &rarr;' : 'Open Lesson &rarr;';
+        }
+        const l03 = document.getElementById('link-u02-l03');
+        if (l03) {
+          l03.href = isExplore ? './the-team-profile-board/explore.html' : './the-team-profile-board/index.html';
+          l03.innerHTML = isExplore ? 'Open Explore &rarr;' : 'Open Lesson &rarr;';
+        }
+        const lCase = document.getElementById('link-u02-case');
+        if (lCase) {
+          lCase.href = isExplore ? './case-studio-onboarding-walkthrough/explore.html' : './case-studio-onboarding-walkthrough/index.html';
+          lCase.innerHTML = isExplore ? 'Open Explore &rarr;' : 'Open Case Studio &rarr;';
         }
       }
 

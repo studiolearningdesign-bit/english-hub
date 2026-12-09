@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher Guide · The Team Profile Board — Business Foundations | Learning &amp; Development Studio</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="../../../assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-950: #071527;
+      --navy-900: #001F54;
+      --teal-800: #0F766E;
+      --teal-700: #007A87;
+      --gold-600: #B57C00;
+      --gold-500: #D4A843;
+      --gold-100: #FEF8EB;
+      --gold-border: rgba(212, 168, 67, 0.35);
+      --white: #FFFFFF;
+      --slate-50: #F8FAFC;
+      --slate-100: #F1F5F9;
+      --slate-200: #E2E8F0;
+      --slate-300: #CBD5E1;
+      --slate-600: #475569;
+      --slate-900: #0A192F;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--slate-50);
+      color: var(--slate-900);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15.5px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header.site-header { background: var(--navy-950); color: var(--white); border-bottom: 1px solid rgba(212, 168, 67, 0.25); }
+
+    .site-header-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .header-brand { display: inline-flex; align-items: center; gap: 14px; }
+    .brand-logo-wrap { display: inline-flex; align-items: center; height: 46px; overflow: hidden; flex-shrink: 0; }
+    .brand-logo-white { height: 84px; width: auto; object-fit: contain; margin: -19px 0; display: block; }
+    .brand-divider { width: 1px; height: 20px; background: rgba(255, 255, 255, 0.18); flex-shrink: 0; }
+    .header-course { font-size: 13px; font-weight: 600; color: var(--gold-500); }
+
+    .header-actions { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .header-link { font-size: 13px; font-weight: 500; color: var(--slate-200); text-decoration: none; }
+    .header-link:hover { color: var(--white); }
+
+    .btn-print {
+      background: var(--gold-500);
+      color: var(--navy-950);
+      border: 1px solid var(--gold-500);
+      border-radius: var(--radius-sm);
+      padding: 8px 14px;
+      font: 700 13px/1.3 'Plus Jakarta Sans', sans-serif;
+      cursor: pointer;
+    }
+
+    main { max-width: 1080px; margin: 0 auto; padding: 28px 22px 48px; }
+
+    .doc-hero { background: var(--navy-950); color: var(--white); border-radius: var(--radius-lg); padding: 36px 40px; margin-bottom: 22px; border: 1px solid rgba(212, 168, 67, 0.25); }
+    .doc-hero .mono-kicker { font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold-500); display: block; margin-bottom: 8px; }
+    .doc-hero h1 { margin: 0 0 10px; font-size: clamp(26px, 4vw, 36px); font-weight: 800; line-height: 1.18; }
+    .doc-hero p { margin: 0; color: rgba(248, 250, 252, 0.88); max-width: 740px; }
+
+    section.card-block { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-lg); padding: 26px 28px; margin-bottom: 20px; }
+    .kicker { display: inline-block; font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal-700); margin-bottom: 4px; }
+    h2 { font-size: 22px; font-weight: 700; color: var(--navy-900); margin: 0 0 12px; }
+    h3 { font-size: 17px; font-weight: 700; color: var(--navy-900); margin: 18px 0 8px; }
+
+    .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 12px; }
+    .meta-card { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 14px 16px; }
+    .meta-card strong { display: block; font-family: 'IBM Plex Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--teal-700); margin-bottom: 4px; }
+
+    .table-scroll { overflow-x: auto; margin-top: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 10px 12px; border: 1px solid var(--slate-200); text-align: left; vertical-align: top; }
+    th { background: var(--navy-900); color: var(--white); font-weight: 600; }
+    tbody tr:nth-child(even) { background: var(--slate-50); }
+
+    code { font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; background: var(--slate-100); padding: 2px 6px; border-radius: 4px; color: var(--navy-900); }
+    .notice-box { background: var(--gold-100); border: 1px solid var(--gold-border); border-radius: var(--radius-md); padding: 14px 16px; margin-top: 12px; font-size: 14px; }
+    textarea { width: 100%; min-height: 110px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14.5px; padding: 12px; border: 1px solid var(--slate-300); border-radius: var(--radius-sm); margin-top: 8px; }
+
+    footer.studio-site-footer { background: var(--navy-950); border-top: 1px solid rgba(212, 168, 67, 0.28); color: var(--slate-200); padding: 28px 24px; margin-top: 24px; }
+    .footer-inner { max-width: 1080px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; font-size: 0.84rem; }
+    .footer-brand-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .footer-logo-wrap { display: inline-flex; align-items: center; height: 36px; overflow: hidden; }
+    .footer-logo-white { height: 68px; width: auto; object-fit: contain; margin: -16px 0; display: block; }
+
+    @media print {
+      header.site-header, footer.studio-site-footer, .btn-print { display: none !important; }
+      body { background: #fff; font-size: 13px; }
+      main { padding: 0; max-width: 100%; }
+      .doc-hero { background: #001F54 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 20px 24px; }
+      section.card-block { break-inside: avoid; padding: 16px 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <div class="header-brand">
+        <span class="brand-logo-wrap">
+          <img src="../../../assets/logo-white-lockup.webp" onerror="this.onerror=null;this.src='https://learning-development-studio.github.io/english-hub/assets/logo-white-lockup.webp';" alt="Learning &amp; Development Studio" class="brand-logo-white">
+        </span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="header-course">Teacher Hub &middot; Business Foundations</span>
+      </div>
+      <div class="header-actions">
+        <a class="header-link" href="../../../Business-Foundations/u02/the-team-profile-board/index.html?role=teacher">Abrir Experience (Modo Docente) &#8599;</a>
+        <a class="header-link" href="../../../Business-Foundations/u02/the-team-profile-board/explore.html">Ver Explore &#8599;</a>
+        <button type="button" class="btn-print" onclick="window.print()">Print Teacher Guide</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="doc-hero">
+      <span class="mono-kicker">Teacher Guide &middot; BF-U02-L03 &middot; Uso Exclusivo Docente</span>
+      <h1>The Team Profile Board</h1>
+      <p>Guía completa de preparación, secuencia didáctica paso a paso, delimitación curricular P / P? / N / F (referencia interna A1.1), claves de respuesta para Experience y Explore, protocolo de mediación, rúbrica cualitativa E0–E3 y guion de producción de audios en estudio.</p>
+    </div>
+
+    <section class="card-block">
+      <span class="kicker">01 &middot; Delimitación Curricular</span>
+      <h2>Alcance Académico y Repertorio P / P? / N / F</h2>
+      <div class="meta-grid">
+        <div class="meta-card">
+          <strong>Código y Ubicación</strong>
+          Business Foundations &middot; Macro-Unidad 02 &middot; Lección 03 (<code>BF-U02-L03</code>). Referencia interna: A1.1.
+        </div>
+        <div class="meta-card">
+          <strong>Principio Rector</strong>
+          <em>Understanding Comes Before Advancement</em>. Evidencia observable antes de avanzar; sin duración rígida de una sola sesión.
+        </div>
+        <div class="meta-card">
+          <strong>Acceso Docente en Vivo</strong>
+          PINs autorizados en <code>index.html</code>: <code>0410</code> y <code>2064</code> (o mediante enlace <code>?role=teacher</code>).
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>Categoría</th><th>Repertorio Exacto</th><th>Regla de Aplicación</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>P (Previamente demostrado)</strong></td>
+              <td><code>To Be</code> (afirm./neg./Yes-No/Wh-), <code>a/an</code>, posesivos (<code>my–their</code>), genitivo sajón (<code>'s</code>, <code>Whose...?</code>), <code>have/has</code>, <code>There is/are</code> + preposiciones de lugar, demostrativos (<code>this/that/these/those</code>), imperativos (<code>+</code>/<code>&minus;</code>), vocabulario laboral de U01, U02-L01 y U02-L02.</td>
+              <td>Base exclusiva del <code>01 Warm-up</code>, ejemplos de <code>02 Vocabulary</code> y <code>03 Workplace Expressions</code>, y pistas del <code>04 Listening</code>.</td>
+            </tr>
+            <tr>
+              <td><strong>P? (Verificar antes de exigir)</strong></td>
+              <td>Elección de <code>a / an</code> delante de adjetivo según sonido inicial (<em>a calm lead</em> vs. <em>an active team</em>) y verificación de que los adjetivos en inglés son invariables sin <code>-s</code> plural.</td>
+              <td>Confirmar concordancia <code>a/an</code> e invariabilidad del adjetivo antes de evaluar producción libre.</td>
+            </tr>
+            <tr>
+              <td><strong>N (Recurso nuevo)</strong></td>
+              <td>Posición del adjetivo (<code>To Be + adj</code> vs. <code>To Be + a/an + adj + noun</code> y <code>have/has + (a/an) + adj + noun</code>, sin <code>-s</code> plural) + conectores <code>and</code> (adición compatible) y <code>but</code> (contraste), 6 adjetivos laborales (<em>reliable, friendly, helpful, calm, strict, skilled</em>), 4 <em>Workplace Expressions</em> y foco fonético (<code>l</code> muda en <em>calm</em>, grupos finales en <em>strict/skilled</em>, formas débiles <em>and/but</em>).</td>
+              <td>Enseñar explícitamente y neutralizar calcos del español (<em>"analyst reliable"</em> ❌ → <em>"reliable analyst"</em> ✅; <em>"stricts rules"</em> ❌ → <em>"strict rules"</em> ✅).</td>
+            </tr>
+            <tr>
+              <td><strong>F (Frontera prohibida)</strong></td>
+              <td>Comparativos y superlativos (<code>more reliable, friendlier, better, best</code>), conectores complejos (<code>however, although, because, so</code>), adverbios de frecuencia (<code>always, usually, often, sometimes, rarely, never</code>), Present Simple de rutinas (<code>she works, he helps, needs, Do you...?</code>), modales (<code>should, must, can/can't</code>), Present Continuous y pasado.</td>
+              <td>Excluidos estrictamente de consignas, textos, audios, ejemplos, distractores e interfaz.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card-block">
+      <span class="kicker">02 &middot; Complete Lesson Plan</span>
+      <h2>Secuencia Didáctica Paso a Paso</h2>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>Módulo</th><th>1. Setup &amp; 2. Modeling</th><th>3. Check &amp; 4. Claves</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>01 &middot; Warm-up</strong><br>Team Style Snapshot</td>
+              <td>Seleccionar las 3 preferencias laborales usando únicamente <code>[P]</code> (<em>"My team is small. Our office floor is quiet."</em>) sin adelantar adjetivos <code>[N]</code> ni contrastes con <code>and/but</code>.</td>
+              <td>Diagnóstico oral con las 2 preguntas detonadoras (sin respuestas únicas).</td>
+            </tr>
+            <tr>
+              <td><strong>02 &middot; Vocabulary</strong><br>Key Workplace Traits</td>
+              <td>Presentar las 6 <em>Flip Cards</em> con audios de estudio, practicar la <code>l</code> muda en <code>calm /kɑːm/</code>, los cierres en <code>strict / skilled</code> y las formas débiles de <code>and / but</code>; modelar la primera tarjeta de <em>Unscramble the Trait</em>.</td>
+              <td><strong>Unscramble the Trait:</strong> 1. <em>helpful</em> &middot; 2. <em>strict</em> &middot; 3. <em>calm</em> &middot; 4. <em>reliable</em> &middot; 5. <em>skilled</em> &middot; 6. <em>friendly</em>.</td>
+            </tr>
+            <tr>
+              <td><strong>03 &middot; Workplace Expressions</strong><br>Describing Coworkers Naturally</td>
+              <td>Enseñar las 4 expresiones como bloques fijos con ritmo y acento natural (sin descomponer su gramática interna).</td>
+              <td><em>A team player / Easy to work with / Good with people / Great under pressure</em>.</td>
+            </tr>
+            <tr>
+              <td><strong>04 &middot; Listening</strong><br>Team Profile Board (Audio Directory)</td>
+              <td>Mantener las 3 transcripciones <strong>ocultas</strong> durante las primeras dos escuchas de Sofia, Kenji y Claire. Abrirlas después de verificar <em>Profile Matrix Match</em> para observar posición de adjetivos y uso de <code>and / but</code>.</td>
+              <td><strong>Profile Matrix Match:</strong> 1. <em>Kenji</em> &middot; 2. <em>Claire</em> &middot; 3. <em>Sofia</em> &middot; 4. <em>Kenji</em>.</td>
+            </tr>
+            <tr>
+              <td><strong>05 &middot; Grammar</strong><br>Adjective Position &amp; <em>and / but</em></td>
+              <td>Contrastar Tabla 1 (<code>To Be + adj</code> vs. <code>have/has + (a/an) + adj + noun</code> + cero <code>-s</code> plural) y Tabla 2 (<code>and</code> vs. <code>but</code>). Modelar el primer puzzle haciendo clic en las fichas en orden.</td>
+              <td><strong>Part A (Word-Order Tile Builder):</strong> 1. <em>Carlos is a reliable analyst.</em> &middot; 2. <em>Floor 3 has strict rules.</em> &middot; 3. <em>We have a skilled team.</em> &middot; 4. <em>Our coworkers are calm and helpful.</em> (o <em>helpful and calm</em>)<br><strong>Part B (And vs. But):</strong> 1. <em>but</em> &middot; 2. <em>and</em> &middot; 3. <em>but</em> &middot; 4. <em>and</em>.</td>
+            </tr>
+            <tr>
+              <td><strong>06 &middot; Speaking</strong><br>The Case File: Onboarding Project Lead Verdict</td>
+              <td>El alumno revisa los expedientes A, B y C (solo etiquetas visuales, sin guion) y evalúa en voz alta a los 3 candidatos antes de emitir su veredicto final. Formular 2 preguntas en vivo (<em>"Is Priya's schedule busy? Is Lucas reliable?"</em>).</td>
+              <td>Verificar los 4 criterios del <em>Speaking Checklist</em>: adjetivo antes del sustantivo, cero <code>-s</code> en adjetivos, lógica correcta de <code>and / but</code> y al menos 2 <em>Workplace Expressions</em>.</td>
+            </tr>
+            <tr>
+              <td><strong>07 &middot; Exit Ticket</strong><br>My Team Profile Card</td>
+              <td>Cerrar módulos previos y recoger 4 oraciones propias en los campos en blanco (guardado automático en <code>localStorage</code>).</td>
+              <td>Verificar orden <code>adj + noun</code>, ausencia de <code>-s</code> plural en adjetivos y contraste claro entre <code>and</code> y <code>but</code>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Claves de Respuesta &middot; Explore Worksheet (<code>explore.html</code>)</h3>
+      <ul>
+        <li><strong>02 &middot; Describe the Team:</strong> 1. <em>Tess Brooks is friendly.</em> &middot; 2. <em>Omar Hassan is a skilled analyst.</em> &middot; 3. <em>Tess Brooks has a warm front desk.</em> &middot; 4. <em>Nora Diaz has strict rules.</em></li>
+        <li><strong>03 &middot; And vs. But:</strong> 1. <em>but</em> &middot; 2. <em>and</em> &middot; 3. <em>but</em> &middot; 4. <em>and</em>.</li>
+        <li><strong>04 &middot; Error Clinic:</strong> Note A: <em>Nora is a reliable manager.</em> &middot; Note B: <em>Floor 5 has strict security rules.</em> &middot; Note C: <em>Omar is calm and helpful, but his schedule is very busy.</em></li>
+        <li><strong>05 &middot; Workplace Expressions:</strong> Producción libre de 3 líneas integrando al menos 2 expresiones (<em>A team player / Easy to work with / Good with people / Great under pressure</em>) junto con <code>and</code> y <code>but</code>.</li>
+      </ul>
+    </section>
+
+    <section class="card-block">
+      <span class="kicker">03 &middot; Audio Production Script</span>
+      <h2>Guion de Producción de Audios en Estudio (25 Archivos MP3)</h2>
+      <p><strong>Regla absoluta:</strong> cero sintetizador de voz del navegador / TTS. Grabar con dicción clara y entonación natural profesional (inglés norteamericano estándar) y guardar todos los archivos en <code>Business-Foundations/u02/the-team-profile-board/audio/</code>.</p>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>#</th><th>Archivo (<code>audio/</code>)</th><th>Módulo</th><th>Guion Literal y Dirección de Voz</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>01</td><td><code>vocab-01-word.mp3</code></td><td>02 Vocabulary</td><td>Reliable.</td></tr>
+            <tr><td>02</td><td><code>vocab-01-example.mp3</code></td><td>02 Vocabulary</td><td>Carlos is reliable.</td></tr>
+            <tr><td>03</td><td><code>vocab-02-word.mp3</code></td><td>02 Vocabulary</td><td>Friendly.</td></tr>
+            <tr><td>04</td><td><code>vocab-02-example.mp3</code></td><td>02 Vocabulary</td><td>Our front desk team is friendly.</td></tr>
+            <tr><td>05</td><td><code>vocab-03-word.mp3</code></td><td>02 Vocabulary</td><td>Helpful.</td></tr>
+            <tr><td>06</td><td><code>vocab-03-example.mp3</code></td><td>02 Vocabulary</td><td>David is helpful on Day 1.</td></tr>
+            <tr><td>07</td><td><code>vocab-04-word.mp3</code></td><td>02 Vocabulary</td><td>Calm. <em>(Asegurar vocal larga /kɑːm/ con "l" totalmente muda)</em></td></tr>
+            <tr><td>08</td><td><code>vocab-04-example.mp3</code></td><td>02 Vocabulary</td><td>Elena is calm on busy mornings.</td></tr>
+            <tr><td>09</td><td><code>vocab-05-word.mp3</code></td><td>02 Vocabulary</td><td>Strict. <em>(Marcar el cierre /kt/ sin añadir vocal epentética al inicio)</em></td></tr>
+            <tr><td>10</td><td><code>vocab-05-example.mp3</code></td><td>02 Vocabulary</td><td>Floor 3 security rules are strict.</td></tr>
+            <tr><td>11</td><td><code>vocab-06-word.mp3</code></td><td>02 Vocabulary</td><td>Skilled. <em>(Cierre limpio /ld/ en una sola sílaba, sin "e-" inicial)</em></td></tr>
+            <tr><td>12</td><td><code>vocab-06-example.mp3</code></td><td>02 Vocabulary</td><td>Our IT team is skilled.</td></tr>
+            <tr><td>13</td><td><code>pron-01-calm-strict-skilled.mp3</code></td><td>02 Intelligibility</td><td>She is calm. The rules are strict. The team is skilled. <em>(Pausa breve entre cada oración para repetir)</em></td></tr>
+            <tr><td>14</td><td><code>pron-02-and-but-rhythm.mp3</code></td><td>02 Intelligibility</td><td>She is calm and helpful. He is strict, but he is fair. <em>(Articular "and" suave /ən/ y contraste natural en "but")</em></td></tr>
+            <tr><td>15</td><td><code>expr-01-phrase.mp3</code></td><td>03 Workplace Expr.</td><td>A team player.</td></tr>
+            <tr><td>16</td><td><code>expr-01-example.mp3</code></td><td>03 Workplace Expr.</td><td>Marcus is a team player.</td></tr>
+            <tr><td>17</td><td><code>expr-02-phrase.mp3</code></td><td>03 Workplace Expr.</td><td>Easy to work with.</td></tr>
+            <tr><td>18</td><td><code>expr-02-example.mp3</code></td><td>03 Workplace Expr.</td><td>Hannah is easy to work with.</td></tr>
+            <tr><td>19</td><td><code>expr-03-phrase.mp3</code></td><td>03 Workplace Expr.</td><td>Good with people.</td></tr>
+            <tr><td>20</td><td><code>expr-03-example.mp3</code></td><td>03 Workplace Expr.</td><td>Our HR lead is good with people.</td></tr>
+            <tr><td>21</td><td><code>expr-04-phrase.mp3</code></td><td>03 Workplace Expr.</td><td>Great under pressure.</td></tr>
+            <tr><td>22</td><td><code>expr-04-example.mp3</code></td><td>03 Workplace Expr.</td><td>David is great under pressure.</td></tr>
+            <tr><td>23</td><td><code>listening-01-sofia.mp3</code></td><td>04 Listening</td><td><em>(Voz cálida y clara — presentación de RR. HH.)</em> Meet Sofia Reyes. She is our HR Coordinator on Floor 2. Sofia is friendly and helpful, and she is good with people. She has a warm office next to the front desk. Sofia is a real team player, and she is easy to work with.</td></tr>
+            <tr><td>24</td><td><code>listening-02-kenji.mp3</code></td><td>04 Listening</td><td><em>(Voz firme y serena — presentación técnica)</em> This is Kenji Sato, our IT Security Lead on Floor 3. Kenji is very skilled and reliable. He has strict security rules for keycards and passwords, but he is calm and patient with new hires. Kenji is great under pressure.</td></tr>
+            <tr><td>25</td><td><code>listening-03-claire.mp3</code></td><td>04 Listening</td><td><em>(Voz ejecutiva y directa — presentación operativa)</em> Here is Claire Bennett, the Operations Manager on Floor 4. Claire has a busy schedule and a big team, but her desk is neat. She is direct and strict with deadlines, but she is fair and reliable.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card-block">
+      <span class="kicker">04 &middot; Evaluación y Mediación</span>
+      <h2>Protocolo de Mediación y Rúbrica Cualitativa (E0–E3)</h2>
+      <div class="notice-box">
+        <strong>Protocolo de Mediación (Inglés → Inglés):</strong> En <code>06 Speaking</code> (<em>The Case File: Onboarding Project Lead Verdict</em>), el alumno sintetiza etiquetas esquemáticas de tres expedientes (fortalezas + retos, sin enunciados redactados) y las convierte en una evaluación oral estructurada con <code>To Be + adj</code>, <code>have/has + adj + noun</code> y conectores <code>and / but</code> para justificar su decisión ante el panel. Leer etiquetas sueltas (<em>"Mateo, friendly, small desk"</em>) sin construir oraciones completas ni enlazar con <code>and / but</code> no demuestra mediación.
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>Nivel</th><th>Descriptor Observable</th><th>Intervención Docente</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>E0</strong></td>
+              <td>Coloca sistemáticamente el adjetivo después del sustantivo (<em>manager reliable</em>), pluraliza adjetivos (<em>stricts rules</em>) o confunde <code>and</code> con <code>but</code> incluso tras modelado inmediato.</td>
+              <td>Volver a las Tablas 1 y 2 del Módulo 05; repetir 2 puzzles de fichas y describir 2 colegas reales con apoyo visual.</td>
+            </tr>
+            <tr>
+              <td><strong>E1</strong></td>
+              <td>Logra <code>To Be + adj</code> en oraciones simples, pero duda al combinar <code>have/has + a/an + adj + noun</code> o pronuncia la <code>l</code> en <em>calm</em> / añade vocal inicial en <em>strict/skilled</em>.</td>
+              <td>Reforzar <code>pron-01-calm-strict-skilled.mp3</code>, completar las Partes 02–04 de <code>Explore</code> y reevaluar 1 candidato del Case File.</td>
+            </tr>
+            <tr>
+              <td><strong>E2</strong></td>
+              <td>Describe perfiles laborales con orden correcto del adjetivo (sin <code>-s</code> plural) y conecta fortalezas y contrastes con <code>and / but</code> con apoyos previstos.</td>
+              <td>Consolidar con <code>Explore</code> y preparar el cierre integrador <code>Case Studio</code> de Macro-Unidad 02.</td>
+            </tr>
+            <tr>
+              <td><strong>E3</strong></td>
+              <td>Evalúa y compara oralmente los tres perfiles con fluidez, pronunciación clara de <em>calm/strict/skilled</em>, uso preciso de <code>and / but</code> e integración natural de <em>Workplace Expressions</em>.</td>
+              <td>Registrar evidencia favorable por dimensión y habilitar paso al <code>Case Studio</code> de Macro-Unidad 02.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Notas de Observación Individual</h3>
+      <textarea placeholder="Registrar alumno, fecha, apoyos usados, E0–E3 por dimensión (To Be + adj, have/has + adj + noun, and/but, pronunciación calm/strict/skilled) y preparación para Case Studio u02..."></textarea>
+    </section>
+  </main>
+
+  <footer class="studio-site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand-row">
+        <span class="footer-logo-wrap">
+          <img src="../../../assets/logo-white-lockup.webp" onerror="this.onerror=null;this.src='https://learning-development-studio.github.io/english-hub/assets/logo-white-lockup.webp';" alt="Learning &amp; Development Studio" class="footer-logo-white">
+        </span>
+        <div>Learning &amp; Development Studio &middot; Educate &bull; Design &bull; Grow &middot; English Hub &middot; Teacher Guide &middot; The Team Profile Board (Business Foundations)</div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

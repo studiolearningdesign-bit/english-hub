@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher Guide · First-Day Security &amp; Setup — Business Foundations | Learning &amp; Development Studio</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="../../../assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-950: #071527;
+      --navy-900: #001F54;
+      --teal-800: #0F766E;
+      --teal-700: #007A87;
+      --gold-600: #B57C00;
+      --gold-500: #D4A843;
+      --gold-100: #FEF8EB;
+      --gold-border: rgba(212, 168, 67, 0.35);
+      --white: #FFFFFF;
+      --slate-50: #F8FAFC;
+      --slate-100: #F1F5F9;
+      --slate-200: #E2E8F0;
+      --slate-300: #CBD5E1;
+      --slate-600: #475569;
+      --slate-900: #0A192F;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--slate-50);
+      color: var(--slate-900);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15.5px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header.site-header { background: var(--navy-950); color: var(--white); border-bottom: 1px solid rgba(212, 168, 67, 0.25); }
+
+    .site-header-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .header-brand { display: inline-flex; align-items: center; gap: 14px; }
+    .brand-logo-wrap { display: inline-flex; align-items: center; height: 46px; overflow: hidden; flex-shrink: 0; }
+    .brand-logo-white { height: 84px; width: auto; object-fit: contain; margin: -19px 0; display: block; }
+    .brand-divider { width: 1px; height: 20px; background: rgba(255, 255, 255, 0.18); flex-shrink: 0; }
+    .header-course { font-size: 13px; font-weight: 600; color: var(--gold-500); }
+
+    .header-actions { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .header-link { font-size: 13px; font-weight: 500; color: var(--slate-200); text-decoration: none; }
+    .header-link:hover { color: var(--white); }
+
+    .btn-print {
+      background: var(--gold-500);
+      color: var(--navy-950);
+      border: 1px solid var(--gold-500);
+      border-radius: var(--radius-sm);
+      padding: 8px 14px;
+      font: 700 13px/1.3 'Plus Jakarta Sans', sans-serif;
+      cursor: pointer;
+    }
+
+    main { max-width: 1080px; margin: 0 auto; padding: 28px 22px 48px; }
+
+    .doc-hero { background: var(--navy-950); color: var(--white); border-radius: var(--radius-lg); padding: 36px 40px; margin-bottom: 22px; border: 1px solid rgba(212, 168, 67, 0.25); }
+    .doc-hero .mono-kicker { font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold-500); display: block; margin-bottom: 8px; }
+    .doc-hero h1 { margin: 0 0 10px; font-size: clamp(26px, 4vw, 36px); font-weight: 800; line-height: 1.18; }
+    .doc-hero p { margin: 0; color: rgba(248, 250, 252, 0.88); max-width: 740px; }
+
+    section.card-block { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-lg); padding: 26px 28px; margin-bottom: 20px; }
+    .kicker { display: inline-block; font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal-700); margin-bottom: 4px; }
+    h2 { font-size: 22px; font-weight: 700; color: var(--navy-900); margin: 0 0 12px; }
+    h3 { font-size: 17px; font-weight: 700; color: var(--navy-900); margin: 18px 0 8px; }
+
+    .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 12px; }
+    .meta-card { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 14px 16px; }
+    .meta-card strong { display: block; font-family: 'IBM Plex Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--teal-700); margin-bottom: 4px; }
+
+    .table-scroll { overflow-x: auto; margin-top: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 10px 12px; border: 1px solid var(--slate-200); text-align: left; vertical-align: top; }
+    th { background: var(--navy-900); color: var(--white); font-weight: 600; }
+    tbody tr:nth-child(even) { background: var(--slate-50); }
+
+    code { font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; background: var(--slate-100); padding: 2px 6px; border-radius: 4px; color: var(--navy-900); }
+    .notice-box { background: var(--gold-100); border: 1px solid var(--gold-border); border-radius: var(--radius-md); padding: 14px 16px; margin-top: 12px; font-size: 14px; }
+    textarea { width: 100%; min-height: 110px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14.5px; padding: 12px; border: 1px solid var(--slate-300); border-radius: var(--radius-sm); margin-top: 8px; }
+
+    footer.studio-site-footer { background: var(--navy-950); border-top: 1px solid rgba(212, 168, 67, 0.28); color: var(--slate-200); padding: 28px 24px; margin-top: 24px; }
+    .footer-inner { max-width: 1080px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; font-size: 0.84rem; }
+    .footer-brand-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .footer-logo-wrap { display: inline-flex; align-items: center; height: 36px; overflow: hidden; }
+    .footer-logo-white { height: 68px; width: auto; object-fit: contain; margin: -16px 0; display: block; }
+
+    @media print {
+      header.site-header, footer.studio-site-footer, .btn-print { display: none !important; }
+      body { background: #fff; font-size: 13px; }
+      main { padding: 0; max-width: 100%; }
+      .doc-hero { background: #001F54 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 20px 24px; }
+      section.card-block { break-inside: avoid; padding: 16px 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <div class="header-brand">
+        <span class="brand-logo-wrap">
+          <img src="../../../assets/logo-white-lockup.webp" onerror="this.onerror=null;this.src='https://learning-development-studio.github.io/english-hub/assets/logo-white-lockup.webp';" alt="Learning &amp; Development Studio" class="brand-logo-white">
+        </span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="header-course">Teacher Hub &middot; Business Foundations</span>
+      </div>
+      <div class="header-actions">
+        <a class="header-link" href="../../../Business-Foundations/u02/first-day-security-and-setup/index.html?role=teacher">Abrir Experience (Modo Docente) &#8599;</a>
+        <a class="header-link" href="../../../Business-Foundations/u02/first-day-security-and-setup/explore.html">Ver Explore &#8599;</a>
+        <button type="button" class="btn-print" onclick="window.print()">Print Teacher Guide</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="doc-hero">
+      <span class="mono-kicker">Teacher Guide &middot; BF-U02-L02 &middot; Uso Exclusivo Docente</span>
+      <h1>First-Day Security &amp; Setup</h1>
+      <p>Guía completa de preparación, secuencia didáctica paso a paso, delimitación curricular P / P? / N / F (referencia interna A1.1), claves de respuesta para Experience y Explore, protocolo de mediación, rúbrica cualitativa E0–E3 y guion de producción de audios en estudio.</p>
+    </div>
+
+    <section class="card-block">
+      <span class="kicker">01 &middot; Delimitación Curricular</span>
+      <h2>Alcance Académico y Repertorio P / P? / N / F</h2>
+      <div class="meta-grid">
+        <div class="meta-card">
+          <strong>Código y Ubicación</strong>
+          Business Foundations &middot; Macro-Unidad 02 &middot; Lección 02 (<code>BF-U02-L02</code>). Referencia interna: A1.1.
+        </div>
+        <div class="meta-card">
+          <strong>Principio Rector</strong>
+          <em>Understanding Comes Before Advancement</em>. Evidencia observable antes de avanzar; sin duración rígida de una sola sesión.
+        </div>
+        <div class="meta-card">
+          <strong>Acceso Docente en Vivo</strong>
+          PINs autorizados en <code>index.html</code>: <code>0410</code> y <code>2064</code> (o mediante enlace <code>?role=teacher</code>).
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>Categoría</th><th>Repertorio Exacto</th><th>Regla de Aplicación</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>P (Previamente demostrado)</strong></td>
+              <td><code>To Be</code> (afirm./neg./Yes-No/Wh-), <code>a/an</code>, posesivos (<code>my–their</code>), genitivo sajón (<code>'s</code>, <code>Whose...?</code>), <code>have/has</code>, <code>There is/are</code> + preposiciones de lugar (<code>in, on, under, behind, next to, between, in front of</code>), vocabulario laboral de U01 y U02-L01.</td>
+              <td>Base exclusiva del <code>01 Warm-up</code>, ejemplos de <code>02 Vocabulary</code> y <code>03 Workplace Expressions</code>, y preguntas de verificación de <code>04 Reading</code>.</td>
+            </tr>
+            <tr>
+              <td><strong>P? (Verificar antes de exigir)</strong></td>
+              <td>Plurales regulares de equipo (<em>keycards, cables, headsets, folders, monitors</em>) y significado de verbos base concretos usados solo en imperativo (<em>tap, lock, plug in, unplug, keep, put, leave, share, write</em>).</td>
+              <td>Confirmar comprensión visual/gestual y concordancia singular/plural antes de exigir producción libre.</td>
+            </tr>
+            <tr>
+              <td><strong>N (Recurso nuevo)</strong></td>
+              <td>Demostrativos (<code>this, that, these, those</code> en afirm., neg., Yes/No y Wh-) + Imperativos afirmativos (<code>Verbo base</code> / <code>Please + verbo</code>) y negativos (<code>Don't + verbo base</code>), 6 ítems de equipo de seguridad/setup (<em>keycard, power strip, docking station, shredder, headset, sticky note</em>), 4 <em>Workplace Expressions</em> y contraste fonético <code>this / these</code> + estrés en <code>DON'T + verb</code>.</td>
+              <td>Enseñar explícitamente y neutralizar calcos del español (<em>"No share"</em> ❌ → <em>"Don't share"</em> ✅; <em>"These keycard"</em> ❌ → <em>"This keycard"</em> ✅).</td>
+            </tr>
+            <tr>
+              <td><strong>F (Frontera prohibida)</strong></td>
+              <td>Present Simple declarativo de hábitos/rutinas (<code>I work, he scans, I don't use, Do you...?</code>), modales (<code>must, mustn't, should, have to, can/can't</code> fuera de bloques previos, <code>could/would</code>), Present Continuous, pasado, comparativos/superlativos, posesivos independientes (<code>mine, yours</code>) y posición contrastiva de adjetivos con <code>and/but</code> (<code>L03</code>).</td>
+              <td>Excluidos estrictamente de consignas, textos, audios, ejemplos, distractores e interfaz.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card-block">
+      <span class="kicker">02 &middot; Complete Lesson Plan</span>
+      <h2>Secuencia Didáctica Paso a Paso</h2>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>Módulo</th><th>1. Setup &amp; 2. Modeling</th><th>3. Check &amp; 4. Claves</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>01 &middot; Warm-up</strong><br>First-Day Desk Reality Check</td>
+              <td>Completar el checklist de 5 ítems reales del escritorio del alumno usando únicamente <code>[P]</code> (<em>"There is a laptop on my desk. My badge is on my lanyard."</em>) sin adelantar demostrativos ni imperativos.</td>
+              <td>Diagnóstico oral con las 2 preguntas detonadoras (sin respuestas únicas).</td>
+            </tr>
+            <tr>
+              <td><strong>02 &middot; Vocabulary</strong><br>First-Day Tech &amp; Security Kit</td>
+              <td>Presentar las 6 <em>Flip Cards</em> con audios de estudio, practicar el contraste <code>this /ðɪs/</code> vs. <code>these /ðiːz/</code> y el pulso de advertencia en <code>DON'T + verb</code>; modelar 1 asignación en <em>IT Ticket Dispatch Match</em>.</td>
+              <td><strong>IT Ticket Dispatch:</strong> #101 <em>docking station</em> &middot; #102 <em>keycard</em> &middot; #103 <em>shredder</em> &middot; #104 <em>power strip</em> &middot; #105 <em>sticky note</em> &middot; #106 <em>headset</em>.</td>
+            </tr>
+            <tr>
+              <td><strong>03 &middot; Workplace Expressions</strong><br>Pointing &amp; Alerting on Day 1</td>
+              <td>Enseñar las 4 expresiones como bloques fijos con apoyo gestual de distancia cercana/lejana y tono natural de alerta/confirmación (sin analizar gramática interna).</td>
+              <td><em>Over here. / Over there. / Watch out! / Got it, thanks!</em></td>
+            </tr>
+            <tr>
+              <td><strong>04 &middot; Reading</strong><br>David's First-Day Desk Guide</td>
+              <td>Leer en silencio las dos tarjetas de David Lin (IT Support Lead) antes de usar el botón opcional <em>Listen (after reading)</em>. Confirmar comprensión global antes de los 4 ítems de verificación.</td>
+              <td><strong>Desk &amp; Security Verification:</strong> 1. <em>Over here (at the workstation)</em> &middot; 2. <em>Over there (on the other side of the hallway)</em> &middot; 3. <em>Not allowed</em> &middot; 4. <em>Approved</em>.</td>
+            </tr>
+            <tr>
+              <td><strong>05 &middot; Grammar</strong><br>Demonstratives &amp; Imperatives</td>
+              <td>Revisar Tabla 1 (cerca/lejos &times; singular/plural) con objetos reales del aula/cámara y Tabla 2 (imperativos <code>+</code> / <code>&minus;</code> con <code>Please</code> y <code>Don't</code>). En <em>Security Sign Clinic</em>, dejar que el alumno detecte el error sin pistas visuales.</td>
+              <td><strong>Part A (Distance Triage):</strong> 1. <em>That ... is</em> &middot; 2. <em>These ... are</em> &middot; 3. <em>Those ... are</em> &middot; 4. <em>This ... is</em>.<br><strong>Part B (Security Sign Clinic):</strong> 1. <em>This keycard is for Floor 3.</em> &middot; 2. <em>Don't share your password with coworkers.</em> &middot; 3. <em>Those headsets over there are for team calls.</em> &middot; 4. <em>Don't leave confidential folders on the printer.</em></td>
+            </tr>
+            <tr>
+              <td><strong>06 &middot; Speaking</strong><br>First-Day Desk Alerts (Instant Reaction)</td>
+              <td>Mostrar los 4 artefactos visuales uno por uno (<em>Alerts 01–04</em>). Modelar <em>Alert 01</em> brevemente sin guion fijo. Después de cada reacción espontánea del alumno, lanzar 1 pregunta breve en vivo (<em>"Is that shredder behind the printer?" / "Are these cables for the monitor?"</em>).</td>
+              <td>Verificar con el <em>Speaking Checklist</em>: precisión de distancia/número (<code>this/that/these/those</code>), imperativo <code>+</code>, imperativo <code>&minus;</code> con <code>Don't</code> y al menos 2 <em>Workplace Expressions</em>.</td>
+            </tr>
+            <tr>
+              <td><strong>07 &middot; Exit Ticket</strong><br>First-Day Desk Note</td>
+              <td>Cerrar módulos previos y pedir 4 notas propias de primer día en los campos en blanco (guardado automático en <code>localStorage</code>).</td>
+              <td>Verificar concordancia <code>this/that + is</code> vs. <code>these/those + are</code> e imperativos sin sujeto ni calco <em>"No + verbo"</em>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Claves de Respuesta &middot; Explore Worksheet (<code>explore.html</code>)</h3>
+      <ul>
+        <li><strong>02 &middot; Point Out the Equipment:</strong> 1. <em>These are two spare headsets in the top drawer. / These spare headsets are in the top drawer.</em> &middot; 2. <em>That shredder is behind the Finance printer. / That is the shredder behind the Finance printer.</em> &middot; 3. <em>Those four lockers are next to the elevators (for visitors).</em> &middot; 4. <em>Is this your keycard? / Is this keycard for Floor 4?</em></li>
+        <li><strong>03 &middot; Write Clear Office Rules:</strong> 1. <em>(Please) Tap your keycard on the staff scanner.</em> &middot; 2. <em>(Please) Don't write passwords on sticky notes.</em> &middot; 3. <em>(Please) Plug in your laptop cable into the docking station.</em> &middot; 4. <em>(Please) Don't unplug the main switch on the power strip.</em></li>
+        <li><strong>04 &middot; Error Clinic:</strong> Note A: <em>This docking station is for two monitors.</em> &middot; Note B: <em>Don't unplug the power strip under Desk 3.</em> &middot; Note C: <em>Are those your spare headsets?</em></li>
+        <li><strong>05 &middot; Workplace Expressions:</strong> Producción libre de 3 líneas integrando al menos 2 expresiones (<em>Over here. / Over there. / Watch out! / Got it, thanks!</em>) y 1 regla de seguridad en imperativo.</li>
+      </ul>
+    </section>
+
+    <section class="card-block">
+      <span class="kicker">03 &middot; Audio Production Script</span>
+      <h2>Guion de Producción de Audios en Estudio (23 Archivos MP3)</h2>
+      <p><strong>Regla absoluta:</strong> cero sintetizador de voz del navegador / TTS. Grabar con voz clara, entonación natural profesional (inglés norteamericano estándar) y guardar todos los archivos en <code>Business-Foundations/u02/first-day-security-and-setup/audio/</code>.</p>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>#</th><th>Archivo (<code>audio/</code>)</th><th>Módulo</th><th>Guion Literal y Dirección de Voz</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>01</td><td><code>vocab-01-word.mp3</code></td><td>02 Vocabulary</td><td>Keycard. <em>(Dicción clara, énfasis en KEY-)</em></td></tr>
+            <tr><td>02</td><td><code>vocab-01-example.mp3</code></td><td>02 Vocabulary</td><td>Her keycard is on her lanyard.</td></tr>
+            <tr><td>03</td><td><code>vocab-02-word.mp3</code></td><td>02 Vocabulary</td><td>Power strip. <em>(Énfasis en POW-er)</em></td></tr>
+            <tr><td>04</td><td><code>vocab-02-example.mp3</code></td><td>02 Vocabulary</td><td>There is a power strip under the workstation.</td></tr>
+            <tr><td>05</td><td><code>vocab-03-word.mp3</code></td><td>02 Vocabulary</td><td>Docking station.</td></tr>
+            <tr><td>06</td><td><code>vocab-03-example.mp3</code></td><td>02 Vocabulary</td><td>My workstation has a docking station for two monitors.</td></tr>
+            <tr><td>07</td><td><code>vocab-04-word.mp3</code></td><td>02 Vocabulary</td><td>Shredder.</td></tr>
+            <tr><td>08</td><td><code>vocab-04-example.mp3</code></td><td>02 Vocabulary</td><td>There is a shredder behind the main printer.</td></tr>
+            <tr><td>09</td><td><code>vocab-05-word.mp3</code></td><td>02 Vocabulary</td><td>Headset.</td></tr>
+            <tr><td>10</td><td><code>vocab-05-example.mp3</code></td><td>02 Vocabulary</td><td>His spare headset is in the desk drawer.</td></tr>
+            <tr><td>11</td><td><code>vocab-06-word.mp3</code></td><td>02 Vocabulary</td><td>Sticky note.</td></tr>
+            <tr><td>12</td><td><code>vocab-06-example.mp3</code></td><td>02 Vocabulary</td><td>There is a yellow sticky note on the monitor.</td></tr>
+            <tr><td>13</td><td><code>pron-01-this-these.mp3</code></td><td>02 Intelligibility</td><td>This keycard is new. These keycards are for visitors. <em>(Contrastar claramente /ðɪs/ corto vs. /ðiːz/ largo y sonoro)</em></td></tr>
+            <tr><td>14</td><td><code>pron-02-imperatives-dont.mp3</code></td><td>02 Intelligibility</td><td>Lock your screen. Don't share your password. <em>(Marcar pulso firme en LOCK y en DON'T)</em></td></tr>
+            <tr><td>15</td><td><code>expr-01-phrase.mp3</code></td><td>03 Workplace Expr.</td><td>Over here.</td></tr>
+            <tr><td>16</td><td><code>expr-01-example.mp3</code></td><td>03 Workplace Expr.</td><td>Your workstation is over here, next to the window.</td></tr>
+            <tr><td>17</td><td><code>expr-02-phrase.mp3</code></td><td>03 Workplace Expr.</td><td>Over there.</td></tr>
+            <tr><td>18</td><td><code>expr-02-example.mp3</code></td><td>03 Workplace Expr.</td><td>The shredder is over there, behind the printer.</td></tr>
+            <tr><td>19</td><td><code>expr-03-phrase.mp3</code></td><td>03 Workplace Expr.</td><td>Watch out! <em>(Tono ágil de advertencia cordial)</em></td></tr>
+            <tr><td>20</td><td><code>expr-03-example.mp3</code></td><td>03 Workplace Expr.</td><td>Watch out! There is a power strip under your chair.</td></tr>
+            <tr><td>21</td><td><code>expr-04-phrase.mp3</code></td><td>03 Workplace Expr.</td><td>Got it, thanks! <em>(Tono cálido y seguro)</em></td></tr>
+            <tr><td>22</td><td><code>expr-04-example.mp3</code></td><td>03 Workplace Expr.</td><td>The front desk is by the elevators. — Got it, thanks! <em>(Dos voces breves o pausa clara)</em></td></tr>
+            <tr><td>23</td><td><code>reading-01-david-setup.mp3</code></td><td>04 Reading (Post-lectura)</td><td><em>(Voz masculina amable — David Lin, IT Support Lead, ritmo claro y pausado)</em> Welcome to Floor 3! Your workstation is over here, next to the glass wall. This docking station on your desk is for your laptop and two monitors. Plug in your laptop cable here, please. These headsets in the top drawer are for team calls. Keep your spare charger in the drawer. Don't leave loose cables on the floor. Watch out! There is a power strip under your chair — don't unplug the main switch. Now look at the other side of the hallway. That scanner over there, next to the boardroom, is for staff only. Tap this keycard on the scanner. Those lockers over there, behind the front desk, are for visitor bags. Please lock your screen before lunch. Don't share your password with coworkers or visitors. Don't write passwords on a sticky note! Put old confidential pages in that shredder behind the printer. <em>(Breve pausa; segunda voz)</em> Got it, thanks!</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card-block">
+      <span class="kicker">04 &middot; Evaluación y Mediación</span>
+      <h2>Protocolo de Mediación y Rúbrica Cualitativa (E0–E3)</h2>
+      <div class="notice-box">
+        <strong>Protocolo de Mediación (Inglés → Inglés):</strong> En <code>06 Speaking</code> (<em>First-Day Desk Alerts</em>), el alumno observa artefactos visuales reales (etiquetas de distancia e íconos, sin guion redactado) y los transforma en advertencias e instrucciones orales directas para un nuevo colega usando <code>this/that/these/those</code>, imperativos <code>+</code>/<code>&minus;</code> y <em>Workplace Expressions</em>. Nombrar etiquetas sueltas (<em>"sticky note, shredder"</em>) sin construir instrucciones completas no demuestra mediación.
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>Nivel</th><th>Descriptor Observable</th><th>Intervención Docente</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>E0</strong></td>
+              <td>Confunde sistemáticamente distancia/número (<em>These keycard</em>) o produce negaciones calco (<em>No share / Not leave</em>) incluso tras modelado inmediato.</td>
+              <td>Volver a las Tablas 1 y 2 del Módulo 05; practicar en vivo señalando 2 objetos cercanos y 2 lejanos con 2 reglas <code>Don't + verb</code>.</td>
+            </tr>
+            <tr>
+              <td><strong>E1</strong></td>
+              <td>Produce demostrativos o imperativos de forma parcial; duda en plurales (<code>these/those</code>) o pronuncia <code>this</code> y <code>these</code> igual dificultando la claridad.</td>
+              <td>Reforzar <code>pron-01-this-these.mp3</code>, trabajar las Partes 02–04 de <code>Explore</code> y repetir 2 rondas de <em>Desk Alerts</em>.</td>
+            </tr>
+            <tr>
+              <td><strong>E2</strong></td>
+              <td>Señala equipo cercano y lejano con <code>this/that/these/those</code>, formula instrucciones afirmativas y negativas con <code>Don't</code> y responde preguntas breves con apoyos previstos.</td>
+              <td>Consolidar con <code>Explore</code> y avanzar a <code>BF-U02-L03</code> (<em>The Team Profile Board</em>).</td>
+            </tr>
+            <tr>
+              <td><strong>E3</strong></td>
+              <td>Reacciona de forma fluida y natural en las 4 alertas, combinando demostrativos precisos, imperativos cordiales (<code>Please...</code> / <code>Don't...</code>), pronunciación distinguible y <em>Workplace Expressions</em>.</td>
+              <td>Registrar evidencia favorable por dimensión y habilitar paso inmediato a <code>BF-U02-L03</code>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Notas de Observación Individual</h3>
+      <textarea placeholder="Registrar alumno, fecha, apoyos usados, E0–E3 por dimensión (this/that/these/those, imperativos +, imperativos -, pronunciación this/these) y siguiente paso..."></textarea>
+    </section>
+  </main>
+
+  <footer class="studio-site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand-row">
+        <span class="footer-logo-wrap">
+          <img src="../../../assets/logo-white-lockup.webp" onerror="this.onerror=null;this.src='https://learning-development-studio.github.io/english-hub/assets/logo-white-lockup.webp';" alt="Learning &amp; Development Studio" class="footer-logo-white">
+        </span>
+        <div>Learning &amp; Development Studio &middot; Educate &bull; Design &bull; Grow &middot; English Hub &middot; Teacher Guide &middot; First-Day Security &amp; Setup (Business Foundations)</div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

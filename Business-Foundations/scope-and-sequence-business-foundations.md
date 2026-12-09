@@ -29,8 +29,9 @@
 | Código | Lección | Gramática `[N]` | Estado |
 | :--- | :--- | :--- | :--- |
 | `BF-U02-L01` | The Floor Plan Walkthrough | `There is / There are` + preposiciones de lugar (`in, on, next to, between, behind`) | Live |
-| `BF-U02-L02` | First-Day Security & Setup | Demostrativos (`this, that, these, those`) + Imperativos afirmativos y negativos | Soon |
-| `BF-U02-L03` | The Team Profile Board | Posición del adjetivo (`To be + adj` vs. `have/has + adj + noun`) + `and / but` | Soon |
+| `BF-U02-L02` | First-Day Security & Setup | Demostrativos (`this, that, these, those`) + Imperativos afirmativos y negativos | Live |
+| `BF-U02-L03` | The Team Profile Board | Posición del adjetivo (`To be + adj` vs. `have/has + adj + noun`) + `and / but` | Live |
+| `BF-U02-CASE` | Case Studio: The Day-1 Onboarding Walkthrough | Cierre integrador `u02`: `There is/are` + preposiciones + demostrativos/imperativos + adjetivos y `and/but` (tour en 3 paradas + tarjeta de bienvenida) | Live |
 
 ### `u03` · Daily Operations & Schedules *(A1.2)*
 | Código | Lección | Gramática `[N]` | Estado |
