@@ -78,17 +78,19 @@
     .section-title { font-size: 1.45rem; font-weight: 800; color: var(--navy-900); line-height: 1.25; margin-bottom: 6px; }
     .section-lead { font-size: 0.95rem; color: var(--slate-600); }
 
-    /* === TEACHER NOTE BOX === */
-    .teacher-note-box { display: none; background: var(--gold-100); border: 1px solid var(--gold-border); border-radius: var(--radius-md); margin-bottom: 18px; overflow: hidden; }
+    /* === UPGRADED TEACHER NOTE BOX === */
+    .teacher-note-box { display: none; background: var(--gold-100); border: 1px solid var(--gold-border); border-radius: var(--radius-md); margin-bottom: 20px; overflow: hidden; }
     body.teacher-mode .teacher-note-box { display: block; }
-    .teacher-note-box summary { padding: 12px 16px; font-size: 0.85rem; font-weight: 700; color: var(--navy-900); cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .teacher-note-box summary { padding: 13px 18px; font-size: 0.87rem; font-weight: 800; color: var(--navy-900); cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
     .teacher-note-box summary::-webkit-details-marker { display: none; }
-    .teacher-note-badge { font-family: 'IBM Plex Mono', monospace; font-size: 0.71rem; font-weight: 700; text-transform: uppercase; color: var(--gold-600); background: var(--white); border: 1px solid var(--gold-border); padding: 2px 9px; border-radius: var(--radius-full); }
-    .teacher-note-body { padding: 12px 16px 16px; font-size: 0.84rem; color: var(--slate-800); border-top: 1px solid rgba(212, 168, 67, 0.24); }
-    .teacher-meta-line { font-size: 0.82rem; color: var(--navy-900); margin-bottom: 10px; background: var(--white); border: 1px solid rgba(212, 168, 67, 0.28); border-radius: var(--radius-sm); padding: 8px 12px; }
-    .teacher-steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
-    .teacher-step-item { background: var(--white); border: 1px solid rgba(212, 168, 67, 0.28); border-radius: var(--radius-sm); padding: 10px 12px; line-height: 1.5; }
-    .teacher-step-item strong { display: block; font-size: 0.75rem; font-family: 'IBM Plex Mono', monospace; color: var(--gold-600); margin-bottom: 4px; text-transform: uppercase; }
+    .teacher-note-badge { font-family: 'IBM Plex Mono', monospace; font-size: 0.71rem; font-weight: 700; text-transform: uppercase; color: var(--gold-600); background: var(--white); border: 1px solid var(--gold-border); padding: 3px 10px; border-radius: var(--radius-full); }
+    .teacher-note-body { padding: 14px 18px 18px; font-size: 0.85rem; color: var(--slate-800); border-top: 1px solid rgba(212, 168, 67, 0.24); display: grid; gap: 12px; }
+    .teacher-meta-line { font-size: 0.84rem; color: var(--navy-900); background: var(--white); border: 1px solid rgba(212, 168, 67, 0.3); border-radius: var(--radius-sm); padding: 10px 14px; line-height: 1.55; }
+    .teacher-steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+    .teacher-step-item { background: var(--white); border: 1px solid rgba(212, 168, 67, 0.3); border-radius: var(--radius-sm); padding: 12px 14px; line-height: 1.55; }
+    .teacher-step-item strong.step-kicker { display: block; font-size: 0.73rem; font-family: 'IBM Plex Mono', monospace; color: var(--gold-600); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .teacher-step-item ul { padding-left: 16px; display: grid; gap: 5px; margin-top: 4px; }
+    .teacher-script-quote { display: block; margin-top: 6px; padding: 7px 10px; background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: 6px; font-style: italic; color: var(--navy-900); }
 
     /* === BUTTONS & AUDIO === */
     .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-family: inherit; font-size: 0.86rem; font-weight: 700; padding: 10px 18px; border-radius: var(--radius-sm); border: 1px solid transparent; cursor: pointer; transition: all 0.16s ease; text-decoration: none; }
@@ -316,14 +318,38 @@
     <section class="module-panel active" id="m1">
       <div class="section-card">
         <details class="teacher-note-box">
-          <summary>Teacher Sequence &middot; 01 Warm-Up: House Rules Board <span class="teacher-note-badge">Strict [P] Activation</span></summary>
+          <summary>Teacher Sequence &middot; 01 Warm-Up: House Rules Board <span class="teacher-note-badge">Strict [P] &middot; Full Script</span></summary>
           <div class="teacher-note-body">
-            <div class="teacher-meta-line"><strong>Objetivo:</strong> Activar el dilema de l&iacute;mites en casa usando solo <em>To Be</em> y posesivos de L01 (<em>my, your, his, her</em>). <strong>Cero</strong> genitivo saj&oacute;n (<em>'s</em>) y <strong>cero</strong> <em>Whose</em> todav&iacute;a.</div>
+            <div class="teacher-meta-line"><strong>Objetivo observable:</strong> Activar el dilema de l&iacute;mites en un hogar compartido reciclando <em>To Be</em> y posesivos de L01 (<em>my, your, his, her</em>) con referentes expl&iacute;citos (Marco, Sof&iacute;a, Luis, Mateo). <strong>Cero</strong> <em>'s</em> y <strong>cero</strong> <em>Whose</em> todav&iacute;a.</div>
             <div class="teacher-steps-grid">
-              <div class="teacher-step-item"><strong>1. Setup</strong>Lee cada situaci&oacute;n con el alumno y p&iacute;dele marcar su regla en casa (<em>Totally OK / Ask first! / Big NO!</em>).</div>
-              <div class="teacher-step-item"><strong>2. Modeling</strong>Modela en <em>To Be</em>: <em>"For me, a phone charger is OK, but car keys are a big NO!"</em></div>
-              <div class="teacher-step-item"><strong>3. Check</strong>Abre las 3 preguntas de <em>Quick Talk</em> evitando verbos de acci&oacute;n en Present Simple (<em>borrow, take, ask</em>).</div>
-              <div class="teacher-step-item"><strong>4. Keys</strong>Respuestas personales abiertas; no hay porcentajes inventados ni respuestas correctas.</div>
+              <div class="teacher-step-item">
+                <strong class="step-kicker">1. Setup &amp; Consigna Verbatim</strong>
+                Lee la primera tarjeta se&ntilde;alando qui&eacute;n es la persona y d&oacute;nde est&aacute; tu objeto:
+                <span class="teacher-script-quote">"Look at four situations at home. Marco is your roommate, Sof&iacute;a is your sister, Luis is your partner, Mateo is your brother. For you: Totally OK, Ask first!, or Big NO!?"</span>
+                <em>1-a-1:</em> debatan cada l&iacute;mite. <em>Grupo:</em> voten y comparen qui&eacute;n es m&aacute;s estricto con sus cosas.
+              </div>
+              <div class="teacher-step-item">
+                <strong class="step-kicker">2. Modeling (Ejemplo Completo)</strong>
+                Modela tu propia regla en <em>To Be</em> antes de pedir turno:
+                <span class="teacher-script-quote">"Look at Situation 01 &mdash; Marco is my roommate. My charger is in his bedroom with no permission! For me: Ask first! A quick message is polite. Now Situation 03 &mdash; car keys: Big NO!"</span>
+              </div>
+              <div class="teacher-step-item">
+                <strong class="step-kicker">3. CCQs &amp; Manejo de Fugas [F]</strong>
+                <ul>
+                  <li><strong>CCQ 1:</strong> <em>"In Situation 01, who is Marco?"</em> &rarr; <em>"Your roommate."</em></li>
+                  <li><strong>CCQ 2:</strong> <em>"In Situation 02, where is your sister Sof&iacute;a?"</em> &rarr; <em>"At a caf&eacute; with her friends."</em></li>
+                  <li><strong>Si surge [F]:</strong> Si el alumno dice <em>"He takes my charger"</em>, valida y recasta en [P]: <em>"Yes! Your charger is in his room with no permission!"</em></li>
+                </ul>
+              </div>
+              <div class="teacher-step-item">
+                <strong class="step-kicker">4. Producci&oacute;n Esperada (Quick Talk)</strong>
+                No hay porcentajes ni clave &uacute;nica. Ejemplos completos esperables en A1.1:
+                <ul>
+                  <li><strong>Q1:</strong> <em>"No! My charger and headphones are never safe at home."</em></li>
+                  <li><strong>Q2:</strong> <em>"My parents and my sister are in my house."</em></li>
+                  <li><strong>Q3:</strong> <em>"House rules are easy for me, but my brother is careless."</em></li>
+                </ul>
+              </div>
             </div>
           </div>
         </details>
@@ -416,14 +442,40 @@
     <section class="module-panel" id="m2">
       <div class="section-card">
         <details class="teacher-note-box">
-          <summary>Teacher Sequence &middot; 02 Vocabulary, Shelf, Sound Focus &amp; Spell &amp; Unlock <span class="teacher-note-badge">3 Singular + 3 Plural</span></summary>
+          <summary>Teacher Sequence &middot; 02 Vocabulary, Shelf, Sound Focus &amp; Spell &amp; Unlock <span class="teacher-note-badge">MFP + Full Keys</span></summary>
           <div class="teacher-note-body">
-            <div class="teacher-meta-line"><strong>Dise&ntilde;o intencional:</strong> Las 6 palabras combinan 3 sustantivos singulares (<em>charger, jacket, wallet</em>) y 3 plurales (<em>keys, headphones, sunglasses</em>) para preparar de forma natural el contraste <em>Whose is this?</em> vs. <em>Whose are these?</em></div>
+            <div class="teacher-meta-line"><strong>Dise&ntilde;o intencional:</strong> 3 sustantivos singulares (<em>charger, jacket, wallet</em>) + 3 plurales (<em>keys, headphones, sunglasses</em>) para sustentar de forma natural el contraste <em>Whose is this?</em> vs. <em>Whose are these?</em></div>
             <div class="teacher-steps-grid">
-              <div class="teacher-step-item"><strong>1. Setup</strong>Reproduce palabra y ejemplo en cada tarjeta antes de voltear. Verifica la diferencia singular/plural en el Estante Visual.</div>
-              <div class="teacher-step-item"><strong>2. Modeling</strong>En Sound Focus contrasta <em>Whose</em> vs. <em>Who's</em> (mismo sonido /hu&#720;z/, distinta funci&oacute;n) y los 3 finales del genitivo <em>'s</em> (/s/, /z/, /&#618;z/).</div>
-              <div class="teacher-step-item"><strong>3. Check</strong>En <em>Spell &amp; Unlock</em> el alumno adivina letra por letra cada objeto usando la pista. Permite 1 clic en <em>Hint</em> si se atora.</div>
-              <div class="teacher-step-item"><strong>4. Keys (Spell &amp; Unlock)</strong>1. CHARGER &middot; 2. JACKET &middot; 3. WALLET &middot; 4. KEYS &middot; 5. HEADPHONES &middot; 6. SUNGLASSES.</div>
+              <div class="teacher-step-item">
+                <strong class="step-kicker">1. Setup &amp; MFP (Flip Cards + Shelf)</strong>
+                Reproduce primero <strong>Word</strong>, repite, luego <strong>Example</strong> y voltea:
+                <span class="teacher-script-quote">"Listen: charger &mdash; CHAR-ger. Is it singular or plural? Singular! One charger &rarr; is. Now look at keys: plural &rarr; are!"</span>
+                Recorre las 2 columnas del Estante Visual para fijar la concordancia <em>It's</em> vs. <em>They're</em>.
+              </div>
+              <div class="teacher-step-item">
+                <strong class="step-kicker">2. Modeling (Sound Focus)</strong>
+                Contrasta hom&oacute;fonos y los 3 sonidos finales del genitivo <em>'s</em>:
+                <span class="teacher-script-quote">"Pair 1: Whose (/hu&#720;z/) and Who's (/hu&#720;z/) sound identical! Listen to the context.<br>Pair 2: Pat's (/s/) &middot; Diego's (/z/) &middot; Luis's (/&#618;z/, extra syllable!)."</span>
+              </div>
+              <div class="teacher-step-item">
+                <strong class="step-kicker">3. CCQs &amp; Trampas L1</strong>
+                <ul>
+                  <li><strong>CCQ 1:</strong> <em>"Is 'sunglasses' singular (is) or plural (are)?"</em> &rarr; <em>"Plural! My sunglasses ARE new."</em></li>
+                  <li><strong>CCQ 2:</strong> <em>"Are headphones one piece or plural in English?"</em> &rarr; <em>"Plural! Their headphones ARE black."</em></li>
+                  <li><strong>Error t&iacute;pico:</strong> Decir <em>"My sunglasses is black"</em> o omitir la /s/ final en <em>keys / headphones</em>.</li>
+                </ul>
+              </div>
+              <div class="teacher-step-item">
+                <strong class="step-kicker">4. Claves Completas (Spell &amp; Unlock)</strong>
+                <ul>
+                  <li>1. <strong>CHARGER</strong> (Singular &middot; phone battery cable)</li>
+                  <li>2. <strong>JACKET</strong> (Singular &middot; warm coat)</li>
+                  <li>3. <strong>WALLET</strong> (Singular &middot; folding case for money/ID)</li>
+                  <li>4. <strong>KEYS</strong> (Plural &middot; silver metal pieces)</li>
+                  <li>5. <strong>HEADPHONES</strong> (Plural &middot; audio gear)</li>
+                  <li>6. <strong>SUNGLASSES</strong> (Plural &middot; dark glasses)</li>
+                </ul>
+              </div>
             </div>
           </div>
         </details>
@@ -661,14 +713,36 @@
     <section class="module-panel" id="m3">
       <div class="section-card">
         <details class="teacher-note-box">
-          <summary>Teacher Sequence &middot; 03 Everyday Expressions <span class="teacher-note-badge">4 Whole Chunks</span></summary>
+          <summary>Teacher Sequence &middot; 03 Everyday Expressions <span class="teacher-note-badge">4 Whole Chunks &middot; Full Script</span></summary>
           <div class="teacher-note-body">
-            <div class="teacher-meta-line"><strong>Regla cr&iacute;tica:</strong> Ense&ntilde;a las 4 frases como bloques completos. <strong>No</strong> analices el pasado <em>left</em> en <em>Who left this here?</em> ni el sustantivo <em>finders</em> en <em>Finders keepers!</em></div>
+            <div class="teacher-meta-line"><strong>Regla cr&iacute;tica:</strong> Ense&ntilde;a las 4 frases como bloques completos de convivencia real. <strong>No</strong> analices el pasado <em>left</em> en <em>Who left this here?</em> ni el sustantivo <em>finders</em> en <em>Finders keepers!</em></div>
             <div class="teacher-steps-grid">
-              <div class="teacher-step-item"><strong>1. Setup</strong>Reproduce frase y ejemplo antes de voltear. Pregunta en qu&eacute; tono se dice cada una (broma, advertencia, disculpa).</div>
-              <div class="teacher-step-item"><strong>2. Modeling</strong>Modela expresividad real: <em>"Hands OFF!"</em> / <em>"My BAD!"</em> / <em>"FIN-ders KEE-pers!"</em></div>
-              <div class="teacher-step-item"><strong>3. Check</strong>Act&uacute;a tomando un objeto del escritorio (ej. una pluma o cuaderno) y pide al alumno reaccionar al instante con la frase correcta.</div>
-              <div class="teacher-step-item"><strong>4. Keys</strong>Verifica que distinga el tono ir&oacute;nico/juguet&oacute;n de <em>Finders keepers!</em>.</div>
+              <div class="teacher-step-item">
+                <strong class="step-kicker">1. Setup &amp; Consigna Verbatim</strong>
+                Reproduce cada frase y su ejemplo antes de voltear la tarjeta:
+                <span class="teacher-script-quote">"Listen to the energy and tone of each phrase! Is it a warning, a joke, a question, or a quick apology? Repeat with me, then flip!"</span>
+              </div>
+              <div class="teacher-step-item">
+                <strong class="step-kicker">2. Modeling &amp; Actuaci&oacute;n Breve</strong>
+                Modela con gesto real y ritmo expresivo:
+                <span class="teacher-script-quote">"Hands OFF! (levanta la mano) &middot; Who LEFT this here? (mira alrededor) &middot; FIN-ders KEE-pers! (gui&ntilde;o juguet&oacute;n) &middot; My BAD! (manos arriba en disculpa)."</span>
+              </div>
+              <div class="teacher-step-item">
+                <strong class="step-kicker">3. CCQs &amp; Mini-Pr&aacute;ctica en Vivo</strong>
+                <ul>
+                  <li><strong>CCQ 1:</strong> <em>"Is 'Finders keepers!' serious law, or a playful joke?"</em> &rarr; <em>"A playful joke!"</em></li>
+                  <li><strong>CCQ 2:</strong> <em>"Is 'My bad!' formal like an email, or casual with roommates?"</em> &rarr; <em>"Casual with roommates!"</em></li>
+                  <li><strong>Acci&oacute;n en vivo:</strong> Simula tomar una pluma del alumno para provocar <em>"Hands off!"</em> y responde <em>"Oops, my bad!"</em></li>
+                </ul>
+              </div>
+              <div class="teacher-step-item">
+                <strong class="step-kicker">4. Ejemplos Completos de Uso</strong>
+                <ul>
+                  <li><em>"Hey! My new headphones are on the desk. Hands off!"</em></li>
+                  <li><em>"A brown wallet in the living room? Who left this here?"</em></li>
+                  <li><em>"Oh, is this your blue jacket? My bad!"</em></li>
+                </ul>
+              </div>
             </div>
           </div>
         </details>
@@ -788,14 +862,39 @@
     <section class="module-panel" id="m4">
       <div class="section-card">
         <details class="teacher-note-box">
-          <summary>Teacher Sequence &middot; 04 Reading: Apt 4B Group Chat <span class="teacher-note-badge">Notice in Context</span></summary>
+          <summary>Teacher Sequence &middot; 04 Reading: Apt 4B Group Chat <span class="teacher-note-badge">Read First &middot; Full Script</span></summary>
           <div class="teacher-note-body">
-            <div class="teacher-meta-line"><strong>Lectura silenciosa primero:</strong> Pide al alumno leer el chat en silencio antes de pulsar <em>Listen (after reading)</em>. El di&aacute;logo integra de forma natural <em>Whose is this / are these?</em>, genitivo <em>'s</em> (<em>Camila's, Diego's, Owen's, Pat's, Luis's</em>) y las 4 expresiones de 03 sin fugas [F].</div>
+            <div class="teacher-meta-line"><strong>Lectura silenciosa primero:</strong> Pide leer el chat completo antes de usar el bot&oacute;n <em>Listen (after reading)</em>. El di&aacute;logo integra <em>Whose is this / are these?</em>, genitivo <em>'s</em> (/s/ <em>Pat's</em>, /z/ <em>Diego's, Camila's, Owen's</em>, /&#618;z/ <em>Luis's</em>) y las 4 expresiones de 03 sin fugas [F].</div>
             <div class="teacher-steps-grid">
-              <div class="teacher-step-item"><strong>1. Setup</strong>Identifica a los 3 roommates (Diego, Valeria, Owen) y pregunta: <em>"Where are the four items?"</em> (In the living room).</div>
-              <div class="teacher-step-item"><strong>2. Modeling</strong>Tras resolver las 5 preguntas Yes/No, reproduce el audio opcional para escuchar el ritmo real de <em>Whose</em> y <em>'s</em>.</div>
-              <div class="teacher-step-item"><strong>3. Check (Notice)</strong>Se&ntilde;ala con el alumno c&oacute;mo cambia la pregunta entre 1 objeto (<em>Whose jacket is this?</em>) y 2+ objetos (<em>Whose keys are these?</em>).</div>
-              <div class="teacher-step-item"><strong>4. Keys</strong>1. Yes &middot; 2. No (Diego) &middot; 3. No (Pat) &middot; 4. Yes &middot; 5. Yes.</div>
+              <div class="teacher-step-item">
+                <strong class="step-kicker">1. Setup &amp; Lectura Global (Skimming)</strong>
+                Identifica a Diego, Valeria y Owen y lanza una pregunta r&aacute;pida antes de leer:
+                <span class="teacher-script-quote">"Read the Apt 4B chat silently first. Don't click audio yet! Question: How many mystery items are in the living room?"</span>
+                (Respuesta: <em>Four items: blue jacket, white charger, silver car keys, black headphones.</em>)
+              </div>
+              <div class="teacher-step-item">
+                <strong class="step-kicker">2. Modeling (Comprensi&oacute;n + Audio Post-Lectura)</strong>
+                Una vez verificadas las 5 respuestas Yes/No, pulsa <em>Listen (after reading)</em> para modelar entonaci&oacute;n real:
+                <span class="teacher-script-quote">"Great! Now click Listen (after reading) and follow the bold words with your eyes."</span>
+              </div>
+              <div class="teacher-step-item">
+                <strong class="step-kicker">3. Notice Step (Puente a 05 Grammar)</strong>
+                Haz estas 2 preguntas de descubrimiento se&ntilde;alando las negritas del chat:
+                <ul>
+                  <li><em>"For 1 jacket, Diego asks: Whose jacket IS THIS? For 2+ keys, what does he ask?"</em> &rarr; <em>"Whose keys ARE THESE?"</em></li>
+                  <li><em>"How does Valeria say the jacket belongs to Camila?"</em> &rarr; <em>"Camila's jacket!"</em></li>
+                </ul>
+              </div>
+              <div class="teacher-step-item">
+                <strong class="step-kicker">4. Claves Completas (Comprehension)</strong>
+                <ul>
+                  <li>1. <strong>Yes</strong> (It's Camila's jacket &mdash; Valeria's sister.)</li>
+                  <li>2. <strong>No</strong> (It's Diego's white charger, not Valeria's.)</li>
+                  <li>3. <strong>No</strong> (They're Pat's keys; Owen's keys are in his bag.)</li>
+                  <li>4. <strong>Yes</strong> (They're Luis's black headphones.)</li>
+                  <li>5. <strong>Yes</strong> (Four mystery items are in the living room.)</li>
+                </ul>
+              </div>
             </div>
           </div>
         </details>
@@ -922,14 +1021,44 @@
     <section class="module-panel" id="m5">
       <div class="section-card">
         <details class="teacher-note-box">
-          <summary>Teacher Sequence &middot; 05 Grammar: Possessive 's &amp; Whose <span class="teacher-note-badge">Strict [N]</span></summary>
+          <summary>Teacher Sequence &middot; 05 Grammar: Possessive 's &amp; Whose <span class="teacher-note-badge">Strict [N] &middot; Full Script &amp; Keys</span></summary>
           <div class="teacher-note-body">
-            <div class="teacher-meta-line"><strong>Control [N] y [F]:</strong> Ense&ntilde;a exactamente <em>Name/Person + 's + noun</em> y <em>Whose is this? / Whose are these?</em>. <strong>Prohibido</strong> doble genitivo (<em>a friend of mine's</em>), posesivos independientes (<em>mine/yours</em>) o plural posesivo <em>s'</em>.</div>
+            <div class="teacher-meta-line"><strong>Control [N] y [F]:</strong> Ense&ntilde;a exactamente <em>Name/Person + 's + noun</em> y <em>Whose is this? / Whose are these?</em>. <strong>Prohibido [F]:</strong> doble genitivo (<em>a friend of mine's</em>), posesivos independientes (<em>mine/yours</em>) o plural posesivo <em>s'</em>.</div>
             <div class="teacher-steps-grid">
-              <div class="teacher-step-item"><strong>1. Setup</strong>Contrasta las dos tarjetas superiores: <em>'s = owner</em> (seguido de sustantivo: <em>Diego's charger</em>) vs. <em>'s = is</em> (<em>Diego's a chef</em>).</div>
-              <div class="teacher-step-item"><strong>2. Modeling</strong>Se&ntilde;ala 1 objeto (<em>"Whose charger is this? It's Valeria's charger."</em>) y luego 2 objetos (<em>"Whose keys are these? They're Pat's keys."</em>).</div>
-              <div class="teacher-step-item"><strong>3. Check</strong>En Actividad A (<em>'s Detective</em>) el alumno discrimina funci&oacute;n; en Actividad B (<em>Tile Sentence Builder</em>) arma las 5 oraciones tocando fichas mezcladas.</div>
-              <div class="teacher-step-item"><strong>4. Keys</strong>5A: 1. is &middot; 2. Owner &middot; 3. Owner &middot; 4. is &middot; 5. Owner &middot; 6. is.<br>5B: 1. Whose jacket is this? &middot; 2. It's my sister's charger. &middot; 3. Whose keys are these? &middot; 4. They're Owen's sunglasses. &middot; 5. It isn't Diego's wallet.</div>
+              <div class="teacher-step-item">
+                <strong class="step-kicker">1. Setup &amp; Board Modeling</strong>
+                Dibuja en el pizarr&oacute;n la inversi&oacute;n de orden respecto al espa&ntilde;ol y el contraste <em>'s = Owner</em> vs. <em>'s = is</em>:
+                <span class="teacher-script-quote">"In Spanish: the jacket of Valeria (&times;). In English: <strong>OWNER + 's &rarr; ITEM</strong>: Valeria's jacket (&#10003;).<br>1 item: Whose jacket IS THIS? &rarr; It's Diego's.<br>2+ items: Whose keys ARE THESE? &rarr; They're Pat's."</span>
+              </div>
+              <div class="teacher-step-item">
+                <strong class="step-kicker">2. CCQs &amp; Errores T&iacute;picos L1</strong>
+                <ul>
+                  <li><strong>CCQ 1:</strong> <em>"In 'Valeria's an architect', does 's mean owner or IS?"</em> &rarr; <em>"IS (Valeria is an architect)."</em></li>
+                  <li><strong>CCQ 2:</strong> <em>"In 'Whose keys ___?', is it IS THIS or ARE THESE?"</em> &rarr; <em>"ARE THESE! Keys = plural."</em></li>
+                  <li><strong>Protocolo:</strong> Si dice <em>"the charger of Diego"</em>, haz gesto de cruzar las manos: <em>"Flip it! Owner first: Diego's..."</em></li>
+                </ul>
+              </div>
+              <div class="teacher-step-item">
+                <strong class="step-kicker">3. Claves Completas &middot; 5A 's Detective</strong>
+                <ul>
+                  <li>1. <em>Valeria's an architect.</em> &rarr; <strong>'s = is</strong></li>
+                  <li>2. <em>Valeria's jacket is blue.</em> &rarr; <strong>'s = Owner</strong></li>
+                  <li>3. <em>Pat's keys are silver.</em> &rarr; <strong>'s = Owner</strong></li>
+                  <li>4. <em>Who's at the door?</em> &rarr; <strong>'s = is</strong></li>
+                  <li>5. <em>Diego's charger is white.</em> &rarr; <strong>'s = Owner</strong></li>
+                  <li>6. <em>He's my close friend.</em> &rarr; <strong>'s = is</strong></li>
+                </ul>
+              </div>
+              <div class="teacher-step-item">
+                <strong class="step-kicker">4. Claves Completas &middot; 5B Tile Builder</strong>
+                <ul>
+                  <li>1. <em>Whose jacket is this?</em></li>
+                  <li>2. <em>It's my sister's charger.</em></li>
+                  <li>3. <em>Whose keys are these?</em></li>
+                  <li>4. <em>They're Owen's sunglasses.</em></li>
+                  <li>5. <em>It isn't Diego's wallet.</em></li>
+                </ul>
+              </div>
             </div>
           </div>
         </details>
@@ -1019,14 +1148,34 @@
     <section class="module-panel" id="m6">
       <div class="section-card">
         <details class="teacher-note-box">
-          <summary>Teacher Sequence &middot; 06 Speaking: The Lost &amp; Found Basket <span class="teacher-note-badge">Interactive Mystery Basket</span></summary>
+          <summary>Teacher Sequence &middot; 06 Speaking: The Lost &amp; Found Basket <span class="teacher-note-badge">Interactive Basket &middot; Full Model</span></summary>
           <div class="teacher-note-body">
-            <div class="teacher-meta-line"><strong>Din&aacute;mica viva (cero tarjetas Partner A/B):</strong> Los alumnos sacan uno por uno los 6 objetos de la canasta en pantalla, contrastan las pistas de los 3 roommates y resuelven la pertenencia en voz alta con <em>Whose is this / are these?</em> y <em>Name + 's</em>.</div>
+            <div class="teacher-meta-line"><strong>Din&aacute;mica viva (cero tarjetas Partner A/B):</strong> Los alumnos sacan los 6 objetos de la canasta en pantalla, cruzan pistas de Valeria, Diego y Owen y negocian la pertenencia en voz alta con <em>Whose is this / are these?</em>, <em>Name + 's</em> y 2+ expresiones.</div>
             <div class="teacher-steps-grid">
-              <div class="teacher-step-item"><strong>1. Setup (Ronda 1)</strong>Revisa las 3 fichas de pistas de Diego, Valeria y Owen. Pide al alumno elegir un objeto de la canasta.</div>
-              <div class="teacher-step-item"><strong>2. Modeling</strong>Saca el &iacute;tem 01 y modela: <em>"Who left this here? Whose jacket is this? &rarr; It's Valeria's jacket! Hands off!"</em></div>
-              <div class="teacher-step-item"><strong>3. Check (Ronda 2 real/ficticia)</strong>Al cerrar la canasta, cada participante muestra o nombra 2 objetos reales o ficticios (1 singular, 1 plural) para que su compa&ntilde;ero o docente adivine el due&ntilde;o.</div>
-              <div class="teacher-step-item"><strong>4. Keys (Canasta)</strong>01 Blue Jacket = Valeria &middot; 02 White Charger = Diego &middot; 03 Silver Car Keys = Owen &middot; 04 Black Headphones = Diego &middot; 05 Brown Wallet = Owen &middot; 06 Dark Sunglasses = Valeria.</div>
+              <div class="teacher-step-item">
+                <strong class="step-kicker">1. Setup &amp; Consigna Verbatim</strong>
+                <span class="teacher-script-quote">"Look at the three roommate clue cards: Valeria, Diego, and Owen. Click an item in the basket &mdash; or click Pull Random Item! Ask me 'Whose ... is this / are these?', and let's solve who owns it!"</span>
+              </div>
+              <div class="teacher-step-item">
+                <strong class="step-kicker">2. Modeling Completo (Di&aacute;logo 15 seg)</strong>
+                Modela un intercambio completo integrando 2 chunks antes de ceder el turno:
+                <span class="teacher-script-quote">"A: Who left this here? Whose blue jacket is this?<br>B: Look at the clue &mdash; initial V, nurse! It's Valeria's jacket! Hands off!<br>A: Oops, my bad!"</span>
+              </div>
+              <div class="teacher-step-item">
+                <strong class="step-kicker">3. Ronda 2 (Objetos Propios o Ficticios)</strong>
+                Al resolver 4&ndash;6 &iacute;tems de la canasta, pide al alumno mostrar o nombrar 2 objetos propios o ficticios (1 singular y 1 plural) para que t&uacute; o un compa&ntilde;ero pregunten y adivinen el due&ntilde;o.
+              </div>
+              <div class="teacher-step-item">
+                <strong class="step-kicker">4. Claves Completas (Canasta Apt 4B)</strong>
+                <ul>
+                  <li>01 Blue Jacket &rarr; <strong>It's Valeria's jacket!</strong></li>
+                  <li>02 White Charger &rarr; <strong>It's Diego's charger!</strong></li>
+                  <li>03 Silver Car Keys &rarr; <strong>They're Owen's car keys!</strong></li>
+                  <li>04 Black Headphones &rarr; <strong>They're Diego's headphones!</strong></li>
+                  <li>05 Brown Wallet &rarr; <strong>It's Owen's wallet!</strong></li>
+                  <li>06 Dark Sunglasses &rarr; <strong>They're Valeria's sunglasses!</strong></li>
+                </ul>
+              </div>
             </div>
           </div>
         </details>
@@ -1102,10 +1251,24 @@
         <details class="teacher-note-box">
           <summary>Teacher Sequence &middot; 07 Exit Ticket &amp; Advancement Check <span class="teacher-note-badge">Understanding Before Advancement</span></summary>
           <div class="teacher-note-body">
-            <div class="teacher-meta-line"><strong>Prop&oacute;sito pedag&oacute;gico:</strong> Comprobar ortograf&iacute;a del ap&oacute;strofe (<em>Name + 's</em>) y concordancia <em>this/these</em> en producci&oacute;n aut&oacute;noma (espacio totalmente en blanco) antes de avanzar a <strong>A1.1-U02-L03 (The Meaning Behind the Object)</strong>.</div>
+            <div class="teacher-meta-line"><strong>Prop&oacute;sito pedag&oacute;gico:</strong> Comprobar ortograf&iacute;a exacta del ap&oacute;strofe (<em>Name + 's</em>), diferencia <em>Whose/Who's</em> y concordancia <em>this/these</em> en producci&oacute;n aut&oacute;noma antes de pasar a <strong>A1.1-U02-L03 (The Meaning Behind the Object)</strong>.</div>
             <div class="teacher-steps-grid">
-              <div class="teacher-step-item"><strong>1. Qu&eacute; observar</strong>Uso correcto de <em>Whose</em> (no <em>Who's</em>), concordancia <em>is this / are these</em>, posici&oacute;n del ap&oacute;strofe <em>'s</em> y ausencia de <em>mine/yours</em>.</div>
-              <div class="teacher-step-item"><strong>2. Decisi&oacute;n</strong>Si omite el ap&oacute;strofe o confunde <em>Whose/Who's</em>, refuerza con <em>Explore</em> antes de abrir L03.</div>
+              <div class="teacher-step-item">
+                <strong class="step-kicker">1. Consigna y Apoyos Permitidos</strong>
+                El alumno puede consultar el Estante Visual de objetos, pero debe redactar preguntas y respuestas originales (reales o ficticias) sin copiar el chat de 04.
+              </div>
+              <div class="teacher-step-item">
+                <strong class="step-kicker">2. Ejemplo Completo Esperado (Nivel E2)</strong>
+                <span class="teacher-script-quote">"Whose wallet is this? It's Marco's wallet. Whose sunglasses are these? They're my sister's sunglasses. Hands off!"</span>
+              </div>
+              <div class="teacher-step-item">
+                <strong class="step-kicker">3. Ejemplo Esperado (Nivel E3)</strong>
+                <span class="teacher-script-quote">"Who left this here? Whose white charger is this? It isn't Owen's charger &mdash; it's Diego's charger! Whose car keys are these? They're Luis's keys. My bad!"</span>
+              </div>
+              <div class="teacher-step-item">
+                <strong class="step-kicker">4. Decisi&oacute;n de Avance</strong>
+                Si omite el ap&oacute;strofe (<em>Diegos</em>), escribe <em>Who's jacket</em> o mezcla <em>keys is this</em>, asigna <em>Explore</em> (Part 01 y 03) antes de abrir L03.
+              </div>
             </div>
           </div>
         </details>

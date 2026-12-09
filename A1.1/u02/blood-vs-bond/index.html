@@ -78,17 +78,19 @@
     .section-title { font-size: 1.45rem; font-weight: 800; color: var(--navy-900); line-height: 1.25; margin-bottom: 6px; }
     .section-lead { font-size: 0.95rem; color: var(--slate-600); }
 
-    /* === TEACHER NOTE BOX === */
-    .teacher-note-box { display: none; background: var(--gold-100); border: 1px solid var(--gold-border); border-radius: var(--radius-md); margin-bottom: 18px; overflow: hidden; }
+    /* === UPGRADED TEACHER NOTE BOX === */
+    .teacher-note-box { display: none; background: var(--gold-100); border: 1px solid var(--gold-border); border-radius: var(--radius-md); margin-bottom: 20px; overflow: hidden; }
     body.teacher-mode .teacher-note-box { display: block; }
-    .teacher-note-box summary { padding: 12px 16px; font-size: 0.85rem; font-weight: 700; color: var(--navy-900); cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .teacher-note-box summary { padding: 13px 18px; font-size: 0.87rem; font-weight: 800; color: var(--navy-900); cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
     .teacher-note-box summary::-webkit-details-marker { display: none; }
-    .teacher-note-badge { font-family: 'IBM Plex Mono', monospace; font-size: 0.71rem; font-weight: 700; text-transform: uppercase; color: var(--gold-600); background: var(--white); border: 1px solid var(--gold-border); padding: 2px 9px; border-radius: var(--radius-full); }
-    .teacher-note-body { padding: 12px 16px 16px; font-size: 0.84rem; color: var(--slate-800); border-top: 1px solid rgba(212, 168, 67, 0.24); }
-    .teacher-meta-line { font-size: 0.82rem; color: var(--navy-900); margin-bottom: 10px; background: var(--white); border: 1px solid rgba(212, 168, 67, 0.28); border-radius: var(--radius-sm); padding: 8px 12px; }
-    .teacher-steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
-    .teacher-step-item { background: var(--white); border: 1px solid rgba(212, 168, 67, 0.28); border-radius: var(--radius-sm); padding: 10px 12px; line-height: 1.5; }
-    .teacher-step-item strong { display: block; font-size: 0.75rem; font-family: 'IBM Plex Mono', monospace; color: var(--gold-600); margin-bottom: 4px; text-transform: uppercase; }
+    .teacher-note-badge { font-family: 'IBM Plex Mono', monospace; font-size: 0.71rem; font-weight: 700; text-transform: uppercase; color: var(--gold-600); background: var(--white); border: 1px solid var(--gold-border); padding: 3px 10px; border-radius: var(--radius-full); }
+    .teacher-note-body { padding: 14px 18px 18px; font-size: 0.85rem; color: var(--slate-800); border-top: 1px solid rgba(212, 168, 67, 0.24); display: grid; gap: 12px; }
+    .teacher-meta-line { font-size: 0.84rem; color: var(--navy-900); background: var(--white); border: 1px solid rgba(212, 168, 67, 0.3); border-radius: var(--radius-sm); padding: 10px 14px; line-height: 1.55; }
+    .teacher-steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+    .teacher-step-item { background: var(--white); border: 1px solid rgba(212, 168, 67, 0.3); border-radius: var(--radius-sm); padding: 12px 14px; line-height: 1.55; }
+    .teacher-step-item strong.step-kicker { display: block; font-size: 0.73rem; font-family: 'IBM Plex Mono', monospace; color: var(--gold-600); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .teacher-step-item ul { padding-left: 16px; display: grid; gap: 5px; margin-top: 4px; }
+    .teacher-script-quote { display: block; margin-top: 6px; padding: 7px 10px; background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: 6px; font-style: italic; color: var(--navy-900); }
 
     /* === BUTTONS & AUDIO === */
     .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-family: inherit; font-size: 0.86rem; font-weight: 700; padding: 10px 18px; border-radius: var(--radius-sm); border: 1px solid transparent; cursor: pointer; transition: all 0.16s ease; text-decoration: none; }
@@ -329,14 +331,38 @@
     <section class="module-panel active" id="m1">
       <div class="section-card">
         <details class="teacher-note-box">
-          <summary>Teacher Sequence &middot; 01 Warm-Up: Blood or Bond? <span class="teacher-note-badge">Strict [P] Activation</span></summary>
+          <summary>Teacher Sequence &middot; 01 Warm-Up: Blood or Bond? <span class="teacher-note-badge">Strict [P] &middot; Full Script</span></summary>
           <div class="teacher-note-body">
-            <div class="teacher-meta-line"><strong>Objetivo:</strong> Activar el dilema humano de la lecci&oacute;n usando &uacute;nicamente <em>To Be</em>, <em>my/your</em> y adjetivos de la Unidad 01. Cero posesivos nuevos (<em>his/her/our/their</em>) ni genitivo saj&oacute;n (<em>'s</em>).</div>
+            <div class="teacher-meta-line"><strong>Objetivo observable:</strong> Activar el dilema humano (sangre vs. v&iacute;nculo elegido) usando solo <em>To Be</em>, <em>my/your</em> y adjetivos de U01. <strong>Control estricto [P]:</strong> cero <em>his/her/our/their</em> ni genitivo saj&oacute;n <em>'s</em> todav&iacute;a.</div>
             <div class="teacher-steps-grid">
-              <div class="teacher-step-item"><strong>1. Setup</strong>Lee en voz alta cada dilema y se&ntilde;ala la fotograf&iacute;a. Invita al alumno a elegir su postura personal en cada tarjeta.</div>
-              <div class="teacher-step-item"><strong>2. Modeling</strong>Modela con frases cortas: <em>"For me, yes! A dog is family. He is warm and happy."</em></div>
-              <div class="teacher-step-item"><strong>3. Check</strong>Usa las 3 preguntas inferiores para generar intercambio real sin exigir verbos de acci&oacute;n (<em>have, live, love</em>).</div>
-              <div class="teacher-step-item"><strong>4. Keys</strong>No hay respuestas correctas ni porcentajes. Acepta opiniones genuinas en <em>To Be</em>.</div>
+              <div class="teacher-step-item">
+                <strong class="step-kicker">1. Setup &amp; Consigna Verbatim</strong>
+                Se&ntilde;ala cada foto antes de leer y aclara con gestos <em>blood</em> vs. <em>bond</em>:
+                <span class="teacher-script-quote">"Look at three real dilemmas. For you, is Bruno real family? Is David real family? Read each card and tap your honest answer!"</span>
+                <em>1-a-1:</em> contrasta tu opini&oacute;n con la del alumno. <em>Grupo:</em> voten primero y comparen por qu&eacute; piensan diferente.
+              </div>
+              <div class="teacher-step-item">
+                <strong class="step-kicker">2. Modeling (Ejemplo Completo)</strong>
+                Modela tu propia postura con 2&ndash;3 oraciones cortas en <em>To Be</em>:
+                <span class="teacher-script-quote">"Look at Dilemma A &mdash; Bruno. He is a small dog at home, and he is in every photo. For me: Yes, 100% family! He is warm and happy. What about you?"</span>
+              </div>
+              <div class="teacher-step-item">
+                <strong class="step-kicker">3. CCQs &amp; Manejo de Fugas [F]</strong>
+                <ul>
+                  <li><strong>CCQ 1:</strong> <em>"Is David blood family or a school friend?"</em> &rarr; <em>"A school friend."</em></li>
+                  <li><strong>CCQ 2:</strong> <em>"Is Marco friendly in Dilemma C?"</em> &rarr; <em>"No, he isn't friendly."</em></li>
+                  <li><strong>Si surge [F]:</strong> Si el alumno dice <em>"I have a dog"</em> o <em>"I love my friend"</em>, valida y recasta en [P]: <em>"Nice! Your dog is part of your family!"</em></li>
+                </ul>
+              </div>
+              <div class="teacher-step-item">
+                <strong class="step-kicker">4. Producci&oacute;n Esperada (Quick Talk)</strong>
+                No hay porcentajes ni clave &uacute;nica. Ejemplos completos esperables en A1.1:
+                <ul>
+                  <li><strong>Q1:</strong> <em>"My mom, my sister, and my friend Ana are in my circle."</em></li>
+                  <li><strong>Q2:</strong> <em>"Yes! A dog or a cat is 100% family for me."</em></li>
+                  <li><strong>Q3:</strong> <em>"Yes, close friends are warm and friendly like family."</em></li>
+                </ul>
+              </div>
             </div>
           </div>
         </details>
@@ -423,14 +449,40 @@
     <section class="module-panel" id="m2">
       <div class="section-card">
         <details class="teacher-note-box">
-          <summary>Teacher Sequence &middot; 02 Vocabulary, Visual Map, Sound Focus &amp; Tagging <span class="teacher-note-badge">6 Core Words + Map</span></summary>
+          <summary>Teacher Sequence &middot; 02 Vocabulary, Visual Map, Sound Focus &amp; Tagging <span class="teacher-note-badge">MFP + Full Keys</span></summary>
           <div class="teacher-note-body">
-            <div class="teacher-meta-line"><strong>Nota l&eacute;xica:</strong> Se dedican las 6 tarjetas a vocabulario de alto valor (evitando cognados obvios como <em>family</em> o <em>brother</em>) y se complementan con el Mapa Visual de referencia. Ojo con el falso cognado <em>relative</em> (pariente, no "relativo").</div>
+            <div class="teacher-meta-line"><strong>Foco l&eacute;xico y fon&eacute;tico:</strong> 6 palabras de alto valor (evitando cognados obvios) + Mapa Visual <em>Blood &amp; Chosen Circle</em> + contraste auditivo <em>his/her</em> y <em>he's/his</em>. Alerta especial con el falso cognado <strong>relative</strong> (pariente, no "relativo").</div>
             <div class="teacher-steps-grid">
-              <div class="teacher-step-item"><strong>1. Setup</strong>Reproduce cada audio de palabra y ejemplo antes de voltear la tarjeta. Verifica comprensi&oacute;n con el Mapa Visual inferior.</div>
-              <div class="teacher-step-item"><strong>2. Modeling</strong>En Sound Focus contrasta <em>his</em> (/h&#618;z/) vs. <em>her</em> (/h&#604;&#720;r/) y <em>he's</em> (/hi&#720;z/) vs. <em>his</em> (/h&#618;z/) con /h/ audible.</div>
-              <div class="teacher-step-item"><strong>3. Check</strong>En <em>Tag the Sunday Table</em>, pide al alumno tocar una ficha y asignarla a cada invitado seg&uacute;n la pista.</div>
-              <div class="teacher-step-item"><strong>4. Keys (Tagging)</strong>1. Aunt Rosa = <em>relative</em> &middot; 2. Jorge = <em>stepparent</em> &middot; 3. Clara = <em>partner</em> &middot; 4. Camila = <em>close friend</em> &middot; 5. Kenji = <em>roommate</em> &middot; 6. Toby = <em>pet</em>.</div>
+              <div class="teacher-step-item">
+                <strong class="step-kicker">1. Setup &amp; MFP (Flip Cards)</strong>
+                Reproduce primero <strong>Word</strong>, pide repetici&oacute;n, luego <strong>Example</strong> y despu&eacute;s voltea la tarjeta:
+                <span class="teacher-script-quote">"Listen first: relative &mdash; RE-la-tive. Repeat! Now listen to the example. Is Elena a friend or blood family? Click to check!"</span>
+                Recorre luego las dos zonas del Mapa Visual para conectar palabras conocidas (<em>mom, sister, cousin</em>) con las 6 nuevas.
+              </div>
+              <div class="teacher-step-item">
+                <strong class="step-kicker">2. Modeling (Sound Focus)</strong>
+                Pide al alumno poner la mano frente a la boca para sentir el aire suave de /h/ y exagerar la longitud vocal en Pair 2:
+                <span class="teacher-script-quote">"Pair 1: his (/h&#618;z/) = man/boy &middot; her (/h&#604;&#720;r/) = woman/girl.<br>Pair 2: he's (/hi&#720;z/, long vowel = he is) vs. his (/h&#618;z/, short vowel = owner)."</span>
+              </div>
+              <div class="teacher-step-item">
+                <strong class="step-kicker">3. CCQs &amp; Errores T&iacute;picos L1</strong>
+                <ul>
+                  <li><strong>CCQ 1:</strong> <em>"Is a roommate always your romantic partner?"</em> &rarr; <em>"No! Same apartment, not always a couple."</em></li>
+                  <li><strong>CCQ 2:</strong> <em>"Is an aunt a relative?"</em> &rarr; <em>"Yes, blood family!"</em></li>
+                  <li><strong>Trampa L1:</strong> Pronunciar <em>close friend</em> con /z/ (verbo cerrar); modelar /s/ sorda (/klo&#650;s frend/).</li>
+                </ul>
+              </div>
+              <div class="teacher-step-item">
+                <strong class="step-kicker">4. Claves Completas (Tag the Sunday Table)</strong>
+                <ul>
+                  <li>1. Aunt Rosa &rarr; <strong>relative</strong> (blood family from Le&oacute;n)</li>
+                  <li>2. Jorge &rarr; <strong>stepparent</strong> (kind stepdad, chef)</li>
+                  <li>3. Clara &rarr; <strong>partner</strong> (romantic couple with Luis)</li>
+                  <li>4. Camila &rarr; <strong>close friend</strong> (not blood, from school)</li>
+                  <li>5. Kenji &rarr; <strong>roommate</strong> (same apartment in Puebla)</li>
+                  <li>6. Toby &rarr; <strong>pet</strong> (small happy dog at home)</li>
+                </ul>
+              </div>
             </div>
           </div>
         </details>
@@ -664,14 +716,36 @@
     <section class="module-panel" id="m3">
       <div class="section-card">
         <details class="teacher-note-box">
-          <summary>Teacher Sequence &middot; 03 Everyday Expressions <span class="teacher-note-badge">4 Whole Chunks</span></summary>
+          <summary>Teacher Sequence &middot; 03 Everyday Expressions <span class="teacher-note-badge">4 Whole Chunks &middot; Full Script</span></summary>
           <div class="teacher-note-body">
             <div class="teacher-meta-line"><strong>Regla cr&iacute;tica:</strong> Ense&ntilde;a las 4 expresiones como bloques fijos completos. <strong>No</strong> analices el comparativo <em>thicker than</em> en <em>Blood is thicker than water</em>.</div>
             <div class="teacher-steps-grid">
-              <div class="teacher-step-item"><strong>1. Setup</strong>Escucha primero cada expresi&oacute;n y su ejemplo. Pide al alumno inferir la intenci&oacute;n emocional antes de voltear la tarjeta.</div>
-              <div class="teacher-step-item"><strong>2. Modeling</strong>Practica ritmo y entonaci&oacute;n natural: <em>"He's like FA-mily!"</em> / <em>"We're SU-per close!"</em></div>
-              <div class="teacher-step-item"><strong>3. Check</strong>Di un escenario corto (<em>"Toby is a small dog at home"</em>) y pide al alumno responder con un chunk (<em>"He's like family!"</em>).</div>
-              <div class="teacher-step-item"><strong>4. Keys</strong>Verifica que reconozca variantes naturales: <em>He's / She's / They're like family</em>.</div>
+              <div class="teacher-step-item">
+                <strong class="step-kicker">1. Setup &amp; Consigna Verbatim</strong>
+                Reproduce cada frase y su ejemplo antes de voltear la tarjeta:
+                <span class="teacher-script-quote">"Learn these four phrases as whole blocks. Listen to the warm tone and repeat the rhythm with me before we check the meaning."</span>
+              </div>
+              <div class="teacher-step-item">
+                <strong class="step-kicker">2. Modeling &amp; Entonaci&oacute;n</strong>
+                Modela acento natural y variantes de sujeto:
+                <span class="teacher-script-quote">"He's like FA-mily! / She's like FA-mily! / They're like FA-mily! &middot; We're SU-per close! &middot; Like BRO-ther and SIS-ter."</span>
+              </div>
+              <div class="teacher-step-item">
+                <strong class="step-kicker">3. CCQs &amp; Mini-Pr&aacute;ctica Oral</strong>
+                <ul>
+                  <li><strong>CCQ 1:</strong> <em>"If I say 'She's like family', is she my real blood sister?"</em> &rarr; <em>"No! Not blood, very close bond."</em></li>
+                  <li><strong>CCQ 2:</strong> <em>"For 'Blood is thicker than water', is blood family #1?"</em> &rarr; <em>"Yes, blood family first."</em></li>
+                  <li><strong>Eco r&aacute;pido:</strong> Di <em>"Toby is my small dog"</em> y pide al alumno reaccionar (<em>"He's like family!"</em>).</li>
+                </ul>
+              </div>
+              <div class="teacher-step-item">
+                <strong class="step-kicker">4. Ejemplos Completos de Uso</strong>
+                <ul>
+                  <li><em>"Kenji is my roommate, and he's like family."</em></li>
+                  <li><em>"Camila and I aren't relatives, but we're like brother and sister."</em></li>
+                  <li><em>"Jorge is my stepdad, and we're super close."</em></li>
+                </ul>
+              </div>
             </div>
           </div>
         </details>
@@ -791,14 +865,39 @@
     <section class="module-panel" id="m4">
       <div class="section-card">
         <details class="teacher-note-box">
-          <summary>Teacher Sequence &middot; 04 Listening: Sunday Dinner Podcast <span class="teacher-note-badge">Transcript Hidden First</span></summary>
+          <summary>Teacher Sequence &middot; 04 Listening: Sunday Dinner Podcast <span class="teacher-note-badge">Transcript Hidden First &middot; Full Script</span></summary>
           <div class="teacher-note-body">
-            <div class="teacher-meta-line"><strong>Regla de escucha independiente:</strong> Mant&eacute;n la transcripci&oacute;n cerrada durante la 1.&ordf; y 2.&ordf; escucha. El audio integra de forma natural <em>my, your, his, her, our, their</em> y las 4 expresiones de la secci&oacute;n 03 con cero estructuras [F].</div>
+            <div class="teacher-meta-line"><strong>Regla de escucha independiente:</strong> Mant&eacute;n la transcripci&oacute;n cerrada durante la 1.&ordf; y 2.&ordf; escucha. El podcast integra de forma natural <em>my, your, his, her, our, their</em> y las 4 expresiones de 03 con cero estructuras [F].</div>
             <div class="teacher-steps-grid">
-              <div class="teacher-step-item"><strong>1. Setup (Gist)</strong>Pregunta antes de reproducir: <em>"Who is at Sunday dinner? Blood family, chosen family, or both?"</em></div>
-              <div class="teacher-step-item"><strong>2. Modeling</strong>Escucha 2: pide responder las 5 preguntas Yes/No (todas redactadas en [P]).</div>
-              <div class="teacher-step-item"><strong>3. Check (Notice)</strong>Abre la transcripci&oacute;n despu&eacute;s de verificar y se&ntilde;ala con el alumno las palabras subrayadas en negrita (<em>my, your, his, her, our, their</em>) como puente directo a 05 Grammar.</div>
-              <div class="teacher-step-item"><strong>4. Keys</strong>1. Yes &middot; 2. No (close friend) &middot; 3. No &middot; 4. Yes &middot; 5. No (small dog).</div>
+              <div class="teacher-step-item">
+                <strong class="step-kicker">1. Setup (Escucha 1 &middot; Gist)</strong>
+                Presenta a Nora (host) y Tom&aacute;s (guest) y plantea una sola pregunta global antes de dar Play:
+                <span class="teacher-script-quote">"Keep the transcript closed! Listen once and answer: Who is at Sunday dinner &mdash; blood relatives, chosen family, or both?"</span>
+                (Respuesta gist: <em>Chosen family &mdash; stepparent, close friend, roommate, and dog!</em>)
+              </div>
+              <div class="teacher-step-item">
+                <strong class="step-kicker">2. Modeling (Escucha 2 &middot; Detalle)</strong>
+                Reproduce por segunda vez pidiendo responder las 5 preguntas Yes/No (redactadas en [P]):
+                <span class="teacher-script-quote">"Listen again for details and tap Yes or No for questions 1 to 5. We check together before opening the text."</span>
+              </div>
+              <div class="teacher-step-item">
+                <strong class="step-kicker">3. Notice Step (Puente a 05 Grammar)</strong>
+                Abre <em>Show Transcript</em> solo al finalizar y haz estas 2 preguntas de descubrimiento:
+                <ul>
+                  <li><em>"Jorge is a chef. Does Tom&aacute;s say HIS food or HER food?"</em> &rarr; <em>"HIS food!"</em></li>
+                  <li><em>"Camila is a nurse. Does Tom&aacute;s say HIS smile or HER smile?"</em> &rarr; <em>"HER smile!"</em></li>
+                </ul>
+              </div>
+              <div class="teacher-step-item">
+                <strong class="step-kicker">4. Claves Completas (Comprehension)</strong>
+                <ul>
+                  <li>1. <strong>Yes</strong> (Jorge is a chef, and his food is awesome.)</li>
+                  <li>2. <strong>No</strong> (Camila is a close friend, not a blood relative.)</li>
+                  <li>3. <strong>No</strong> (The cousins aren't at dinner; their city is far.)</li>
+                  <li>4. <strong>Yes</strong> (Kenji is his roommate and an architect.)</li>
+                  <li>5. <strong>No</strong> (Toby is a small dog, not a cat.)</li>
+                </ul>
+              </div>
             </div>
           </div>
         </details>
@@ -854,14 +953,45 @@
     <section class="module-panel" id="m5">
       <div class="section-card">
         <details class="teacher-note-box">
-          <summary>Teacher Sequence &middot; 05 Grammar: Possessive Adjectives (my, your, his, her, our, their) <span class="teacher-note-badge">Strict [N]</span></summary>
+          <summary>Teacher Sequence &middot; 05 Grammar: Possessive Adjectives (my, your, his, her, our, their) <span class="teacher-note-badge">Strict [N] &middot; Full Script &amp; Keys</span></summary>
           <div class="teacher-note-body">
-            <div class="teacher-meta-line"><strong>Foco L1 cr&iacute;tico:</strong> En espa&ntilde;ol <em>su</em> cubre <em>his, her, your</em> y <em>their</em>. En ingl&eacute;s, <strong>his</strong> y <strong>her</strong> concuerdan con el <strong>due&ntilde;o</strong> (no con la palabra que sigue) y nunca cambian en plural. Prohibido introducir <em>mine/yours</em> ni <em>'s</em> [F].</div>
+            <div class="teacher-meta-line"><strong>Foco L1 cr&iacute;tico:</strong> En espa&ntilde;ol <em>su</em> cubre <em>his, her, your</em> y <em>their</em>. En ingl&eacute;s, <strong>his</strong> y <strong>her</strong> concuerdan con el <strong>due&ntilde;o</strong> (jam&aacute;s con la palabra siguiente) y nunca llevan <em>-s</em> en plural. <strong>Prohibido [F]:</strong> <em>mine/yours/hers</em> ni genitivo <em>'s</em>.</div>
             <div class="teacher-steps-grid">
-              <div class="teacher-step-item"><strong>1. Setup</strong>Conecta las 6 tarjetas <em>Subject &rarr; Possessive</em> con los personajes del podcast (Jorge &rarr; <em>his</em>, Camila &rarr; <em>her</em>, cousins &rarr; <em>their</em>).</div>
-              <div class="teacher-step-item"><strong>2. Modeling</strong>Contrasta en voz alta: <em>"Mateo is a man. <strong>His</strong> partner is Sof&iacute;a."</em> (Error t&iacute;pico: decir <em>her partner</em> pensando en Sof&iacute;a).</div>
-              <div class="teacher-step-item"><strong>3. Check</strong>En Actividad A (<em>Owner Radar</em>) el alumno elige por due&ntilde;o; en Actividad B (<em>Fix the Family Chat</em>) detecta el error <strong>sin pistas en rojo</strong> tocando la palabra incorrecta.</div>
-              <div class="teacher-step-item"><strong>4. Keys</strong>5A: 1. Her &middot; 2. His &middot; 3. Their &middot; 4. Our &middot; 5. Your &middot; 6. His.<br>5B: 1. His &rarr; Her &middot; 2. Her &rarr; His &middot; 3. Our &rarr; Their &middot; 4. Their &rarr; Our &middot; 5. She &rarr; Her.</div>
+              <div class="teacher-step-item">
+                <strong class="step-kicker">1. Setup &amp; Board Modeling</strong>
+                Conecta las 6 tarjetas con los personajes del podcast y escribe este contraste cr&iacute;tico en el pizarr&oacute;n:
+                <span class="teacher-script-quote">"Mateo (man) + partner Sof&iacute;a &rarr; <strong>HIS</strong> partner is Sof&iacute;a.<br>Camila (woman) + brother Luis &rarr; <strong>HER</strong> brother is Luis.<br>1 friend / 2 friends &rarr; his friend / his friends (never 'hises'!)"</span>
+              </div>
+              <div class="teacher-step-item">
+                <strong class="step-kicker">2. CCQs &amp; Errores T&iacute;picos L1</strong>
+                <ul>
+                  <li><strong>CCQ 1:</strong> <em>"If Mateo is a man and his sister is Ana, do we say HIS sister or HER sister?"</em> &rarr; <em>"HIS sister! Owner = Mateo."</em></li>
+                  <li><strong>CCQ 2:</strong> <em>"Is 'She studio is modern' correct?"</em> &rarr; <em>"No! Before a noun: HER studio."</em></li>
+                  <li><strong>Protocolo:</strong> Si confunde <em>his/her</em>, se&ntilde;ala al due&ntilde;o y pregunta <em>"He or she?"</em> para que se autocorrija.</li>
+                </ul>
+              </div>
+              <div class="teacher-step-item">
+                <strong class="step-kicker">3. Claves Completas &middot; 5A Owner Radar</strong>
+                <ul>
+                  <li>1. Camila &rarr; <strong>Her</strong> hometown is Le&oacute;n.</li>
+                  <li>2. Jorge &rarr; <strong>His</strong> food is awesome.</li>
+                  <li>3. Kenji &amp; Tom&aacute;s &rarr; <strong>Their</strong> apartment is in Puebla.</li>
+                  <li>4. Tom&aacute;s &amp; I &rarr; <strong>Our</strong> circle is warm and friendly.</li>
+                  <li>5. You &rarr; <strong>Your</strong> smile is very friendly.</li>
+                  <li>6. Mateo (owner) &rarr; <strong>His</strong> partner is an artist.</li>
+                </ul>
+              </div>
+              <div class="teacher-step-item">
+                <strong class="step-kicker">4. Claves Completas &middot; 5B Fix the Family Chat</strong>
+                <em>(Sin resaltado en rojo; el alumno toca primero la palabra err&oacute;nea.)</em>
+                <ul>
+                  <li>1. <strong>His</strong> &rarr; <strong>Her</strong> (<em>Her smile is very warm.</em>)</li>
+                  <li>2. <strong>Her</strong> &rarr; <strong>His</strong> (<em>His food is awesome.</em>)</li>
+                  <li>3. <strong>Our</strong> &rarr; <strong>Their</strong> (<em>Their home is in M&eacute;rida.</em>)</li>
+                  <li>4. <strong>Their</strong> &rarr; <strong>Our</strong> (<em>Our apartment is quiet.</em>)</li>
+                  <li>5. <strong>She</strong> &rarr; <strong>Her</strong> (<em>Her studio is modern.</em>)</li>
+                </ul>
+              </div>
             </div>
           </div>
         </details>
@@ -946,14 +1076,32 @@
     <section class="module-panel" id="m6">
       <div class="section-card">
         <details class="teacher-note-box">
-          <summary>Teacher Sequence &middot; 06 Speaking: My Inner Circle Map <span class="teacher-note-badge">Communicative Task</span></summary>
+          <summary>Teacher Sequence &middot; 06 Speaking: My Inner Circle Map <span class="teacher-note-badge">Communicative Task &middot; Full Model</span></summary>
           <div class="teacher-note-body">
-            <div class="teacher-meta-line"><strong>Privacidad y flexibilidad:</strong> El alumno puede construir un c&iacute;rculo real o ficticio (o pulsar <em>Load Sample Circle</em> para ensayar primero). Promueve interacci&oacute;n bidireccional real con 2 preguntas de seguimiento del oyente.</div>
+            <div class="teacher-meta-line"><strong>Privacidad y flexibilidad:</strong> El alumno puede armar un c&iacute;rculo real o ficticio (o pulsar <em>Load Sample Circle</em> para ensayar). Al seleccionar cada anillo, el men&uacute; de roles adapta autom&aacute;ticamente opciones de sangre y elegidas.</div>
             <div class="teacher-steps-grid">
-              <div class="teacher-step-item"><strong>1. Setup</strong>Pide al alumno agregar 4 personas (o mascotas) a sus 3 anillos con nombre, rol y un detalle breve (ciudad o profesi&oacute;n).</div>
-              <div class="teacher-step-item"><strong>2. Modeling</strong>Haz un tour de 30 segundos: <em>"This is Jorge. He is my stepparent. His job is a chef. He's like family!"</em></div>
-              <div class="teacher-step-item"><strong>3. Check (Interacci&oacute;n)</strong>Al terminar su tour, el compa&ntilde;ero o docente hace 2 preguntas (<em>"What is her job?"</em> / <em>"Where is his hometown?"</em>) y el alumno responde usando posesivos.</div>
-              <div class="teacher-step-item"><strong>4. Keys (R&uacute;brica E2)</strong>Registra precisi&oacute;n en <em>his/her/our/their</em>, uso de 2+ expresiones y ausencia de <em>'s</em> o verbos de acci&oacute;n [F].</div>
+              <div class="teacher-step-item">
+                <strong class="step-kicker">1. Setup &amp; Consigna Verbatim</strong>
+                <span class="teacher-script-quote">"Click a ring on the right or pick Step 1 on the left. Add four people or pets &mdash; real or fictional &mdash; with a name, role, and one short detail. Then give me a live tour!"</span>
+              </div>
+              <div class="teacher-step-item">
+                <strong class="step-kicker">2. Modeling Completo (30 seg)</strong>
+                Haz tu propio tour en vivo integrando <em>my, his, her, our</em> y 2 expresiones:
+                <span class="teacher-script-quote">"In Ring 1, Jorge is my stepparent. He is a chef, and his food is awesome! We're super close. In Ring 2, Camila is my close friend. She is a nurse, and her smile is very warm. She's like family!"</span>
+              </div>
+              <div class="teacher-step-item">
+                <strong class="step-kicker">3. Interacci&oacute;n Bidireccional (2 Preguntas)</strong>
+                Al terminar el tour del alumno, exige respuesta real a 2 preguntas de seguimiento (1-a-1: las hace el docente; grupo: las hace un compa&ntilde;ero):
+                <span class="teacher-script-quote">"What is her job? / Where is his hometown? / Are you two super close?"</span>
+              </div>
+              <div class="teacher-step-item">
+                <strong class="step-kicker">4. Criterios Observables (Nivel E2)</strong>
+                <ul>
+                  <li>Presenta 4 figuras con roles claros (sangre y/o elegidos).</li>
+                  <li>Usa <em>my, his, her, our, their</em> sin mezclar due&ntilde;o hombre/mujer.</li>
+                  <li>Integra 2+ expresiones y responde 2 preguntas sin usar <em>'s</em> ni <em>have/has</em> [F].</li>
+                </ul>
+              </div>
             </div>
           </div>
         </details>
@@ -1043,10 +1191,24 @@
         <details class="teacher-note-box">
           <summary>Teacher Sequence &middot; 07 Exit Ticket &amp; Advancement Check <span class="teacher-note-badge">Understanding Before Advancement</span></summary>
           <div class="teacher-note-body">
-            <div class="teacher-meta-line"><strong>Prop&oacute;sito pedag&oacute;gico:</strong> Recoger evidencia escrita aut&oacute;noma (espacio totalmente en blanco, sin plantilla copiable) del uso correcto de posesivos antes de avanzar a <strong>A1.1-U02-L02 (The Borrowed Jacket)</strong>.</div>
+            <div class="teacher-meta-line"><strong>Prop&oacute;sito pedag&oacute;gico:</strong> Recoger evidencia escrita aut&oacute;noma (espacio totalmente en blanco, sin plantilla copiable) de los adjetivos posesivos antes de avanzar a <strong>A1.1-U02-L02 (The Borrowed Jacket)</strong>.</div>
             <div class="teacher-steps-grid">
-              <div class="teacher-step-item"><strong>1. Qu&eacute; observar</strong>Exactitud en <em>my / his / her / our / their</em> + sustantivo, concordancia con el due&ntilde;o y uso natural de 1 expresi&oacute;n.</div>
-              <div class="teacher-step-item"><strong>2. Decisi&oacute;n</strong>Si el alumno a&uacute;n confunde <em>his/her</em>, refuerza con <em>Explore</em> (Part 02 y 03) antes de abrir L02.</div>
+              <div class="teacher-step-item">
+                <strong class="step-kicker">1. Consigna y Apoyos Permitidos</strong>
+                El alumno puede consultar el Mapa Visual o la tabla de posesivos si necesita verificar ortograf&iacute;a, pero debe crear oraciones propias (reales o ficticias).
+              </div>
+              <div class="teacher-step-item">
+                <strong class="step-kicker">2. Ejemplo Completo Esperado (Nivel E2)</strong>
+                <span class="teacher-script-quote">"Camila is my close friend. Her hometown is Le&oacute;n, and she is a nurse. Toby is our small dog. He's like family!"</span>
+              </div>
+              <div class="teacher-step-item">
+                <strong class="step-kicker">3. Ejemplo Esperado (Nivel E3)</strong>
+                <span class="teacher-script-quote">"Jorge is my stepparent, and his food is awesome! My cousins aren't here because their city is far, but my roommate and I are super close."</span>
+              </div>
+              <div class="teacher-step-item">
+                <strong class="step-kicker">4. Decisi&oacute;n de Avance</strong>
+                Si confunde <em>his/her</em> o escribe <em>He name / She smile</em>, asigna <em>Explore</em> (Part 02 y 03) antes de abrir L02.
+              </div>
             </div>
           </div>
         </details>

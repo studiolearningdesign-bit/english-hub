@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher's Hub &middot; A1.1-U02-L03 The Meaning Behind the Object | Learning &amp; Development Studio</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="../../../assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-950: #071527; --navy-900: #001F54; --navy-700: #133E68;
+      --teal-800: #0F766E; --teal-700: #007A87; --teal-50: #F0FDFA;
+      --gold-600: #B57C00; --gold-500: #D4A843; --gold-400: #E5A922; --gold-100: #FEF8EB; --gold-border: rgba(212, 168, 67, 0.35);
+      --white: #FFFFFF; --slate-50: #F8FAFC; --slate-100: #F1F5F9; --slate-200: #E2E8F0; --slate-500: #64748B; --slate-600: #475569; --slate-800: #1E293B; --slate-900: #0A192F;
+      --danger-600: #DC2626; --danger-50: #FEF2F2;
+      --radius-sm: 8px; --radius-md: 12px; --radius-lg: 18px; --shadow-sm: 0 2px 6px rgba(10, 25, 47, 0.05);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; background: var(--slate-50); color: var(--slate-900); line-height: 1.62; -webkit-font-smoothing: antialiased; }
+    .font-mono { font-family: 'IBM Plex Mono', monospace; }
+
+    .site-header { background: var(--navy-950); border-bottom: 1px solid rgba(212, 168, 67, 0.25); color: var(--white); position: sticky; top: 0; z-index: 100; }
+    .header-inner { max-width: 1120px; margin: 0 auto; padding: 0 24px; height: 68px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .brand-lockup { display: inline-flex; align-items: center; gap: 14px; text-decoration: none; color: inherit; }
+    .brand-logo-wrap { display: inline-flex; align-items: center; height: 46px; overflow: hidden; }
+    .brand-logo-white { height: 84px; width: auto; object-fit: contain; margin: -19px 0; display: block; }
+    .brand-divider { width: 1px; height: 20px; background: rgba(255, 255, 255, 0.18); }
+    .brand-course-label { font-size: 13px; font-weight: 600; color: var(--slate-200); }
+    .header-actions { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .header-link { color: var(--gold-500); text-decoration: none; font-size: 13px; font-weight: 700; }
+    .header-back-link { color: var(--slate-200); text-decoration: none; font-size: 13px; font-weight: 600; }
+
+    .page-container { max-width: 1080px; margin: 0 auto; padding: 30px 24px 64px; }
+    .hub-hero { background: linear-gradient(135deg, #071527 0%, #001F54 65%, #133E68 100%); color: var(--white); border-radius: var(--radius-lg); padding: 32px 36px; margin-bottom: 22px; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 20px; border: 1px solid rgba(212, 168, 67, 0.25); }
+    .hub-hero h1 { font-size: 1.9rem; font-weight: 800; line-height: 1.2; margin-bottom: 6px; }
+    .hub-hero h1 span { color: var(--gold-500); }
+    .hub-hero p { color: var(--slate-200); font-size: 0.94rem; max-width: 66ch; }
+    .btn-print { background: var(--gold-500); color: var(--navy-950); border: none; border-radius: var(--radius-sm); padding: 10px 18px; font-family: inherit; font-size: 0.86rem; font-weight: 700; cursor: pointer; }
+
+    .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-bottom: 24px; }
+    .meta-item { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 14px 16px; }
+    .meta-label { font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; color: var(--teal-700); margin-bottom: 4px; }
+    .meta-val { font-size: 0.87rem; font-weight: 600; color: var(--navy-900); line-height: 1.48; }
+
+    .hub-card { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-lg); padding: 28px 32px; margin-bottom: 22px; box-shadow: var(--shadow-sm); }
+    .hub-kicker { font-family: 'IBM Plex Mono', monospace; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; color: var(--teal-700); margin-bottom: 4px; }
+    .hub-title { font-size: 1.3rem; font-weight: 800; color: var(--navy-900); margin-bottom: 14px; }
+    .hub-intro { font-size: 0.9rem; color: var(--slate-600); margin-bottom: 18px; }
+
+    .stage-block { border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 20px 22px; margin-bottom: 18px; background: var(--slate-50); }
+    .stage-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--slate-200); }
+    .stage-head h3 { font-size: 1.05rem; font-weight: 800; color: var(--navy-900); }
+    .stage-tag { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; font-weight: 700; color: var(--teal-800); background: var(--teal-50); border: 1px solid rgba(15, 118, 110, 0.22); padding: 3px 11px; border-radius: 999px; }
+    .stage-objective { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-sm); padding: 10px 14px; font-size: 0.86rem; color: var(--navy-900); margin-bottom: 12px; }
+
+    .stage-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; font-size: 0.86rem; }
+    .stage-col { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-sm); padding: 14px 16px; line-height: 1.55; }
+    .stage-col strong.col-label { display: block; font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; text-transform: uppercase; color: var(--gold-600); margin-bottom: 6px; letter-spacing: 0.04em; }
+    .stage-col ul { padding-left: 16px; display: grid; gap: 6px; margin-top: 4px; }
+    .script-box { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: 6px; padding: 8px 11px; margin: 6px 0; font-style: italic; color: var(--navy-900); }
+    .board-box { background: var(--navy-950); color: var(--white); border-radius: 6px; padding: 10px 12px; margin: 6px 0; font-family: 'IBM Plex Mono', monospace; font-size: 0.79rem; line-height: 1.55; }
+    .board-box span { color: var(--gold-400); }
+
+    .pnf-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-bottom: 16px; }
+    .pnf-box { border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 16px; background: var(--slate-50); }
+    .pnf-box.is-f { background: var(--danger-50); border-color: rgba(220, 38, 38, 0.25); }
+    .pnf-box h3 { font-size: 0.92rem; font-weight: 800; color: var(--navy-900); margin-bottom: 6px; }
+    .pnf-box.is-f h3 { color: var(--danger-600); }
+    .pnf-box p { font-size: 0.86rem; color: var(--slate-800); }
+
+    .contrast-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+    .contrast-box { background: var(--teal-50); border: 1px solid rgba(15, 118, 110, 0.22); border-radius: var(--radius-sm); padding: 14px 16px; font-size: 0.86rem; }
+    .contrast-box.is-no { background: var(--danger-50); border-color: rgba(220, 38, 38, 0.25); }
+    .contrast-box ul { padding-left: 16px; margin-top: 6px; display: grid; gap: 4px; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 8px; }
+    th { background: var(--navy-900); color: var(--white); text-align: left; padding: 10px 14px; font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.03em; }
+    td { padding: 10px 14px; border-bottom: 1px solid var(--slate-200); vertical-align: top; }
+    tr:nth-child(even) td { background: var(--slate-50); }
+
+    .mediation-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .mediation-card { background: var(--teal-50); border: 1px solid rgba(15, 118, 110, 0.22); border-radius: var(--radius-md); padding: 14px 16px; font-size: 0.86rem; color: var(--slate-800); }
+    .mediation-card strong { display: block; color: var(--navy-900); margin-bottom: 4px; }
+
+    .studio-site-footer { background: var(--navy-950); border-top: 1px solid rgba(212, 168, 67, 0.25); color: var(--slate-200); padding: 22px 24px; }
+    .footer-inner { max-width: 1080px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 0.82rem; }
+
+    @media (max-width: 780px) {
+      .stage-cols { grid-template-columns: 1fr; }
+      .hub-card { padding: 20px 18px; }
+    }
+    @media print {
+      .site-header, .btn-print, .studio-site-footer { display: none !important; }
+      body { background: #fff; font-size: 10pt; line-height: 1.5; }
+      .page-container { padding: 0; max-width: 100%; }
+      .hub-hero { background: #001F54 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 18px 22px; margin-bottom: 14px; }
+      .board-box { background: #071527 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .hub-card { box-shadow: none; padding: 16px 18px; margin-bottom: 14px; }
+      .stage-block { break-inside: avoid; padding: 14px 16px; margin-bottom: 12px; }
+      .stage-cols { grid-template-columns: 1fr 1fr; gap: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../../../A1.1/u02/index.html" class="brand-lockup">
+        <span class="brand-logo-wrap">
+          <img src="../../../assets/logo-white-lockup.webp" onerror="this.onerror=null;this.src='https://learning-development-studio.github.io/english-hub/assets/logo-white-lockup.webp';" alt="Learning &amp; Development Studio" class="brand-logo-white">
+        </span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-course-label">Teacher's Hub &middot; A1.1</span>
+      </a>
+      <div class="header-actions">
+        <a href="../../../A1.1/u02/the-meaning-behind-the-object/index.html?role=teacher" class="header-link">Open Live Lesson (Teacher Mode) &#8599;</a>
+        <a href="../../../A1.1/u02/the-meaning-behind-the-object/explore.html" class="header-back-link">Explore Worksheet</a>
+        <a href="../../../A1.1/u02/index.html" class="header-back-link">&larr; Back to Unit 02</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <header class="hub-hero">
+      <div>
+        <h1>Complete Lesson Plan: <span>The Meaning Behind the Object</span></h1>
+        <p>A1.1-U02-L03 &middot; Manual docente completo con guiones textuales, modelado de pizarr&oacute;n, CCQs, errores anticipados, guion de 29 audios (.mp3) y r&uacute;brica E0&ndash;E3 con muestras ancla.</p>
+      </div>
+      <button type="button" class="btn-print" onclick="window.print()">Print Teacher Guide</button>
+    </header>
+
+    <div class="meta-grid">
+      <div class="meta-item"><div class="meta-label">C&oacute;digo &amp; Ubicaci&oacute;n</div><div class="meta-val">A1.1-U02-L03 &middot; Macro-Unit 02 (cierre regular antes del Case Studio U02).</div></div>
+      <div class="meta-item"><div class="meta-label">Resultado Comunicativo</div><div class="meta-val">Describir recuerdos y objetos f&iacute;sicos que se tienen o no se tienen usando <em>have / has</em> y <em>don't / doesn't have</em>.</div></div>
+      <div class="meta-item"><div class="meta-label">Principio de Tiempo &amp; Apoyos</div><div class="meta-val"><em>Understanding Comes Before Advancement</em> (1&ndash;2 sesiones). Apoyos permitidos: estante visual, tarjetas <em>Mystery Keepsake</em> y datos ficticios.</div></div>
+      <div class="meta-item"><div class="meta-label">Evidencia de Avance</div><div class="meta-val"><em>Show-and-Tell</em> en 1.&ordf; y 3.&ordf; persona + Exit Ticket de 4 l&iacute;neas sin errores <em>doesn't has</em> ni <em>have</em> de rutina.</div></div>
+    </div>
+
+    <!-- ==================== SECTION 01: COMPLETE LESSON PLAN ==================== -->
+    <section class="hub-card">
+      <div class="hub-kicker">Secci&oacute;n 01 &middot; Manual Did&aacute;ctico Paso a Paso</div>
+      <h2 class="hub-title">Complete Lesson Plan (M&oacute;dulos 01 a 07 + Claves de Explore)</h2>
+      <p class="hub-intro">Cada bloque incluye el guion textual de apertura, el modelado completo para pizarr&oacute;n o voz, las preguntas de verificaci&oacute;n (CCQs), los errores frecuentes de hispanohablantes con su correcci&oacute;n inmediata y todas las claves de respuesta.</p>
+
+      <!-- MODULE 01 -->
+      <div class="stage-block">
+        <div class="stage-head">
+          <h3>01 &middot; Warm-Up: Keep It or Toss It?</h3>
+          <span class="stage-tag">Fase: Engage &middot; Strict [P] &middot; Sin have/has</span>
+        </div>
+        <div class="stage-objective"><strong>Prop&oacute;sito observable:</strong> Conectar emocionalmente con el dilema de los objetos con historia reciclando <em>To Be</em>, posesivos (L01) y genitivo <em>'s</em> (L02), sin exigir todav&iacute;a <em>have/has</em>.</div>
+        <div class="stage-cols">
+          <div class="stage-col">
+            <strong class="col-label">1. Consigna Verbatim &amp; Din&aacute;mica</strong>
+            Apoya <em>keep</em> (abrazar un objeto) y <em>toss</em> (gesto de soltar/tirar) antes de leer.
+            <div class="script-box">"Look at these four old objects at home. Keep it &mdash; yes, it stays at home! Or toss it &mdash; goodbye! Read each card and tap Keep it! or Toss it!"</div>
+            <strong>1-a-1:</strong> Lean un objeto cada uno y justifiquen en 1&ndash;2 oraciones breves.<br>
+            <strong>Grupo:</strong> Cada estudiante vota primero en silencio; luego compara qui&eacute;nes salvar&iacute;an la taza fea y qui&eacute;nes la tirar&iacute;an.
+          </div>
+          <div class="stage-col">
+            <strong class="col-label">2. Modelado Completo del Docente</strong>
+            Modela siempre tu propia postura con estructuras 100% [P]:
+            <div class="script-box">"Look at Object 03 &mdash; the big orange mug. It is funny and ugly, but it is a gift from my uncle! For me: Keep it! Now look at Object 02 &mdash; the dirty blue dog toy. For me: Keep it too! Pets are family."</div>
+          </div>
+          <div class="stage-col">
+            <strong class="col-label">3. CCQs &amp; Manejo de Fugas [F]</strong>
+            <ul>
+              <li><strong>CCQ 1:</strong> <em>"Is the silver ring new or 50 years old?"</em> &rarr; <em>"50 years old."</em></li>
+              <li><strong>CCQ 2:</strong> <em>"Who is the blue toy for?"</em> &rarr; <em>"For the dog."</em></li>
+              <li><strong>Si surge [F]:</strong> Si el alumno intenta decir <em>"I have a mug"</em> o <em>"I love it"</em>, no penalices; recasta suavemente en [P]: <em>"Nice! Your mug is special to you!"</em></li>
+            </ul>
+          </div>
+          <div class="stage-col">
+            <strong class="col-label">4. Ejemplos Completos Esperados (Quick Talk)</strong>
+            <ul>
+              <li><strong>Q1:</strong> <em>"Yes! An old photo from my grandmother is very special."</em></li>
+              <li><strong>Q2:</strong> <em>"My father's old watch is in my room right now."</em></li>
+              <li><strong>Q3:</strong> <em>"Yes, an ugly gift from my aunt is still important to me."</em></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODULE 02 -->
+      <div class="stage-block">
+        <div class="stage-head">
+          <h3>02 &middot; Vocabulary: 6 Flip Cards, Memory Box Shelf, Sound Focus &amp; Pair Connect</h3>
+          <span class="stage-tag">Fase: Build &middot; MFP + Inteligibilidad</span>
+        </div>
+        <div class="stage-objective"><strong>Prop&oacute;sito observable:</strong> Dominar forma, significado y pronunciaci&oacute;n de 6 sustantivos clave (<em>keepsake, gift, necklace, ring, toy, mug</em>) y preparar el o&iacute;do para <em>have/has</em> y <em>don't/doesn't have</em>.</div>
+        <div class="stage-cols">
+          <div class="stage-col">
+            <strong class="col-label">1. Secuencia MFP (Meaning &rarr; Form &rarr; Pronunciation)</strong>
+            <div class="script-box">"Step 1: Listen to the word &mdash; keepsake. Repeat together: KEEP-sake. Step 2: Listen to the example. Now flip the card to check the meaning."</div>
+            Al cerrar las 6 tarjetas, recorre el <strong>Estante Visual Memory Box</strong> se&ntilde;alando 3&ndash;4 objetos extra (<em>watch, photo, scarf, postcard</em>) como banco abierto para Speaking.
+          </div>
+          <div class="stage-col">
+            <strong class="col-label">2. Modelado Fon&eacute;tico (Sound Focus)</strong>
+            <div class="board-box"><span>Pair 1:</span> I ha[v]e a ring. (/v/ dientes sobre labio)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;She ha[z] a ring. (/z/ vibraci&oacute;n en garganta)<br><span>Pair 2:</span> I <span>DON'T</span> have a box.<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;He <span>DOESN'T</span> have a watch.</div>
+            Pide al alumno tocar su garganta al decir <em>has</em> (/z/) y exagerar el acento en <em>DON'T / DOESN'T</em>.
+          </div>
+          <div class="stage-col">
+            <strong class="col-label">3. CCQs &amp; Errores T&iacute;picos L1</strong>
+            <ul>
+              <li><strong>CCQ 1:</strong> <em>"Is a necklace for your finger or for your neck?"</em> &rarr; <em>"For your neck!"</em></li>
+              <li><strong>CCQ 2:</strong> <em>"Is a mug small like an espresso cup, or big for coffee and tea?"</em> &rarr; <em>"Big for coffee and tea!"</em></li>
+              <li><strong>Error fon&eacute;tico:</strong> Pronunciar <em>necklace</em> como *"nek-leis"* (corregir a /&#712;nek.l&#601;s/) o <em>gift</em> sin /t/ final.</li>
+            </ul>
+          </div>
+          <div class="stage-col">
+            <strong class="col-label">4. Claves Completas (Memory Box Pair Connect)</strong>
+            <ul>
+              <li><strong>mug</strong> &rarr; A big cup for morning coffee or tea.</li>
+              <li><strong>necklace</strong> &rarr; Silver or gold jewelry for your neck.</li>
+              <li><strong>keepsake</strong> &rarr; A small special object from someone important.</li>
+              <li><strong>toy</strong> &rarr; A fun soft object for a child or a dog.</li>
+              <li><strong>ring</strong> &rarr; A small gold or silver circle for a finger.</li>
+              <li><strong>gift</strong> &rarr; A present from a friend or relative.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODULE 03 -->
+      <div class="stage-block">
+        <div class="stage-head">
+          <h3>03 &middot; Everyday Expressions (4 USA Pragmatic Chunks)</h3>
+          <span class="stage-tag">Fase: Notice &middot; Bloques Fijos</span>
+        </div>
+        <div class="stage-objective"><strong>Prop&oacute;sito observable:</strong> Usar 4 expresiones naturales estadounidenses para hablar del valor sentimental de un objeto, memorizadas como bloques completos sin disecci&oacute;n gramatical.</div>
+        <div class="stage-cols">
+          <div class="stage-col">
+            <strong class="col-label">1. Consigna Verbatim &amp; Regla de Bloques</strong>
+            <div class="script-box">"Do not translate word by word! Learn each expression as one complete phrase. Listen to the voice, repeat the rhythm, then flip the card."</div>
+            <strong>No explicar:</strong> modal <em>can't</em> en <em>I can't let it go</em> ni posesivo plural <em>times'</em> en <em>For old times' sake</em>.
+          </div>
+          <div class="stage-col">
+            <strong class="col-label">2. Modelado Expresivo + Mini-Situaciones</strong>
+            Lanza 4 situaciones cortas para que el alumno responda con el bloque correcto:
+            <ul>
+              <li><em>"An old watch from my dad: $5 at a store, huge in my heart!"</em> &rarr; <strong>Priceless to me.</strong></li>
+              <li><em>"My dog's old blue ball is dirty, not in the trash!"</em> &rarr; <strong>I can't let it go.</strong></li>
+              <li><em>"My uncle's funny mug is still in the kitchen."</em> &rarr; <strong>For old times' sake.</strong></li>
+              <li><em>"A handmade ring from my grandmother &mdash; only one in the world!"</em> &rarr; <strong>It's one of a kind.</strong></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODULE 04 -->
+      <div class="stage-block">
+        <div class="stage-head">
+          <h3>04 &middot; Listening: The Keepsake Audio Museum</h3>
+          <span class="stage-tag">Fase: Notice in Context &middot; Transcript Hidden First</span>
+        </div>
+        <div class="stage-objective"><strong>Prop&oacute;sito observable:</strong> Extraer informaci&oacute;n espec&iacute;fica de 3 notas de voz independientes sin leer primero la transcripci&oacute;n, y observar en contexto real <em>have / has / don't have / doesn't have</em>.</div>
+        <div class="stage-cols">
+          <div class="stage-col">
+            <strong class="col-label">1. Escucha 1 (Gist) &amp; Escucha 2 (Detalle)</strong>
+            <div class="script-box">"Keep the transcripts closed! First listen: What is the object in Exhibit 01, 02, and 03? Only the object name!"</div>
+            Verifica el gist (<em>01: gold necklace &middot; 02: old blue dog toy &middot; 03: big green mug</em>). Luego pasa a la Escucha 2:
+            <div class="script-box">"Listen a second time and answer Yes or No for questions 1 to 5. We check together before opening the text."</div>
+          </div>
+          <div class="stage-col">
+            <strong class="col-label">2. Post-Escucha (Descubrimiento Inductivo)</strong>
+            Abre <em>Show Transcripts</em> y pide al alumno leer en voz alta las palabras en negrita:
+            <ul>
+              <li><em>"Sof&iacute;a says: I <strong>have</strong>... I <strong>don't have</strong>..."</em></li>
+              <li><em>"Bruno says: Rex <strong>has</strong>... He <strong>doesn't have</strong>..."</em></li>
+              <li><em>"Clara &amp; Mateo say: We <strong>have</strong>... We <strong>don't have</strong>..."</em></li>
+            </ul>
+            <strong>Pregunta puente a 05:</strong> <em>"Why is it 'I have' and 'We have', but 'Rex has'?"</em>
+          </div>
+          <div class="stage-col">
+            <strong class="col-label">3. Claves Completas (Comprehension Check)</strong>
+            <ul>
+              <li><strong>1. Yes</strong> &mdash; "It's my grandmother's necklace."</li>
+              <li><strong>2. No</strong> &mdash; "It isn't new."</li>
+              <li><strong>3. No</strong> &mdash; "He doesn't have new shiny toys... It's ugly now."</li>
+              <li><strong>4. Yes</strong> &mdash; "It's a gift from Mateo's uncle!"</li>
+              <li><strong>5. Yes</strong> &mdash; "It's still in our apartment for old times' sake!"</li>
+            </ul>
+          </div>
+          <div class="stage-col">
+            <strong class="col-label">4. Apoyo si el Alumno se Pierde</strong>
+            No abras el texto completo al primer tropiezo. Pausa al final de cada nota de voz (20 segundos cada una) y repite el clip afectado una vez m&aacute;s antes de mostrar la transcripci&oacute;n.
+          </div>
+        </div>
+      </div>
+
+      <!-- MODULE 05 -->
+      <div class="stage-block">
+        <div class="stage-head">
+          <h3>05 &middot; Grammar: Have / Has (+ and &minus;) + Context Labs</h3>
+          <span class="stage-tag">Fase: Understand &amp; Practice &middot; Strict [N]</span>
+        </div>
+        <div class="stage-objective"><strong>Prop&oacute;sito observable:</strong> Sistematizar y practicar <em>have / has</em> y <em>don't have / doesn't have</em> exclusivamente para posesi&oacute;n f&iacute;sica, erradicando <em>doesn't has</em> y la mezcla con <em>To Be</em> para edad.</div>
+        <div class="stage-cols">
+          <div class="stage-col">
+            <strong class="col-label">1. Explicaci&oacute;n de Pizarr&oacute;n (2 Minutos Claros)</strong>
+            <div class="board-box"><span>I / You / We / They</span>  (+) have       (&minus;) don't have<br><span>He / She / It</span>        (+) <span>has</span>        (&minus;) <span>doesn't have</span><br><br><span>ALERTA:</span> He doesn't <span>have</span> a watch. (&#10003;)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;He doesn't has a watch.  (&#10007;)</div>
+            Refuerza el alcance: hoy usamos <em>have/has</em> solo con objetos reales (<em>ring, mug, watch, toy</em>), nunca para edad (<em>I'm 28</em>) ni rutinas (<em>have breakfast</em> [F]).
+          </div>
+          <div class="stage-col">
+            <strong class="col-label">2. CCQs &amp; Correcci&oacute;n de Errores L1</strong>
+            <ul>
+              <li><strong>CCQ 1:</strong> <em>"My roommate = he or they?"</em> &rarr; <em>"He/She &rarr; has / doesn't have!"</em></li>
+              <li><strong>CCQ 2:</strong> <em>"Clara and Mateo = he or they?"</em> &rarr; <em>"They &rarr; have / don't have!"</em></li>
+              <li><strong>CCQ 3:</strong> <em>"In negative: 'She doesn't have' or 'She doesn't has'?"</em> &rarr; <em>"She doesn't have!"</em></li>
+              <li><strong>Protocolo:</strong> Cuando diga <em>"She don't have"</em>, se&ntilde;ala la fila <em>He/She/It</em> y pregunta <em>"Don't or doesn't?"</em> para autocorrecci&oacute;n.</li>
+            </ul>
+          </div>
+          <div class="stage-col">
+            <strong class="col-label">3. Claves Completas &middot; 5A Polarity Flip</strong>
+            <ul>
+              <li><strong>1.</strong> <em>She doesn't have a silver ring.</em> (o <em>does not have</em>)</li>
+              <li><strong>2.</strong> <em>I have an old watch.</em></li>
+              <li><strong>3.</strong> <em>He doesn't have a funny mug.</em></li>
+              <li><strong>4.</strong> <em>They have a dog toy.</em></li>
+              <li><strong>5.</strong> <em>My sister doesn't have a gold necklace.</em></li>
+            </ul>
+          </div>
+          <div class="stage-col">
+            <strong class="col-label">4. Claves Completas &middot; 5B Natural vs. Broken</strong>
+            <ul>
+              <li><strong>1.</strong> <em>She doesn't have a watch.</em> (no <em>doesn't has</em>)</li>
+              <li><strong>2.</strong> <em>We have a small keepsake.</em> (no <em>We has</em>)</li>
+              <li><strong>3.</strong> <em>Bruno's dog has a blue toy.</em> (<em>dog = it &rarr; has</em>)</li>
+              <li><strong>4.</strong> <em>My roommate doesn't have a mug.</em> (no <em>don't</em>)</li>
+              <li><strong>5.</strong> <em>I don't have a silver ring.</em> (no <em>I doesn't</em>)</li>
+              <li><strong>6.</strong> <em>Clara and Mateo have a green gift.</em> (<em>plural &rarr; have</em>)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODULE 06 & 07 -->
+      <div class="stage-block">
+        <div class="stage-head">
+          <h3>06 &middot; Speaking (Pocket &amp; Desk Show-and-Tell) &amp; 07 &middot; Exit Ticket</h3>
+          <span class="stage-tag">Fase: Communicate &amp; Reflect &middot; 2 Rondas</span>
+        </div>
+        <div class="stage-objective"><strong>Prop&oacute;sito observable:</strong> Integrar todo el repertorio de Macro-Unidad 02 (posesivos L01 + genitivo <em>'s</em> L02 + <em>have/has</em> L03) en una presentaci&oacute;n oral interactiva y una muestra escrita aut&oacute;noma sin plantilla copiable.</div>
+        <div class="stage-cols">
+          <div class="stage-col">
+            <strong class="col-label">1. Modelado Completo de Speaking (Rondas 1 y 2)</strong>
+            <strong>Ronda 1 (1.&ordf; persona &mdash; real o tarjeta ficticia):</strong>
+            <div class="script-box">"I have an old silver watch. It is my grandfather's watch. It isn't shiny, and I don't have the original box, but it's one of a kind. It's priceless to me, and I can't let it go!"</div>
+            <strong>Ronda 2 (3.&ordf; persona &mdash; clave para observar <em>has / doesn't have</em>):</strong>
+            <div class="script-box">"My sister has a handmade gold necklace. It is a gift from our grandmother. She doesn't have new jewelry, and this necklace is priceless to her!"</div>
+            <em>Interacci&oacute;n obligatoria:</em> el oyente hace 2 preguntas [P] (<em>"Is it old or new?" / "Who is it from?"</em>).
+          </div>
+          <div class="stage-col">
+            <strong class="col-label">2. Exit Ticket (Muestras Esperadas) &amp; Claves de Explore</strong>
+            <strong>Ejemplo Exit Ticket (E2):</strong>
+            <div class="script-box">"I have an old blue mug. It is a gift from my uncle. I don't have fancy cups, but it is in my kitchen for old times' sake."</div>
+            <strong>Claves de <em>Explore</em> (Worksheet):</strong>
+            <ul>
+              <li><strong>Part 01:</strong> 1. has &middot; 2. doesn't have &middot; 3. have &middot; 4. don't have &middot; 5. has &middot; 6. doesn't have.</li>
+              <li><strong>Part 02 (Audio):</strong> 1. She has a silver ring. &middot; 2. I don't have a box. &middot; 3. He doesn't have a mug. &middot; 4. We have an old photo.</li>
+              <li><strong>Part 03 (Clinic):</strong> 1. doesn't have &middot; 2. have &middot; 3. doesn't have &middot; 4. don't have &middot; 5. has.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 02: P / P? / N / F ==================== -->
+    <section class="hub-card">
+      <div class="hub-kicker">Secci&oacute;n 02 &middot; Control Ling&uuml;&iacute;stico Estricto</div>
+      <h2 class="hub-title">Delimitaci&oacute;n Curricular (P / P? / N / F)</h2>
+      <div class="pnf-grid">
+        <div class="pnf-box">
+          <h3>[P] Previamente Demostrado</h3>
+          <p><em>To Be</em> (+, &minus;, Yes/No, Wh-); pronombres sujeto; art&iacute;culos <em>a/an</em>; adjetivos posesivos (<em>my, your, his, her, our, their</em>); genitivo saj&oacute;n <em>'s</em> y <em>Whose</em>; familia, pertenencias y adjetivos concretos A1.</p>
+        </div>
+        <div class="pnf-box">
+          <h3>[P?] Diagnosticar y Reforzar</h3>
+          <p>Identificar qu&eacute; sustantivos equivalen a <em>he/she/it</em> (<em>my sister, Bruno's dog, her roommate</em>) frente a plurales equivalentes a <em>they</em> (<em>Clara and Mateo, my cousins</em>).</p>
+        </div>
+        <div class="pnf-box">
+          <h3>[N] Recurso Nuevo</h3>
+          <p>Posesi&oacute;n f&iacute;sica con <em>have / has</em> (afirmativa) y <em>don't have / doesn't have</em> (negativa); 6 sustantivos de recuerdos + 4 Everyday Expressions.</p>
+        </div>
+        <div class="pnf-box is-f">
+          <h3>[F] L&iacute;mite Frontera (Excluido 100%)</h3>
+          <p><em>have</em> para rutinas (<em>have breakfast, have lunch, have a meeting</em>); <em>have got</em>; preguntas abiertas <em>Do/Does you have...?</em> (A1.2); Present Simple de acci&oacute;n; <em>there is/are</em> (U03); preposiciones de lugar (<em>on, under, next to</em>); pasado simple.</p>
+        </div>
+      </div>
+      <div class="contrast-grid">
+        <div class="contrast-box">
+          <strong>&#10003; Ejemplos Permitidos en Clase (Dentro de [P + N])</strong>
+          <ul>
+            <li><em>"I have my grandmother's silver ring."</em></li>
+            <li><em>"She doesn't have a fancy jewelry box."</em></li>
+            <li><em>"Rex has an old blue toy, and I can't let it go."</em></li>
+            <li><em>"Who is this mug from? &mdash; It's from Mateo's uncle."</em></li>
+          </ul>
+        </div>
+        <div class="contrast-box is-no">
+          <strong>&#10007; Ejemplos Prohibidos [F] (Evitar en Consignas y Pizarr&oacute;n)</strong>
+          <ul>
+            <li><em>"I have breakfast at 8."</em> (<em>have</em> de rutina &rarr; A1.2)</li>
+            <li><em>"Do you have a watch?"</em> (auxiliar interrogativo <em>Do</em> &rarr; A1.2)</li>
+            <li><em>"She has got a ring."</em> (variante <em>have got</em> excluida)</li>
+            <li><em>"My grandmother gave me this ring."</em> (pasado simple &rarr; A2.1)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 03: AUDIO PRODUCTION SCRIPT ==================== -->
+    <section class="hub-card">
+      <div class="hub-kicker">Secci&oacute;n 03 &middot; Producci&oacute;n de Estudio</div>
+      <h2 class="hub-title">Guion de Producci&oacute;n de Audios (29 Archivos .mp3 &mdash; Sin TTS)</h2>
+      <p class="hub-intro">Direcci&oacute;n general para grabaci&oacute;n: ingl&eacute;s estadounidense natural y c&aacute;lido, velocidad moderada para A1.1, consonantes finales claras (/v/, /z/, /t/) y pausas de 1 segundo entre contrastes.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Archivo MP3 (<span class="font-mono">./audio/</span>)</th>
+            <th>Texto exacto para grabaci&oacute;n</th>
+            <th>Notas de locuci&oacute;n y acento</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="font-mono">vocab-keepsake.mp3 / -ex.mp3</td><td>"Keepsake." / "This old ring is a keepsake from my grandmother."</td><td>Acento en KEEP; tono c&aacute;lido.</td></tr>
+          <tr><td class="font-mono">vocab-gift.mp3 / -ex.mp3</td><td>"Gift." / "This funny mug is a gift from my uncle."</td><td>Grupo final /ft/ n&iacute;tido.</td></tr>
+          <tr><td class="font-mono">vocab-necklace.mp3 / -ex.mp3</td><td>"Necklace." / "My grandmother's gold necklace is very old."</td><td>Segunda s&iacute;laba reducida: /&#712;nek.l&#601;s/.</td></tr>
+          <tr><td class="font-mono">vocab-ring.mp3 / -ex.mp3</td><td>"Ring." / "Her silver ring is small and simple."</td><td>Nasal velar /&#331;/ sin /g/ dura al final.</td></tr>
+          <tr><td class="font-mono">vocab-toy.mp3 / -ex.mp3</td><td>"Toy." / "Toby's old toy is soft and blue."</td><td>Diptongo /&#596;&#618;/ abierto y claro.</td></tr>
+          <tr><td class="font-mono">vocab-mug.mp3 / -ex.mp3</td><td>"Mug." / "His big mug is from Puebla."</td><td>Vocal central corta /&#652;/ + /g/ final suave.</td></tr>
+          <tr><td class="font-mono">pron-have-has.mp3</td><td>"Have. [1s] Has. [1s] I have a ring. [1s] She has a ring."</td><td>Marcar /v/ en <em>have</em> frente a /z/ en <em>has</em>.</td></tr>
+          <tr><td class="font-mono">pron-neg-have.mp3</td><td>"I don't have a box. [1s] He doesn't have a watch."</td><td>&Eacute;nfasis claro en DON'T y DOESN'T.</td></tr>
+          <tr><td class="font-mono">chunk-priceless.mp3 / -ex.mp3</td><td>"Priceless to me." / "This old watch isn't expensive, but it's priceless to me."</td><td>Entonaci&oacute;n emotiva en PRICE-less.</td></tr>
+          <tr><td class="font-mono">chunk-let-go.mp3 / -ex.mp3</td><td>"I can't let it go." / "This blue dog toy is super old, and I can't let it go."</td><td>Tono cercano y sincero; &eacute;nfasis en CAN'T.</td></tr>
+          <tr><td class="font-mono">chunk-old-times.mp3 / -ex.mp3</td><td>"For old times' sake." / "This funny mug is still in my kitchen, just for old times' sake."</td><td>Tono nost&aacute;lgico y ligero.</td></tr>
+          <tr><td class="font-mono">chunk-one-of-a-kind.mp3 / -ex.mp3</td><td>"It's one of a kind." / "My grandmother's silver ring is handmade. It's one of a kind."</td><td>Enlace fluido <em>one-of-a-kind</em>; acento en ONE y KIND.</td></tr>
+          <tr><td class="font-mono">listening-exhibit-01.mp3</td><td><strong>Sof&iacute;a:</strong> "Hi! I'm Sof&iacute;a. I have a small gold necklace. It's my grandmother's necklace, and it's a real keepsake. I don't have a fancy jewelry box for it, and it isn't new, but it's one of a kind. It's priceless to me."</td><td>Voz femenina c&aacute;lida (~20 s). Cadencia pausada y clara.</td></tr>
+          <tr><td class="font-mono">listening-exhibit-02.mp3</td><td><strong>Bruno:</strong> "Hello! I'm Bruno, and my dog is Rex. Rex has an old blue toy. He doesn't have new shiny toys &mdash; just this soft, funny blue ball. It's ugly now, but I can't let it go!"</td><td>Voz masculina amigable y sonriente (~20 s).</td></tr>
+          <tr><td class="font-mono">listening-exhibit-03.mp3</td><td><strong>Clara &amp; Mateo:</strong> "Hi! We're Clara and Mateo. We have a big green mug in our kitchen. It's a gift from Mateo's uncle! It isn't pretty, and we don't have space for ugly cups, but it's still in our apartment for old times' sake!"</td><td>Voz en pareja o narrador c&aacute;lido (~20 s).</td></tr>
+          <tr><td class="font-mono">explore-disc-01.mp3</td><td>"She has a silver ring."</td><td>Explore Part 02 &middot; /z/ final n&iacute;tida en <em>has</em>.</td></tr>
+          <tr><td class="font-mono">explore-disc-02.mp3</td><td>"I don't have a box."</td><td>Explore Part 02 &middot; acento en <em>don't</em>.</td></tr>
+          <tr><td class="font-mono">explore-disc-03.mp3</td><td>"He doesn't have a mug."</td><td>Explore Part 02 &middot; <em>doesn't have</em> claro.</td></tr>
+          <tr><td class="font-mono">explore-disc-04.mp3</td><td>"We have an old photo."</td><td>Explore Part 02 &middot; /v/ clara en <em>have</em>.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ==================== SECTION 04: MEDIATION & RUBRIC ==================== -->
+    <section class="hub-card">
+      <div class="hub-kicker">Secci&oacute;n 04 &middot; Mediaci&oacute;n, Refuerzo y R&uacute;brica Cualitativa</div>
+      <h2 class="hub-title">Protocolo de Mediaci&oacute;n y R&uacute;brica E0&ndash;E3 con Muestras Ancla</h2>
+      <div class="mediation-grid">
+        <div class="mediation-card">
+          <strong>Mediaci&oacute;n en Error "doesn't has"</strong>
+          No des la respuesta directa. Escribe <em>doesn't + ____</em> y di: <em>"Doesn't already carries the S! Back to base: have or has?"</em> Pide inmediatamente una segunda frase con otro sujeto (ej. <em>my brother</em>).
+        </div>
+        <div class="mediation-card">
+          <strong>Mediaci&oacute;n en Calco de Edad ("I have 30")</strong>
+          Contrasta con sonrisa: <em>"A ring &rarr; I have a ring (touch it!). Age &rarr; I am 30 (To Be!)."</em> Recupera la tarjeta de U01-L04 si hace falta.
+        </div>
+        <div class="mediation-card">
+          <strong>Puente al Case Studio de Macro-Unidad 02</strong>
+          Solo habilita el cierre integrador cuando el alumno alcance al menos <strong>E2</strong> en 1.&ordf; y 3.&ordf; persona sin mezclar <em>his/her</em>, <em>'s</em> ni <em>have/has</em>.
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Nivel</th>
+            <th>Descriptor de Evidencia Observable</th>
+            <th>Muestra Ancla (Lo que dice/escribe el alumno)</th>
+            <th>Decisi&oacute;n Pedag&oacute;gica</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>E0</strong></td>
+            <td>Usa <em>have</em> para todos los sujetos o traduce la negaci&oacute;n con <em>no have</em> / <em>isn't have</em> aun con el cuadro visible.</td>
+            <td><em>"She have a ring. He no have box. I have 25 years."</em></td>
+            <td>Retomar las 2 filas del pizarr&oacute;n y repetir <em>5B Natural vs. Broken</em> en voz alta antes de intentar Show &amp; Tell.</td>
+          </tr>
+          <tr>
+            <td><strong>E1</strong></td>
+            <td>Usa <em>I have / don't have</em> correctamente, pero produce <em>doesn't has</em> o <em>he don't have</em> en 3.&ordf; persona o depende de copiar el ejemplo.</td>
+            <td><em>"I have a mug. My sister doesn't has a watch."</em></td>
+            <td>Asignar <em>Explore</em> (Part 01 + Part 03) y reobservar la Ronda 2 de Show &amp; Tell con una tarjeta nueva.</td>
+          </tr>
+          <tr>
+            <td><strong>E2</strong></td>
+            <td>Alterna con precisi&oacute;n <em>have / has</em> y <em>don't / doesn't have</em> para objetos f&iacute;sicos en 1.&ordf; y 3.&ordf; persona, usa 1&ndash;2 expresiones y responde 2 preguntas [P].</td>
+            <td><em>"I have an old watch from my dad. I don't have the box. My sister has a silver ring. It's priceless to me!"</em></td>
+            <td>Evidencia suficiente; listo para el <strong>Case Studio de cierre de Macro-Unidad 02</strong>.</td>
+          </tr>
+          <tr>
+            <td><strong>E3</strong></td>
+            <td>Integra con soltura L01 (<em>his/her/their</em>), L02 (<em>'s</em>) y L03 (<em>have/has</em> y negativas), pronuncia /v/ vs. /z/ con claridad y usa 2+ expresiones con naturalidad.</td>
+            <td><em>"My roommate has her grandmother's gold necklace. She doesn't have new jewelry, and she can't let it go &mdash; it's one of a kind!"</em></td>
+            <td>Consolidaci&oacute;n plena; habilitar <strong>Case Studio U02</strong> con reto ampliado.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer class="studio-site-footer">
+    <div class="footer-inner">
+      <div><strong>Learning &amp; Development Studio</strong> &middot; Educate &bull; Design &bull; Grow &middot; Teacher's Hub &middot; A1.1-U02-L03</div>
+      <div>Complete Lesson Plan &middot; The Meaning Behind the Object</div>
+    </div>
+  </footer>
+</body>
+</html>

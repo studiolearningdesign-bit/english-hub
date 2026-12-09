@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher's Hub &middot; A1.1-U02-CASE Moving Day | Learning &amp; Development Studio</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="../../../assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-950: #071527; --navy-900: #001F54; --navy-700: #133E68;
+      --teal-800: #0F766E; --teal-700: #007A87; --teal-50: #F0FDFA;
+      --gold-600: #B57C00; --gold-500: #D4A843; --gold-400: #E5A922; --gold-100: #FEF8EB;
+      --white: #FFFFFF; --slate-50: #F8FAFC; --slate-200: #E2E8F0; --slate-600: #475569; --slate-800: #1E293B; --slate-900: #0A192F;
+      --danger-600: #DC2626; --danger-50: #FEF2F2;
+      --radius-sm: 8px; --radius-md: 12px; --radius-lg: 18px; --shadow-sm: 0 2px 6px rgba(10, 25, 47, 0.05);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; background: var(--slate-50); color: var(--slate-900); line-height: 1.62; -webkit-font-smoothing: antialiased; }
+    .font-mono { font-family: 'IBM Plex Mono', monospace; }
+
+    .site-header { background: var(--navy-950); border-bottom: 1px solid rgba(212, 168, 67, 0.25); color: var(--white); position: sticky; top: 0; z-index: 100; }
+    .header-inner { max-width: 1120px; margin: 0 auto; padding: 0 24px; height: 68px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .brand-lockup { display: inline-flex; align-items: center; gap: 14px; text-decoration: none; color: inherit; }
+    .brand-logo-wrap { display: inline-flex; align-items: center; height: 46px; overflow: hidden; }
+    .brand-logo-white { height: 84px; width: auto; object-fit: contain; margin: -19px 0; display: block; }
+    .brand-divider { width: 1px; height: 20px; background: rgba(255, 255, 255, 0.18); }
+    .brand-course-label { font-size: 13px; font-weight: 600; color: var(--slate-200); }
+    .header-actions { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .header-link { color: var(--gold-500); text-decoration: none; font-size: 13px; font-weight: 700; }
+    .header-back-link { color: var(--slate-200); text-decoration: none; font-size: 13px; font-weight: 600; }
+
+    .page-container { max-width: 1080px; margin: 0 auto; padding: 30px 24px 64px; }
+    .hub-hero { background: linear-gradient(135deg, #071527 0%, #001F54 65%, #133E68 100%); color: var(--white); border-radius: var(--radius-lg); padding: 32px 36px; margin-bottom: 22px; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 20px; border: 1px solid rgba(212, 168, 67, 0.25); }
+    .hub-hero h1 { font-size: 1.9rem; font-weight: 800; line-height: 1.2; margin-bottom: 6px; }
+    .hub-hero h1 span { color: var(--gold-500); }
+    .hub-hero p { color: var(--slate-200); font-size: 0.94rem; max-width: 66ch; }
+    .btn-print { background: var(--gold-500); color: var(--navy-950); border: none; border-radius: var(--radius-sm); padding: 10px 18px; font-family: inherit; font-size: 0.86rem; font-weight: 700; cursor: pointer; }
+
+    .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-bottom: 24px; }
+    .meta-item { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 14px 16px; }
+    .meta-label { font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; color: var(--teal-700); margin-bottom: 4px; }
+    .meta-val { font-size: 0.87rem; font-weight: 600; color: var(--navy-900); line-height: 1.48; }
+
+    .hub-card { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-lg); padding: 28px 32px; margin-bottom: 22px; box-shadow: var(--shadow-sm); }
+    .hub-kicker { font-family: 'IBM Plex Mono', monospace; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; color: var(--teal-700); margin-bottom: 4px; }
+    .hub-title { font-size: 1.3rem; font-weight: 800; color: var(--navy-900); margin-bottom: 14px; }
+    .hub-intro { font-size: 0.9rem; color: var(--slate-600); margin-bottom: 18px; }
+
+    .stage-block { border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 20px 22px; margin-bottom: 18px; background: var(--slate-50); }
+    .stage-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--slate-200); }
+    .stage-head h3 { font-size: 1.05rem; font-weight: 800; color: var(--navy-900); }
+    .stage-tag { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; font-weight: 700; color: var(--teal-800); background: var(--teal-50); border: 1px solid rgba(15, 118, 110, 0.22); padding: 3px 11px; border-radius: 999px; }
+    .stage-objective { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-sm); padding: 10px 14px; font-size: 0.86rem; color: var(--navy-900); margin-bottom: 12px; }
+
+    .stage-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; font-size: 0.86rem; }
+    .stage-col { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-sm); padding: 14px 16px; line-height: 1.55; }
+    .stage-col strong.col-label { display: block; font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; text-transform: uppercase; color: var(--gold-600); margin-bottom: 6px; letter-spacing: 0.04em; }
+    .stage-col ul { padding-left: 16px; display: grid; gap: 6px; margin-top: 4px; }
+    .script-box { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: 6px; padding: 8px 11px; margin: 6px 0; font-style: italic; color: var(--navy-900); }
+
+    .pnf-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-bottom: 16px; }
+    .pnf-box { border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 16px; background: var(--slate-50); }
+    .pnf-box.is-f { background: var(--danger-50); border-color: rgba(220, 38, 38, 0.25); }
+    .pnf-box h3 { font-size: 0.92rem; font-weight: 800; color: var(--navy-900); margin-bottom: 6px; }
+    .pnf-box.is-f h3 { color: var(--danger-600); }
+    .pnf-box p { font-size: 0.86rem; color: var(--slate-800); }
+
+    .contrast-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+    .contrast-box { background: var(--teal-50); border: 1px solid rgba(15, 118, 110, 0.22); border-radius: var(--radius-sm); padding: 14px 16px; font-size: 0.86rem; }
+    .contrast-box.is-no { background: var(--danger-50); border-color: rgba(220, 38, 38, 0.25); }
+    .contrast-box ul { padding-left: 16px; margin-top: 6px; display: grid; gap: 4px; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 8px; }
+    th { background: var(--navy-900); color: var(--white); text-align: left; padding: 10px 14px; font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.03em; }
+    td { padding: 10px 14px; border-bottom: 1px solid var(--slate-200); vertical-align: top; }
+    tr:nth-child(even) td { background: var(--slate-50); }
+
+    .mediation-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .mediation-card { background: var(--teal-50); border: 1px solid rgba(15, 118, 110, 0.22); border-radius: var(--radius-md); padding: 14px 16px; font-size: 0.86rem; color: var(--slate-800); }
+    .mediation-card strong { display: block; color: var(--navy-900); margin-bottom: 4px; }
+
+    .studio-site-footer { background: var(--navy-950); border-top: 1px solid rgba(212, 168, 67, 0.25); color: var(--slate-200); padding: 22px 24px; }
+    .footer-inner { max-width: 1080px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 0.82rem; }
+
+    @media (max-width: 780px) {
+      .stage-cols { grid-template-columns: 1fr; }
+      .hub-card { padding: 20px 18px; }
+    }
+    @media print {
+      .site-header, .btn-print, .studio-site-footer { display: none !important; }
+      body { background: #fff; font-size: 10pt; line-height: 1.5; }
+      .page-container { padding: 0; max-width: 100%; }
+      .hub-hero { background: #001F54 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 18px 22px; margin-bottom: 14px; }
+      .hub-card { box-shadow: none; padding: 16px 18px; margin-bottom: 14px; }
+      .stage-block { break-inside: avoid; padding: 14px 16px; margin-bottom: 12px; }
+      .stage-cols { grid-template-columns: 1fr 1fr; gap: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../../../A1.1/u02/index.html" class="brand-lockup">
+        <span class="brand-logo-wrap">
+          <img src="../../../assets/logo-white-lockup.webp" onerror="this.onerror=null;this.src='https://learning-development-studio.github.io/english-hub/assets/logo-white-lockup.webp';" alt="Learning &amp; Development Studio" class="brand-logo-white">
+        </span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-course-label">Teacher's Hub &middot; A1.1 Case Studio</span>
+      </a>
+      <div class="header-actions">
+        <a href="../../../A1.1/u02/case-studio-moving-day/index.html?role=teacher" class="header-link">Open Live Case Studio (Teacher Mode) &#8599;</a>
+        <a href="../../../A1.1/u02/case-studio-moving-day/explore.html" class="header-back-link">Explore Review</a>
+        <a href="../../../A1.1/u02/index.html" class="header-back-link">&larr; Back to Unit 02</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <header class="hub-hero">
+      <div>
+        <h1>Case Studio Guide: <span>Moving Day</span></h1>
+        <p>A1.1-U02-CASE &middot; Cierre integrador de Macro-Unidad 02 (0% gram&aacute;tica nueva). Manual completo de conducci&oacute;n Mode A/B, guion de 15 audios (.mp3) y r&uacute;brica de pase E0&ndash;E3 hacia Macro-Unidad 03.</p>
+      </div>
+      <button type="button" class="btn-print" onclick="window.print()">Print Teacher Guide</button>
+    </header>
+
+    <div class="meta-grid">
+      <div class="meta-item"><div class="meta-label">C&oacute;digo &amp; Funci&oacute;n</div><div class="meta-val">A1.1-U02-CASE &middot; Evaluaci&oacute;n comunicativa integradora de cierre (sin examen tradicional).</div></div>
+      <div class="meta-item"><div class="meta-label">Integraci&oacute;n Exacta</div><div class="meta-val">L01 (<em>my/your/his/her/our/their</em>) + L02 (<em>'s</em> &amp; <em>Whose</em>) + L03 (<em>have/has</em> y negativas) + 4 <em>Framing Chunks</em>.</div></div>
+      <div class="meta-item"><div class="meta-label">Modalidades Flexibles</div><div class="meta-val"><strong>Mode A:</strong> caja real del alumno &middot; <strong>Mode B:</strong> caso guiado Apt 4B. Persistencia autom&aacute;tica en <em>localStorage</em>.</div></div>
+      <div class="meta-item"><div class="meta-label">Puerta a Macro-Unidad 03</div><div class="meta-val"><em>Moving-Day Walkthrough</em> oral (3 preguntas) + <em>Moving-Box Label Sheet</em> escrito (5&ndash;6 l&iacute;neas) en nivel &ge; E2.</div></div>
+    </div>
+
+    <!-- ==================== SECTION 01: COMPLETE LESSON PLAN ==================== -->
+    <section class="hub-card">
+      <div class="hub-kicker">Secci&oacute;n 01 &middot; Conducci&oacute;n del Case Studio (Etapas 01 a 05)</div>
+      <h2 class="hub-title">Complete Facilitation Plan &amp; Answer Keys</h2>
+      <p class="hub-intro">A diferencia de una clase regular, el <em>Case Studio</em> no introduce reglas gramaticales nuevas; su foco es observar transferencia real e integrada de todo lo trabajado en L01&ndash;L03 antes de avanzar a Macro-Unidad 03.</p>
+
+      <!-- STAGE 01 -->
+      <div class="stage-block">
+        <div class="stage-head">
+          <h3>Stage 01 &middot; The Brief: Moving Day &amp; Mode Selection</h3>
+          <span class="stage-tag">Activaci&oacute;n &middot; Mode A / Mode B</span>
+        </div>
+        <div class="stage-objective"><strong>Prop&oacute;sito:</strong> Situar la narrativa de mudanza, permitir al alumno elegir entre escenario real (Mode A) o ficticio guiado (Mode B) e inspeccionar las 3 cajas sin etiqueta en [P].</div>
+        <div class="stage-cols">
+          <div class="stage-col">
+            <strong class="col-label">1. Consigna Verbatim &amp; Mode Selection</strong>
+            <div class="script-box">"Welcome to Case Studio: Moving Day! First, choose Mode A for your real home and circle, or Mode B for the Apt 4B shared house. Next, check Boxes A, B, and C: Keep in the new home, or Ask the owner first?"</div>
+          </div>
+          <div class="stage-col">
+            <strong class="col-label">2. Modelado &amp; Control [F]</strong>
+            <div class="script-box">"Look at Box A &mdash; an ugly green mug with no tag! For me: Ask the owner first! An ugly gift is often priceless."</div>
+            Evita <em>There is/are</em> (U03-L01) y verbos de rutina/acci&oacute;n (<em>pack, move, throw</em>).
+          </div>
+        </div>
+      </div>
+
+      <!-- STAGE 02 -->
+      <div class="stage-block">
+        <div class="stage-head">
+          <h3>Stage 02 &middot; Toolkit: Framing Phrases, Sound Focus &amp; Speed Audit</h3>
+          <span class="stage-tag">Calibraci&oacute;n &middot; Diagn&oacute;stico L01 + L02 + L03</span>
+        </div>
+        <div class="stage-objective"><strong>Prop&oacute;sito:</strong> Presentar los 4 <em>Framing Chunks</em> fijos, calibrar la pronunciaci&oacute;n de pertenencia de toda la unidad y diagnosticar precisi&oacute;n cruzada en el <em>Moving-Label Speed Audit</em>.</div>
+        <div class="stage-cols">
+          <div class="stage-col">
+            <strong class="col-label">1. Framing Chunks &amp; Sound Focus</strong>
+            Modela la secuencia oral natural: <em>"<strong>First up,</strong> this is Box A... <strong>No doubt about it</strong>, it's Kenji's charger... <strong>This one is special</strong>... <strong>All set!</strong>"</em><br>
+            En Sound Focus verifica /h&#618;z/ vs. /h&#604;&#720;r/, los 3 finales de <em>'s</em> (/s/, /z/, /&#618;z/) y /v/ vs. /z/ en <em>have / has</em>.
+          </div>
+          <div class="stage-col">
+            <strong class="col-label">2. Claves Completas (Label Speed Audit)</strong>
+            <ul>
+              <li><strong>1. His</strong> (L01 &middot; Tom&aacute;s = man)</li>
+              <li><strong>2. Whose</strong> (L02 &middot; owner question)</li>
+              <li><strong>3. Kenji's</strong> (L02 &middot; apostrophe + s)</li>
+              <li><strong>4. doesn't have</strong> (L03 &middot; Toby = it; never <em>doesn't has</em>)</li>
+              <li><strong>5. Our</strong> (L01 &middot; Tom&aacute;s and I = we)</li>
+              <li><strong>6. has</strong> (L03 &middot; Sof&iacute;a = she)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAGE 03 -->
+      <div class="stage-block">
+        <div class="stage-head">
+          <h3>Stage 03 &middot; Case File: Elena's Voice Note &amp; Box Manifest Matrix</h3>
+          <span class="stage-tag">Escucha Integradora &middot; Transcript Hidden First</span>
+        </div>
+        <div class="stage-objective"><strong>Prop&oacute;sito:</strong> Evaluar comprensi&oacute;n oral independiente integrando los 3 temas de U02 en un solo mensaje realista de 45 segundos.</div>
+        <div class="stage-cols">
+          <div class="stage-col">
+            <strong class="col-label">1. Procedimiento de Escucha</strong>
+            <div class="script-box">"Keep the transcript closed! First listen: Which box is fragile &mdash; A, B, or C? Second listen: match every item to its exact Owner and Box in the Manifest Matrix."</div>
+            Abre la transcripci&oacute;n solo al final para observar c&oacute;mo Elena conecta todas las piezas.
+          </div>
+          <div class="stage-col">
+            <strong class="col-label">2. Claves Completas (Box Manifest Matrix)</strong>
+            <ul>
+              <li>1. Big green mug &rarr; <strong>Tom&aacute;s</strong> &middot; <strong>Box A</strong></li>
+              <li>2. White charger &rarr; <strong>Kenji</strong> &middot; <strong>Box B</strong></li>
+              <li>3. Black headphones &rarr; <strong>Kenji</strong> &middot; <strong>Box B</strong></li>
+              <li>4. Silver car keys &rarr; <strong>Tom&aacute;s</strong> &middot; <strong>Box B</strong></li>
+              <li>5. Gold necklace &amp; silver ring &rarr; <strong>Sof&iacute;a</strong> &middot; <strong>Box C</strong></li>
+              <li>6. Soft blue toy &rarr; <strong>Toby</strong> &middot; <strong>Box C</strong></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAGE 04 & 05 -->
+      <div class="stage-block">
+        <div class="stage-head">
+          <h3>Stage 04 (Moving-Day Walkthrough) &amp; Stage 05 (Moving-Box Label Sheet)</h3>
+          <span class="stage-tag">Entregables Oral + Escrito &middot; Puerta a U03</span>
+        </div>
+        <div class="stage-objective"><strong>Prop&oacute;sito:</strong> Recoger evidencia oral y escrita aut&oacute;noma e integrada de toda la Macro-Unidad 02 para emitir decisi&oacute;n fundamentada de avance a Macro-Unidad 03.</div>
+        <div class="stage-cols">
+          <div class="stage-col">
+            <strong class="col-label">1. Modelado de Walkthrough (45 seg)</strong>
+            <div class="script-box">"First up, this is our moving box! My sister Camila is a nurse, and her warm blue jacket is in this box. Second, whose white charger is this? No doubt about it &mdash; it's Diego's charger! Hands off! Finally, this one is special: I have my grandfather's old silver watch. I don't have the original box, and it's priceless to me. All set!"</div>
+            <em>Interacci&oacute;n obligatoria:</em> el oyente hace las 3 preguntas del ayudante de mudanza (<em>Whose...?, Who is it from?, Is it new or old?</em>).
+          </div>
+          <div class="stage-col">
+            <strong class="col-label">2. Claves de Explore (Review Worksheet)</strong>
+            <ul>
+              <li><strong>Part 01:</strong> 1. His &middot; 2. Whose &middot; 3. Tom&aacute;s's &middot; 4. has &middot; 5. doesn't have &middot; 6. Our.</li>
+              <li><strong>Part 02 (Audio):</strong> 1. Her silver ring is in Box C. &middot; 2. Whose charger is this? &middot; 3. They're Kenji's headphones. &middot; 4. Toby doesn't have new toys.</li>
+              <li><strong>Part 03 (Clinic):</strong> 1. her &middot; 2. whose &middot; 3. kenji's &middot; 4. doesn't have &middot; 5. have.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 02: P / P? / N / F ==================== -->
+    <section class="hub-card">
+      <div class="hub-kicker">Secci&oacute;n 02 &middot; Control Ling&uuml;&iacute;stico Estricto (0% Gram&aacute;tica Nueva)</div>
+      <h2 class="hub-title">Delimitaci&oacute;n Curricular (P / P? / N / F)</h2>
+      <div class="pnf-grid">
+        <div class="pnf-box">
+          <h3>[P] Recursos Integrados</h3>
+          <p>U01 (<em>To Be</em> completo, <em>a/an</em>, <em>Wh-</em>) + L01 (<em>my/your/his/her/our/their</em>) + L02 (<em>Name's</em> &amp; <em>Whose is this / are these?</em>) + L03 (<em>have/has</em> &amp; <em>don't/doesn't have</em>) + vocabulario y chunks de L01&ndash;L03.</p>
+        </div>
+        <div class="pnf-box">
+          <h3>[P?] Puntos de Cruce a Vigilar</h3>
+          <p>Evitar contaminaci&oacute;n entre los 3 sistemas: <em>his/her</em> por due&ntilde;o, <em>Whose/Who's</em> y <em>'s = is vs. Owner</em>, y <em>doesn't have</em> (nunca <em>doesn't has</em>).</p>
+        </div>
+        <div class="pnf-box">
+          <h3>[N] Solo Framing + Pronunciaci&oacute;n</h3>
+          <p><strong>0% gram&aacute;tica nueva.</strong> 4 bloques de organizaci&oacute;n (<em>First up, This one is special, No doubt about it!, All set!</em>) + contraste fon&eacute;tico integrador de U02.</p>
+        </div>
+        <div class="pnf-box is-f">
+          <h3>[F] L&iacute;mite Frontera (Excluido 100%)</h3>
+          <p><em>There is / There are</em> (U03-L01); preposiciones de lugar (<em>on, under, behind, next to</em>, U03-L02); <em>that / those</em> (U03-L03); <em>have</em> de rutinas; <em>Do/Does</em> preguntas; <em>mine/yours/hers</em>; doble genitivo; Present Simple de acci&oacute;n (<em>pack, move, live</em>).</p>
+        </div>
+      </div>
+      <div class="contrast-grid">
+        <div class="contrast-box">
+          <strong>&#10003; Producci&oacute;n Esperada (Dentro de U02)</strong>
+          <ul>
+            <li><em>"First up, this is our moving box. Kenji's headphones are in Box B."</em></li>
+            <li><em>"Whose car keys are these? No doubt about it &mdash; they're Tom&aacute;s's keys!"</em></li>
+            <li><em>"Sof&iacute;a has our grandmother's necklace, and she doesn't have a box."</em></li>
+          </ul>
+        </div>
+        <div class="contrast-box is-no">
+          <strong>&#10007; Fugas [F] a Evitar Antes de Macro-Unidad 03</strong>
+          <ul>
+            <li><em>"There are three boxes next to the door."</em> (U03-L01 y U03-L02)</li>
+            <li><em>"Do you have those keys?"</em> (<em>Do</em> interrogativo y <em>those</em>)</li>
+            <li><em>"We pack our boxes and move tomorrow."</em> (Present Simple de acci&oacute;n)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 03: AUDIO PRODUCTION SCRIPT ==================== -->
+    <section class="hub-card">
+      <div class="hub-kicker">Secci&oacute;n 03 &middot; Producci&oacute;n de Estudio</div>
+      <h2 class="hub-title">Guion de Producci&oacute;n de Audios (15 Archivos .mp3 &mdash; Sin TTS)</h2>
+      <p class="hub-intro">Direcci&oacute;n general para locuci&oacute;n: ingl&eacute;s estadounidense natural y amigable, articulaci&oacute;n n&iacute;tida en finales de pertenencia (/s/, /z/, /&#618;z/, /v/) y pausas de 1 segundo entre contrastes.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Archivo MP3 (<span class="font-mono">./audio/</span>)</th>
+            <th>Texto exacto para grabaci&oacute;n</th>
+            <th>Notas de locuci&oacute;n</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="font-mono">chunk-first-up.mp3</td><td>"First up..."</td><td>Tono organizado y en&eacute;rgico.</td></tr>
+          <tr><td class="font-mono">chunk-first-up-ex.mp3</td><td>"First up, this blue box is Kenji's box."</td><td>Ejemplo contextual &middot; pausa breve tras <em>First up</em>.</td></tr>
+          <tr><td class="font-mono">chunk-this-one.mp3</td><td>"This one is special."</td><td>Tono c&aacute;lido y cercano.</td></tr>
+          <tr><td class="font-mono">chunk-this-one-ex.mp3</td><td>"This one is special. It's my grandmother's ring."</td><td>Ejemplo contextual &middot; &eacute;nfasis suave en <em>special</em>.</td></tr>
+          <tr><td class="font-mono">chunk-no-doubt.mp3</td><td>"No doubt about it!"</td><td>Seguridad natural; /t/ suave en <em>doubt</em>.</td></tr>
+          <tr><td class="font-mono">chunk-no-doubt-ex.mp3</td><td>"Is this Elena's jacket? Yes, no doubt about it!"</td><td>Ejemplo contextual &middot; pregunta + confirmaci&oacute;n viva.</td></tr>
+          <tr><td class="font-mono">chunk-all-set.mp3</td><td>"All set!"</td><td>Cierre optimista y limpio.</td></tr>
+          <tr><td class="font-mono">chunk-all-set-ex.mp3</td><td>"Three boxes, clear labels, zero mystery. All set!"</td><td>Ejemplo contextual &middot; entonaci&oacute;n final cerrada.</td></tr>
+          <tr><td class="font-mono">pron-u02-owners.mp3</td><td>"His keys. [1s] Her ring. [1s] Pat's jacket. [1s] Diego's charger. [1s] Luis's mug."</td><td>Marcar /h&#618;z/ vs. /h&#604;&#720;r/ y /s/, /z/, /&#618;z/.</td></tr>
+          <tr><td class="font-mono">pron-u02-have-has.mp3</td><td>"I have a ring. [1s] She has a ring. [1s] We don't have a box. [1s] He doesn't have a watch."</td><td>Marcar /v/ vs. /z/ y acento en negaci&oacute;n.</td></tr>
+          <tr>
+            <td class="font-mono">case-moving-voicenote.mp3</td>
+            <td>
+              <strong>Elena:</strong> "Hi! I'm Elena, and today is moving day at Apt 4B! Three boxes have no labels, so here is my quick guide. First up, Box A is our kitchen box. We have a big green mug &mdash; it's Tom&aacute;s's mug from his uncle! It's ugly, and we don't have big shelves, but it's still with us for old times' sake. Next, Box B is personal gear. Whose white charger is this? No doubt about it &mdash; it's Kenji's charger! Kenji is our roommate, and his black headphones are in Box B too. Hands off! And whose silver keys are these? They're Tom&aacute;s's car keys! Finally, Box C! This one is special. My sister Sof&iacute;a has a gold necklace in Box C &mdash; it's our grandmother's keepsake, and her silver ring is in Box C too. She doesn't have a fancy jewelry box, and she can't let it go. Oh, and our small dog Toby has his soft blue toy in Box C. He's like family! All set! Thank you!"
+            </td>
+            <td>Voz femenina c&aacute;lida (~45 s), estilo nota de voz real. Pausar ligeramente entre Box A, Box B y Box C.</td>
+          </tr>
+          <tr><td class="font-mono">explore-case-01.mp3</td><td>"Her silver ring is in Box C."</td><td>Explore Part 02 &middot; /h&#604;&#720;r/ n&iacute;tido.</td></tr>
+          <tr><td class="font-mono">explore-case-02.mp3</td><td>"Whose charger is this?"</td><td>Explore Part 02 &middot; entonaci&oacute;n Wh-.</td></tr>
+          <tr><td class="font-mono">explore-case-03.mp3</td><td>"They're Kenji's headphones."</td><td>Explore Part 02 &middot; /z/ final en Kenji's.</td></tr>
+          <tr><td class="font-mono">explore-case-04.mp3</td><td>"Toby doesn't have new toys."</td><td>Explore Part 02 &middot; acento en <em>doesn't</em>.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ==================== SECTION 04: UNIT 02 GATE RUBRIC ==================== -->
+    <section class="hub-card">
+      <div class="hub-kicker">Secci&oacute;n 04 &middot; Protocolo de Mediaci&oacute;n y R&uacute;brica de Pase U02 &rarr; U03</div>
+      <h2 class="hub-title">R&uacute;brica Cualitativa Integradora (E0&ndash;E3) con Muestras Ancla</h2>
+      <div class="mediation-grid">
+        <div class="mediation-card">
+          <strong>Diagn&oacute;stico Quir&uacute;rgico por Nodo</strong>
+          Registra por separado: (1) posesivos L01, (2) <em>'s/Whose</em> L02 y (3) <em>have/has</em> L03. No promedies una fortaleza para ocultar una brecha cr&iacute;tica.
+        </div>
+        <div class="mediation-card">
+          <strong>Refuerzo Dirigido sin Repetir Todo</strong>
+          Si falla solo un nodo (ej. <em>doesn't has</em>), refuerza &uacute;nicamente ese punto con el <em>Explore</em> correspondiente y repite una ronda breve de 2 objetos antes de abrir U03.
+        </div>
+        <div class="mediation-card">
+          <strong>Puente a Macro-Unidad 03</strong>
+          Una vez alcanzado <strong>E2</strong> en producci&oacute;n oral y escrita, el escenario de mudanza abre de forma natural <strong>A1.1-U03-L01 (The Junk Drawer &mdash; There is / There are)</strong>.
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Nivel</th>
+            <th>Descriptor Integrador (U02 Completo)</th>
+            <th>Muestra Ancla (Walkthrough / Label Sheet)</th>
+            <th>Decisi&oacute;n de Avance a U03</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>E0</strong></td>
+            <td>No integra los 3 recursos de U02 ni con apoyos visuales; mezcla pronombres sujeto, calcos con <em>of</em> y <em>no have</em>.</td>
+            <td><em>"She name Camila. The charger of Diego. He no have box."</em></td>
+            <td>Pausar avance; refuerzo guiado en los nodos L01&ndash;L03 antes de repetir el Walkthrough.</td>
+          </tr>
+          <tr>
+            <td><strong>E1</strong></td>
+            <td>Logra 1 o 2 recursos de U02 con apoyo, pero presenta errores sistem&aacute;ticos en otro (<em>his/her</em> invertido, omisi&oacute;n de <em>'s</em> o <em>doesn't has</em>).</td>
+            <td><em>"First up, Kenji is my roommate. Her charger is white. Sof&iacute;a doesn't has a box."</em></td>
+            <td>Asignar <em>Explore</em> del Case Studio + pr&aacute;ctica focalizada del nodo d&eacute;bil; reobservar antes de abrir U03.</td>
+          </tr>
+          <tr>
+            <td><strong>E2</strong></td>
+            <td>Integra con precisi&oacute;n posesivos (<em>my/his/her/our/their</em>), genitivo <em>'s / Whose</em> y <em>have/has</em> (+ y &minus;) en Walkthrough oral + Label Sheet escrito de 5&ndash;6 l&iacute;neas.</td>
+            <td><em>"First up, this is our moving box. Camila is my close friend, and her jacket is blue. This charger is Diego's charger &mdash; hands off! I have my grandmother's silver ring. I don't have a box for it, and it's priceless to me. All set!"</em></td>
+            <td><strong>Aprobado para avanzar a Macro-Unidad 03</strong> (<em>Spaces, Sanctuaries &amp; The Clutter Dilemma</em>).</td>
+          </tr>
+          <tr>
+            <td><strong>E3</strong></td>
+            <td>Combina con soltura los 3 sistemas en singular y plural, responde las 3 preguntas con naturalidad, articula claramente /h&#618;z/-/h&#604;&#720;r/, /s/-/z/-/&#618;z/ y /v/-/z/, e integra 3+ chunks.</td>
+            <td><em>"First up, our apartment box is ready! Kenji is our roommate, and his black headphones are in Box B. Whose silver keys are these? No doubt about it &mdash; they're Tom&aacute;s's car keys! This one is special: my sister has our grandmother's gold necklace, and she doesn't have new jewelry. She can't let it go. All set!"</em></td>
+            <td><strong>Consolidaci&oacute;n plena de Macro-Unidad 02;</strong> listo para abrir U03-L01 (<em>The Junk Drawer</em>).</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer class="studio-site-footer">
+    <div class="footer-inner">
+      <div><strong>Learning &amp; Development Studio</strong> &middot; Educate &bull; Design &bull; Grow &middot; Teacher's Hub &middot; A1.1-U02-CASE</div>
+      <div>Case Studio Guide &middot; Moving Day: The Shared-House Box</div>
+    </div>
+  </footer>
+</body>
+</html>
