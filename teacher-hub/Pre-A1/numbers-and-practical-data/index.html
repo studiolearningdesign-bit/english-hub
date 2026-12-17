@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher's Hub &middot; PA-03 Numbers &amp; Practical Data | L&amp;D Studio</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="../../../assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-950: #071527; --navy-900: #001F54; --navy-700: #133E68;
+      --teal-800: #0F766E; --teal-700: #007A87; --teal-50: #F0FDFA;
+      --gold-600: #B57C00; --gold-500: #D4A843; --gold-400: #E5A922; --gold-100: #FEF8EB; --gold-border: rgba(212, 168, 67, 0.35);
+      --white: #FFFFFF; --slate-50: #F8FAFC; --slate-100: #F1F5F9; --slate-200: #E2E8F0; --slate-300: #CBD5E1; --slate-600: #475569; --slate-800: #1E293B; --slate-900: #0A192F;
+      --danger-600: #DC2626; --danger-50: #FEF2F2;
+      --radius-sm: 8px; --radius-md: 12px; --radius-lg: 18px; --shadow-sm: 0 2px 6px rgba(10, 25, 47, 0.05);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: var(--slate-50); color: var(--slate-900); line-height: 1.6; }
+    .font-mono { font-family: 'IBM Plex Mono', monospace; }
+    .site-header { background: var(--navy-950); border-bottom: 1px solid rgba(212, 168, 67, 0.25); color: var(--white); position: sticky; top: 0; z-index: 100; }
+    .header-inner { max-width: 1120px; margin: 0 auto; padding: 0 24px; height: 68px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .brand-lockup { display: inline-flex; align-items: center; gap: 14px; text-decoration: none; color: inherit; }
+    .brand-logo-wrap { display: inline-flex; align-items: center; height: 46px; overflow: hidden; }
+    .brand-logo-white { height: 84px; width: auto; object-fit: contain; margin: -19px 0; display: block; }
+    .brand-divider { width: 1px; height: 20px; background: rgba(255, 255, 255, 0.18); }
+    .brand-course-label { font-size: 13px; font-weight: 600; color: var(--slate-200); }
+    .header-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .header-link { color: var(--gold-500); text-decoration: none; font-size: 13px; font-weight: 700; }
+    .header-back-link { color: var(--slate-200); text-decoration: none; font-size: 13px; font-weight: 600; }
+    .header-lock-btn { background: transparent; color: var(--gold-400); border: 1px solid rgba(212, 168, 67, 0.4); border-radius: 999px; padding: 4px 12px; font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+
+    .teacher-gate { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; background: var(--navy-950); }
+    body.auth-unlocked .teacher-gate { display: none; }
+    .teacher-protected-content { display: none; }
+    body.auth-unlocked .teacher-protected-content { display: block; }
+    .gate-card { background: var(--white); border-radius: var(--radius-lg); padding: 32px; width: 100%; max-width: 440px; }
+    .gate-kicker { font-family: 'IBM Plex Mono', monospace; font-size: 0.74rem; font-weight: 700; color: var(--teal-700); text-transform: uppercase; margin-bottom: 6px; }
+    .gate-input { width: 100%; padding: 11px 13px; border: 1px solid var(--slate-300); border-radius: var(--radius-sm); font-family: inherit; margin: 12px 0; }
+    .gate-error { color: var(--danger-600); font-size: 0.82rem; font-weight: 600; min-height: 18px; }
+
+    .page-container { max-width: 1040px; margin: 0 auto; padding: 28px 24px 64px; }
+    .hero-panel { background: var(--navy-900); color: var(--white); border-radius: var(--radius-lg); padding: 28px 32px; margin-bottom: 22px; border: 1px solid var(--gold-border); display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px; }
+    .hero-title { font-size: 1.75rem; font-weight: 800; line-height: 1.2; }
+    .hero-title span { color: var(--gold-400); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; font-family: inherit; font-size: 0.85rem; font-weight: 700; padding: 9px 16px; border-radius: var(--radius-sm); border: 1px solid transparent; cursor: pointer; text-decoration: none; }
+    .btn-primary { background: var(--navy-900); color: var(--white); }
+    .btn-gold { background: var(--gold-500); color: var(--navy-950); }
+    .btn-outline { background: var(--white); color: var(--navy-900); border-color: var(--slate-300); }
+
+    .guide-section { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-lg); padding: 24px 28px; margin-bottom: 20px; box-shadow: var(--shadow-sm); }
+    .sec-kicker { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; font-weight: 700; color: var(--teal-700); text-transform: uppercase; margin-bottom: 4px; }
+    .sec-title { font-size: 1.25rem; font-weight: 800; color: var(--navy-900); margin-bottom: 12px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .box { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 14px 16px; font-size: 0.88rem; }
+    .box.gold { background: var(--gold-100); border-color: var(--gold-border); }
+    .box.danger { background: var(--danger-50); border-color: rgba(220, 38, 38, 0.28); }
+    .step-block { border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 16px; margin-bottom: 14px; break-inside: avoid; }
+    .step-block h3 { font-size: 1.02rem; color: var(--navy-900); margin-bottom: 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; margin-top: 8px; }
+    th, td { border: 1px solid var(--slate-200); padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: var(--slate-100); font-weight: 700; color: var(--navy-900); }
+    code { font-family: 'IBM Plex Mono', monospace; font-size: 0.8em; background: var(--slate-100); padding: 1px 5px; border-radius: 4px; }
+
+    .studio-site-footer { background: var(--navy-950); border-top: 1px solid rgba(212, 168, 67, 0.28); color: var(--slate-200); padding: 24px; }
+    .footer-inner { max-width: 1040px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; font-size: 0.84rem; }
+    .footer-logo-wrap { display: inline-flex; align-items: center; height: 32px; overflow: hidden; }
+    .footer-logo-white { height: 60px; width: auto; object-fit: contain; margin: -14px 0; display: block; }
+
+    @page { size: letter; margin: 14mm; }
+    @media print {
+      body:not(.auth-unlocked) .teacher-protected-content, body:not(.auth-unlocked) .teacher-gate { display: none !important; }
+      .site-header, .print-hide, .studio-site-footer { display: none !important; }
+      body { background: #fff; }
+      .guide-section { box-shadow: none; border-color: #cbd5e1; page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="teacher-gate" id="teacherGate">
+    <div class="gate-card">
+      <div class="gate-kicker">Faculty Access &middot; PA-03</div>
+      <h2 style="color:var(--navy-900); margin-bottom:6px;">Printable Teacher Lesson Plan</h2>
+      <p style="font-size:0.88rem; color:var(--slate-600);">Ingresa el PIN docente para abrir el plan de clase completo de PA-03.</p>
+      <form onsubmit="submitGatePin(event)">
+        <input type="password" id="gatePinInput" class="gate-input" placeholder="PIN Docente" required>
+        <div class="gate-error" id="gatePinError"></div>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:8px;">
+          <a href="../../../Pre-A1/u03/numbers-and-practical-data/index.html" class="btn btn-outline">&larr; Volver</a>
+          <button type="submit" class="btn btn-primary">Desbloquear</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="teacher-protected-content" id="teacherProtectedContent">
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="../../../Pre-A1/u03/index.html" class="brand-lockup">
+          <span class="brand-logo-wrap">
+            <img src="../../../assets/logo-white-lockup.webp" onerror="this.onerror=null;this.src='https://learning-development-studio.github.io/english-hub/assets/logo-white-lockup.webp';" alt="Learning &amp; Development Studio" class="brand-logo-white">
+          </span>
+          <span class="brand-divider"></span>
+          <span class="brand-course-label">Teacher's Hub &middot; Pre-A1 &middot; PA-03</span>
+        </a>
+        <div class="header-actions">
+          <a href="../../../Pre-A1/u03/numbers-and-practical-data/index.html" class="header-link">Experience &rarr;</a>
+          <a href="../../../Pre-A1/u03/numbers-and-practical-data/explore.html" class="header-link">Explore &rarr;</a>
+          <button type="button" class="header-lock-btn" onclick="lockTeacherGuide()">Bloquear</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-container">
+      <div class="hero-panel">
+        <div>
+          <div style="font-family:'IBM Plex Mono',monospace; font-size:0.75rem; color:var(--gold-400); text-transform:uppercase;">Unit 03 &middot; Practical Information</div>
+          <h1 class="hero-title">PA-03 &middot; <span>Numbers &amp; Practical Data</span></h1>
+          <p style="color:var(--slate-200); font-size:0.92rem; margin-top:4px;">Manual Operativo Docente &middot; Respuestas breves puras &middot; Rangos cerrados &middot; Sin cron&oacute;metros</p>
+        </div>
+        <button type="button" class="btn btn-gold print-hide" onclick="window.print()">Imprimir / Guardar PDF</button>
+      </div>
+
+      <!-- 00 -->
+      <section class="guide-section">
+        <div class="sec-kicker">00 &middot; Preparaci&oacute;n R&aacute;pida (60 s)</div>
+        <h2 class="sec-title">Antes de iniciar la sesi&oacute;n</h2>
+        <div class="grid-2">
+          <div class="box">
+            <strong>Qu&eacute; proyectar:</strong> <code>Pre-A1/u03/numbers-and-practical-data/index.html</code>. Ten a la mano libreta/l&aacute;piz para el info-gap de M06 y la hoja impresa de observaci&oacute;n.
+          </div>
+          <div class="box gold">
+            <strong>Estado de audios (Etapa A):</strong> Si a&uacute;n no est&aacute;n cargados los MP3 en <code>audio/</code>, el sistema muestra aviso de lectura en vivo. Usa la Secci&oacute;n 05 como guion literal lento y claro.
+          </div>
+        </div>
+      </section>
+
+      <!-- 01 -->
+      <section class="guide-section">
+        <div class="sec-kicker">01 &middot; Plan de Clase Paso a Paso</div>
+        <h2 class="sec-title">Secuencia Operativa (1-a-1 y Grupo)</h2>
+
+        <div class="step-block">
+          <h3>M01 &middot; Quick Verdict (Studio Desk) &mdash; 100% [P] + Preguntas en uso</h3>
+          <p><strong>Haz / Di:</strong> Se&ntilde;ala el escritorio en foto. Di: &ldquo;Show me a notebook. Yes or No?&rdquo; Al cerrar M01, introduce en audio natural <code>Where? What time? How much? What day?</code> sin explicar reglas.</p>
+          <p><strong>1-a-1 / Grupo:</strong> En grupo: respuesta coral <code>Yes/No</code> y turno individual. En 1-a-1: invierte roles para que el alumno diga <code>Show me...</code>.</p>
+        </div>
+
+        <div class="step-block">
+          <h3>M02 &middot; Sets 0&ndash;20, Week Strip &amp; Category Bin Sort</h3>
+          <p><strong>Haz / Di:</strong> Presenta <code>0&ndash;20</code> por conjuntos (<code>0&ndash;5</code>, <code>6&ndash;10</code>, <code>11&ndash;15</code>, <code>16&ndash;20</code>), marcando <code>zero</code> solo como reconocimiento y comprobando cada conjunto sin exigir escribir palabras. Presenta <code>Monday&ndash;Sunday</code> con soporte visual. En <em>Bin Sort</em>, reproduce la pregunta o&iacute;da sin etiqueta impresa en la tarjeta.</p>
+          <p><strong>Errores L1:</strong> Confusi&oacute;n <code>three/thirteen</code> y <code>five/fifteen</code>. Corrige alargando el acento en <code>-teen</code>.</p>
+        </div>
+
+        <div class="step-block">
+          <h3>M03 &middot; Key Questions &amp; Short Answers (Bloques Fijos)</h3>
+          <p><strong>Haz / Di:</strong> Modela respuestas breves puras: <code>Where? Room two</code> (1&ndash;5), <code>What time? Five o'clock</code> (1&ndash;12), <code>How much? One peso / Ten pesos</code> (1&ndash;20, <code>one peso</code> singular), <code>What day? Monday</code>. Cero <code>It's...</code> obligatorio.</p>
+        </div>
+
+        <div class="step-block">
+          <h3>M04 &middot; Slow Studio Audio &amp; M05 &middot; Same Number, Different Meaning</h3>
+          <p><strong>Haz / Di:</strong> En M04, escucha sin transcripci&oacute;n (se desbloquea al contestar los 5). En M05, contrasta el n&uacute;mero <code>5</code> y <code>1</code> seg&uacute;n la pregunta (<code>Room five</code> vs <code>Five o'clock</code> vs <code>Five pesos</code>; <code>One peso</code>).</p>
+        </div>
+
+        <div class="step-block">
+          <h3>M06 &middot; Number &amp; Tag Spinner (Info-Gap en Parejas) &mdash; Sin cron&oacute;metros</h3>
+          <p><strong>Haz / Di:</strong> Student A genera tarjeta secreta con rangos cerrados (<code>ROOM 1&ndash;5</code>, <code>TIME 1&ndash;12</code>, <code>PRICE 1&ndash;20</code>, <code>DAY</code> sin cifra, sin <code>zero</code>). Student B pregunta, escribe el dato y ambos contrastan contra la tarjeta. Registra apoyo <code>A / B / C</code>.</p>
+        </div>
+
+        <div class="step-block">
+          <h3>M07 &middot; Exit Ticket en Blanco &amp; Can-Do Statements</h3>
+          <p><strong>Haz / Di:</strong> Dicta 1 dato por campo (<code>ROOM</code>, <code>DAY</code>, <code>TIME</code>, <code>PRICE</code>) en campos en blanco (sin plantilla). Marca las 5 casillas <em>Can-Do</em> solo frente a evidencia real.</p>
+        </div>
+      </section>
+
+      <!-- 02 -->
+      <section class="guide-section">
+        <div class="sec-kicker">02 &middot; Board Plan (Pizarr&oacute;n)</div>
+        <h2 class="sec-title">Qu&eacute; S&Iacute; escribir y qu&eacute; NUNCA escribir</h2>
+        <div class="grid-2">
+          <div class="box">
+            <strong>S&Iacute; escribir:</strong><br>
+            <code>0&ndash;20</code> en numerales | <code>ROOM 1&ndash;5</code> | <code>1&ndash;12 o'clock</code> | <code>1 peso / 2&ndash;20 pesos</code> | <code>Monday&ndash;Sunday</code> | <code>Where? What time? How much? What day?</code>
+          </div>
+          <div class="box danger">
+            <strong>NUNCA escribir ([F]):</strong><br>
+            <code>It's [X] pesos</code>, conjugaci&oacute;n de <code>be</code>, edad (<code>How old</code>), minutos (<code>:30</code>), <code>am/pm</code>, 24h, fechas, <code>thirty/forty</code>, cifras <code>&gt; 20</code>.
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 -->
+      <section class="guide-section">
+        <div class="sec-kicker">03 &middot; Control P / P? / N / L / F</div>
+        <h2 class="sec-title">Matriz de Alcance y Espa&ntilde;ol Permitido</h2>
+        <p style="font-size:0.88rem; color:var(--slate-600);"><strong>[P]:</strong> U01 (saludos, <code>Again, please</code>), U02 (<code>Yes/No</code>, <code>Point</code>, <code>Show me</code>, <code>Can you repeat that?</code>). <strong>[N]:</strong> <code>0&ndash;20</code> (<code>zero</code> reconocimiento), <code>ROOM/TIME/PRICE/DAY</code>, <code>Monday&ndash;Sunday</code>, <code>o'clock</code>, <code>peso/pesos</code>, 4 preguntas formulaicas. <strong>Espa&ntilde;ol permitido:</strong> solo micro-aclaraci&oacute;n de consigna si el gesto no basta.</p>
+      </section>
+
+      <!-- 04 -->
+      <section class="guide-section">
+        <div class="sec-kicker">04 &middot; Claves Completas</div>
+        <h2 class="sec-title">Experience &amp; Explore</h2>
+        <div class="grid-2">
+          <div class="box">
+            <strong>Experience:</strong><br>
+            M01: 1) <code>Yes</code>, 2) <code>No</code>.<br>
+            M02 Sets: 1) <code>0</code>, 2) <code>8</code>, 3) <code>13</code>, 4) <code>19</code>.<br>
+            M02 Bin Sort: 1) <code>ROOM</code>, 2) <code>TIME</code>, 3) <code>PRICE</code>, 4) <code>DAY</code>.<br>
+            M04 Listening: 1) <code>Room 4</code>, 2) <code>9:00</code>, 3) <code>1 peso</code>, 4) <code>Friday</code>, 5) <code>0</code>.<br>
+            M05 Context: 1) <code>Room five</code>, 2) <code>Five o'clock</code>, 3) <code>One peso</code>, 4) <code>Thursday</code>.
+          </div>
+          <div class="box">
+            <strong>Explore:</strong><br>
+            Lab 1: 1) <code>0</code>, 2) <code>7</code>, 3) <code>14</code>, 4) <code>20</code>.<br>
+            Lab 2: 1) <code>Room three</code>, 2) <code>Eleven o'clock</code>, 3) <code>One peso</code>, 4) <code>Saturday</code>.<br>
+            Lab 3: 1) <code>One peso</code>, 2) <code>Room 4</code>, 3) <code>Ten o'clock</code>.<br>
+            Lab 4: 1) <code>Tuesday</code>, 2) <code>Thursday</code>.
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 -->
+      <section class="guide-section">
+        <div class="sec-kicker">05 &middot; Guion Maestro de Audios (Etapa A)</div>
+        <h2 class="sec-title">Inventario Exacto PA-03 (27 archivos en <code>./audio/</code>)</h2>
+        <table>
+          <thead><tr><th>Archivo</th><th>M&oacute;dulo / Lab</th><th>Texto exacto para lectura en vivo</th></tr></thead>
+          <tbody>
+            <tr><td><code>pa03-warmup-1.mp3</code></td><td>M01</td><td>Show me a notebook.</td></tr>
+            <tr><td><code>pa03-warmup-2.mp3</code></td><td>M01</td><td>Show me a bag.</td></tr>
+            <tr><td><code>pa03-warmup-3.mp3</code></td><td>M01</td><td>Where? What time? How much? What day?</td></tr>
+            <tr><td><code>pa03-num-set1.mp3</code></td><td>M02 Set 1</td><td>Zero, one, two, three, four, five.</td></tr>
+            <tr><td><code>pa03-num-set2.mp3</code></td><td>M02 Set 2</td><td>Six, seven, eight, nine, ten.</td></tr>
+            <tr><td><code>pa03-num-set3.mp3</code></td><td>M02 Set 3</td><td>Eleven, twelve, thirteen, fourteen, fifteen.</td></tr>
+            <tr><td><code>pa03-num-set4.mp3</code></td><td>M02 Set 4</td><td>Sixteen, seventeen, eighteen, nineteen, twenty.</td></tr>
+            <tr><td><code>pa03-check-set1..4.mp3</code></td><td>M02 Checks</td><td>Set 1: Zero. | Set 2: Eight. | Set 3: Thirteen. | Set 4: Nineteen.</td></tr>
+            <tr><td><code>pa03-sound-1..2.mp3</code></td><td>M02 Sound</td><td>1) Three. Thirteen. | 2) Five. Fifteen.</td></tr>
+            <tr><td><code>pa03-days.mp3</code></td><td>M02 Days</td><td>Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday.</td></tr>
+            <tr><td><code>pa03-bin-1..4.mp3</code></td><td>M02 Bin Sort</td><td>1) Where? | 2) What time? | 3) How much? | 4) What day?</td></tr>
+            <tr><td><code>pa03-formula-1..4.mp3</code></td><td>M03</td><td>1) Where? Room two. | 2) What time? Five o'clock. | 3) How much? One peso. Ten pesos. | 4) What day? Monday.</td></tr>
+            <tr><td><code>pa03-listen-1..5.mp3</code></td><td>M04</td><td>1) Where? Room four. | 2) What time? Nine o'clock. | 3) How much? One peso. | 4) What day? Friday. | 5) Zero.</td></tr>
+            <tr><td><code>pa03-exp-1..4.mp3</code></td><td>Explore Lab 1</td><td>1) Zero. | 2) Seven. | 3) Fourteen. | 4) Twenty.</td></tr>
+            <tr><td><code>pa03-exp-day1..2.mp3</code></td><td>Explore Lab 4</td><td>1) Tuesday. | 2) Thursday.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- 06 -->
+      <section class="guide-section">
+        <div class="sec-kicker">06 &middot; Hoja Imprimible de Observaci&oacute;n</div>
+        <h2 class="sec-title">Evaluaci&oacute;n por Dimensi&oacute;n (Sin Promediar &middot; NO &ne; E0)</h2>
+        <table>
+          <thead><tr><th>Dimensi&oacute;n</th><th>Indicador PA-03</th><th>Nivel</th><th>Apoyo</th></tr></thead>
+          <tbody>
+            <tr><td>D1 &middot; Recepci&oacute;n oral</td><td>Reconoce cifras 0&ndash;20 y d&iacute;as o&iacute;dos</td><td>[ ] E0 [ ] E1 [ ] E2 [ ] E3 [ ] NO</td><td>[ ] A [ ] B [ ] C</td></tr>
+            <tr><td>D2 &middot; Interacci&oacute;n</td><td>Pregunta y responde con f&oacute;rmulas cortas</td><td>[ ] E0 [ ] E1 [ ] E2 [ ] E3 [ ] NO</td><td>[ ] A [ ] B [ ] C</td></tr>
+            <tr><td>D3 &middot; Producci&oacute;n oral</td><td>Dice ROOM 1&ndash;5, 1&ndash;12 o'clock, 1&ndash;20 pesos (one peso)</td><td>[ ] E0 [ ] E1 [ ] E2 [ ] E3 [ ] NO</td><td>[ ] A [ ] B [ ] C</td></tr>
+            <tr><td>D4 &middot; Lectura</td><td>Asocia etiquetas ROOM, TIME, PRICE, DAY</td><td>[ ] E0 [ ] E1 [ ] E2 [ ] E3 [ ] NO</td><td>[ ] A [ ] B [ ] C</td></tr>
+            <tr><td>D5 &middot; Escritura</td><td>Registra numeral/d&iacute;a dictado en campo correcto</td><td>[ ] E0 [ ] E1 [ ] E2 [ ] E3 [ ] NO</td><td>[ ] A [ ] B [ ] C</td></tr>
+            <tr><td>D6 &middot; Mediaci&oacute;n</td><td>Transmite dato sin alterarlo y contrasta</td><td>[ ] E0 [ ] E1 [ ] E2 [ ] E3 [ ] NO</td><td>[ ] A [ ] B [ ] C</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+
+    <footer class="studio-site-footer">
+      <div class="footer-inner">
+        <div style="display:flex; align-items:center; gap:14px;">
+          <span class="footer-logo-wrap"><img src="../../../assets/logo-white-lockup.webp" onerror="this.onerror=null;this.src='https://learning-development-studio.github.io/english-hub/assets/logo-white-lockup.webp';" alt="Learning &amp; Development Studio" class="footer-logo-white"></span>
+          <span><strong>Learning &amp; Development Studio</strong> &middot; Educate &bull; Design &bull; Grow</span>
+        </div>
+        <div>Teacher's Hub &middot; PA-U03 &middot; PA-03</div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const TEACHER_PIN_HASHES = ['d21f960d', '745058e0'];
+      function isValidTeacherPin(pin) {
+        let h = 2166136261;
+        for (let i = 0; i < pin.length; i++) { h ^= pin.charCodeAt(i); h = Math.imul(h, 16777619); }
+        return TEACHER_PIN_HASHES.includes((h >>> 0).toString(16));
+      }
+      function syncAuth() {
+        let unlocked = false; try { unlocked = sessionStorage.getItem('ld-coordinator-auth') === 'granted'; } catch (_) {}
+        document.body.classList.toggle('auth-unlocked', unlocked);
+      }
+      window.submitGatePin = function (e) {
+        e.preventDefault();
+        const input = document.getElementById('gatePinInput');
+        if (isValidTeacherPin((input.value || '').trim())) {
+          try { sessionStorage.setItem('ld-coordinator-auth', 'granted'); } catch (_) {}
+          document.getElementById('gatePinError').textContent = ''; input.value = ''; syncAuth();
+        } else { document.getElementById('gatePinError').textContent = 'PIN incorrecto. Verifica con Direcci\u00f3n.'; }
+      };
+      window.lockTeacherGuide = function () { try { sessionStorage.removeItem('ld-coordinator-auth'); } catch (_) {} syncAuth(); };
+      window.addEventListener('DOMContentLoaded', syncAuth);
+    })();
+  </script>
+</body>
+</html>
