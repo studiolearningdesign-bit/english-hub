@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore &middot; PA-01 First Contact &amp; Hello | English Hub &middot; L&amp;D Studio</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="../../../assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-950: #071527;
+      --navy-900: #001F54;
+      --navy-700: #133E68;
+      --teal-800: #0F766E;
+      --teal-700: #007A87;
+      --teal-500: #14B8A6;
+      --teal-300: #4DD0E1;
+      --teal-50: #F0FDFA;
+      --gold-600: #B57C00;
+      --gold-500: #D4A843;
+      --gold-400: #E5A922;
+      --gold-100: #FEF8EB;
+      --gold-border: rgba(212, 168, 67, 0.35);
+      --white: #FFFFFF;
+      --slate-50: #F8FAFC;
+      --slate-100: #F1F5F9;
+      --slate-200: #E2E8F0;
+      --slate-300: #CBD5E1;
+      --slate-500: #64748B;
+      --slate-600: #475569;
+      --slate-800: #1E293B;
+      --slate-900: #0A192F;
+      --danger-600: #DC2626;
+      --danger-50: #FEF2F2;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-full: 9999px;
+      --shadow-sm: 0 2px 6px rgba(10, 25, 47, 0.05);
+      --shadow-md: 0 10px 26px -6px rgba(10, 25, 47, 0.09);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--slate-50);
+      color: var(--slate-900);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-mono { font-family: 'IBM Plex Mono', monospace; }
+
+    /* === HEADER === */
+    .site-header {
+      background: var(--navy-950);
+      border-bottom: 1px solid rgba(212, 168, 67, 0.25);
+      color: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 68px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: inherit;
+    }
+    .brand-logo-wrap { display: inline-flex; align-items: center; height: 46px; overflow: hidden; }
+    .brand-logo-white { height: 84px; width: auto; object-fit: contain; margin: -19px 0; display: block; }
+    .brand-divider { width: 1px; height: 20px; background: rgba(255, 255, 255, 0.18); }
+    .brand-course-label { font-size: 13px; font-weight: 600; color: var(--slate-200); white-space: nowrap; }
+    .header-actions { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .header-student-btn {
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--slate-200);
+      font-weight: 500;
+      cursor: pointer;
+      padding: 4px 0;
+    }
+    .header-student-btn:hover { color: var(--white); }
+    .header-teacher-link {
+      background: none;
+      border: none;
+      color: var(--gold-500);
+      font-family: inherit;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 4px 0;
+      transition: color 0.15s;
+    }
+    .header-teacher-link:hover { color: var(--gold-400); }
+    .header-teacher-link.is-active { color: var(--teal-300); }
+    .header-back-link { color: var(--slate-200); text-decoration: none; font-size: 13px; font-weight: 600; }
+    .header-back-link:hover { color: var(--white); }
+
+    /* === MAIN === */
+    .page-container {
+      max-width: 980px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 28px 24px 64px;
+      flex: 1;
+    }
+
+    .workspace-hero-banner {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      min-height: 190px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      padding: 32px 36px;
+      margin-bottom: 26px;
+      background-color: var(--navy-900);
+      background-image:
+        linear-gradient(120deg, rgba(7, 21, 39, 0.92) 0%, rgba(0, 31, 84, 0.76) 58%, rgba(15, 118, 110, 0.48) 100%),
+        url('../../../assets/pre-a1/unit-01-first-contact.jpg');
+      background-size: cover;
+      background-position: center 30%;
+      border: 1px solid rgba(212, 168, 67, 0.24);
+      color: var(--white);
+      box-shadow: var(--shadow-md);
+    }
+    .hero-title { font-size: clamp(1.55rem, 2.8vw, 2.15rem); font-weight: 800; line-height: 1.15; margin-bottom: 8px; }
+    .hero-title span { color: var(--gold-500); }
+    .hero-subtitle { font-size: 0.94rem; color: var(--slate-200); max-width: 54ch; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.15s;
+    }
+    .btn-gold { background: var(--gold-500); color: var(--navy-950); }
+    .btn-gold:hover { background: var(--gold-400); }
+    .btn-teal { background: var(--teal-700); color: var(--white); }
+    .btn-teal:hover { background: var(--teal-800); }
+    .btn-sm { padding: 7px 14px; font-size: 0.8rem; }
+
+    .teacher-key-box {
+      display: none;
+      background: var(--gold-100);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      font-size: 0.88rem;
+      color: var(--slate-800);
+      line-height: 1.6;
+    }
+    body.teacher-mode .teacher-key-box { display: block; }
+
+    .worksheet-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .part-kicker {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--teal-700);
+      margin-bottom: 4px;
+    }
+    .part-title { font-size: 1.22rem; font-weight: 800; color: var(--navy-900); margin-bottom: 6px; }
+    .part-desc { font-size: 0.9rem; color: var(--slate-600); margin-bottom: 18px; }
+
+    .drill-list { display: grid; gap: 12px; }
+    .drill-row {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .drill-prompt { font-weight: 600; color: var(--navy-900); font-size: 0.94rem; }
+    .select-input, .text-input {
+      border: 1px solid var(--slate-300);
+      border-radius: var(--radius-sm);
+      padding: 7px 11px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      color: var(--navy-900);
+      background: var(--white);
+    }
+    .select-input:focus, .text-input:focus {
+      outline: 2px solid var(--teal-500);
+      border-color: var(--teal-700);
+    }
+
+    .status-pill { font-size: 0.76rem; font-weight: 700; padding: 3px 10px; border-radius: var(--radius-full); display: inline-block; }
+    .status-ok { background: var(--teal-50); color: var(--teal-800); border: 1px solid rgba(15, 118, 110, 0.22); }
+    .status-err { background: var(--danger-50); color: var(--danger-600); border: 1px solid rgba(220, 38, 38, 0.22); }
+
+    /* === PART 04 SUPPORT + FORM A / FORM B === */
+    .support-box {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin-bottom: 18px;
+    }
+    .support-box-title {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--teal-700);
+      margin-bottom: 10px;
+    }
+    .support-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .support-chip {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-full);
+      padding: 5px 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--navy-900);
+    }
+    .forms-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .reg-card {
+      background: var(--white);
+      border: 1px solid var(--slate-300);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+    .reg-card-top {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--gold-600);
+      margin-bottom: 6px;
+    }
+    .reg-card-brand {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--navy-900);
+      margin-bottom: 12px;
+    }
+    .reg-field-label {
+      display: block;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--navy-900);
+      margin-bottom: 6px;
+    }
+    .reg-field-input {
+      width: 100%;
+      border: 1px solid var(--slate-300);
+      border-radius: var(--radius-sm);
+      padding: 9px 11px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      color: var(--navy-900);
+      background: var(--slate-50);
+    }
+    .reg-field-input:focus {
+      outline: 2px solid var(--teal-500);
+      border-color: var(--teal-700);
+      background: var(--white);
+    }
+
+    /* === FOOTER === */
+    .studio-site-footer {
+      background: var(--navy-950);
+      border-top: 1px solid rgba(212, 168, 67, 0.25);
+      color: var(--slate-200);
+      padding: 24px 24px;
+    }
+    .footer-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.82rem;
+    }
+    .footer-brand-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .footer-logo-wrap { display: inline-flex; align-items: center; height: 34px; overflow: hidden; }
+    .footer-logo-white { height: 64px; width: auto; object-fit: contain; margin: -15px 0; display: block; }
+    .footer-teacher-portal {
+      background: transparent;
+      color: var(--gold-400);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      border: 1px solid rgba(212, 168, 67, 0.4);
+      cursor: pointer;
+    }
+    .footer-teacher-portal:hover { background: rgba(212, 168, 67, 0.14); color: var(--white); }
+
+    .speaker-tag {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--teal-800);
+      background: var(--teal-50);
+      border: 1px solid rgba(15, 118, 110, 0.22);
+      border-radius: var(--radius-full);
+      padding: 2px 8px;
+      margin-right: 6px;
+    }
+
+    /* === MODAL === */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 21, 39, 0.7);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      z-index: 300;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.is-open { display: flex; }
+    .modal-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      width: 100%;
+      max-width: 440px;
+      box-shadow: var(--shadow-md);
+      color: var(--slate-900);
+    }
+    .modal-kicker {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--teal-700);
+      margin-bottom: 6px;
+    }
+    .modal-card h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--navy-900);
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+    .modal-desc {
+      font-size: 0.9rem;
+      color: var(--slate-600);
+      margin-bottom: 14px;
+      line-height: 1.55;
+    }
+    .modal-error {
+      margin-top: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--danger-600);
+      min-height: 18px;
+    }
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .btn-outline {
+      background: var(--white);
+      color: var(--slate-700);
+      border: 1px solid var(--slate-300);
+    }
+    .btn-outline:hover { background: var(--slate-100); }
+    .btn-primary {
+      background: var(--navy-900);
+      color: var(--white);
+      border: 1px solid var(--navy-900);
+    }
+    .btn-primary:hover { background: var(--navy-700); border-color: var(--navy-700); }
+
+    @media (max-width: 720px) {
+      .header-inner { height: auto; padding: 12px 16px; flex-wrap: wrap; }
+      .brand-lockup { gap: 10px; max-width: 100%; min-width: 0; }
+      .brand-divider, .brand-course-label { display: none; }
+      .header-actions { gap: 14px; }
+      .page-container { padding: 20px 16px 48px; }
+      .workspace-hero-banner { padding: 24px 20px; }
+      .worksheet-card { padding: 20px 16px; }
+      .forms-grid { grid-template-columns: 1fr; }
+      .select-input, .text-input { max-width: 100%; }
+    }
+
+    @media print {
+      .site-header, .print-hide, .studio-site-footer, .teacher-key-box, body.teacher-mode .teacher-key-box, .modal-backdrop { display: none !important; }
+      body { background: #fff; }
+      .page-container { padding: 0; max-width: 100%; }
+      .workspace-hero-banner {
+        background: #001F54 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        min-height: auto;
+        padding: 18px 22px;
+      }
+      .worksheet-card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../index.html?mode=explore" class="brand-lockup" id="brandMenuLink">
+        <span class="brand-logo-wrap">
+          <img src="../../../assets/logo-white-lockup.webp" onerror="this.onerror=null;this.src='https://learning-development-studio.github.io/english-hub/assets/logo-white-lockup.webp';" alt="Learning &amp; Development Studio" class="brand-logo-white">
+        </span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-course-label">English Hub &middot; Pre-A1 Explore</span>
+      </a>
+      <div class="header-actions">
+        <button type="button" class="header-student-btn" id="studentNameBtn">Student &middot; Guest</button>
+        <button type="button" class="header-teacher-link" id="teacherToggleBtn" onclick="openTeacherModal()">Teacher's Version &#8599;</button>
+        <a href="./index.html" class="header-back-link" id="expLessonLink">Experience Lesson &#8599;</a>
+        <a href="../index.html?mode=explore" class="header-back-link" id="backMenuLink">&larr; Back to Menu</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <header class="workspace-hero-banner">
+      <div>
+        <h1 class="hero-title">Explore: <span>First Contact &amp; Hello</span></h1>
+        <p class="hero-subtitle">Hello &middot; My name is&hellip; &middot; Again, please. &middot; NAME</p>
+      </div>
+      <button type="button" class="btn btn-gold print-hide" onclick="window.print()">Print Worksheet</button>
+    </header>
+
+    <div class="teacher-key-box">
+      <strong>Teacher Answer Key:</strong>
+      Part 01: 1. Good morning &middot; 2. Hello &middot; 3. Hi &middot; 4. Goodbye &middot; 5. Goodbye.
+      &nbsp;|&nbsp;
+      Part 02: 1. What's your name? &middot; 2. My name is Ana. &middot; 3. Again, please. &middot; 4. Nice to meet you.
+      &nbsp;|&nbsp;
+      Part 03: 1. Visitor: Good morning! &rarr; 2. Host: Hello! What's your name? &rarr; 3. Visitor: My name is Lucia. &rarr; 4. Host: Again, please? &rarr; 5. Host: Lucia! Nice to meet you, Lucia.
+      &nbsp;|&nbsp;
+      Part 04: Form A &amp; Form B accept student's real or chosen name clearly written in NAME / FIRST NAME.
+    </div>
+
+    <!-- PART 01 -->
+    <section class="worksheet-card">
+      <div class="part-kicker">Part 01 &middot; Greetings</div>
+      <h2 class="part-title">Hello or Goodbye?</h2>
+      <p class="part-desc">Choose the word.</p>
+      <div class="drill-list" id="part1List"></div>
+      <div class="print-hide" style="margin-top: 16px;">
+        <button type="button" class="btn btn-teal btn-sm" onclick="checkPart1()">Check Part 01</button>
+      </div>
+    </section>
+
+    <!-- PART 02 -->
+    <section class="worksheet-card">
+      <div class="part-kicker">Part 02 &middot; Formulas</div>
+      <h2 class="part-title">Choose the Full Formula</h2>
+      <p class="part-desc">Choose the full phrase.</p>
+      <div class="drill-list" id="part2List"></div>
+      <div class="print-hide" style="margin-top: 16px;">
+        <button type="button" class="btn btn-teal btn-sm" onclick="checkPart2()">Check Part 02</button>
+      </div>
+    </section>
+
+    <!-- PART 03 -->
+    <section class="worksheet-card">
+      <div class="part-kicker">Part 03 &middot; Reception Flow</div>
+      <h2 class="part-title">Order the Dialogue (1&ndash;5)</h2>
+      <p class="part-desc">Choose 1 to 5.</p>
+      <div class="drill-list" id="part3List"></div>
+      <div class="print-hide" style="margin-top: 16px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+        <button type="button" class="btn btn-teal btn-sm" onclick="checkPart3()">Check Order</button>
+        <span id="part3GlobalStatus"></span>
+      </div>
+    </section>
+
+    <!-- PART 04 -->
+    <section class="worksheet-card">
+      <div class="part-kicker">Part 04 &middot; Registration Cards</div>
+      <h2 class="part-title">Studio Cards</h2>
+      <p class="part-desc">Write your name on Form A and Form B.</p>
+
+      <div class="support-box">
+        <div class="support-box-title">Language Support</div>
+        <div class="support-list">
+          <span class="support-chip">Hello.</span>
+          <span class="support-chip">Hi.</span>
+          <span class="support-chip">Good morning.</span>
+          <span class="support-chip">Goodbye.</span>
+          <span class="support-chip">What's your name?</span>
+          <span class="support-chip">My name is ___.</span>
+          <span class="support-chip">I am ___.</span>
+          <span class="support-chip">Again, please.</span>
+          <span class="support-chip">Nice to meet you.</span>
+        </div>
+      </div>
+
+      <div class="forms-grid">
+        <div class="reg-card">
+          <div class="reg-card-top">Form A</div>
+          <div class="reg-card-brand">Learning &amp; Development Studio</div>
+          <label class="reg-field-label" for="formAInput">NAME</label>
+          <input type="text" id="formAInput" class="reg-field-input" autocomplete="off" oninput="saveForms()">
+        </div>
+        <div class="reg-card">
+          <div class="reg-card-top">Form B</div>
+          <div class="reg-card-brand">Learning &amp; Development Studio</div>
+          <label class="reg-field-label" for="formBInput">FIRST NAME</label>
+          <input type="text" id="formBInput" class="reg-field-input" autocomplete="off" oninput="saveForms()">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="studio-site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand-row">
+        <span class="footer-logo-wrap">
+          <img src="../../../assets/logo-white-lockup.webp" onerror="this.onerror=null;this.src='https://learning-development-studio.github.io/english-hub/assets/logo-white-lockup.webp';" alt="Learning &amp; Development Studio" class="footer-logo-white">
+        </span>
+        <div>Learning &amp; Development Studio &middot; Educate &bull; Design &bull; Grow &middot; English Hub &middot; Explore &middot; First Contact &amp; Hello (Pre-A1)</div>
+      </div>
+      <button type="button" class="footer-teacher-portal" onclick="openTeacherPortal()">Teacher's Portal &amp; Printable Version &rarr;</button>
+    </div>
+  </footer>
+
+  <!-- TEACHER PIN MODAL -->
+  <div class="modal-backdrop" id="pinModal" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle" onclick="if(event.target===this)closeTeacherModal()">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div class="modal-kicker">Faculty Access</div>
+      <h3 id="pinModalTitle">Teacher's Version</h3>
+      <p class="modal-desc">Enter your authorized faculty PIN to unlock Teacher Answer Keys or open the Teacher's Guide.</p>
+      <form onsubmit="submitPin(event)">
+        <input type="password" id="pinInput" class="text-input" placeholder="Faculty PIN" style="width:100%;" required>
+        <div class="modal-error" id="pinError"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline btn-sm" onclick="closeTeacherModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Unlock</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const TEACHER_PIN_HASHES = ['d21f960d', '745058e0'];
+      function isValidTeacherPin(pin) {
+        let h = 2166136261;
+        for (let i = 0; i < pin.length; i++) {
+          h ^= pin.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return TEACHER_PIN_HASHES.includes((h >>> 0).toString(16));
+      }
+      const TEACHER_GUIDE_URL = '../../../teacher-hub/Pre-A1/first-contact-and-hello/index.html';
+      const params = new URLSearchParams(window.location.search);
+      let pendingPortalRedirect = false;
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      const part1Items = [
+        { prompt: '1. Morning · Studio door', options: ['Good morning', 'Goodbye'], ans: 'Good morning' },
+        { prompt: '2. Studio desk (in)', options: ['Hello', 'Goodbye'], ans: 'Hello' },
+        { prompt: '3. Friend · Studio door', options: ['Hi', 'Goodbye'], ans: 'Hi' },
+        { prompt: '4. Class ends (out)', options: ['Good morning', 'Goodbye'], ans: 'Goodbye' },
+        { prompt: '5. Wave · Door (out)', options: ['Hello', 'Goodbye'], ans: 'Goodbye' }
+      ];
+
+      const part2Formulas = ["What's your name?", 'My name is Ana.', 'Again, please.', 'Nice to meet you.'];
+      const part2Items = [
+        { prompt: '1. Ask a name (?)', options: part2Formulas, ans: "What's your name?" },
+        { prompt: '2. Your name: Ana', options: part2Formulas, ans: 'My name is Ana.' },
+        { prompt: '3. Say again (?)', options: part2Formulas, ans: 'Again, please.' },
+        { prompt: '4. Meet Ana', options: part2Formulas, ans: 'Nice to meet you.' }
+      ];
+
+      const part3Items = [
+        { speaker: 'Visitor', text: 'My name is Lucia.', correctOrder: '3' },
+        { speaker: 'Visitor', text: 'Good morning!', correctOrder: '1' },
+        { speaker: 'Host', text: 'Lucia! Nice to meet you, Lucia.', correctOrder: '5' },
+        { speaker: 'Host', text: "Hello! What's your name?", correctOrder: '2' },
+        { speaker: 'Host', text: 'Again, please?', correctOrder: '4' }
+      ];
+
+      function renderDrills() {
+        const p1 = document.getElementById('part1List');
+        p1.innerHTML = '';
+        part1Items.forEach(function (item, i) {
+          const opts = item.options.map(function (o) {
+            return '<option value="' + escapeHtml(o) + '">' + escapeHtml(o) + '</option>';
+          }).join('');
+          p1.innerHTML +=
+            '<div class="drill-row">' +
+              '<div class="drill-prompt">' + escapeHtml(item.prompt) + '</div>' +
+              '<div style="display:flex; align-items:center; gap:8px;">' +
+                '<select class="select-input" id="p1-sel-' + i + '" aria-label="Part 1 item ' + (i + 1) + '"><option value="">Choose...</option>' + opts + '</select>' +
+                '<span id="p1-st-' + i + '"></span>' +
+              '</div>' +
+            '</div>';
+        });
+
+        const p2 = document.getElementById('part2List');
+        p2.innerHTML = '';
+        part2Items.forEach(function (item, i) {
+          const opts = item.options.map(function (o) {
+            return '<option value="' + escapeHtml(o) + '">' + escapeHtml(o) + '</option>';
+          }).join('');
+          p2.innerHTML +=
+            '<div class="drill-row">' +
+              '<div class="drill-prompt">' + escapeHtml(item.prompt) + '</div>' +
+              '<div style="display:flex; align-items:center; gap:8px;">' +
+                '<select class="select-input" id="p2-sel-' + i + '" aria-label="Part 2 item ' + (i + 1) + '"><option value="">Choose...</option>' + opts + '</select>' +
+                '<span id="p2-st-' + i + '"></span>' +
+              '</div>' +
+            '</div>';
+        });
+
+        const p3 = document.getElementById('part3List');
+        p3.innerHTML = '';
+        const orderOpts = ['1', '2', '3', '4', '5'].map(function (n) {
+          return '<option value="' + n + '">' + n + '</option>';
+        }).join('');
+        part3Items.forEach(function (item, i) {
+          p3.innerHTML +=
+            '<div class="drill-row">' +
+              '<div class="drill-prompt"><span class="speaker-tag">' + escapeHtml(item.speaker) + ':</span>' + escapeHtml(item.text) + '</div>' +
+              '<div style="display:flex; align-items:center; gap:8px;">' +
+                '<select class="select-input" id="p3-sel-' + i + '" aria-label="Order for line ' + (i + 1) + '"><option value="">Step...</option>' + orderOpts + '</select>' +
+                '<span id="p3-st-' + i + '"></span>' +
+              '</div>' +
+            '</div>';
+        });
+      }
+
+      window.checkPart1 = function () {
+        part1Items.forEach(function (item, i) {
+          const val = document.getElementById('p1-sel-' + i).value;
+          const st = document.getElementById('p1-st-' + i);
+          const ok = val === item.ans;
+          st.className = 'status-pill ' + (ok ? 'status-ok' : 'status-err');
+          st.textContent = ok ? 'OK' : 'Check';
+        });
+      };
+
+      window.checkPart2 = function () {
+        part2Items.forEach(function (item, i) {
+          const val = document.getElementById('p2-sel-' + i).value;
+          const st = document.getElementById('p2-st-' + i);
+          const ok = val === item.ans;
+          st.className = 'status-pill ' + (ok ? 'status-ok' : 'status-err');
+          st.textContent = ok ? 'OK' : 'Check';
+        });
+      };
+
+      window.checkPart3 = function () {
+        let allOk = true;
+        part3Items.forEach(function (item, i) {
+          const val = document.getElementById('p3-sel-' + i).value;
+          const st = document.getElementById('p3-st-' + i);
+          const ok = val === item.correctOrder;
+          if (!ok) allOk = false;
+          st.className = 'status-pill ' + (ok ? 'status-ok' : 'status-err');
+          st.textContent = ok ? 'OK' : 'Check';
+        });
+        const g = document.getElementById('part3GlobalStatus');
+        g.className = 'status-pill ' + (allOk ? 'status-ok' : 'status-err');
+        g.textContent = allOk ? 'Order 1–5 complete!' : 'Check steps 1–5';
+      };
+
+      window.saveForms = function () {
+        try {
+          localStorage.setItem('ld_pa_u01_explore_form_a', document.getElementById('formAInput').value);
+          localStorage.setItem('ld_pa_u01_explore_form_b', document.getElementById('formBInput').value);
+        } catch (_) {}
+      };
+
+      function getStudentName() {
+        const p = (params.get('name') || '').trim();
+        if (p) {
+          try { localStorage.setItem('ld_student_name', p); } catch (_) {}
+          return p;
+        }
+        try {
+          const direct = (localStorage.getItem('ld_student_name') || '').trim();
+          if (direct) return direct;
+          const raw = localStorage.getItem('ld-english-hub');
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            return (parsed.name || parsed.studentName || '').trim() || 'Guest';
+          }
+        } catch (_) {}
+        return 'Guest';
+      }
+
+      function updateNavLinks() {
+        const name = getStudentName();
+        const qExp = [];
+        if (name && name !== 'Guest') qExp.push('name=' + encodeURIComponent(name));
+        document.getElementById('expLessonLink').href = './index.html' + (qExp.length ? '?' + qExp.join('&') : '');
+
+        const qBack = ['mode=explore'];
+        if (name && name !== 'Guest') qBack.push('name=' + encodeURIComponent(name));
+        const backQs = '?' + qBack.join('&');
+        document.getElementById('brandMenuLink').href = '../index.html' + backQs;
+        document.getElementById('backMenuLink').href = '../index.html' + backQs;
+      }
+
+      function setTeacherMode(active) {
+        document.body.classList.toggle('teacher-mode', !!active);
+        const btn = document.getElementById('teacherToggleBtn');
+        btn.classList.toggle('is-active', !!active);
+        btn.innerHTML = active ? "Teacher's Version (On) &times;" : "Teacher's Version &#8599;";
+        updateNavLinks();
+      }
+
+      window.openTeacherModal = function () {
+        pendingPortalRedirect = false;
+        if (document.body.classList.contains('teacher-mode')) {
+          try { sessionStorage.removeItem('ld-coordinator-auth'); } catch (_) {}
+          setTeacherMode(false);
+          return;
+        }
+        document.getElementById('pinError').textContent = '';
+        document.getElementById('pinInput').value = '';
+        document.getElementById('pinModal').classList.add('is-open');
+        setTimeout(function () { document.getElementById('pinInput').focus(); }, 40);
+      };
+
+      window.openTeacherPortal = function () {
+        let hasAuth = false;
+        try { hasAuth = sessionStorage.getItem('ld-coordinator-auth') === 'granted'; } catch (_) {}
+        if (hasAuth) {
+          window.location.href = TEACHER_GUIDE_URL;
+          return;
+        }
+        pendingPortalRedirect = true;
+        document.getElementById('pinError').textContent = '';
+        document.getElementById('pinInput').value = '';
+        document.getElementById('pinModal').classList.add('is-open');
+        setTimeout(function () { document.getElementById('pinInput').focus(); }, 40);
+      };
+
+      window.closeTeacherModal = function () {
+        pendingPortalRedirect = false;
+        document.getElementById('pinModal').classList.remove('is-open');
+      };
+
+      window.submitPin = function (e) {
+        e.preventDefault();
+        const val = (document.getElementById('pinInput').value || '').trim();
+        if (isValidTeacherPin(val)) {
+          const shouldRedirect = pendingPortalRedirect;
+          pendingPortalRedirect = false;
+          try { sessionStorage.setItem('ld-coordinator-auth', 'granted'); } catch (_) {}
+          setTeacherMode(true);
+          window.closeTeacherModal();
+          if (shouldRedirect) {
+            window.location.href = TEACHER_GUIDE_URL;
+          }
+        } else {
+          document.getElementById('pinError').textContent = 'Incorrect PIN. Please try again.';
+        }
+      };
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') window.closeTeacherModal();
+      });
+
+      window.addEventListener('DOMContentLoaded', function () {
+        renderDrills();
+        const name = getStudentName();
+        document.getElementById('studentNameBtn').textContent = 'Student · ' + name;
+
+        let isTeacher = false;
+        try {
+          isTeacher = sessionStorage.getItem('ld-coordinator-auth') === 'granted';
+        } catch (_) {}
+        setTeacherMode(isTeacher);
+
+        try {
+          const fa = localStorage.getItem('ld_pa_u01_explore_form_a');
+          const fb = localStorage.getItem('ld_pa_u01_explore_form_b');
+          if (fa) document.getElementById('formAInput').value = fa;
+          if (fb) document.getElementById('formBInput').value = fb;
+        } catch (_) {}
+      });
+    })();
+  </script>
+</body>
+</html>
