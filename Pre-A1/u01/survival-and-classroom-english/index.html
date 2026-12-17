@@ -1313,7 +1313,7 @@
           <img src="../../../assets/logo-white-lockup.webp" onerror="this.onerror=null;this.src='https://learning-development-studio.github.io/english-hub/assets/logo-white-lockup.webp';" alt="Learning &amp; Development Studio" class="brand-logo-white">
         </span>
         <span class="brand-divider" aria-hidden="true"></span>
-        <span class="brand-course-label">English Hub &middot; Pre-A1</span>
+        <span class="brand-course-label">Pre-A1 &middot; Unit 01 &middot; PA-02</span>
       </a>
       <div class="header-actions">
         <button type="button" class="header-student-btn" id="studentNameBtn" onclick="openStudentModal()">Student &middot; Guest</button>
@@ -1355,7 +1355,7 @@
         <details class="teacher-note-box">
           <summary>Guion Docente en Vivo &middot; M&oacute;dulo 01: Mystery Audio Hook &amp; Scene Check-In <span class="teacher-note-badge">Solo [P] &middot; Sin [N]</span></summary>
           <div class="teacher-note-body">
-            <div class="teacher-meta-line"><strong>Objetivo observable:</strong> Activar exclusivamente el repertorio previo de PA-U01 (<em>Good morning</em>, <em>My name is&hellip;</em>, <em>Goodbye</em>, <em>Again, please.</em>) mediante reconocimiento auditivo y saludo en vivo antes de presentar los objetos nuevos. <strong>Frontera [P]/[F]:</strong> Cero [N] y cero [F] en este m&oacute;dulo; no preguntar todav&iacute;a <em>What is this?</em> ni nombrar objetos del sal&oacute;n.</div>
+            <div class="teacher-meta-line"><strong>Objetivo observable:</strong> Activar exclusivamente el repertorio previo de PA-01 (<em>Good morning</em>, <em>My name is&hellip;</em>, <em>Goodbye</em>, <em>Again, please.</em>) mediante reconocimiento auditivo y saludo en vivo antes de presentar los objetos nuevos. <strong>Frontera [P]/[F]:</strong> Cero [N] y cero [F] en este m&oacute;dulo; no preguntar todav&iacute;a <em>What is this?</em> ni nombrar objetos del sal&oacute;n.</div>
             <div class="teacher-steps-grid">
               <div class="teacher-step-item"><strong class="step-kicker">1 &middot; Haz</strong>No muestres todav&iacute;a objetos f&iacute;sicos. Se&ntilde;ala el bloque <strong>Audio A</strong> (etapa inicial) y haz un gesto de entrada al sal&oacute;n sin decir la respuesta. Despu&eacute;s toca <strong>Audio B</strong> y gira suavemente hacia la puerta con la mano arriba.</div>
               <div class="teacher-step-item"><strong class="step-kicker">2 &middot; Di (Guion literal)</strong><em>&laquo;Listen to Audio A. Just point or tap!&raquo;</em> (lee en vivo el guion A si a&uacute;n no est&aacute; el MP3). Luego en 1B se&ntilde;ala la escena de llegada: <em>&laquo;Look at Andrea and Tom&aacute;s. Good morning! My name is [Tu Nombre].&raquo;</em></div>
@@ -2251,13 +2251,17 @@
       }
 
       function updateNavLinks() {
+        const urlMode = new URLSearchParams(window.location.search).get('mode');
         const q = [];
+        if (urlMode === 'explore' || urlMode === 'experience') q.push('mode=' + encodeURIComponent(urlMode));
         const name = getStudentName();
         if (name && name !== 'Guest') q.push('name=' + encodeURIComponent(name));
         const qs = q.length ? '?' + q.join('&') : '';
+        const qExpl = ['mode=explore'];
+        if (name && name !== 'Guest') qExpl.push('name=' + encodeURIComponent(name));
         document.getElementById('brandMenuLink').href = '../index.html' + qs;
         document.getElementById('backMenuLink').href = '../index.html' + qs;
-        document.getElementById('exploreNextLink').href = './explore.html' + qs;
+        document.getElementById('exploreNextLink').href = './explore.html?' + qExpl.join('&');
       }
 
       window.openStudentModal = function () {

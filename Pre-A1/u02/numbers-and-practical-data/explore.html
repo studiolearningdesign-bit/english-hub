@@ -87,16 +87,17 @@
 <body>
   <header class="site-header">
     <div class="header-inner">
-      <a href="../index.html?mode=explore" class="brand-lockup">
+      <a href="../index.html?mode=explore" class="brand-lockup" id="brandMenuLink">
         <span class="brand-logo-wrap">
           <img src="../../../assets/logo-white-lockup.webp" onerror="this.onerror=null;this.src='https://learning-development-studio.github.io/english-hub/assets/logo-white-lockup.webp';" alt="Learning &amp; Development Studio" class="brand-logo-white">
         </span>
         <span class="brand-divider" aria-hidden="true"></span>
-        <span class="brand-course-label">Pre-A1 &middot; PA-03 Explore</span>
+        <span class="brand-course-label">Pre-A1 &middot; Unit 02 &middot; PA-03 Explore</span>
       </a>
       <div class="header-actions">
-        <button type="button" class="header-btn gold" id="teacherToggleBtn" onclick="openTeacherModal()">Teacher's Key</button>
-        <a href="./index.html" class="header-back">&larr; Back to Lesson</a>
+        <button type="button" class="header-btn gold" id="teacherToggleBtn" onclick="openTeacherModal()">Teacher's Version &#8599;</button>
+        <a href="./index.html" class="header-back" id="expLessonLink">Experience Lesson &#8599;</a>
+        <a href="../index.html?mode=explore" class="header-back" id="backMenuLink">&larr; Back to Menu</a>
       </div>
     </div>
   </header>
@@ -112,16 +113,16 @@
     <div class="teacher-key-box">
       <h3>Teacher Answer Key (Hidden from Students &amp; Print)</h3>
       <ul>
-        <li><strong>Lab 1 (0&ndash;20 Match):</strong> 1) <code>0</code> (zero), 2) <code>7</code>, 3) <code>14</code>, 4) <code>20</code>.</li>
-        <li><strong>Lab 2 (Question Radar):</strong> 1) <code>Room three</code>, 2) <code>Eleven o'clock</code>, 3) <code>One peso</code>, 4) <code>Saturday</code>.</li>
-        <li><strong>Lab 3 (Form &amp; Range Check):</strong> 1) <code>One peso</code>, 2) <code>Room 4</code>, 3) <code>Ten o'clock</code>, 4) <code>Eighteen pesos</code>.</li>
-        <li><strong>Lab 4 (Scrambled Days):</strong> 1) <code>Tuesday</code>, 2) <code>Thursday</code>, 3) <code>Sunday</code>.</li>
+        <li><strong>Part 01 (0&ndash;20 Match):</strong> 1) <code>0</code> (zero), 2) <code>7</code>, 3) <code>14</code>, 4) <code>20</code>.</li>
+        <li><strong>Part 02 (Question Radar):</strong> 1) <code>Room three</code>, 2) <code>Eleven o'clock</code>, 3) <code>One peso</code>, 4) <code>Saturday</code>.</li>
+        <li><strong>Part 03 (Form &amp; Range Check):</strong> 1) <code>One peso</code>, 2) <code>Room 4</code>, 3) <code>Ten o'clock</code>, 4) <code>Eighteen pesos</code>.</li>
+        <li><strong>Part 04 (Scrambled Days):</strong> 1) <code>Tuesday</code>, 2) <code>Thursday</code>, 3) <code>Sunday</code>.</li>
       </ul>
     </div>
 
     <!-- LAB 1 -->
     <section class="lab-card">
-      <div class="lab-kicker">Lab 1 &middot; Numbers 0&ndash;20</div>
+      <div class="lab-kicker">Part 01 &middot; Numbers 0&ndash;20</div>
       <h2 class="lab-title">Listen &amp; Tap the Number</h2>
       <p class="lab-lead">1. Tap Listen. 2. Tap the number you hear.</p>
 
@@ -168,7 +169,7 @@
 
     <!-- LAB 2 -->
     <section class="lab-card">
-      <div class="lab-kicker">Lab 2 &middot; Question Match</div>
+      <div class="lab-kicker">Part 02 &middot; Question Match</div>
       <h2 class="lab-title">Match Question to Answer</h2>
       <p class="lab-lead">Read the question and tap the matching short answer.</p>
 
@@ -215,7 +216,7 @@
 
     <!-- LAB 3 -->
     <section class="lab-card">
-      <div class="lab-kicker">Lab 3 &middot; Check the Form</div>
+      <div class="lab-kicker">Part 03 &middot; Check the Form</div>
       <h2 class="lab-title">Pick the Correct Studio Form</h2>
       <p class="lab-lead">Tap the correct option in each pair.</p>
 
@@ -249,7 +250,7 @@
 
     <!-- LAB 4 -->
     <section class="lab-card">
-      <div class="lab-kicker">Lab 4 &middot; Days (Scrambled Order)</div>
+      <div class="lab-kicker">Part 04 &middot; Days (Scrambled Order)</div>
       <h2 class="lab-title">Listen &amp; Tap the Day</h2>
       <p class="lab-lead">1. Tap Listen. 2. Find the day in the scrambled list.</p>
 
@@ -277,8 +278,8 @@
     </section>
 
     <div class="print-hide" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;">
-      <a href="./index.html" class="btn btn-outline">&larr; Back to PA-03 Lesson</a>
-      <a href="../everyday-signs-and-prices/index.html" class="btn btn-primary">Next Lesson: PA-04 &rarr;</a>
+      <a href="./index.html" class="btn btn-outline" id="expLessonBottomLink">&larr; Back to PA-03 Lesson</a>
+      <a href="../everyday-signs-and-prices/index.html" class="btn btn-primary" id="nextLessonLink">Next Lesson: PA-04 &rarr;</a>
     </div>
   </main>
 
@@ -295,7 +296,7 @@
 
   <div class="modal-backdrop" id="pinModal" role="dialog" aria-modal="true" onclick="if(event.target===this)closePinModal()">
     <div class="modal-card" onclick="event.stopPropagation()">
-      <h3 style="color:var(--navy-900);">Teacher's Answer Key</h3>
+      <h3 style="color:var(--navy-900);">Teacher's Version</h3>
       <p style="font-size:0.88rem; color:var(--slate-600);">Enter faculty PIN to view the Explore answer key.</p>
       <form onsubmit="submitPin(event)">
         <input type="password" id="pinInput" class="text-input" placeholder="Faculty PIN" required>
@@ -319,7 +320,7 @@
       window.openTeacherModal = function () {
         if (document.body.classList.contains('teacher-mode')) {
           try { sessionStorage.removeItem('ld-coordinator-auth'); } catch (_) {}
-          document.body.classList.remove('teacher-mode');
+          document.body.classList.remove('teacher-mode'); updateTeacherBtn();
           return;
         }
         document.getElementById('pinError').textContent = '';
@@ -332,6 +333,7 @@
         if (isValidTeacherPin((document.getElementById('pinInput').value || '').trim())) {
           try { sessionStorage.setItem('ld-coordinator-auth', 'granted'); } catch (_) {}
           document.body.classList.add('teacher-mode');
+          updateTeacherBtn();
           window.closePinModal();
         } else {
           document.getElementById('pinError').textContent = 'Incorrect PIN.';
@@ -363,10 +365,36 @@
         st.textContent = ok ? 'Correct!' : 'Try again';
       };
 
+      function updateTeacherBtn() {
+        const btn = document.getElementById('teacherToggleBtn');
+        if (btn) btn.innerHTML = document.body.classList.contains('teacher-mode') ? "Teacher's Version (On) &times;" : "Teacher's Version &#8599;";
+      }
+      function updateNavLinks() {
+        const pn = (new URLSearchParams(window.location.search).get('name') || '').trim();
+        let name = pn;
+        if (name) { try { localStorage.setItem('ld_student_name', name); } catch (_) {} }
+        else { try { name = (localStorage.getItem('ld_student_name') || '').trim(); } catch (_) {} }
+        const qName = (name && name !== 'Guest') ? '?name=' + encodeURIComponent(name) : '';
+        const qBack = ['mode=explore'];
+        if (name && name !== 'Guest') qBack.push('name=' + encodeURIComponent(name));
+        const backQs = '?' + qBack.join('&');
+        const bm = document.getElementById('brandMenuLink');
+        const bk = document.getElementById('backMenuLink');
+        const el = document.getElementById('expLessonLink');
+        const eb = document.getElementById('expLessonBottomLink');
+        const nl = document.getElementById('nextLessonLink');
+        if (bm) bm.href = '../index.html' + backQs;
+        if (bk) bk.href = '../index.html' + backQs;
+        if (el) el.href = './index.html' + qName;
+        if (eb) eb.href = './index.html' + qName;
+        if (nl) nl.href = '../everyday-signs-and-prices/index.html' + qName;
+      }
       window.addEventListener('DOMContentLoaded', function () {
         let hasAuth = false;
         try { hasAuth = sessionStorage.getItem('ld-coordinator-auth') === 'granted'; } catch (_) {}
         if (hasAuth) document.body.classList.add('teacher-mode');
+        updateTeacherBtn();
+        updateNavLinks();
       });
     })();
   </script>

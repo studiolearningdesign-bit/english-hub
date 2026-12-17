@@ -91,16 +91,17 @@
 <body>
   <header class="site-header">
     <div class="header-inner">
-      <a href="../index.html?mode=explore" class="brand-lockup">
+      <a href="../index.html?mode=explore" class="brand-lockup" id="brandMenuLink">
         <span class="brand-logo-wrap">
           <img src="../../../assets/logo-white-lockup.webp" onerror="this.onerror=null;this.src='https://learning-development-studio.github.io/english-hub/assets/logo-white-lockup.webp';" alt="Learning &amp; Development Studio" class="brand-logo-white">
         </span>
         <span class="brand-divider" aria-hidden="true"></span>
-        <span class="brand-course-label">Pre-A1 &middot; PA-04 Explore</span>
+        <span class="brand-course-label">Pre-A1 &middot; Unit 02 &middot; PA-04 Explore</span>
       </a>
       <div class="header-actions">
-        <button type="button" class="header-btn" onclick="openTeacherModal()">Teacher's Key</button>
-        <a href="./index.html" class="header-back">&larr; Back to Lesson</a>
+        <button type="button" class="header-btn" id="teacherToggleBtn" onclick="openTeacherModal()">Teacher's Version &#8599;</button>
+        <a href="./index.html" class="header-back" id="expLessonLink">Experience Lesson &#8599;</a>
+        <a href="../index.html?mode=explore" class="header-back" id="backMenuLink">&larr; Back to Menu</a>
       </div>
     </div>
   </header>
@@ -116,16 +117,16 @@
     <div class="teacher-key-box">
       <h3>Teacher Answer Key (Hidden from Students &amp; Print)</h3>
       <ul>
-        <li><strong>Lab 1 (Sign Scanner):</strong> 1) <code>Room four</code>, 2) <code>At nine</code>, 3) <code>Twelve pesos</code>, 4) <code>Friday</code>.</li>
-        <li><strong>Lab 2 (At + Hour Clocks):</strong> 1) <code>6:00</code> (At six), 2) <code>2:00</code> (At two).</li>
-        <li><strong>Lab 3 (Verify Note):</strong> 1) <code>No (Fix)</code> (Room 4), 2) <code>Yes (Match)</code> (Friday).</li>
-        <li><strong>Lab 4 (Reception Note):</strong> <code>Room 1</code>, <code>Monday</code>, <code>4:00</code> (At four), <code>15 pesos</code>.</li>
+        <li><strong>Part 01 (Sign Scanner):</strong> 1) <code>Room four</code>, 2) <code>At nine</code>, 3) <code>Twelve pesos</code>, 4) <code>Friday</code>.</li>
+        <li><strong>Part 02 (At + Hour Clocks):</strong> 1) <code>6:00</code> (At six), 2) <code>2:00</code> (At two).</li>
+        <li><strong>Part 03 (Verify Note):</strong> 1) <code>No (Fix)</code> (Room 4), 2) <code>Yes (Match)</code> (Friday).</li>
+        <li><strong>Part 04 (Reception Note):</strong> <code>Room 1</code>, <code>Monday</code>, <code>4:00</code> (At four), <code>15 pesos</code>.</li>
       </ul>
     </div>
 
     <!-- LAB 1 -->
     <section class="lab-card">
-      <div class="lab-kicker">Lab 1 &middot; Illustrated Sign</div>
+      <div class="lab-kicker">Part 01 &middot; Illustrated Sign</div>
       <h2 class="lab-title">Read the Sign &amp; Answer</h2>
       <p class="lab-lead">Look at the Studio sign and tap the matching answer.</p>
 
@@ -172,7 +173,7 @@
 
     <!-- LAB 2 -->
     <section class="lab-card">
-      <div class="lab-kicker">Lab 2 &middot; At + Hour (Scrambled)</div>
+      <div class="lab-kicker">Part 02 &middot; At + Hour (Scrambled)</div>
       <h2 class="lab-title">Listen &amp; Tap the Clock</h2>
       <p class="lab-lead">1. Tap Listen. 2. Tap the matching clock.</p>
 
@@ -199,8 +200,8 @@
 
     <!-- LAB 3 -->
     <section class="lab-card">
-      <div class="lab-kicker">Lab 3 &middot; Check Against Sign</div>
-      <h2 class="lab-title">Does the Note Match Lab 1's Sign?</h2>
+      <div class="lab-kicker">Part 03 &middot; Check Against Sign</div>
+      <h2 class="lab-title">Does the Note Match Part 01's Sign?</h2>
       <div class="item-row">
         <strong>1. Note: &ldquo;Room 2&rdquo;</strong>
         <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
@@ -221,7 +222,7 @@
 
     <!-- LAB 4 -->
     <section class="lab-card">
-      <div class="lab-kicker">Lab 4 &middot; Slow Reception Note</div>
+      <div class="lab-kicker">Part 04 &middot; Slow Reception Note</div>
       <h2 class="lab-title">Listen &amp; Write the Data</h2>
       <p class="lab-lead">1. Tap Listen. 2. Write the number or day in each blank field.</p>
       <div style="margin-bottom:12px;">
@@ -238,8 +239,8 @@
     </section>
 
     <div class="print-hide" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;">
-      <a href="./index.html" class="btn btn-outline">&larr; Back to PA-04 Lesson</a>
-      <a href="../index.html" class="btn btn-primary">Unit 03 Hub &rarr;</a>
+      <a href="./index.html" class="btn btn-outline" id="expLessonBottomLink">&larr; Back to PA-04 Lesson</a>
+      <a href="../index.html?mode=explore" class="btn btn-primary" id="backUnitBottomLink">Back to Menu &rarr;</a>
     </div>
   </main>
 
@@ -256,7 +257,7 @@
 
   <div class="modal-backdrop" id="pinModal" role="dialog" aria-modal="true" onclick="if(event.target===this)closePinModal()">
     <div class="modal-card" onclick="event.stopPropagation()">
-      <h3 style="color:var(--navy-900);">Teacher's Answer Key</h3>
+      <h3 style="color:var(--navy-900);">Teacher's Version</h3>
       <p style="font-size:0.88rem; color:var(--slate-600);">Enter faculty PIN to view the Explore answer key.</p>
       <form onsubmit="submitPin(event)">
         <input type="password" id="pinInput" class="text-input" placeholder="Faculty PIN" required style="margin-top:10px;">
@@ -278,7 +279,7 @@
         return TEACHER_PIN_HASHES.includes((h >>> 0).toString(16));
       }
       window.openTeacherModal = function () {
-        if (document.body.classList.contains('teacher-mode')) { try { sessionStorage.removeItem('ld-coordinator-auth'); } catch (_) {} document.body.classList.remove('teacher-mode'); return; }
+        if (document.body.classList.contains('teacher-mode')) { try { sessionStorage.removeItem('ld-coordinator-auth'); } catch (_) {} document.body.classList.remove('teacher-mode'); updateTeacherBtn(); return; }
         document.getElementById('pinError').textContent = ''; document.getElementById('pinInput').value = '';
         document.getElementById('pinModal').classList.add('is-open');
       };
@@ -287,7 +288,7 @@
         e.preventDefault();
         if (isValidTeacherPin((document.getElementById('pinInput').value || '').trim())) {
           try { sessionStorage.setItem('ld-coordinator-auth', 'granted'); } catch (_) {}
-          document.body.classList.add('teacher-mode'); window.closePinModal();
+          document.body.classList.add('teacher-mode'); updateTeacherBtn(); window.closePinModal();
         } else { document.getElementById('pinError').textContent = 'Incorrect PIN.'; }
       };
 
@@ -325,9 +326,35 @@
         st.textContent = ok ? 'All 4 Match!' : 'Listen again';
       };
 
+      function updateTeacherBtn() {
+        const btn = document.getElementById('teacherToggleBtn');
+        if (btn) btn.innerHTML = document.body.classList.contains('teacher-mode') ? "Teacher's Version (On) &times;" : "Teacher's Version &#8599;";
+      }
+      function updateNavLinks() {
+        const pn = (new URLSearchParams(window.location.search).get('name') || '').trim();
+        let name = pn;
+        if (name) { try { localStorage.setItem('ld_student_name', name); } catch (_) {} }
+        else { try { name = (localStorage.getItem('ld_student_name') || '').trim(); } catch (_) {} }
+        const qName = (name && name !== 'Guest') ? '?name=' + encodeURIComponent(name) : '';
+        const qBack = ['mode=explore'];
+        if (name && name !== 'Guest') qBack.push('name=' + encodeURIComponent(name));
+        const backQs = '?' + qBack.join('&');
+        const bm = document.getElementById('brandMenuLink');
+        const bk = document.getElementById('backMenuLink');
+        const bb = document.getElementById('backUnitBottomLink');
+        const el = document.getElementById('expLessonLink');
+        const eb = document.getElementById('expLessonBottomLink');
+        if (bm) bm.href = '../index.html' + backQs;
+        if (bk) bk.href = '../index.html' + backQs;
+        if (bb) bb.href = '../index.html' + backQs;
+        if (el) el.href = './index.html' + qName;
+        if (eb) eb.href = './index.html' + qName;
+      }
       window.addEventListener('DOMContentLoaded', function () {
         let hasAuth = false; try { hasAuth = sessionStorage.getItem('ld-coordinator-auth') === 'granted'; } catch (_) {}
         if (hasAuth) document.body.classList.add('teacher-mode');
+        updateTeacherBtn();
+        updateNavLinks();
       });
     })();
   </script>
