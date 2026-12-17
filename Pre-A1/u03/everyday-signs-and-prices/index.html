@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PA-04 &middot; Everyday Signs &amp; Prices | English Hub &middot; L&amp;D Studio</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="../../../assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-950: #071527; --navy-900: #001F54; --navy-800: #0B2545; --navy-700: #133E68;
+      --teal-800: #0F766E; --teal-700: #007A87; --teal-500: #14B8A6; --teal-300: #4DD0E1; --teal-50: #F0FDFA;
+      --gold-600: #B57C00; --gold-500: #D4A843; --gold-400: #E5A922; --gold-100: #FEF8EB; --gold-border: rgba(212, 168, 67, 0.35);
+      --white: #FFFFFF; --slate-50: #F8FAFC; --slate-100: #F1F5F9; --slate-200: #E2E8F0; --slate-300: #CBD5E1; --slate-500: #64748B; --slate-600: #475569; --slate-700: #334155; --slate-800: #1E293B; --slate-900: #0A192F;
+      --danger-600: #DC2626; --danger-50: #FEF2F2;
+      --radius-sm: 8px; --radius-md: 12px; --radius-lg: 18px; --radius-full: 9999px;
+      --shadow-sm: 0 2px 6px rgba(10, 25, 47, 0.05); --shadow-md: 0 10px 26px -6px rgba(10, 25, 47, 0.09);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: var(--slate-50); color: var(--slate-900); line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+    .font-mono { font-family: 'IBM Plex Mono', monospace; }
+
+    .site-header { background: var(--navy-950); border-bottom: 1px solid rgba(212, 168, 67, 0.25); color: var(--white); position: sticky; top: 0; z-index: 100; }
+    .header-inner { max-width: 1120px; margin: 0 auto; padding: 0 24px; height: 68px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .brand-lockup { display: inline-flex; align-items: center; gap: 14px; text-decoration: none; color: inherit; }
+    .brand-logo-wrap { display: inline-flex; align-items: center; height: 46px; overflow: hidden; flex-shrink: 0; }
+    .brand-logo-white { height: 84px; width: auto; object-fit: contain; margin: -19px 0; display: block; }
+    .brand-divider { width: 1px; height: 20px; background: rgba(255, 255, 255, 0.18); }
+    .brand-course-label { font-size: 13px; font-weight: 600; color: var(--slate-200); white-space: nowrap; }
+    .header-actions { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .header-student-btn, .header-teacher-link { background: none; border: none; font-family: inherit; font-size: 13px; cursor: pointer; padding: 4px 0; }
+    .header-student-btn { color: var(--slate-200); font-weight: 500; }
+    .header-teacher-link { color: var(--gold-500); font-weight: 700; }
+    .header-teacher-link.is-active { color: var(--teal-300); }
+    .header-back-link { color: var(--slate-200); text-decoration: none; font-size: 13px; font-weight: 600; white-space: nowrap; }
+
+    .page-container { max-width: 1120px; width: 100%; margin: 0 auto; padding: 28px 24px 64px; flex: 1; }
+    .workspace-hero-banner {
+      position: relative; border-radius: var(--radius-lg); overflow: hidden; min-height: 215px; display: flex; align-items: flex-end;
+      padding: 36px 40px; margin-bottom: 24px; color: var(--white);
+      background: linear-gradient(120deg, rgba(7, 21, 39, 0.92) 0%, rgba(0, 31, 84, 0.74) 55%, rgba(19, 62, 104, 0.44) 100%), url('./img/reception-desk.jpg') center 35%/cover no-repeat;
+      border: 1px solid rgba(212, 168, 67, 0.24); box-shadow: var(--shadow-md);
+    }
+    .hero-title { font-size: clamp(1.75rem, 3.2vw, 2.45rem); font-weight: 800; line-height: 1.15; margin-bottom: 10px; }
+    .hero-title span { color: var(--gold-500); }
+    .hero-subtitle { font-size: 0.98rem; color: var(--slate-200); max-width: 60ch; }
+
+    .module-nav-grid { display: flex; gap: 4px; background: var(--slate-100); border: 1px solid var(--slate-200); padding: 5px; border-radius: var(--radius-md); margin-bottom: 14px; overflow-x: auto; }
+    .module-tab { flex: 1 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: transparent; border: 1px solid transparent; border-radius: var(--radius-sm); padding: 10px 14px; font-family: inherit; font-size: 0.85rem; font-weight: 600; color: var(--slate-600); cursor: pointer; white-space: nowrap; }
+    .module-tab .tab-num { font-family: 'IBM Plex Mono', monospace; font-size: 0.76rem; font-weight: 700; color: var(--slate-500); }
+    .module-tab.active { background: var(--white); color: var(--navy-900); box-shadow: var(--shadow-sm); border-color: var(--slate-200); font-weight: 700; }
+    .module-tab.active .tab-num { color: var(--teal-700); }
+    .audio-status-bar { font-family: 'IBM Plex Mono', monospace; font-size: 0.76rem; color: var(--gold-600); font-weight: 600; min-height: 20px; margin-bottom: 14px; padding: 0 4px; }
+
+    .module-panel { display: none; }
+    .module-panel.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .section-card { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-lg); padding: 32px; box-shadow: var(--shadow-sm); margin-bottom: 22px; }
+    .section-header { margin-bottom: 22px; }
+    .section-kicker { font-family: 'IBM Plex Mono', monospace; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal-700); margin-bottom: 6px; }
+    .section-title { font-size: 1.45rem; font-weight: 800; color: var(--navy-900); line-height: 1.25; margin-bottom: 6px; }
+    .section-lead { font-size: 0.95rem; color: var(--slate-600); }
+
+    /* TEACHER NOTE BOX */
+    .teacher-note-box { display: none; background: var(--gold-100); border: 1px solid var(--gold-border); border-radius: var(--radius-md); margin-bottom: 20px; overflow: hidden; }
+    body.teacher-mode .teacher-note-box { display: block; }
+    .teacher-note-box summary { padding: 12px 16px; font-size: 0.86rem; font-weight: 700; color: var(--navy-900); cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    .teacher-note-box summary::-webkit-details-marker { display: none; }
+    .teacher-note-badge { font-family: 'IBM Plex Mono', monospace; font-size: 0.71rem; font-weight: 700; text-transform: uppercase; color: var(--gold-600); background: var(--white); border: 1px solid var(--gold-border); padding: 2px 9px; border-radius: var(--radius-full); }
+    .teacher-note-body { padding: 12px 16px 16px; font-size: 0.84rem; color: var(--slate-800); border-top: 1px solid rgba(212, 168, 67, 0.24); }
+    .teacher-meta-line { font-size: 0.82rem; color: var(--navy-900); margin-bottom: 10px; background: var(--white); border: 1px solid rgba(212, 168, 67, 0.28); border-radius: var(--radius-sm); padding: 9px 12px; line-height: 1.5; }
+    .teacher-steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+    .teacher-step-item { background: var(--white); border: 1px solid rgba(212, 168, 67, 0.28); border-radius: var(--radius-sm); padding: 11px 13px; line-height: 1.52; }
+    .teacher-step-item strong.step-kicker { display: block; font-size: 0.73rem; font-family: 'IBM Plex Mono', monospace; color: var(--gold-600); margin-bottom: 5px; text-transform: uppercase; }
+    .teacher-step-item code { font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; background: var(--slate-100); padding: 1px 5px; border-radius: 4px; color: var(--navy-900); }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-family: inherit; font-size: 0.86rem; font-weight: 700; padding: 10px 18px; border-radius: var(--radius-sm); border: 1px solid transparent; cursor: pointer; text-decoration: none; }
+    .btn-primary { background: var(--navy-900); color: var(--white); }
+    .btn-teal { background: var(--teal-700); color: var(--white); }
+    .btn-outline { background: var(--white); color: var(--navy-900); border-color: var(--slate-300); }
+    .btn-sm { padding: 6px 12px; font-size: 0.78rem; }
+    .audio-btn { display: inline-flex; align-items: center; gap: 6px; background: var(--teal-50); color: var(--teal-800); border: 1px solid rgba(15, 118, 110, 0.25); border-radius: var(--radius-full); padding: 6px 13px; font-family: inherit; font-size: 0.78rem; font-weight: 700; cursor: pointer; align-self: flex-start; }
+    .audio-btn:hover { background: var(--teal-700); color: var(--white); }
+    .choice-chip { background: var(--white); border: 1px solid var(--slate-300); border-radius: var(--radius-full); padding: 7px 14px; font-family: inherit; font-size: 0.84rem; font-weight: 600; color: var(--slate-800); cursor: pointer; }
+    .choice-chip.selected { background: var(--navy-900); color: var(--white); border-color: var(--navy-900); }
+    .status-pill { display: inline-block; font-family: 'IBM Plex Mono', monospace; font-size: 0.74rem; font-weight: 700; padding: 3px 10px; border-radius: var(--radius-full); }
+    .status-ok { background: var(--teal-50); color: var(--teal-800); border: 1px solid rgba(15, 118, 110, 0.25); }
+    .status-err { background: var(--danger-50); color: var(--danger-600); border: 1px solid rgba(220, 38, 38, 0.25); }
+
+    /* PHOTO CARDS & ILLUSTRATED SIGNS */
+    .photo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin-bottom: 18px; }
+    .photo-card { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); overflow: hidden; display: flex; flex-direction: column; }
+    .photo-card img { width: 100%; height: 165px; object-fit: cover; display: block; }
+    .photo-card-body { padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+
+    .digital-clock { font-family: 'IBM Plex Mono', monospace; font-size: 1.35rem; font-weight: 700; background: var(--navy-950); color: var(--gold-400); padding: 8px 16px; border-radius: var(--radius-sm); border: 1px solid var(--gold-border); }
+    .illustrated-sign { background: var(--white); border: 1px solid var(--slate-300); border-radius: var(--radius-md); padding: 18px; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .sign-tile { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-sm); padding: 14px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .sign-icon { font-size: 1.6rem; }
+    .sign-label { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; font-weight: 700; color: var(--teal-800); text-transform: uppercase; }
+    .sign-val { font-size: 1.15rem; font-weight: 800; color: var(--navy-900); }
+
+    .speaker-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-bottom: 18px; }
+    .speaker-card { display: flex; align-items: center; gap: 14px; background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 12px 16px; }
+    .speaker-avatar { width: 58px; height: 58px; border-radius: 50%; object-fit: cover; object-position: center top; border: 1px solid var(--gold-border); }
+    .listen-item { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 16px 18px; margin-bottom: 12px; display: flex; flex-direction: column; gap: 10px; }
+    .transcript-box { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 16px; margin-top: 14px; }
+    .transcript-box.is-locked .transcript-lines { display: none; }
+    .transcript-box.is-unlocked .transcript-lock-msg { display: none; }
+
+    .pair-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-bottom: 20px; }
+    .pair-box { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+    .pair-photo { width: 100%; height: 170px; object-fit: cover; object-position: center top; border-radius: var(--radius-sm); }
+    .source-board { background: var(--navy-950); color: var(--white); border-radius: var(--radius-md); padding: 16px; border: 1px solid var(--gold-border); display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .source-cell { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); border-radius: var(--radius-sm); padding: 10px; text-align: center; }
+    .source-cell .k { font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; color: var(--gold-400); }
+    .source-cell .v { font-size: 1.02rem; font-weight: 800; margin-top: 2px; }
+
+    .text-input { width: 100%; padding: 10px 12px; border: 1px solid var(--slate-300); border-radius: var(--radius-sm); font-family: inherit; font-size: 0.92rem; color: var(--navy-900); background: var(--white); }
+    .checklist-box { background: var(--teal-50); border: 1px solid rgba(15, 118, 110, 0.25); border-radius: var(--radius-md); padding: 18px; margin-top: 14px; }
+    .check-row { display: flex; align-items: center; gap: 10px; margin: 8px 0; font-size: 0.9rem; font-weight: 600; color: var(--navy-900); cursor: pointer; }
+    .exit-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .field-group label { display: block; font-family: 'IBM Plex Mono', monospace; font-size: 0.76rem; font-weight: 700; color: var(--navy-900); margin-bottom: 6px; text-transform: uppercase; }
+
+    .module-footer-nav { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 12px; }
+    .studio-site-footer { background: var(--navy-950); border-top: 1px solid rgba(212, 168, 67, 0.28); color: var(--slate-200); padding: 26px 24px; margin-top: 32px; }
+    .footer-inner { max-width: 1120px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; font-size: 0.84rem; }
+    .footer-brand-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .footer-logo-wrap { display: inline-flex; align-items: center; height: 34px; overflow: hidden; }
+    .footer-logo-white { height: 64px; width: auto; object-fit: contain; margin: -15px 0; display: block; }
+    .footer-teacher-btn { background: transparent; color: var(--gold-400); font-family: inherit; font-size: 0.84rem; font-weight: 700; padding: 7px 15px; border-radius: var(--radius-full); border: 1px solid rgba(212, 168, 67, 0.4); cursor: pointer; }
+
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(7, 21, 39, 0.72); z-index: 300; align-items: center; justify-content: center; padding: 20px; }
+    .modal-backdrop.is-open { display: flex; }
+    .modal-card { background: var(--white); border-radius: var(--radius-lg); padding: 26px; width: 100%; max-width: 440px; box-shadow: var(--shadow-md); }
+    .modal-kicker { font-family: 'IBM Plex Mono', monospace; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; color: var(--teal-700); margin-bottom: 6px; }
+    .modal-error { margin-top: 8px; font-size: 0.82rem; font-weight: 600; color: var(--danger-600); min-height: 18px; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+
+    @media (max-width: 720px) {
+      .header-inner { height: auto; padding: 10px 16px; flex-wrap: wrap; }
+      .brand-divider, .brand-course-label { display: none; }
+      .page-container { padding: 18px 14px 48px; }
+      .workspace-hero-banner { padding: 26px 20px; min-height: 180px; }
+      .section-card { padding: 20px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../index.html" class="brand-lockup">
+        <span class="brand-logo-wrap">
+          <img src="../../../assets/logo-white-lockup.webp" onerror="this.onerror=null;this.src='https://learning-development-studio.github.io/english-hub/assets/logo-white-lockup.webp';" alt="Learning &amp; Development Studio" class="brand-logo-white">
+        </span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-course-label">Pre-A1 &middot; Unit 03 &middot; PA-04</span>
+      </a>
+      <div class="header-actions">
+        <button type="button" class="header-student-btn" id="studentNameBtn" onclick="openStudentModal()">Student &middot; Guest</button>
+        <button type="button" class="header-teacher-link" id="teacherToggleBtn" onclick="openTeacherModal()">Teacher's Version</button>
+        <a href="../index.html" class="header-back-link">&larr; Unit 03 Hub</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <header class="workspace-hero-banner">
+      <div class="hero-content">
+        <h1 class="hero-title">Everyday Signs &amp; <span>Prices</span></h1>
+        <p class="hero-subtitle">Read Studio signs, say times with At + hour, rooms 1&ndash;5, prices 1&ndash;20 pesos, and check partner notes.</p>
+      </div>
+    </header>
+
+    <nav class="module-nav-grid" role="tablist" aria-label="Lesson Modules">
+      <button type="button" class="module-tab active" data-tab="m01" role="tab" aria-selected="true"><span class="tab-num">01</span> Warm-Up</button>
+      <button type="button" class="module-tab" data-tab="m02" role="tab" aria-selected="false"><span class="tab-num">02</span> Days &amp; Times</button>
+      <button type="button" class="module-tab" data-tab="m03" role="tab" aria-selected="false"><span class="tab-num">03</span> Studio Signs</button>
+      <button type="button" class="module-tab" data-tab="m04" role="tab" aria-selected="false"><span class="tab-num">04</span> Listening</button>
+      <button type="button" class="module-tab" data-tab="m05" role="tab" aria-selected="false"><span class="tab-num">05</span> Check &amp; Fix</button>
+      <button type="button" class="module-tab" data-tab="m06" role="tab" aria-selected="false"><span class="tab-num">06</span> Pair Practice</button>
+      <button type="button" class="module-tab" data-tab="m07" role="tab" aria-selected="false"><span class="tab-num">07</span> Exit Ticket</button>
+    </nav>
+
+    <div class="audio-status-bar" id="audioStatusGlobal" aria-live="polite"></div>
+
+    <!-- MODULE 01 -->
+    <section class="module-panel active" id="m01" role="tabpanel">
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-kicker">Module 01 &middot; What Is Missing?</div>
+          <h2 class="section-title">At the Studio</h2>
+          <p class="section-lead">1. Look at each photo. 2. Tap the question you need.</p>
+        </div>
+
+        <details class="teacher-note-box">
+          <summary>Guion Docente en Vivo &middot; M&oacute;dulo 01: Photo Detective (Dato Faltante) <span class="teacher-note-badge">Sin respuesta en la foto</span></summary>
+          <div class="teacher-note-body">
+            <div class="teacher-meta-line"><strong>Objetivo observable:</strong> Recuperar las 4 preguntas de <code>PA-03</code> ante fotos limpias sin texto (puerta sin n&uacute;mero, caf&eacute; sin precio, recepci&oacute;n sin hora) y exponer naturalmente a <code>At five</code> antes de M03.</div>
+            <div class="teacher-steps-grid">
+              <div class="teacher-step-item"><strong class="step-kicker">1 &middot; Haz</strong>Se&ntilde;ala la puerta vac&iacute;a en la foto 1 y encoge los hombros mostrando que falta el n&uacute;mero.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">2 &middot; Di (Guion literal)</strong>&ldquo;Look at the door. No number! What question do we ask? Where? or How much?&rdquo;</div>
+              <div class="teacher-step-item"><strong class="step-kicker">3 &middot; Alumno + Turno</strong>Selecci&oacute;n individual &rarr; lectura coral de la pregunta elegida &rarr; escuchar audio 3 con <code>At five</code> en contexto.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">4 &middot; Errores L1 + Correcci&oacute;n</strong>Si confunde <code>Where?</code> y <code>How much?</code>, se&ntilde;alar puerta vs caf&eacute;/moneda.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">5 &middot; CCQ + Clave + Paso</strong>Claves: 1) <code>Where?</code>, 2) <code>How much?</code>, 3) <code>What time?</code>.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">6 &middot; Apoyos A/B/C + Audio en vivo</strong><strong>Audio:</strong> <code>pa04-warmup-1</code>: &ldquo;What time? At five. What day? Monday.&rdquo;</div>
+            </div>
+          </div>
+        </details>
+
+        <div class="photo-grid">
+          <div class="photo-card">
+            <img src="./img/studio-door.jpg" alt="Studio classroom door without a number">
+            <div class="photo-card-body">
+              <strong>1. Door (no number)</strong>
+              <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                <button type="button" class="choice-chip" onclick="checkWu(0, 'Where?', this)">Where?</button>
+                <button type="button" class="choice-chip" onclick="checkWu(0, 'How much?', this)">How much?</button>
+                <span class="status-pill" id="wu4-st-0"></span>
+              </div>
+            </div>
+          </div>
+          <div class="photo-card">
+            <img src="./img/cafe-counter.jpg" alt="Studio coffee counter without price tags">
+            <div class="photo-card-body">
+              <strong>2. Coffee &amp; Snack (no price)</strong>
+              <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                <button type="button" class="choice-chip" onclick="checkWu(1, 'What day?', this)">What day?</button>
+                <button type="button" class="choice-chip" onclick="checkWu(1, 'How much?', this)">How much?</button>
+                <span class="status-pill" id="wu4-st-1"></span>
+              </div>
+            </div>
+          </div>
+          <div class="photo-card">
+            <img src="./img/reception-desk.jpg" alt="Studio reception desk">
+            <div class="photo-card-body">
+              <strong>3. Reception (class time)</strong>
+              <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pa04-warmup-1.mp3', this)">&#9654; Listen</button>
+              <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                <button type="button" class="choice-chip" onclick="checkWu(2, 'What time?', this)">What time?</button>
+                <button type="button" class="choice-chip" onclick="checkWu(2, 'Where?', this)">Where?</button>
+                <span class="status-pill" id="wu4-st-2"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="module-footer-nav">
+        <span></span>
+        <button type="button" class="btn btn-primary" onclick="goToTab('m02')">Next: Days &amp; Times &rarr;</button>
+      </div>
+    </section>
+
+    <!-- MODULE 02 -->
+    <section class="module-panel" id="m02" role="tabpanel">
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-kicker">Module 02 &middot; Scrambled Match from Audio</div>
+          <h2 class="section-title">Days &amp; Times</h2>
+          <p class="section-lead">1. Tap Listen. 2. Tap the day or digital clock you hear.</p>
+        </div>
+
+        <details class="teacher-note-box">
+          <summary>Guion Docente en Vivo &middot; M&oacute;dulo 02: Week Strip &amp; Digital Clocks (Opciones Desordenadas) <span class="teacher-note-badge">Desde lo o&iacute;do</span></summary>
+          <div class="teacher-note-body">
+            <div class="teacher-meta-line"><strong>Objetivo observable:</strong> Consolidar <code>Monday&ndash;Sunday</code> y relojes digitales simples <code>1:00&ndash;12:00</code> (sin <code>am/pm</code>, sin minutos) desde lo o&iacute;do en opciones desordenadas, introduciendo <code>At + hora</code> en uso.</div>
+            <div class="teacher-steps-grid">
+              <div class="teacher-step-item"><strong class="step-kicker">1 &middot; Haz</strong>Se&ntilde;ala que los d&iacute;as y relojes est&aacute;n desordenados a prop&oacute;sito: deben escuchar, no adivinar por posici&oacute;n.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">2 &middot; Di (Guion literal)</strong>&ldquo;Listen carefully. Tap the day you hear.&rdquo; &rarr; &ldquo;Now listen to the time: At five. Tap 5:00.&rdquo;</div>
+              <div class="teacher-step-item"><strong class="step-kicker">3 &middot; Alumno + Turno</strong>Escucha &rarr; selecci&oacute;n en pantalla &rarr; repetici&oacute;n en voz alta (`Wednesday`, `At five`, `At eleven`).</div>
+              <div class="teacher-step-item"><strong class="step-kicker">4 &middot; Errores L1 + Correcci&oacute;n</strong>Si omiten <code>At</code> en la hora cuando se pide cu&aacute;ndo, modelar: &ldquo;What time? At five.&rdquo;</div>
+              <div class="teacher-step-item"><strong class="step-kicker">5 &middot; CCQ + Clave + Paso</strong>Claves: D&iacute;a 1) <code>Wednesday</code>, D&iacute;a 2) <code>Saturday</code>; Hora 1) <code>5:00</code> (At five), Hora 2) <code>11:00</code> (At eleven).</div>
+              <div class="teacher-step-item"><strong class="step-kicker">6 &middot; Apoyos A/B/C + Audio en vivo</strong><strong>Audios:</strong> <code>pa04-day-1</code> (&ldquo;Wednesday.&rdquo;), <code>pa04-day-2</code> (&ldquo;Saturday.&rdquo;), <code>pa04-clock-1</code> (&ldquo;At five.&rdquo;), <code>pa04-clock-2</code> (&ldquo;At eleven.&rdquo;).</div>
+            </div>
+          </div>
+        </details>
+
+        <h3 style="font-size:1.08rem; font-weight:800; color:var(--navy-900); margin-bottom:10px;">Days (Scrambled)</h3>
+        <div class="listen-item">
+          <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pa04-day-1.mp3', this)">&#9654; Listen Day 1</button>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <button type="button" class="choice-chip" onclick="checkM02(0, 'Thursday', this)">Thursday</button>
+            <button type="button" class="choice-chip" onclick="checkM02(0, 'Monday', this)">Monday</button>
+            <button type="button" class="choice-chip" onclick="checkM02(0, 'Wednesday', this)">Wednesday</button>
+            <button type="button" class="choice-chip" onclick="checkM02(0, 'Sunday', this)">Sunday</button>
+            <span class="status-pill" id="m02-st-0"></span>
+          </div>
+        </div>
+        <div class="listen-item">
+          <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pa04-day-2.mp3', this)">&#9654; Listen Day 2</button>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <button type="button" class="choice-chip" onclick="checkM02(1, 'Tuesday', this)">Tuesday</button>
+            <button type="button" class="choice-chip" onclick="checkM02(1, 'Saturday', this)">Saturday</button>
+            <button type="button" class="choice-chip" onclick="checkM02(1, 'Friday', this)">Friday</button>
+            <button type="button" class="choice-chip" onclick="checkM02(1, 'Monday', this)">Monday</button>
+            <span class="status-pill" id="m02-st-1"></span>
+          </div>
+        </div>
+
+        <h3 style="font-size:1.08rem; font-weight:800; color:var(--navy-900); margin:18px 0 10px;">Digital Clocks (Scrambled)</h3>
+        <div class="listen-item">
+          <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pa04-clock-1.mp3', this)">&#9654; Listen Time 1</button>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+            <button type="button" class="choice-chip digital-clock" onclick="checkM02(2, '8:00', this)">8:00</button>
+            <button type="button" class="choice-chip digital-clock" onclick="checkM02(2, '5:00', this)">5:00</button>
+            <button type="button" class="choice-chip digital-clock" onclick="checkM02(2, '12:00', this)">12:00</button>
+            <button type="button" class="choice-chip digital-clock" onclick="checkM02(2, '1:00', this)">1:00</button>
+            <span class="status-pill" id="m02-st-2"></span>
+          </div>
+        </div>
+        <div class="listen-item">
+          <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pa04-clock-2.mp3', this)">&#9654; Listen Time 2</button>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+            <button type="button" class="choice-chip digital-clock" onclick="checkM02(3, '3:00', this)">3:00</button>
+            <button type="button" class="choice-chip digital-clock" onclick="checkM02(3, '9:00', this)">9:00</button>
+            <button type="button" class="choice-chip digital-clock" onclick="checkM02(3, '11:00', this)">11:00</button>
+            <button type="button" class="choice-chip digital-clock" onclick="checkM02(3, '4:00', this)">4:00</button>
+            <span class="status-pill" id="m02-st-3"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="module-footer-nav">
+        <button type="button" class="btn btn-outline" onclick="goToTab('m01')">&larr; Warm-Up</button>
+        <button type="button" class="btn btn-primary" onclick="goToTab('m03')">Next: Studio Signs &rarr;</button>
+      </div>
+    </section>
+
+    <!-- MODULE 03 -->
+    <section class="module-panel" id="m03" role="tabpanel">
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-kicker">Module 03 &middot; Illustrated Sign &amp; Short Answers</div>
+          <h2 class="section-title">Studio Signs</h2>
+          <p class="section-lead">Look at the illustrated Studio sign. Listen and repeat each answer.</p>
+        </div>
+
+        <details class="teacher-note-box">
+          <summary>Guion Docente en Vivo &middot; M&oacute;dulo 03: Source-to-Partner Strip (Cartel Ilustrado) <span class="teacher-note-badge">At + hora &middot; One peso</span></summary>
+          <div class="teacher-note-body">
+            <div class="teacher-meta-line"><strong>Objetivo observable:</strong> Extraer datos de un cartel ilustrado en ingl&eacute;s (U03-C) y responder con <code>Room two</code>, <code>At five</code>, <code>One peso / Ten pesos</code>, <code>Monday</code> + reparaci&oacute;n <code>Again, please</code>.</div>
+            <div class="teacher-steps-grid">
+              <div class="teacher-step-item"><strong class="step-kicker">1 &middot; Haz</strong>Se&ntilde;ala el &iacute;cono de cada recuadro antes de leer la cifra.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">2 &middot; Di (Guion literal)</strong>&ldquo;Look at the sign. Where? Room two. What time? At five. How much? Ten pesos. One peso. What day? Monday.&rdquo;</div>
+              <div class="teacher-step-item"><strong class="step-kicker">3 &middot; Alumno + Turno</strong>T&uacute; se&ntilde;alas el &iacute;cono y preguntas &rarr; alumno consulta el cartel y responde corto.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">4 &middot; Errores L1 + Correcci&oacute;n</strong>Si dicen <em>&ldquo;At five o'clock&rdquo;</em> o <em>&ldquo;Five&rdquo;</em>, aceptar <code>Five o'clock</code> / <code>At five</code> como v&aacute;lidas, pero practicar <code>At five</code> expl&iacute;citamente.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">5 &middot; CCQ + Clave + Paso</strong>&ldquo;For 1: One peso or One pesos?&rdquo; &rarr; <code>One peso</code>.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">6 &middot; Apoyos A/B/C + Audio en vivo</strong><strong>Audios:</strong> <code>pa04-sign-1..4</code> (Room two / At five / One peso - Ten pesos / Monday).</div>
+            </div>
+          </div>
+        </details>
+
+        <div class="illustrated-sign" aria-label="Illustrated Studio Sign">
+          <div class="sign-tile">
+            <span class="sign-icon" aria-hidden="true">&#128682;</span>
+            <span class="sign-label">ROOM</span>
+            <span class="sign-val">ROOM 2</span>
+            <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pa04-sign-1.mp3', this)">&#9654; Room two</button>
+          </div>
+          <div class="sign-tile">
+            <span class="sign-icon" aria-hidden="true">&#128336;</span>
+            <span class="sign-label">TIME</span>
+            <span class="sign-val">5:00</span>
+            <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pa04-sign-2.mp3', this)">&#9654; At five</button>
+          </div>
+          <div class="sign-tile">
+            <span class="sign-icon" aria-hidden="true">&#128176;</span>
+            <span class="sign-label">PRICE</span>
+            <span class="sign-val">1 peso / 10 pesos</span>
+            <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pa04-sign-3.mp3', this)">&#9654; 1 &middot; 10 pesos</button>
+          </div>
+          <div class="sign-tile">
+            <span class="sign-icon" aria-hidden="true">&#128197;</span>
+            <span class="sign-label">DAY</span>
+            <span class="sign-val">MONDAY</span>
+            <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pa04-sign-4.mp3', this)">&#9654; Monday</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="module-footer-nav">
+        <button type="button" class="btn btn-outline" onclick="goToTab('m02')">&larr; Days &amp; Times</button>
+        <button type="button" class="btn btn-primary" onclick="goToTab('m04')">Next: Listening &rarr;</button>
+      </div>
+    </section>
+
+    <!-- MODULE 04 -->
+    <section class="module-panel" id="m04" role="tabpanel">
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-kicker">Module 04 &middot; Reception Desk</div>
+          <h2 class="section-title">Listening</h2>
+          <p class="section-lead">1. Listen to Elena and Mateo. 2. Tap the correct information.</p>
+        </div>
+
+        <details class="teacher-note-box">
+          <summary>Guion Docente en Vivo &middot; M&oacute;dulo 04: Reception Desk Message (Transcripci&oacute;n Bloqueada) <span class="teacher-note-badge">Extracci&oacute;n oral</span></summary>
+          <div class="teacher-note-body">
+            <div class="teacher-meta-line"><strong>Objetivo observable:</strong> Extraer dato pr&aacute;ctico de un mensaje oral muy lento y repetible en recepci&oacute;n. Transcripci&oacute;n bloqueada hasta completar los 4 reactivos.</div>
+            <div class="teacher-steps-grid">
+              <div class="teacher-step-item"><strong class="step-kicker">1 &middot; Haz</strong>Reproduce cada mensaje sin mostrar texto. Permite <code>Again, please</code>.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">2 &middot; Di (Guion literal)</strong>&ldquo;Listen to the desk message. Tap the correct room, day, time, or price.&rdquo;</div>
+              <div class="teacher-step-item"><strong class="step-kicker">3 &middot; Alumno + Turno</strong>Selecci&oacute;n individual &rarr; confirmar en voz alta.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">4 &middot; Errores L1 + Correcci&oacute;n</strong>Si confunde <code>12</code> y <code>20</code>, repetir lento marcando la terminaci&oacute;n.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">5 &middot; CCQ + Clave + Paso</strong>Claves: 1) <code>Room 5</code>, 2) <code>Thursday</code>, 3) <code>At 7:00</code>, 4) <code>16 pesos</code>.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">6 &middot; Apoyos A/B/C + Audio en vivo</strong><strong>Audios:</strong> <code>pa04-listen-1</code> (&ldquo;Room five.&rdquo;), <code>pa04-listen-2</code> (&ldquo;Thursday.&rdquo;), <code>pa04-listen-3</code> (&ldquo;At seven.&rdquo;), <code>pa04-listen-4</code> (&ldquo;Sixteen pesos.&rdquo;).</div>
+            </div>
+          </div>
+        </details>
+
+        <div class="speaker-row">
+          <div class="speaker-card">
+            <img class="speaker-avatar" src="./img/speaker-elena.jpg" alt="Elena">
+            <div><strong style="color:var(--navy-900);">Elena</strong><p style="font-size:0.84rem; color:var(--slate-600);">Reception Desk</p></div>
+          </div>
+          <div class="speaker-card">
+            <img class="speaker-avatar" src="./img/speaker-mateo.jpg" alt="Mateo">
+            <div><strong style="color:var(--navy-900);">Mateo</strong><p style="font-size:0.84rem; color:var(--slate-600);">Studio Student</p></div>
+          </div>
+        </div>
+
+        <div class="listen-item">
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;"><strong>1. Room</strong><button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pa04-listen-1.mp3', this)">&#9654; Listen</button></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <button type="button" class="choice-chip" onclick="checkLi4(0, 'r1', this)">Room 1</button>
+            <button type="button" class="choice-chip" onclick="checkLi4(0, 'r3', this)">Room 3</button>
+            <button type="button" class="choice-chip" onclick="checkLi4(0, 'r5', this)">Room 5</button>
+            <span class="status-pill" id="li4-st-0"></span>
+          </div>
+        </div>
+        <div class="listen-item">
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;"><strong>2. Day</strong><button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pa04-listen-2.mp3', this)">&#9654; Listen</button></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <button type="button" class="choice-chip" onclick="checkLi4(1, 'tue', this)">Tuesday</button>
+            <button type="button" class="choice-chip" onclick="checkLi4(1, 'thu', this)">Thursday</button>
+            <button type="button" class="choice-chip" onclick="checkLi4(1, 'sun', this)">Sunday</button>
+            <span class="status-pill" id="li4-st-1"></span>
+          </div>
+        </div>
+        <div class="listen-item">
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;"><strong>3. Time</strong><button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pa04-listen-3.mp3', this)">&#9654; Listen</button></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <button type="button" class="choice-chip" onclick="checkLi4(2, 'at3', this)">At 3:00</button>
+            <button type="button" class="choice-chip" onclick="checkLi4(2, 'at7', this)">At 7:00</button>
+            <button type="button" class="choice-chip" onclick="checkLi4(2, 'at10', this)">At 10:00</button>
+            <span class="status-pill" id="li4-st-2"></span>
+          </div>
+        </div>
+        <div class="listen-item">
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;"><strong>4. Price</strong><button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pa04-listen-4.mp3', this)">&#9654; Listen</button></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <button type="button" class="choice-chip" onclick="checkLi4(3, 'p6', this)">6 pesos</button>
+            <button type="button" class="choice-chip" onclick="checkLi4(3, 'p16', this)">16 pesos</button>
+            <button type="button" class="choice-chip" onclick="checkLi4(3, 'p20', this)">20 pesos</button>
+            <span class="status-pill" id="li4-st-3"></span>
+          </div>
+        </div>
+
+        <div class="transcript-box is-locked" id="transcriptBox">
+          <strong style="color:var(--navy-900); font-size:0.9rem;">Audio Script</strong>
+          <p class="transcript-lock-msg" style="font-size:0.86rem; color:var(--slate-600); margin-top:4px;">Answer all 4 listening items to unlock the script.</p>
+          <div class="transcript-lines" style="font-size:0.86rem; color:var(--slate-700); margin-top:6px;">
+            <p>1. Elena: &ldquo;Where? Room five.&rdquo;</p>
+            <p>2. Mateo: &ldquo;What day? Thursday.&rdquo;</p>
+            <p>3. Elena: &ldquo;What time? At seven.&rdquo;</p>
+            <p>4. Mateo: &ldquo;How much? Sixteen pesos.&rdquo;</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="module-footer-nav">
+        <button type="button" class="btn btn-outline" onclick="goToTab('m03')">&larr; Studio Signs</button>
+        <button type="button" class="btn btn-primary" onclick="goToTab('m05')">Next: Check &amp; Fix &rarr;</button>
+      </div>
+    </section>
+
+    <!-- MODULE 05 -->
+    <section class="module-panel" id="m05" role="tabpanel">
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-kicker">Module 05 &middot; Check Against the Sign</div>
+          <h2 class="section-title">Check &amp; Fix</h2>
+          <p class="section-lead">Look at the sign. Check if the partner note is Yes (match) or No (fix).</p>
+        </div>
+
+        <details class="teacher-note-box">
+          <summary>Guion Docente en Vivo &middot; M&oacute;dulo 05: Missing-Data Sign Check (U03-E) <span class="teacher-note-badge">Contraste con Fuente</span></summary>
+          <div class="teacher-note-body">
+            <div class="teacher-meta-line"><strong>Objetivo observable:</strong> Comprobar un dato recibido contrast&aacute;ndolo contra la fuente ilustrada (U03-E): detectar si cambi&oacute; la cifra o la categor&iacute;a.</div>
+            <div class="teacher-steps-grid">
+              <div class="teacher-step-item"><strong class="step-kicker">1 &middot; Haz</strong>Se&ntilde;ala el cartel modelo (<code>ROOM 3 / WEDNESDAY / 10:00 / 1 PESO</code>) y comp&aacute;ralo con la nota del compa&ntilde;ero.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">2 &middot; Di (Guion literal)</strong>&ldquo;Look at the sign: ROOM 3. The note says Room 5. Yes or No?&rdquo;</div>
+              <div class="teacher-step-item"><strong class="step-kicker">3 &middot; Alumno + Turno</strong>Decisi&oacute;n <code>Yes / No</code> &rarr; decir en voz alta el dato correcto del cartel.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">4 &middot; Errores L1 + Correcci&oacute;n</strong>Si dice <code>Yes</code> por distractor, se&ntilde;alar el &iacute;cono y la cifra del cartel.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">5 &middot; CCQ + Clave + Paso</strong>Claves: 1) <code>No</code> (Room 3), 2) <code>Yes</code> (Wednesday), 3) <code>No</code> (One peso).</div>
+              <div class="teacher-step-item"><strong class="step-kicker">6 &middot; Apoyos A/B/C + Audio en vivo</strong>Sin audio extra; lectura guiada del cartel.</div>
+            </div>
+          </div>
+        </details>
+
+        <div class="illustrated-sign">
+          <div class="sign-tile"><span class="sign-icon">&#128682;</span><span class="sign-label">ROOM</span><span class="sign-val">ROOM 3</span></div>
+          <div class="sign-tile"><span class="sign-icon">&#128197;</span><span class="sign-label">DAY</span><span class="sign-val">WEDNESDAY</span></div>
+          <div class="sign-tile"><span class="sign-icon">&#128336;</span><span class="sign-label">TIME</span><span class="sign-val">10:00</span></div>
+          <div class="sign-tile"><span class="sign-icon">&#128176;</span><span class="sign-label">PRICE</span><span class="sign-val">1 PESO</span></div>
+        </div>
+
+        <div class="listen-item">
+          <strong>1. Partner note: &ldquo;Room 5&rdquo;</strong>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <button type="button" class="choice-chip" onclick="checkFix(0, 'yes', this)">Yes (Match)</button>
+            <button type="button" class="choice-chip" onclick="checkFix(0, 'no', this)">No (Fix)</button>
+            <span class="status-pill" id="fix-st-0"></span>
+          </div>
+        </div>
+        <div class="listen-item">
+          <strong>2. Partner note: &ldquo;Wednesday&rdquo;</strong>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <button type="button" class="choice-chip" onclick="checkFix(1, 'yes', this)">Yes (Match)</button>
+            <button type="button" class="choice-chip" onclick="checkFix(1, 'no', this)">No (Fix)</button>
+            <span class="status-pill" id="fix-st-1"></span>
+          </div>
+        </div>
+        <div class="listen-item">
+          <strong>3. Partner note: &ldquo;10 pesos&rdquo;</strong>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <button type="button" class="choice-chip" onclick="checkFix(2, 'yes', this)">Yes (Match)</button>
+            <button type="button" class="choice-chip" onclick="checkFix(2, 'no', this)">No (Fix)</button>
+            <span class="status-pill" id="fix-st-2"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="module-footer-nav">
+        <button type="button" class="btn btn-outline" onclick="goToTab('m04')">&larr; Listening</button>
+        <button type="button" class="btn btn-primary" onclick="goToTab('m06')">Next: Pair Practice &rarr;</button>
+      </div>
+    </section>
+
+    <!-- MODULE 06 -->
+    <section class="module-panel" id="m06" role="tabpanel">
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-kicker">Module 06 &middot; Real Pair Info-Gap</div>
+          <h2 class="section-title">Pair Practice</h2>
+          <p class="section-lead">1. Student A taps New Sign (keep secret). 2. Student B asks and writes the 4 fields. 3. Check together against the sign.</p>
+        </div>
+
+        <details class="teacher-note-box">
+          <summary>Guion Docente en Vivo &middot; M&oacute;dulo 06: Info-Gap Relay (Cartel &harr; Ficha Vac&iacute;a) <span class="teacher-note-badge">Sin cron&oacute;metros &middot; Contraste U03-E</span></summary>
+          <div class="teacher-note-body">
+            <div class="teacher-meta-line"><strong>Objetivo observable:</strong> Transmisi&oacute;n completa U03-C/D/E en parejas con brecha real de informaci&oacute;n, registro escrito de 4 campos, contraste contra la fuente y registro de apoyos A/B/C sin promediar dimensiones.</div>
+            <div class="teacher-steps-grid">
+              <div class="teacher-step-item"><strong class="step-kicker">1 &middot; Haz</strong>Student A ve el cartel generado; Student B no mira la pantalla de A.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">2 &middot; Di (Guion literal)</strong>&ldquo;Student B, ask: Where? What day? What time? How much? Write the answers. Then check with Student A's sign.&rdquo;</div>
+              <div class="teacher-step-item"><strong class="step-kicker">3 &middot; Alumno + Turno</strong>Ronda completa &rarr; contraste campo por campo contra el cartel &rarr; inversi&oacute;n de roles.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">4 &middot; Errores L1 + Correcci&oacute;n</strong>Si hay error, identificar si fue cifra, campo, transmisi&oacute;n o comprensi&oacute;n y retomar solo ese punto.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">5 &middot; CCQ + Clave + Paso</strong>Evaluar cada dimensi&oacute;n por separado en la hoja imprimible (sin promediar).</div>
+              <div class="teacher-step-item"><strong class="step-kicker">6 &middot; Apoyos A/B/C + Audio en vivo</strong>Registrar apoyo <code>A / B / C</code> usado durante la transmisi&oacute;n.</div>
+            </div>
+          </div>
+        </details>
+
+        <div class="pair-grid">
+          <div class="pair-box">
+            <img class="pair-photo" src="./img/pair-exchange.jpg" alt="Pair exchange at the Studio">
+            <strong style="color:var(--navy-900);">Student A &middot; Studio Sign (Secret)</strong>
+            <div class="source-board">
+              <div class="source-cell"><div class="k">&#128682; ROOM</div><div class="v" id="sgRoom">ROOM 2</div></div>
+              <div class="source-cell"><div class="k">&#128197; DAY</div><div class="v" id="sgDay">Monday</div></div>
+              <div class="source-cell"><div class="k">&#128336; TIME</div><div class="v" id="sgTime">At 5:00</div></div>
+              <div class="source-cell"><div class="k">&#128176; PRICE</div><div class="v" id="sgPrice">1 peso</div></div>
+            </div>
+            <button type="button" class="btn btn-teal" onclick="newSignBoard()">New Sign</button>
+          </div>
+
+          <div class="pair-box">
+            <strong style="color:var(--navy-900);">Student B &middot; Blank Record</strong>
+            <input type="text" class="text-input" id="recRoom" placeholder="ROOM (1-5)">
+            <input type="text" class="text-input" id="recDay" placeholder="DAY">
+            <input type="text" class="text-input" id="recTime" placeholder="TIME (1-12)">
+            <input type="text" class="text-input" id="recPrice" placeholder="PRICE (1-20 pesos)">
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+              <button type="button" class="btn btn-primary btn-sm" onclick="checkSignRecord()">Check Against Sign</button>
+              <span class="status-pill" id="signCheckStatus"></span>
+            </div>
+            <div style="margin-top:4px;">
+              <strong style="font-size:0.82rem; color:var(--navy-900);">Support Used:</strong>
+              <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:6px;">
+                <button type="button" class="choice-chip" onclick="selectSupport('A', this)">A &middot; Independent</button>
+                <button type="button" class="choice-chip" onclick="selectSupport('B', this)">B &middot; Slow Repeat</button>
+                <button type="button" class="choice-chip" onclick="selectSupport('C', this)">C &middot; Model Used</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="checklist-box">
+          <strong style="color:var(--navy-900);">Speaking Checklist</strong>
+          <label class="check-row"><input type="checkbox"> I ask with Where?, What day?, What time?, and How much?.</label>
+          <label class="check-row"><input type="checkbox"> I read the sign and say the data clearly (At + hour, One peso / pesos).</label>
+          <label class="check-row"><input type="checkbox"> I say &ldquo;Again, please&rdquo; if I need repetition.</label>
+          <label class="check-row"><input type="checkbox"> We check all 4 written fields against the sign.</label>
+        </div>
+      </div>
+
+      <div class="module-footer-nav">
+        <button type="button" class="btn btn-outline" onclick="goToTab('m05')">&larr; Check &amp; Fix</button>
+        <button type="button" class="btn btn-primary" onclick="goToTab('m07')">Next: Exit Ticket &rarr;</button>
+      </div>
+    </section>
+
+    <!-- MODULE 07 -->
+    <section class="module-panel" id="m07" role="tabpanel">
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-kicker">Module 07 &middot; Blank Record &amp; Can-Do</div>
+          <h2 class="section-title">Exit Ticket</h2>
+          <p class="section-lead">1. Write your name. 2. Copy or write the data from your teacher's sign. 3. Check what you can do.</p>
+        </div>
+
+        <details class="teacher-note-box">
+          <summary>Guion Docente en Vivo &middot; M&oacute;dulo 07: Evidencia Escrita en Blanco y Can-Do <span class="teacher-note-badge">Fuente diferente al ensayo</span></summary>
+          <div class="teacher-note-body">
+            <div class="teacher-meta-line"><strong>Objetivo observable:</strong> Registrar datos de una fuente ilustrada distinta a M06 en campos impresos en blanco + marcar los 5 <em>Can-Do Statements</em>.</div>
+            <div class="teacher-steps-grid">
+              <div class="teacher-step-item"><strong class="step-kicker">1 &middot; Haz</strong>Muestra un cartel ilustrado nuevo (o dicta lento) con 4 datos distintos a M06.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">2 &middot; Di (Guion literal)</strong>&ldquo;Write your name. Write the room, day, time, and price.&rdquo;</div>
+              <div class="teacher-step-item"><strong class="step-kicker">3 &middot; Alumno + Turno</strong>Registro individual sin plantilla prellenada &rarr; contraste con la fuente.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">4 &middot; Errores L1 + Correcci&oacute;n</strong>Si falla un campo, retomar solo ese campo con una fuente equivalente.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">5 &middot; CCQ + Clave + Paso</strong>Registrar dimensiones D1&ndash;D6 por separado en la hoja docente (sin promediar).</div>
+              <div class="teacher-step-item"><strong class="step-kicker">6 &middot; Apoyos A/B/C + Audio en vivo</strong>Lectura directa del docente; sin audio MP3 en Exit Ticket.</div>
+            </div>
+          </div>
+        </details>
+
+        <div class="exit-fields">
+          <div class="field-group"><label for="et4Name">NAME</label><input type="text" id="et4Name" class="text-input" autocomplete="off"></div>
+          <div class="field-group"><label for="et4Room">ROOM (1&ndash;5)</label><input type="text" id="et4Room" class="text-input" autocomplete="off"></div>
+          <div class="field-group"><label for="et4Day">DAY</label><input type="text" id="et4Day" class="text-input" autocomplete="off"></div>
+          <div class="field-group"><label for="et4Time">TIME (1&ndash;12)</label><input type="text" id="et4Time" class="text-input" autocomplete="off"></div>
+          <div class="field-group"><label for="et4Price">PRICE (1&ndash;20 pesos)</label><input type="text" id="et4Price" class="text-input" autocomplete="off"></div>
+        </div>
+
+        <div class="checklist-box">
+          <strong style="color:var(--navy-900);">Can-Do Statements</strong>
+          <label class="check-row"><input type="checkbox"> I can find ROOM, DAY, TIME, and PRICE on an illustrated sign.</label>
+          <label class="check-row"><input type="checkbox"> I can say times on the hour with At + hour (e.g. At five).</label>
+          <label class="check-row"><input type="checkbox"> I can say prices from 1 to 20 pesos (One peso / Ten pesos).</label>
+          <label class="check-row"><input type="checkbox"> I can share a number or day with a partner without changing it.</label>
+          <label class="check-row"><input type="checkbox"> I can check a written note against the sign and fix mistakes.</label>
+        </div>
+      </div>
+
+      <div class="module-footer-nav">
+        <button type="button" class="btn btn-outline" onclick="goToTab('m06')">&larr; Pair Practice</button>
+        <a href="./explore.html" class="btn btn-teal">Open Explore Lab &rarr;</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="studio-site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand-row">
+        <span class="footer-logo-wrap">
+          <img src="../../../assets/logo-white-lockup.webp" onerror="this.onerror=null;this.src='https://learning-development-studio.github.io/english-hub/assets/logo-white-lockup.webp';" alt="Learning &amp; Development Studio" class="footer-logo-white">
+        </span>
+        <div>Learning &amp; Development Studio &middot; Educate &bull; Design &bull; Grow &middot; Pre-A1 &middot; PA-04</div>
+      </div>
+      <button type="button" class="footer-teacher-btn" onclick="openTeacherPortal()">Teacher's Portal &amp; Printable Version &rarr;</button>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="studentModal" role="dialog" aria-modal="true" onclick="if(event.target===this)closeStudentModal()">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div class="modal-kicker">Student Profile</div>
+      <h3>Your Name</h3>
+      <form onsubmit="saveStudentModal(event)">
+        <input type="text" id="studentNameField" class="text-input" placeholder="e.g. Mateo" autocomplete="given-name" style="margin-top:10px;">
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" onclick="closeStudentModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="pinModal" role="dialog" aria-modal="true" onclick="if(event.target===this)closePinModal()">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div class="modal-kicker">Faculty Access</div>
+      <h3>Teacher's Version</h3>
+      <p style="font-size:0.88rem; color:var(--slate-600);">Enter your authorized faculty PIN.</p>
+      <form onsubmit="submitPin(event)">
+        <input type="password" id="pinInput" class="text-input" placeholder="Faculty PIN" required style="margin-top:10px;">
+        <div class="modal-error" id="pinError"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" onclick="closePinModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Unlock</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const TEACHER_PIN_HASHES = ['d21f960d', '745058e0'];
+      const TEACHER_GUIDE_URL = '../../../teacher-hub/Pre-A1/everyday-signs-and-prices/index.html';
+      let pendingPortalRedirect = false;
+
+      function isValidTeacherPin(pin) {
+        let h = 2166136261;
+        for (let i = 0; i < pin.length; i++) { h ^= pin.charCodeAt(i); h = Math.imul(h, 16777619); }
+        return TEACHER_PIN_HASHES.includes((h >>> 0).toString(16));
+      }
+      function setTeacherMode(active) {
+        document.body.classList.toggle('teacher-mode', active);
+        const btn = document.getElementById('teacherToggleBtn');
+        if (btn) { btn.classList.toggle('is-active', active); btn.textContent = active ? "Teacher's Version (Active)" : "Teacher's Version"; }
+        if (active) {
+          const box = document.getElementById('transcriptBox');
+          if (box) { box.classList.remove('is-locked'); box.classList.add('is-unlocked'); }
+        }
+      }
+      window.openTeacherModal = function () {
+        pendingPortalRedirect = false;
+        if (document.body.classList.contains('teacher-mode')) { try { sessionStorage.removeItem('ld-coordinator-auth'); } catch (_) {} setTeacherMode(false); return; }
+        document.getElementById('pinError').textContent = ''; document.getElementById('pinInput').value = '';
+        document.getElementById('pinModal').classList.add('is-open');
+      };
+      window.openTeacherPortal = function () {
+        let hasAuth = false; try { hasAuth = sessionStorage.getItem('ld-coordinator-auth') === 'granted'; } catch (_) {}
+        if (hasAuth) { window.location.href = TEACHER_GUIDE_URL; return; }
+        pendingPortalRedirect = true; document.getElementById('pinError').textContent = ''; document.getElementById('pinInput').value = '';
+        document.getElementById('pinModal').classList.add('is-open');
+      };
+      window.closePinModal = function () { pendingPortalRedirect = false; document.getElementById('pinModal').classList.remove('is-open'); };
+      window.submitPin = function (e) {
+        e.preventDefault();
+        if (isValidTeacherPin((document.getElementById('pinInput').value || '').trim())) {
+          const go = pendingPortalRedirect; pendingPortalRedirect = false;
+          try { sessionStorage.setItem('ld-coordinator-auth', 'granted'); } catch (_) {}
+          setTeacherMode(true); window.closePinModal();
+          if (go) window.location.href = TEACHER_GUIDE_URL;
+        } else { document.getElementById('pinError').textContent = 'Incorrect PIN.'; }
+      };
+
+      function getStudentName() {
+        const pn = (new URLSearchParams(window.location.search).get('name') || '').trim();
+        if (pn) { try { localStorage.setItem('ld_student_name', pn); } catch (_) {} return pn; }
+        try { return (localStorage.getItem('ld_student_name') || '').trim() || 'Guest'; } catch (_) { return 'Guest'; }
+      }
+      function renderStudentName() { const b = document.getElementById('studentNameBtn'); if (b) b.textContent = 'Student · ' + getStudentName(); }
+      window.openStudentModal = function () { document.getElementById('studentNameField').value = getStudentName() === 'Guest' ? '' : getStudentName(); document.getElementById('studentModal').classList.add('is-open'); };
+      window.closeStudentModal = function () { document.getElementById('studentModal').classList.remove('is-open'); };
+      window.saveStudentModal = function (e) {
+        e.preventDefault();
+        const c = (document.getElementById('studentNameField').value || '').trim();
+        try { if (c) localStorage.setItem('ld_student_name', c); else localStorage.removeItem('ld_student_name'); } catch (_) {}
+        renderStudentName(); window.closeStudentModal();
+      };
+
+      const tabs = document.querySelectorAll('.module-tab'), panels = document.querySelectorAll('.module-panel');
+      window.goToTab = function (id) {
+        tabs.forEach(function (t) { const m = t.dataset.tab === id; t.classList.toggle('active', m); t.setAttribute('aria-selected', m ? 'true' : 'false'); });
+        panels.forEach(function (p) { p.classList.toggle('active', p.id === id); });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+      tabs.forEach(function (t) { t.addEventListener('click', function () { window.goToTab(t.dataset.tab); }); });
+
+      let currentAudio = null, activeBtn = null, origHtml = '';
+      window.playLessonAudio = function (src, btn) {
+        const st = document.getElementById('audioStatusGlobal');
+        if (currentAudio) { currentAudio.pause(); currentAudio = null; }
+        if (activeBtn) { activeBtn.innerHTML = origHtml; activeBtn = null; }
+        origHtml = btn.innerHTML; activeBtn = btn; btn.innerHTML = '&#9632; Playing...';
+        const audio = new Audio(src); currentAudio = audio;
+        audio.onended = function () { if (activeBtn === btn) { btn.innerHTML = origHtml; activeBtn = null; } };
+        audio.play().then(function () { if (st) st.textContent = ''; }).catch(function () {
+          if (activeBtn === btn) { btn.innerHTML = origHtml; activeBtn = null; }
+          if (st) st.textContent = 'Listen to your teacher read this aloud.';
+        });
+      };
+
+      const wuAns = ['Where?', 'How much?', 'What time?'];
+      window.checkWu = function (idx, ch, btn) {
+        btn.parentElement.querySelectorAll('.choice-chip').forEach(function (b) { b.classList.remove('selected'); });
+        btn.classList.add('selected');
+        const ok = ch === wuAns[idx], st = document.getElementById('wu4-st-' + idx);
+        st.className = 'status-pill ' + (ok ? 'status-ok' : 'status-err');
+        st.textContent = ok ? 'Match!' : 'Look again';
+      };
+
+      const m02Ans = ['Wednesday', 'Saturday', '5:00', '11:00'];
+      window.checkM02 = function (idx, ch, btn) {
+        btn.parentElement.querySelectorAll('.choice-chip').forEach(function (b) { b.classList.remove('selected'); });
+        btn.classList.add('selected');
+        const ok = ch === m02Ans[idx], st = document.getElementById('m02-st-' + idx);
+        st.className = 'status-pill ' + (ok ? 'status-ok' : 'status-err');
+        st.textContent = ok ? 'Correct!' : 'Listen again';
+      };
+
+      const liAns = ['r5', 'thu', 'at7', 'p16'], liDone = [false, false, false, false];
+      window.checkLi4 = function (idx, ch, btn) {
+        btn.parentElement.querySelectorAll('.choice-chip').forEach(function (b) { b.classList.remove('selected'); });
+        btn.classList.add('selected');
+        const ok = ch === liAns[idx], st = document.getElementById('li4-st-' + idx);
+        st.className = 'status-pill ' + (ok ? 'status-ok' : 'status-err');
+        st.textContent = ok ? 'Correct!' : 'Listen again';
+        if (ok) liDone[idx] = true;
+        if (liDone.every(Boolean)) {
+          const box = document.getElementById('transcriptBox');
+          box.classList.remove('is-locked'); box.classList.add('is-unlocked');
+        }
+      };
+
+      const fixAns = ['no', 'yes', 'no'];
+      window.checkFix = function (idx, ch, btn) {
+        btn.parentElement.querySelectorAll('.choice-chip').forEach(function (b) { b.classList.remove('selected'); });
+        btn.classList.add('selected');
+        const ok = ch === fixAns[idx], st = document.getElementById('fix-st-' + idx);
+        st.className = 'status-pill ' + (ok ? 'status-ok' : 'status-err');
+        st.textContent = ok ? 'Correct!' : 'Check sign';
+      };
+
+      const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+      let signState = { room: 2, day: 'Monday', time: 5, price: 1 };
+      window.newSignBoard = function () {
+        signState = {
+          room: Math.floor(Math.random() * 5) + 1,
+          day: days[Math.floor(Math.random() * days.length)],
+          time: Math.floor(Math.random() * 12) + 1,
+          price: Math.floor(Math.random() * 20) + 1
+        };
+        document.getElementById('sgRoom').textContent = 'ROOM ' + signState.room;
+        document.getElementById('sgDay').textContent = signState.day;
+        document.getElementById('sgTime').textContent = 'At ' + signState.time + ':00';
+        document.getElementById('sgPrice').textContent = signState.price === 1 ? '1 peso' : signState.price + ' pesos';
+        ['recRoom', 'recDay', 'recTime', 'recPrice'].forEach(function (id) { document.getElementById(id).value = ''; });
+        const st = document.getElementById('signCheckStatus'); st.className = 'status-pill'; st.textContent = '';
+      };
+      window.checkSignRecord = function () {
+        const r = document.getElementById('recRoom').value.trim().toLowerCase();
+        const d = document.getElementById('recDay').value.trim().toLowerCase();
+        const t = document.getElementById('recTime').value.trim().toLowerCase();
+        const p = document.getElementById('recPrice').value.trim().toLowerCase();
+        const ok = r.includes(String(signState.room)) && d.includes(signState.day.toLowerCase()) && t.includes(String(signState.time)) && p.includes(String(signState.price));
+        const st = document.getElementById('signCheckStatus');
+        st.className = 'status-pill ' + (ok ? 'status-ok' : 'status-err');
+        st.textContent = ok ? 'All 4 Match!' : 'Check Sign & Fix';
+      };
+      window.selectSupport = function (lvl, btn) {
+        btn.parentElement.querySelectorAll('.choice-chip').forEach(function (b) { b.classList.remove('selected'); });
+        btn.classList.add('selected');
+      };
+
+      window.addEventListener('DOMContentLoaded', function () {
+        renderStudentName();
+        let hasAuth = false; try { hasAuth = sessionStorage.getItem('ld-coordinator-auth') === 'granted'; } catch (_) {}
+        if (hasAuth) setTeacherMode(true);
+      });
+    })();
+  </script>
+</body>
+</html>

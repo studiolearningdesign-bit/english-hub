@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PA-03 &middot; Numbers &amp; Practical Data | English Hub &middot; L&amp;D Studio</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="../../../assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-950: #071527;
+      --navy-900: #001F54;
+      --navy-800: #0B2545;
+      --navy-700: #133E68;
+      --teal-800: #0F766E;
+      --teal-700: #007A87;
+      --teal-500: #14B8A6;
+      --teal-300: #4DD0E1;
+      --teal-50: #F0FDFA;
+      --gold-600: #B57C00;
+      --gold-500: #D4A843;
+      --gold-400: #E5A922;
+      --gold-100: #FEF8EB;
+      --gold-border: rgba(212, 168, 67, 0.35);
+      --white: #FFFFFF;
+      --slate-50: #F8FAFC;
+      --slate-100: #F1F5F9;
+      --slate-200: #E2E8F0;
+      --slate-300: #CBD5E1;
+      --slate-400: #94A3B8;
+      --slate-500: #64748B;
+      --slate-600: #475569;
+      --slate-700: #334155;
+      --slate-800: #1E293B;
+      --slate-900: #0A192F;
+      --danger-600: #DC2626;
+      --danger-50: #FEF2F2;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-full: 9999px;
+      --shadow-sm: 0 2px 6px rgba(10, 25, 47, 0.05);
+      --shadow-md: 0 10px 26px -6px rgba(10, 25, 47, 0.09);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--slate-50);
+      color: var(--slate-900);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-mono { font-family: 'IBM Plex Mono', monospace; }
+
+    /* HEADER */
+    .site-header {
+      background: var(--navy-950);
+      border-bottom: 1px solid rgba(212, 168, 67, 0.25);
+      color: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 68px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .brand-lockup { display: inline-flex; align-items: center; gap: 14px; text-decoration: none; color: inherit; min-width: 0; }
+    .brand-logo-wrap { display: inline-flex; align-items: center; height: 46px; overflow: hidden; flex-shrink: 0; }
+    .brand-logo-white { height: 84px; width: auto; object-fit: contain; margin: -19px 0; display: block; }
+    .brand-divider { width: 1px; height: 20px; background: rgba(255, 255, 255, 0.18); flex-shrink: 0; }
+    .brand-course-label { font-size: 13px; font-weight: 600; color: var(--slate-200); white-space: nowrap; }
+    .header-actions { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .header-student-btn, .header-teacher-link {
+      background: none; border: none; font-family: inherit; font-size: 13px; cursor: pointer; padding: 4px 0; transition: color 0.15s;
+    }
+    .header-student-btn { color: var(--slate-200); font-weight: 500; }
+    .header-student-btn:hover { color: var(--white); }
+    .header-teacher-link { color: var(--gold-500); font-weight: 700; }
+    .header-teacher-link:hover { color: var(--gold-400); }
+    .header-teacher-link.is-active { color: var(--teal-300); }
+    .header-back-link { color: var(--slate-200); text-decoration: none; font-size: 13px; font-weight: 600; white-space: nowrap; }
+    .header-back-link:hover { color: var(--white); }
+
+    /* CONTAINER & HERO */
+    .page-container { max-width: 1120px; width: 100%; margin: 0 auto; padding: 28px 24px 64px; flex: 1; }
+    .workspace-hero-banner {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      min-height: 215px;
+      display: flex;
+      align-items: flex-end;
+      padding: 36px 40px;
+      margin-bottom: 24px;
+      background-color: var(--navy-900);
+      background-image:
+        linear-gradient(120deg, rgba(7, 21, 39, 0.92) 0%, rgba(0, 31, 84, 0.74) 55%, rgba(19, 62, 104, 0.44) 100%),
+        url('./img/studio-desk.jpg');
+      background-size: cover;
+      background-position: center 42%;
+      border: 1px solid rgba(212, 168, 67, 0.24);
+      box-shadow: var(--shadow-md);
+      color: var(--white);
+    }
+    .hero-content { max-width: 720px; position: relative; z-index: 2; }
+    .hero-title { font-size: clamp(1.75rem, 3.2vw, 2.45rem); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 10px; color: var(--white); }
+    .hero-title span { color: var(--gold-500); }
+    .hero-subtitle { font-size: 0.98rem; color: var(--slate-200); font-weight: 400; max-width: 60ch; }
+
+    /* SEGMENTED NAV */
+    .module-nav-grid {
+      display: flex; gap: 4px; background: var(--slate-100); border: 1px solid var(--slate-200);
+      padding: 5px; border-radius: var(--radius-md); margin-bottom: 14px; overflow-x: auto; scrollbar-width: thin;
+    }
+    .module-tab {
+      flex: 1 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background: transparent; border: 1px solid transparent; border-radius: var(--radius-sm);
+      padding: 10px 14px; font-family: inherit; font-size: 0.85rem; font-weight: 600;
+      color: var(--slate-600); cursor: pointer; transition: all 0.18s ease; white-space: nowrap;
+    }
+    .module-tab:hover { color: var(--navy-900); background: rgba(255, 255, 255, 0.55); }
+    .module-tab .tab-num { font-family: 'IBM Plex Mono', monospace; font-size: 0.76rem; font-weight: 700; color: var(--slate-500); }
+    .module-tab.active { background: var(--white); color: var(--navy-900); box-shadow: var(--shadow-sm); border-color: var(--slate-200); font-weight: 700; }
+    .module-tab.active .tab-num { color: var(--teal-700); }
+    .audio-status-bar { font-family: 'IBM Plex Mono', monospace; font-size: 0.76rem; color: var(--gold-600); font-weight: 600; min-height: 20px; margin-bottom: 14px; padding: 0 4px; }
+
+    /* PANELS & CARDS */
+    .module-panel { display: none; }
+    .module-panel.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .section-card { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-lg); padding: 32px; box-shadow: var(--shadow-sm); margin-bottom: 22px; }
+    .section-header { margin-bottom: 22px; }
+    .section-kicker { font-family: 'IBM Plex Mono', monospace; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal-700); margin-bottom: 6px; }
+    .section-title { font-size: 1.45rem; font-weight: 800; color: var(--navy-900); line-height: 1.25; margin-bottom: 6px; }
+    .section-lead { font-size: 0.95rem; color: var(--slate-600); }
+
+    /* TEACHER NOTE BOX */
+    .teacher-note-box { display: none; background: var(--gold-100); border: 1px solid var(--gold-border); border-radius: var(--radius-md); margin-bottom: 20px; overflow: hidden; }
+    body.teacher-mode .teacher-note-box { display: block; }
+    .teacher-note-box summary { padding: 12px 16px; font-size: 0.86rem; font-weight: 700; color: var(--navy-900); cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    .teacher-note-box summary::-webkit-details-marker { display: none; }
+    .teacher-note-badge { font-family: 'IBM Plex Mono', monospace; font-size: 0.71rem; font-weight: 700; text-transform: uppercase; color: var(--gold-600); background: var(--white); border: 1px solid var(--gold-border); padding: 2px 9px; border-radius: var(--radius-full); }
+    .teacher-note-body { padding: 12px 16px 16px; font-size: 0.84rem; color: var(--slate-800); border-top: 1px solid rgba(212, 168, 67, 0.24); }
+    .teacher-meta-line { font-size: 0.82rem; color: var(--navy-900); margin-bottom: 10px; background: var(--white); border: 1px solid rgba(212, 168, 67, 0.28); border-radius: var(--radius-sm); padding: 9px 12px; line-height: 1.5; }
+    .teacher-steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+    .teacher-step-item { background: var(--white); border: 1px solid rgba(212, 168, 67, 0.28); border-radius: var(--radius-sm); padding: 11px 13px; line-height: 1.52; min-width: 0; }
+    .teacher-step-item strong.step-kicker { display: block; font-size: 0.73rem; font-family: 'IBM Plex Mono', monospace; color: var(--gold-600); margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .teacher-step-item code { font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; background: var(--slate-100); padding: 1px 5px; border-radius: 4px; color: var(--navy-900); }
+
+    /* BUTTONS & AUDIO */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-family: inherit; font-size: 0.86rem; font-weight: 700; padding: 10px 18px; border-radius: var(--radius-sm); border: 1px solid transparent; cursor: pointer; transition: all 0.16s ease; text-decoration: none; }
+    .btn-primary { background: var(--navy-900); color: var(--white); }
+    .btn-primary:hover { background: var(--navy-700); }
+    .btn-teal { background: var(--teal-700); color: var(--white); }
+    .btn-teal:hover { background: var(--teal-800); }
+    .btn-outline { background: var(--white); color: var(--navy-900); border-color: var(--slate-300); }
+    .btn-outline:hover { border-color: var(--navy-900); background: var(--slate-50); }
+    .btn-sm { padding: 6px 12px; font-size: 0.78rem; }
+    .audio-btn { display: inline-flex; align-items: center; gap: 6px; background: var(--teal-50); color: var(--teal-800); border: 1px solid rgba(15, 118, 110, 0.25); border-radius: var(--radius-full); padding: 6px 13px; font-family: inherit; font-size: 0.78rem; font-weight: 700; cursor: pointer; transition: all 0.15s; }
+    .audio-btn:hover { background: var(--teal-700); color: var(--white); border-color: var(--teal-700); }
+
+    .choice-chip { background: var(--white); border: 1px solid var(--slate-300); border-radius: var(--radius-full); padding: 7px 15px; font-family: inherit; font-size: 0.84rem; font-weight: 600; color: var(--slate-800); cursor: pointer; transition: all 0.15s; }
+    .choice-chip:hover { border-color: var(--navy-900); background: var(--slate-50); }
+    .choice-chip.selected { background: var(--navy-900); color: var(--white); border-color: var(--navy-900); }
+    .status-pill { display: inline-block; font-family: 'IBM Plex Mono', monospace; font-size: 0.74rem; font-weight: 700; padding: 3px 10px; border-radius: var(--radius-full); margin-left: 6px; }
+    .status-ok { background: var(--teal-50); color: var(--teal-800); border: 1px solid rgba(15, 118, 110, 0.25); }
+    .status-err { background: var(--danger-50); color: var(--danger-600); border: 1px solid rgba(220, 38, 38, 0.25); }
+
+    /* MODULE 01 */
+    .hook-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin-bottom: 20px; }
+    .hook-card { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); overflow: hidden; display: flex; flex-direction: column; }
+    .hook-photo { width: 100%; height: 155px; object-fit: cover; object-position: center; display: block; }
+    .hook-body { padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+    .hook-prompt { font-weight: 700; color: var(--navy-900); font-size: 0.94rem; }
+    .hook-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+    /* MODULE 02 */
+    .set-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .num-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .num-tile {
+      background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-md);
+      padding: 14px 10px; text-align: center; cursor: pointer; transition: all 0.16s;
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+    }
+    .num-tile:hover { border-color: var(--teal-700); background: var(--teal-50); }
+    .num-digit { font-family: 'IBM Plex Mono', monospace; font-size: 1.65rem; font-weight: 700; color: var(--navy-900); line-height: 1.1; }
+    .num-word { font-size: 0.84rem; font-weight: 700; color: var(--teal-800); }
+    .num-note { font-family: 'IBM Plex Mono', monospace; font-size: 0.66rem; color: var(--gold-600); text-transform: uppercase; }
+    .set-check-box { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 16px 18px; margin-bottom: 24px; }
+    .week-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(115px, 1fr)); gap: 8px; margin: 12px 0 22px; }
+    .day-pill { background: var(--navy-900); color: var(--white); border-radius: var(--radius-sm); padding: 10px 8px; text-align: center; font-size: 0.86rem; font-weight: 700; border: 1px solid rgba(212, 168, 67, 0.35); }
+    .bin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 14px; }
+    .bin-item-card { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+    .bin-visual-cue { font-family: 'IBM Plex Mono', monospace; font-size: 1.25rem; font-weight: 700; color: var(--navy-900); background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-sm); padding: 10px 14px; text-align: center; }
+
+    /* MODULE 03 */
+    .scene-banner { border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--slate-200); margin-bottom: 20px; position: relative; max-height: 210px; }
+    .scene-banner img { width: 100%; height: 210px; object-fit: cover; display: block; }
+    .formula-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+    .formula-card { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+    .formula-tag { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; font-weight: 700; color: var(--teal-800); background: var(--teal-50); border: 1px solid rgba(15, 118, 110, 0.25); padding: 3px 9px; border-radius: var(--radius-full); align-self: flex-start; }
+    .formula-q { font-size: 1.05rem; font-weight: 800; color: var(--navy-900); }
+    .formula-a { font-size: 1.15rem; font-weight: 800; color: var(--teal-800); }
+
+    /* MODULE 04 */
+    .speaker-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .speaker-card { display: flex; align-items: center; gap: 14px; background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 12px 16px; }
+    .speaker-avatar { width: 58px; height: 58px; border-radius: 50%; object-fit: cover; object-position: center top; flex-shrink: 0; border: 1px solid var(--gold-border); }
+    .listen-item { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 16px 18px; margin-bottom: 12px; display: flex; flex-direction: column; gap: 10px; }
+    .transcript-box { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 16px; margin-top: 14px; }
+    .transcript-box.is-locked .transcript-lines { display: none; }
+    .transcript-box.is-unlocked .transcript-lock-msg { display: none; }
+
+    /* MODULE 05 */
+    .context-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .context-card { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+
+    /* MODULE 06 */
+    .pair-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-bottom: 20px; }
+    .pair-box { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+    .pair-photo { width: 100%; height: 170px; object-fit: cover; object-position: center top; border-radius: var(--radius-sm); }
+    .secret-display { background: var(--navy-950); color: var(--white); border-radius: var(--radius-md); padding: 18px; text-align: center; border: 1px solid var(--gold-border); }
+    .secret-display .cat { font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem; color: var(--gold-400); text-transform: uppercase; letter-spacing: 0.08em; }
+    .secret-display .val { font-size: 1.55rem; font-weight: 800; margin-top: 4px; }
+    .text-input { width: 100%; padding: 10px 12px; border: 1px solid var(--slate-300); border-radius: var(--radius-sm); font-family: inherit; font-size: 0.92rem; color: var(--navy-900); background: var(--white); }
+    .text-input:focus { outline: 2px solid var(--teal-500); border-color: var(--teal-700); }
+    .checklist-box { background: var(--teal-50); border: 1px solid rgba(15, 118, 110, 0.25); border-radius: var(--radius-md); padding: 18px; margin-top: 14px; }
+    .check-row { display: flex; align-items: center; gap: 10px; margin: 8px 0; font-size: 0.9rem; font-weight: 600; color: var(--navy-900); cursor: pointer; }
+
+    /* MODULE 07 */
+    .exit-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .field-group label { display: block; font-family: 'IBM Plex Mono', monospace; font-size: 0.76rem; font-weight: 700; color: var(--navy-900); margin-bottom: 6px; text-transform: uppercase; }
+
+    /* FOOTER & MODAL */
+    .module-footer-nav { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 12px; }
+    .studio-site-footer { background: var(--navy-950); border-top: 1px solid rgba(212, 168, 67, 0.28); color: var(--slate-200); padding: 26px 24px; margin-top: 32px; }
+    .footer-inner { max-width: 1120px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; font-size: 0.84rem; }
+    .footer-brand-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .footer-logo-wrap { display: inline-flex; align-items: center; height: 34px; overflow: hidden; }
+    .footer-logo-white { height: 64px; width: auto; object-fit: contain; margin: -15px 0; display: block; }
+    .footer-teacher-btn { background: transparent; color: var(--gold-400); font-family: inherit; font-size: 0.84rem; font-weight: 700; padding: 7px 15px; border-radius: var(--radius-full); border: 1px solid rgba(212, 168, 67, 0.4); cursor: pointer; }
+    .footer-teacher-btn:hover { background: rgba(212, 168, 67, 0.14); color: var(--white); }
+
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(7, 21, 39, 0.72); backdrop-filter: blur(8px); z-index: 300; align-items: center; justify-content: center; padding: 20px; }
+    .modal-backdrop.is-open { display: flex; }
+    .modal-card { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-lg); padding: 26px; width: 100%; max-width: 440px; box-shadow: var(--shadow-md); }
+    .modal-kicker { font-family: 'IBM Plex Mono', monospace; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; color: var(--teal-700); margin-bottom: 6px; }
+    .modal-card h3 { font-size: 1.2rem; font-weight: 800; color: var(--navy-900); margin-bottom: 8px; }
+    .modal-desc { font-size: 0.9rem; color: var(--slate-600); margin-bottom: 16px; }
+    .modal-error { margin-top: 8px; font-size: 0.82rem; font-weight: 600; color: var(--danger-600); min-height: 18px; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+
+    @media (max-width: 720px) {
+      .header-inner { height: auto; padding: 10px 16px; flex-wrap: wrap; }
+      .brand-divider, .brand-course-label { display: none; }
+      .page-container { padding: 18px 14px 48px; }
+      .workspace-hero-banner { padding: 26px 20px; min-height: 180px; }
+      .section-card { padding: 20px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../index.html" class="brand-lockup">
+        <span class="brand-logo-wrap">
+          <img src="../../../assets/logo-white-lockup.webp" onerror="this.onerror=null;this.src='https://learning-development-studio.github.io/english-hub/assets/logo-white-lockup.webp';" alt="Learning &amp; Development Studio" class="brand-logo-white">
+        </span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-course-label">Pre-A1 &middot; Unit 03 &middot; PA-03</span>
+      </a>
+      <div class="header-actions">
+        <button type="button" class="header-student-btn" id="studentNameBtn" onclick="openStudentModal()">Student &middot; Guest</button>
+        <button type="button" class="header-teacher-link" id="teacherToggleBtn" onclick="openTeacherModal()">Teacher's Version</button>
+        <a href="../index.html" class="header-back-link">&larr; Unit 03 Hub</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <header class="workspace-hero-banner">
+      <div class="hero-content">
+        <h1 class="hero-title">Numbers &amp; <span>Practical Data</span></h1>
+        <p class="hero-subtitle">Use numbers 0&ndash;20, days Monday&ndash;Sunday, and ROOM, TIME, PRICE, and DAY with short answers.</p>
+      </div>
+    </header>
+
+    <nav class="module-nav-grid" role="tablist" aria-label="Lesson Modules">
+      <button type="button" class="module-tab active" data-tab="m01" role="tab" aria-selected="true"><span class="tab-num">01</span> Warm-Up</button>
+      <button type="button" class="module-tab" data-tab="m02" role="tab" aria-selected="false"><span class="tab-num">02</span> Numbers &amp; Days</button>
+      <button type="button" class="module-tab" data-tab="m03" role="tab" aria-selected="false"><span class="tab-num">03</span> Key Questions</button>
+      <button type="button" class="module-tab" data-tab="m04" role="tab" aria-selected="false"><span class="tab-num">04</span> Listening</button>
+      <button type="button" class="module-tab" data-tab="m05" role="tab" aria-selected="false"><span class="tab-num">05</span> In Context</button>
+      <button type="button" class="module-tab" data-tab="m06" role="tab" aria-selected="false"><span class="tab-num">06</span> Pair Practice</button>
+      <button type="button" class="module-tab" data-tab="m07" role="tab" aria-selected="false"><span class="tab-num">07</span> Exit Ticket</button>
+    </nav>
+
+    <div class="audio-status-bar" id="audioStatusGlobal" aria-live="polite"></div>
+
+    <!-- MODULE 01 -->
+    <section class="module-panel active" id="m01" role="tabpanel">
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-kicker">Module 01 &middot; Studio Check</div>
+          <h2 class="section-title">In the Studio</h2>
+          <p class="section-lead">1. Listen and look at the photo. 2. Tap Yes or No. 3. Say the word aloud.</p>
+        </div>
+
+        <details class="teacher-note-box">
+          <summary>Guion Docente en Vivo &middot; M&oacute;dulo 01: Quick Verdict (Studio Desk) <span class="teacher-note-badge">100% [P] + Preguntas en uso</span></summary>
+          <div class="teacher-note-body">
+            <div class="teacher-meta-line"><strong>Objetivo observable:</strong> Activar objetos y confirmaci&oacute;n <code>Yes / No</code> de U02 + exposici&oacute;n natural a <code>Where? / What time? / How much? / What day?</code> antes de verlos en bloques. <strong>Frontera [F]:</strong> Cero <code>Is this...?</code>, cero <code>It's...</code>.</div>
+            <div class="teacher-steps-grid">
+              <div class="teacher-step-item"><strong class="step-kicker">1 &middot; Haz</strong>Se&ntilde;ala el cuaderno y la pluma en la foto del escritorio. Haz gesto de duda con la mano.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">2 &middot; Di (Guion literal)</strong>&ldquo;Look. Show me a notebook. Yes or No?&rdquo; &rarr; Al final de la ronda, pregunta naturalmente mirando tu reloj/puerta: &ldquo;Where? What time? What day?&rdquo; (sin explicar reglas).</div>
+              <div class="teacher-step-item"><strong class="step-kicker">3 &middot; Alumno + Turno</strong>Modelado grupal &rarr; respuesta coral <code>Yes / No</code> &rarr; turno individual se&ntilde;alando un objeto real en su mesa.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">4 &middot; Errores L1 + Correcci&oacute;n</strong>Si dicen <em>&ldquo;si&rdquo;</em> o responden con oraci&oacute;n larga inventada, sonre&iacute;r y modelar corto: &ldquo;Yes. A notebook.&rdquo;</div>
+              <div class="teacher-step-item"><strong class="step-kicker">5 &middot; CCQ + Clave + Paso</strong>Claves: 1) <code>Yes</code> (notebook), 2) <code>No</code> (no hay silla en primer plano / pluma s&iacute;), 3) <code>Yes</code> (cards). Paso cuando todos respondan <code>Yes/No</code> sin titubear.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">6 &middot; Apoyos A/B/C + Audio en vivo</strong><strong>A:</strong> se&ntilde;alar objeto real. <strong>B:</strong> repetir lento. <strong>C:</strong> dar dos opciones. <strong>Audios:</strong> <code>pa03-warmup-1</code>: &ldquo;Show me a notebook.&rdquo; | <code>pa03-warmup-2</code>: &ldquo;Show me a bag.&rdquo; | <code>pa03-warmup-3</code>: &ldquo;Where? What time? How much? What day?&rdquo;</div>
+            </div>
+          </div>
+        </details>
+
+        <div class="hook-grid">
+          <div class="hook-card">
+            <img class="hook-photo" src="./img/studio-desk.jpg" alt="Studio desk with notebook and pen">
+            <div class="hook-body">
+              <div class="hook-prompt">1. &ldquo;Show me a notebook.&rdquo;</div>
+              <div class="hook-actions">
+                <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pa03-warmup-1.mp3', this)">&#9654; Listen</button>
+                <button type="button" class="choice-chip" onclick="checkWarmup(0, 'yes', this)">Yes</button>
+                <button type="button" class="choice-chip" onclick="checkWarmup(0, 'no', this)">No</button>
+                <span class="status-pill" id="wu-st-0"></span>
+              </div>
+            </div>
+          </div>
+          <div class="hook-card">
+            <img class="hook-photo" src="./img/studio-cards.jpg" alt="Study table with cards and notebook">
+            <div class="hook-body">
+              <div class="hook-prompt">2. &ldquo;Show me a bag.&rdquo;</div>
+              <div class="hook-actions">
+                <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pa03-warmup-2.mp3', this)">&#9654; Listen</button>
+                <button type="button" class="choice-chip" onclick="checkWarmup(1, 'yes', this)">Yes</button>
+                <button type="button" class="choice-chip" onclick="checkWarmup(1, 'no', this)">No</button>
+                <span class="status-pill" id="wu-st-1"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="set-check-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <div>
+              <strong style="color:var(--navy-900);">Listen to Elena &amp; Mateo at the Studio</strong>
+              <p style="font-size:0.88rem; color:var(--slate-600);">Tap Listen. Notice the 4 short questions.</p>
+            </div>
+            <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pa03-warmup-3.mp3', this)">&#9654; Listen in Context</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="module-footer-nav">
+        <span></span>
+        <button type="button" class="btn btn-primary" onclick="goToTab('m02')">Next: Numbers &amp; Days &rarr;</button>
+      </div>
+    </section>
+
+    <!-- MODULE 02 -->
+    <section class="module-panel" id="m02" role="tabpanel">
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-kicker">Module 02 &middot; 0&ndash;20, Days &amp; Categories</div>
+          <h2 class="section-title">Numbers 0&ndash;20 &amp; Days</h2>
+          <p class="section-lead">1. Tap a set (0&ndash;5, 6&ndash;10, 11&ndash;15, 16&ndash;20). 2. Listen and repeat. 3. Check each set.</p>
+        </div>
+
+        <details class="teacher-note-box">
+          <summary>Guion Docente en Vivo &middot; M&oacute;dulo 02: Sets 0&ndash;20, Week Strip &amp; Category Bin Sort <span class="teacher-note-badge">Sin escribir palabras</span></summary>
+          <div class="teacher-note-body">
+            <div class="teacher-meta-line"><strong>Objetivo observable:</strong> Relacionar forma oral y numeral <code>0&ndash;20</code> por conjuntos (<code>zero</code> solo reconocimiento), reconocer <code>Monday&ndash;Sunday</code> con soporte visual y clasificar en <code>ROOM / TIME / PRICE / DAY</code> desde pregunta o&iacute;da sin etiqueta impresa. <strong>Frontera [F]:</strong> Cero escritura de n&uacute;meros en palabras, cero <code>thirty/forty</code>.</div>
+            <div class="teacher-steps-grid">
+              <div class="teacher-step-item"><strong class="step-kicker">1 &middot; Haz</strong>Proyecta un conjunto a la vez. Se&ntilde;ala con el dedo el n&uacute;mero mientras lo dices lento.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">2 &middot; Di (Guion literal)</strong>&ldquo;Listen and point: zero, one, two, three, four, five.&rdquo; &rarr; En <code>Bin Sort</code>: &ldquo;Listen to the question. Tap ROOM, TIME, PRICE, or DAY.&rdquo;</div>
+              <div class="teacher-step-item"><strong class="step-kicker">3 &middot; Alumno + Turno</strong>Eco grupal por conjunto &rarr; comprobaci&oacute;n individual tocando el numeral o&iacute;do &rarr; clasificaci&oacute;n en los 4 contenedores sin leer etiqueta en la tarjeta.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">4 &middot; Errores L1 + Correcci&oacute;n</strong>Confusi&oacute;n <code>three / thirteen</code> o <code>five / fifteen</code>: exagerar el acento final de <code>-teen</code> con gesto de alargar la mano.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">5 &middot; CCQ + Clave + Paso</strong>Claves Bin Sort: 1) <code>ROOM</code> (Where?), 2) <code>TIME</code> (What time?), 3) <code>PRICE</code> (How much?), 4) <code>DAY</code> (What day?).</div>
+              <div class="teacher-step-item"><strong class="step-kicker">6 &middot; Apoyos A/B/C + Audio en vivo</strong><strong>A:</strong> repetir lento. <strong>B:</strong> reducir a 2 opciones. <strong>Audios:</strong> <code>pa03-num-set1..4</code> (conjuntos), <code>pa03-days</code> (Monday..Sunday), <code>pa03-bin-1..4</code> (Where? / What time? / How much? / What day?), <code>pa03-sound-1..2</code>.</div>
+            </div>
+          </div>
+        </details>
+
+        <div class="set-tabs" role="tablist" aria-label="Number Sets">
+          <button type="button" class="choice-chip selected" onclick="selectNumSet(0, this)">Set 1: 0&ndash;5</button>
+          <button type="button" class="choice-chip" onclick="selectNumSet(1, this)">Set 2: 6&ndash;10</button>
+          <button type="button" class="choice-chip" onclick="selectNumSet(2, this)">Set 3: 11&ndash;15</button>
+          <button type="button" class="choice-chip" onclick="selectNumSet(3, this)">Set 4: 16&ndash;20</button>
+        </div>
+
+        <div style="margin-bottom: 12px;">
+          <button type="button" class="audio-btn" id="numSetAudioBtn" onclick="playNumSetAudio(this)">&#9654; Listen to Set 1 (0&ndash;5)</button>
+        </div>
+
+        <div class="num-grid" id="numGrid"></div>
+
+        <div class="set-check-box" id="numSetCheckBox">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+            <strong style="color:var(--navy-900);" id="setCheckPrompt">Check Set 1: Listen and tap the number.</strong>
+            <button type="button" class="audio-btn" onclick="playSetCheckAudio(this)">&#9654; Listen</button>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;" id="setCheckOptions"></div>
+        </div>
+
+        <h3 style="font-size:1.1rem; font-weight:800; color:var(--navy-900); margin-bottom:6px;">Sound Focus: 3 / 13 &amp; 5 / 15</h3>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:24px;">
+          <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pa03-sound-1.mp3', this)">&#9654; three &middot; thirteen</button>
+          <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pa03-sound-2.mp3', this)">&#9654; five &middot; fifteen</button>
+        </div>
+
+        <h3 style="font-size:1.1rem; font-weight:800; color:var(--navy-900); margin-bottom:6px;">Days of the Week</h3>
+        <p style="font-size:0.9rem; color:var(--slate-600); margin-bottom:10px;">Listen and point to each day.</p>
+        <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pa03-days.mp3', this)">&#9654; Listen: Monday to Sunday</button>
+        <div class="week-strip">
+          <div class="day-pill">Monday</div>
+          <div class="day-pill">Tuesday</div>
+          <div class="day-pill">Wednesday</div>
+          <div class="day-pill">Thursday</div>
+          <div class="day-pill">Friday</div>
+          <div class="day-pill">Saturday</div>
+          <div class="day-pill">Sunday</div>
+        </div>
+
+        <h3 style="font-size:1.1rem; font-weight:800; color:var(--navy-900); margin-bottom:6px;">Listen &amp; Sort: ROOM &middot; TIME &middot; PRICE &middot; DAY</h3>
+        <p style="font-size:0.9rem; color:var(--slate-600);">1. Tap Listen. 2. Tap the matching category.</p>
+        <div class="bin-grid">
+          <div class="bin-item-card">
+            <div class="bin-visual-cue">2</div>
+            <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pa03-bin-1.mp3', this)">&#9654; Listen Question</button>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="choice-chip" onclick="checkBin(0, 'ROOM', this)">ROOM</button>
+              <button type="button" class="choice-chip" onclick="checkBin(0, 'TIME', this)">TIME</button>
+              <button type="button" class="choice-chip" onclick="checkBin(0, 'PRICE', this)">PRICE</button>
+              <button type="button" class="choice-chip" onclick="checkBin(0, 'DAY', this)">DAY</button>
+            </div>
+            <span class="status-pill" id="bin-st-0"></span>
+          </div>
+          <div class="bin-item-card">
+            <div class="bin-visual-cue">5:00</div>
+            <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pa03-bin-2.mp3', this)">&#9654; Listen Question</button>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="choice-chip" onclick="checkBin(1, 'ROOM', this)">ROOM</button>
+              <button type="button" class="choice-chip" onclick="checkBin(1, 'TIME', this)">TIME</button>
+              <button type="button" class="choice-chip" onclick="checkBin(1, 'PRICE', this)">PRICE</button>
+              <button type="button" class="choice-chip" onclick="checkBin(1, 'DAY', this)">DAY</button>
+            </div>
+            <span class="status-pill" id="bin-st-1"></span>
+          </div>
+          <div class="bin-item-card">
+            <div class="bin-visual-cue">$1</div>
+            <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pa03-bin-3.mp3', this)">&#9654; Listen Question</button>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="choice-chip" onclick="checkBin(2, 'ROOM', this)">ROOM</button>
+              <button type="button" class="choice-chip" onclick="checkBin(2, 'TIME', this)">TIME</button>
+              <button type="button" class="choice-chip" onclick="checkBin(2, 'PRICE', this)">PRICE</button>
+              <button type="button" class="choice-chip" onclick="checkBin(2, 'DAY', this)">DAY</button>
+            </div>
+            <span class="status-pill" id="bin-st-2"></span>
+          </div>
+          <div class="bin-item-card">
+            <div class="bin-visual-cue">Mon &ndash; Sun</div>
+            <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pa03-bin-4.mp3', this)">&#9654; Listen Question</button>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="choice-chip" onclick="checkBin(3, 'ROOM', this)">ROOM</button>
+              <button type="button" class="choice-chip" onclick="checkBin(3, 'TIME', this)">TIME</button>
+              <button type="button" class="choice-chip" onclick="checkBin(3, 'PRICE', this)">PRICE</button>
+              <button type="button" class="choice-chip" onclick="checkBin(3, 'DAY', this)">DAY</button>
+            </div>
+            <span class="status-pill" id="bin-st-3"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="module-footer-nav">
+        <button type="button" class="btn btn-outline" onclick="goToTab('m01')">&larr; Warm-Up</button>
+        <button type="button" class="btn btn-primary" onclick="goToTab('m03')">Next: Key Questions &rarr;</button>
+      </div>
+    </section>
+
+    <!-- MODULE 03 -->
+    <section class="module-panel" id="m03" role="tabpanel">
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-kicker">Module 03 &middot; Fixed Questions &amp; Short Answers</div>
+          <h2 class="section-title">Key Questions &amp; Answers</h2>
+          <p class="section-lead">Listen and repeat each question and short answer.</p>
+        </div>
+
+        <details class="teacher-note-box">
+          <summary>Guion Docente en Vivo &middot; M&oacute;dulo 03: Bloques Fijos de Pregunta y Respuesta <span class="teacher-note-badge">Respuestas Breves Puras</span></summary>
+          <div class="teacher-note-body">
+            <div class="teacher-meta-line"><strong>Objetivo observable:</strong> Fijar las 4 preguntas formulaicas ya o&iacute;das con sus respuestas breves puras y rangos cerrados (<code>ROOM 1&ndash;5</code>, <code>1&ndash;12 o'clock</code>, <code>1&ndash;20 pesos</code> con <code>one peso</code> singular, <code>Monday&ndash;Sunday</code>).</div>
+            <div class="teacher-steps-grid">
+              <div class="teacher-step-item"><strong class="step-kicker">1 &middot; Haz</strong>Se&ntilde;ala cada tarjeta en pantalla como bloque completo (sin dividir palabras).</div>
+              <div class="teacher-step-item"><strong class="step-kicker">2 &middot; Di (Guion literal)</strong>&ldquo;Where? Room two. &mdash; What time? Five o'clock. &mdash; How much? One peso. Ten pesos. &mdash; What day? Monday.&rdquo;</div>
+              <div class="teacher-step-item"><strong class="step-kicker">3 &middot; Alumno + Turno</strong>T&uacute; preguntas &rarr; grupo responde corto &rarr; invierte roles: alumno pregunta y t&uacute; respondes.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">4 &middot; Errores L1 + Correcci&oacute;n</strong>Si dicen <em>&ldquo;One pesos&rdquo;</em> o <em>&ldquo;It is ten pesos&rdquo;</em>, recordar con gesto de 1 dedo: &ldquo;One peso. Ten pesos.&rdquo;</div>
+              <div class="teacher-step-item"><strong class="step-kicker">5 &middot; CCQ + Clave + Paso</strong>Pregunta: &ldquo;For room: Where? or How much?&rdquo; &rarr; <code>Where?</code>. &ldquo;For 1: One peso or One pesos?&rdquo; &rarr; <code>One peso</code>.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">6 &middot; Apoyos A/B/C + Audio en vivo</strong><strong>Audios:</strong> <code>pa03-formula-1</code> (&ldquo;Where? Room two.&rdquo;), <code>pa03-formula-2</code> (&ldquo;What time? Five o'clock.&rdquo;), <code>pa03-formula-3</code> (&ldquo;How much? One peso. Ten pesos.&rdquo;), <code>pa03-formula-4</code> (&ldquo;What day? Monday.&rdquo;).</div>
+            </div>
+          </div>
+        </details>
+
+        <div class="scene-banner">
+          <img src="./img/studio-cards.jpg" alt="Studio table with practical data cards">
+        </div>
+
+        <div class="formula-grid">
+          <div class="formula-card">
+            <span class="formula-tag">ROOM 1&ndash;5</span>
+            <div class="formula-q">Where?</div>
+            <div class="formula-a">Room two</div>
+            <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pa03-formula-1.mp3', this)">&#9654; Listen</button>
+          </div>
+          <div class="formula-card">
+            <span class="formula-tag">TIME 1&ndash;12</span>
+            <div class="formula-q">What time?</div>
+            <div class="formula-a">Five o'clock</div>
+            <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pa03-formula-2.mp3', this)">&#9654; Listen</button>
+          </div>
+          <div class="formula-card">
+            <span class="formula-tag">PRICE 1&ndash;20</span>
+            <div class="formula-q">How much?</div>
+            <div class="formula-a">One peso / Ten pesos</div>
+            <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pa03-formula-3.mp3', this)">&#9654; Listen</button>
+          </div>
+          <div class="formula-card">
+            <span class="formula-tag">DAY</span>
+            <div class="formula-q">What day?</div>
+            <div class="formula-a">Monday</div>
+            <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pa03-formula-4.mp3', this)">&#9654; Listen</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="module-footer-nav">
+        <button type="button" class="btn btn-outline" onclick="goToTab('m02')">&larr; Numbers &amp; Days</button>
+        <button type="button" class="btn btn-primary" onclick="goToTab('m04')">Next: Listening &rarr;</button>
+      </div>
+    </section>
+
+    <!-- MODULE 04 -->
+    <section class="module-panel" id="m04" role="tabpanel">
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-kicker">Module 04 &middot; Slow Studio Audio</div>
+          <h2 class="section-title">Listening</h2>
+          <p class="section-lead">1. Listen to Elena and Mateo. 2. Tap the number or day you hear.</p>
+        </div>
+
+        <details class="teacher-note-box">
+          <summary>Guion Docente en Vivo &middot; M&oacute;dulo 04: Slow Studio Audio (Transcripci&oacute;n Bloqueada) <span class="teacher-note-badge">Incluye reconocimiento de zero</span></summary>
+          <div class="teacher-note-body">
+            <div class="teacher-meta-line"><strong>Objetivo observable:</strong> Identificar cifras (<code>0&ndash;20</code>) y d&iacute;as en mensajes lentos y repetibles. La transcripci&oacute;n se desbloquea al contestar los 5 reactivos o en Modo Docente.</div>
+            <div class="teacher-steps-grid">
+              <div class="teacher-step-item"><strong class="step-kicker">1 &middot; Haz</strong>Indica escuchar primero sin abrir texto. Repite dos veces si el alumno dice <code>Again, please</code>.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">2 &middot; Di (Guion literal)</strong>&ldquo;Listen to Elena. Tap what you hear. Need it again? Say: Again, please.&rdquo;</div>
+              <div class="teacher-step-item"><strong class="step-kicker">3 &middot; Alumno + Turno</strong>Escucha individual &rarr; selecci&oacute;n en pantalla &rarr; verificaci&oacute;n en voz alta antes de pasar al siguiente audio.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">4 &middot; Errores L1 + Correcci&oacute;n</strong>Si confunde <code>fourteen</code> con <code>four</code>, repetir lento marcando <code>-teen</code>.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">5 &middot; CCQ + Clave + Paso</strong>Claves: 1) <code>Room 4</code>, 2) <code>9:00</code>, 3) <code>1 peso</code>, 4) <code>Friday</code>, 5) <code>0</code> (zero, solo reconocimiento).</div>
+              <div class="teacher-step-item"><strong class="step-kicker">6 &middot; Apoyos A/B/C + Audio en vivo</strong><strong>Audios:</strong> <code>pa03-listen-1</code> (&ldquo;Where? Room four.&rdquo;), <code>pa03-listen-2</code> (&ldquo;What time? Nine o'clock.&rdquo;), <code>pa03-listen-3</code> (&ldquo;How much? One peso.&rdquo;), <code>pa03-listen-4</code> (&ldquo;What day? Friday.&rdquo;), <code>pa03-listen-5</code> (&ldquo;Zero.&rdquo;).</div>
+            </div>
+          </div>
+        </details>
+
+        <div class="speaker-row">
+          <div class="speaker-card">
+            <img class="speaker-avatar" src="./img/speaker-elena.jpg" alt="Elena at the Studio">
+            <div>
+              <strong style="color:var(--navy-900);">Elena</strong>
+              <p style="font-size:0.84rem; color:var(--slate-600);">Studio Coordinator</p>
+            </div>
+          </div>
+          <div class="speaker-card">
+            <img class="speaker-avatar" src="./img/speaker-mateo.jpg" alt="Mateo at the Studio">
+            <div>
+              <strong style="color:var(--navy-900);">Mateo</strong>
+              <p style="font-size:0.84rem; color:var(--slate-600);">Studio Student</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="listen-item">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <strong>1. Elena &middot; Room</strong>
+            <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pa03-listen-1.mp3', this)">&#9654; Listen</button>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <button type="button" class="choice-chip" onclick="checkListen(0, 'r2', this)">Room 2</button>
+            <button type="button" class="choice-chip" onclick="checkListen(0, 'r4', this)">Room 4</button>
+            <button type="button" class="choice-chip" onclick="checkListen(0, 'r5', this)">Room 5</button>
+            <span class="status-pill" id="li-st-0"></span>
+          </div>
+        </div>
+
+        <div class="listen-item">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <strong>2. Mateo &middot; Time</strong>
+            <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pa03-listen-2.mp3', this)">&#9654; Listen</button>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <button type="button" class="choice-chip" onclick="checkListen(1, 't7', this)">7:00</button>
+            <button type="button" class="choice-chip" onclick="checkListen(1, 't9', this)">9:00</button>
+            <button type="button" class="choice-chip" onclick="checkListen(1, 't12', this)">12:00</button>
+            <span class="status-pill" id="li-st-1"></span>
+          </div>
+        </div>
+
+        <div class="listen-item">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <strong>3. Elena &middot; Price</strong>
+            <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pa03-listen-3.mp3', this)">&#9654; Listen</button>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <button type="button" class="choice-chip" onclick="checkListen(2, 'p1', this)">1 peso</button>
+            <button type="button" class="choice-chip" onclick="checkListen(2, 'p10', this)">10 pesos</button>
+            <button type="button" class="choice-chip" onclick="checkListen(2, 'p20', this)">20 pesos</button>
+            <span class="status-pill" id="li-st-2"></span>
+          </div>
+        </div>
+
+        <div class="listen-item">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <strong>4. Mateo &middot; Day</strong>
+            <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pa03-listen-4.mp3', this)">&#9654; Listen</button>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <button type="button" class="choice-chip" onclick="checkListen(3, 'mon', this)">Monday</button>
+            <button type="button" class="choice-chip" onclick="checkListen(3, 'wed', this)">Wednesday</button>
+            <button type="button" class="choice-chip" onclick="checkListen(3, 'fri', this)">Friday</button>
+            <span class="status-pill" id="li-st-3"></span>
+          </div>
+        </div>
+
+        <div class="listen-item">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <strong>5. Number Recognition</strong>
+            <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pa03-listen-5.mp3', this)">&#9654; Listen</button>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <button type="button" class="choice-chip" onclick="checkListen(4, '0', this)">0</button>
+            <button type="button" class="choice-chip" onclick="checkListen(4, '10', this)">10</button>
+            <button type="button" class="choice-chip" onclick="checkListen(4, '15', this)">15</button>
+            <span class="status-pill" id="li-st-4"></span>
+          </div>
+        </div>
+
+        <div class="transcript-box is-locked" id="transcriptBox">
+          <strong style="color:var(--navy-900); font-size:0.9rem;">Audio Script</strong>
+          <p class="transcript-lock-msg" style="font-size:0.86rem; color:var(--slate-600); margin-top:4px;">Answer all 5 listening items to unlock the script.</p>
+          <div class="transcript-lines" style="font-size:0.86rem; color:var(--slate-700); margin-top:6px;">
+            <p>1. Elena: &ldquo;Where? Room four.&rdquo;</p>
+            <p>2. Mateo: &ldquo;What time? Nine o'clock.&rdquo;</p>
+            <p>3. Elena: &ldquo;How much? One peso.&rdquo;</p>
+            <p>4. Mateo: &ldquo;What day? Friday.&rdquo;</p>
+            <p>5. Elena: &ldquo;Zero.&rdquo;</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="module-footer-nav">
+        <button type="button" class="btn btn-outline" onclick="goToTab('m03')">&larr; Key Questions</button>
+        <button type="button" class="btn btn-primary" onclick="goToTab('m05')">Next: In Context &rarr;</button>
+      </div>
+    </section>
+
+    <!-- MODULE 05 -->
+    <section class="module-panel" id="m05" role="tabpanel">
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-kicker">Module 05 &middot; Same Number, Different Meaning</div>
+          <h2 class="section-title">In Context</h2>
+          <p class="section-lead">1. Read the question. 2. Tap the matching answer.</p>
+        </div>
+
+        <details class="teacher-note-box">
+          <summary>Guion Docente en Vivo &middot; M&oacute;dulo 05: Same Number, Different Meaning <span class="teacher-note-badge">Contraste de Categor&iacute;a</span></summary>
+          <div class="teacher-note-body">
+            <div class="teacher-meta-line"><strong>Objetivo observable:</strong> Distinguir que una misma cifra (ej. <code>5</code> o <code>1</code>) cambia de significado seg&uacute;n la pregunta (<code>Room five</code> vs <code>Five o'clock</code> vs <code>Five pesos</code>; <code>One peso</code> singular).</div>
+            <div class="teacher-steps-grid">
+              <div class="teacher-step-item"><strong class="step-kicker">1 &middot; Haz</strong>Escribe <code>5</code> en el pizarr&oacute;n y se&ntilde;ala tres situaciones distintas (puerta, reloj digital, moneda).</div>
+              <div class="teacher-step-item"><strong class="step-kicker">2 &middot; Di (Guion literal)</strong>&ldquo;Number five. Listen: Where? Room five. What time? Five o'clock. How much? Five pesos.&rdquo;</div>
+              <div class="teacher-step-item"><strong class="step-kicker">3 &middot; Alumno + Turno</strong>Trabajo individual en los 4 reactivos &rarr; lectura en voz alta del par pregunta + respuesta.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">4 &middot; Errores L1 + Correcci&oacute;n</strong>Si responde solo &ldquo;Five&rdquo;, pedir categor&iacute;a completa: &ldquo;Room five / Five o'clock / Five pesos.&rdquo;</div>
+              <div class="teacher-step-item"><strong class="step-kicker">5 &middot; CCQ + Clave + Paso</strong>Claves: 1) <code>Room five</code>, 2) <code>Five o'clock</code>, 3) <code>One peso</code>, 4) <code>Thursday</code>.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">6 &middot; Apoyos A/B/C + Audio en vivo</strong><strong>A:</strong> se&ntilde;alar pregunta clave. <strong>B:</strong> modelar respuesta. Sin audio MP3 extra; lectura directa guiada.</div>
+            </div>
+          </div>
+        </details>
+
+        <div class="context-grid">
+          <div class="context-card">
+            <div class="formula-q">1. &ldquo;Where?&rdquo;</div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="choice-chip" onclick="checkContext(0, 'a', this)">Room five</button>
+              <button type="button" class="choice-chip" onclick="checkContext(0, 'b', this)">Five o'clock</button>
+              <button type="button" class="choice-chip" onclick="checkContext(0, 'c', this)">Five pesos</button>
+            </div>
+            <span class="status-pill" id="ctx-st-0"></span>
+          </div>
+          <div class="context-card">
+            <div class="formula-q">2. &ldquo;What time?&rdquo;</div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="choice-chip" onclick="checkContext(1, 'a', this)">Room five</button>
+              <button type="button" class="choice-chip" onclick="checkContext(1, 'b', this)">Five o'clock</button>
+              <button type="button" class="choice-chip" onclick="checkContext(1, 'c', this)">Five pesos</button>
+            </div>
+            <span class="status-pill" id="ctx-st-1"></span>
+          </div>
+          <div class="context-card">
+            <div class="formula-q">3. &ldquo;How much?&rdquo; (1)</div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="choice-chip" onclick="checkContext(2, 'a', this)">One peso</button>
+              <button type="button" class="choice-chip" onclick="checkContext(2, 'b', this)">One o'clock</button>
+              <button type="button" class="choice-chip" onclick="checkContext(2, 'c', this)">Room one</button>
+            </div>
+            <span class="status-pill" id="ctx-st-2"></span>
+          </div>
+          <div class="context-card">
+            <div class="formula-q">4. &ldquo;What day?&rdquo;</div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="choice-chip" onclick="checkContext(3, 'a', this)">Room three</button>
+              <button type="button" class="choice-chip" onclick="checkContext(3, 'b', this)">Thursday</button>
+              <button type="button" class="choice-chip" onclick="checkContext(3, 'c', this)">Twelve pesos</button>
+            </div>
+            <span class="status-pill" id="ctx-st-3"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="module-footer-nav">
+        <button type="button" class="btn btn-outline" onclick="goToTab('m04')">&larr; Listening</button>
+        <button type="button" class="btn btn-primary" onclick="goToTab('m06')">Next: Pair Practice &rarr;</button>
+      </div>
+    </section>
+
+    <!-- MODULE 06 -->
+    <section class="module-panel" id="m06" role="tabpanel">
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-kicker">Module 06 &middot; Real Pair Info-Gap</div>
+          <h2 class="section-title">Pair Practice</h2>
+          <p class="section-lead">1. Student A taps New Card (do not show Student B). 2. Student B asks and writes the answer. 3. Check together.</p>
+        </div>
+
+        <details class="teacher-note-box">
+          <summary>Guion Docente en Vivo &middot; M&oacute;dulo 06: Number &amp; Tag Spinner (Info-Gap en Parejas) <span class="teacher-note-badge">Sin cron&oacute;metros &middot; Rangos Cerrados</span></summary>
+          <div class="teacher-note-body">
+            <div class="teacher-meta-line"><strong>Objetivo observable:</strong> Intercambio real con brecha de informaci&oacute;n (U03-D/E): A transmite sin mostrar su tarjeta, B pregunta y registra, ambos contrastan contra la fuente. Rangos cerrados: <code>ROOM 1&ndash;5</code>, <code>TIME 1&ndash;12 o'clock</code>, <code>PRICE 1&ndash;20 pesos</code> (<code>one peso</code> singular), <code>DAY Monday&ndash;Sunday</code> (sin cifra).</div>
+            <div class="teacher-steps-grid">
+              <div class="teacher-step-item"><strong class="step-kicker">1 &middot; Haz</strong>Coloca a la pareja frente a frente para que B no vea la tarjeta de A. Sin cron&oacute;metros ni presi&oacute;n de tiempo.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">2 &middot; Di (Guion literal)</strong>&ldquo;Student A, tap New Card. Keep it secret. Student B, ask: Where? What time? How much? or What day? Write it. Then check!&rdquo;</div>
+              <div class="teacher-step-item"><strong class="step-kicker">3 &middot; Alumno + Turno</strong>Ronda 1 (A tiene tarjeta, B pregunta y registra) &rarr; contraste con la fuente &rarr; inversi&oacute;n de roles.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">4 &middot; Errores L1 + Correcci&oacute;n</strong>Si A muestra la pantalla o B no pide repetici&oacute;n cuando no entiende, recordar: &ldquo;Again, please.&rdquo;</div>
+              <div class="teacher-step-item"><strong class="step-kicker">5 &middot; CCQ + Clave + Paso</strong>Observa cada dimensi&oacute;n por separado (pregunta, dato conservado, registro, contraste) sin promediar dimensiones.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">6 &middot; Apoyos A/B/C + Audio en vivo</strong>Registra en el selector qu&eacute; apoyo us&oacute; el alumno: <strong>A</strong> (sin apoyo extra), <strong>B</strong> (repetici&oacute;n lenta / consulta), <strong>C</strong> (modelo directo).</div>
+            </div>
+          </div>
+        </details>
+
+        <div class="pair-grid">
+          <div class="pair-box">
+            <img class="pair-photo" src="./img/pair-exchange.jpg" alt="Two learners exchanging information">
+            <strong style="color:var(--navy-900);">Student A &middot; Secret Card</strong>
+            <div class="secret-display" id="spinnerDisplay">
+              <div class="cat" id="spinnerCat">ROOM</div>
+              <div class="val" id="spinnerVal">Room two</div>
+            </div>
+            <button type="button" class="btn btn-teal" onclick="spinClosedCard()">New Card</button>
+          </div>
+
+          <div class="pair-box">
+            <strong style="color:var(--navy-900);">Student B &middot; Record &amp; Check</strong>
+            <p style="font-size:0.86rem; color:var(--slate-600);">Ask: <em>Where? / What time? / How much? / What day?</em></p>
+            <input type="text" class="text-input" id="partnerRecordInput" placeholder="Write the answer you hear...">
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+              <button type="button" class="btn btn-primary btn-sm" onclick="checkPairRecord()">Check Against Card</button>
+              <span class="status-pill" id="pairCheckStatus"></span>
+            </div>
+
+            <div style="margin-top:6px;">
+              <strong style="font-size:0.82rem; color:var(--navy-900);">Support Used (Teacher / Peer Log):</strong>
+              <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:6px;">
+                <button type="button" class="choice-chip" onclick="selectSupport('A', this)">A &middot; Independent</button>
+                <button type="button" class="choice-chip" onclick="selectSupport('B', this)">B &middot; Slow Repeat</button>
+                <button type="button" class="choice-chip" onclick="selectSupport('C', this)">C &middot; Model Used</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="checklist-box">
+          <strong style="color:var(--navy-900);">Speaking Checklist</strong>
+          <label class="check-row"><input type="checkbox"> I ask with Where?, What time?, How much?, or What day?.</label>
+          <label class="check-row"><input type="checkbox"> I say the number and unit clearly (e.g. Room two, One peso, Five o'clock).</label>
+          <label class="check-row"><input type="checkbox"> I say &ldquo;Again, please&rdquo; if I need help.</label>
+          <label class="check-row"><input type="checkbox"> We check our written note against the card.</label>
+        </div>
+      </div>
+
+      <div class="module-footer-nav">
+        <button type="button" class="btn btn-outline" onclick="goToTab('m05')">&larr; In Context</button>
+        <button type="button" class="btn btn-primary" onclick="goToTab('m07')">Next: Exit Ticket &rarr;</button>
+      </div>
+    </section>
+
+    <!-- MODULE 07 -->
+    <section class="module-panel" id="m07" role="tabpanel">
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-kicker">Module 07 &middot; Blank Record &amp; Can-Do</div>
+          <h2 class="section-title">Exit Ticket</h2>
+          <p class="section-lead">1. Write your name. 2. Listen and write each number or day. 3. Check what you can do.</p>
+        </div>
+
+        <details class="teacher-note-box">
+          <summary>Guion Docente en Vivo &middot; M&oacute;dulo 07: Evidencia en Blanco y Can-Do Statements <span class="teacher-note-badge">Sin plantilla prellenada</span></summary>
+          <div class="teacher-note-body">
+            <div class="teacher-meta-line"><strong>Objetivo observable:</strong> Registrar datos dictados o consultados en campos impresos en blanco (sin copiar plantilla) y marcar juntos los 5 <em>Can-Do Statements</em> seg&uacute;n evidencia real (sin promediar dimensiones).</div>
+            <div class="teacher-steps-grid">
+              <div class="teacher-step-item"><strong class="step-kicker">1 &middot; Haz</strong>Dicta 1 dato por campo dentro de los rangos cerrados (ej. <code>Room 3</code>, <code>Tuesday</code>, <code>8:00</code>, <code>15 pesos</code>).</div>
+              <div class="teacher-step-item"><strong class="step-kicker">2 &middot; Di (Guion literal)</strong>&ldquo;Write your name. Listen and write the number or day.&rdquo;</div>
+              <div class="teacher-step-item"><strong class="step-kicker">3 &middot; Alumno + Turno</strong>Escritura individual en campos en blanco (nunca exigir escribir n&uacute;meros en palabras) &rarr; revisi&oacute;n frente a frente.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">4 &middot; Errores L1 + Correcci&oacute;n</strong>Si escribe el n&uacute;mero en el campo equivocado, volver al contraste de pregunta/etiqueta antes de evaluar.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">5 &middot; CCQ + Clave + Paso</strong>Criterio: dato conservado en el campo correcto. Registra apoyos A/B/C en la hoja imprimible.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">6 &middot; Apoyos A/B/C + Audio en vivo</strong>Sin audio MP3 en este m&oacute;dulo; el docente dicta con voz lenta y clara seg&uacute;n grupo.</div>
+            </div>
+          </div>
+        </details>
+
+        <div class="exit-fields">
+          <div class="field-group">
+            <label for="etName">NAME</label>
+            <input type="text" id="etName" class="text-input" autocomplete="off">
+          </div>
+          <div class="field-group">
+            <label for="etRoom">ROOM (1&ndash;5)</label>
+            <input type="text" id="etRoom" class="text-input" autocomplete="off">
+          </div>
+          <div class="field-group">
+            <label for="etDay">DAY</label>
+            <input type="text" id="etDay" class="text-input" autocomplete="off">
+          </div>
+          <div class="field-group">
+            <label for="etTime">TIME (1&ndash;12)</label>
+            <input type="text" id="etTime" class="text-input" autocomplete="off">
+          </div>
+          <div class="field-group">
+            <label for="etPrice">PRICE (1&ndash;20 pesos)</label>
+            <input type="text" id="etPrice" class="text-input" autocomplete="off">
+          </div>
+        </div>
+
+        <div class="checklist-box">
+          <strong style="color:var(--navy-900);">Can-Do Statements</strong>
+          <label class="check-row"><input type="checkbox"> I can recognize numbers 0&ndash;20 when I hear or see them.</label>
+          <label class="check-row"><input type="checkbox"> I can match ROOM, TIME, PRICE, and DAY to the right question.</label>
+          <label class="check-row"><input type="checkbox"> I can say rooms 1&ndash;5, times 1&ndash;12 o'clock, and prices 1&ndash;20 pesos (one peso).</label>
+          <label class="check-row"><input type="checkbox"> I can recognize and say the days Monday to Sunday.</label>
+          <label class="check-row"><input type="checkbox"> I can ask for a missing number or day and check my note.</label>
+        </div>
+      </div>
+
+      <div class="module-footer-nav">
+        <button type="button" class="btn btn-outline" onclick="goToTab('m06')">&larr; Pair Practice</button>
+        <a href="./explore.html" class="btn btn-teal">Open Explore Lab &rarr;</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="studio-site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand-row">
+        <span class="footer-logo-wrap">
+          <img src="../../../assets/logo-white-lockup.webp" onerror="this.onerror=null;this.src='https://learning-development-studio.github.io/english-hub/assets/logo-white-lockup.webp';" alt="Learning &amp; Development Studio" class="footer-logo-white">
+        </span>
+        <div>Learning &amp; Development Studio &middot; Educate &bull; Design &bull; Grow &middot; Pre-A1 &middot; PA-03</div>
+      </div>
+      <button type="button" class="footer-teacher-btn" onclick="openTeacherPortal()">Teacher's Portal &amp; Printable Version &rarr;</button>
+    </div>
+  </footer>
+
+  <!-- STUDENT MODAL -->
+  <div class="modal-backdrop" id="studentModal" role="dialog" aria-modal="true" aria-labelledby="studentModalTitle" onclick="if(event.target===this)closeStudentModal()">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div class="modal-kicker">Student Profile</div>
+      <h3 id="studentModalTitle">Your Name</h3>
+      <p class="modal-desc">Enter your first name for this session.</p>
+      <form onsubmit="saveStudentModal(event)">
+        <input type="text" id="studentNameField" class="text-input" placeholder="e.g. Elena" autocomplete="given-name">
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" onclick="closeStudentModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TEACHER PIN MODAL -->
+  <div class="modal-backdrop" id="pinModal" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle" onclick="if(event.target===this)closePinModal()">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div class="modal-kicker">Faculty Access</div>
+      <h3 id="pinModalTitle">Teacher's Version</h3>
+      <p class="modal-desc">Enter your authorized faculty PIN to unlock live teaching notes or the printable plan.</p>
+      <form onsubmit="submitPin(event)">
+        <input type="password" id="pinInput" class="text-input" placeholder="Faculty PIN" required>
+        <div class="modal-error" id="pinError"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" onclick="closePinModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Unlock</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const TEACHER_PIN_HASHES = ['d21f960d', '745058e0'];
+      const TEACHER_GUIDE_URL = '../../../teacher-hub/Pre-A1/numbers-and-practical-data/index.html';
+      let pendingPortalRedirect = false;
+
+      function isValidTeacherPin(pin) {
+        let h = 2166136261;
+        for (let i = 0; i < pin.length; i++) {
+          h ^= pin.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return TEACHER_PIN_HASHES.includes((h >>> 0).toString(16));
+      }
+
+      function setTeacherMode(active) {
+        document.body.classList.toggle('teacher-mode', active);
+        const btn = document.getElementById('teacherToggleBtn');
+        if (btn) {
+          btn.classList.toggle('is-active', active);
+          btn.textContent = active ? "Teacher's Version (Active)" : "Teacher's Version";
+        }
+        if (active) {
+          const box = document.getElementById('transcriptBox');
+          if (box) { box.classList.remove('is-locked'); box.classList.add('is-unlocked'); }
+        }
+      }
+
+      window.openTeacherModal = function () {
+        pendingPortalRedirect = false;
+        if (document.body.classList.contains('teacher-mode')) {
+          try { sessionStorage.removeItem('ld-coordinator-auth'); } catch (_) {}
+          setTeacherMode(false);
+          return;
+        }
+        document.getElementById('pinError').textContent = '';
+        document.getElementById('pinInput').value = '';
+        document.getElementById('pinModal').classList.add('is-open');
+        setTimeout(function () { document.getElementById('pinInput').focus(); }, 40);
+      };
+      window.openTeacherPortal = function () {
+        let hasAuth = false;
+        try { hasAuth = sessionStorage.getItem('ld-coordinator-auth') === 'granted'; } catch (_) {}
+        if (hasAuth) { window.location.href = TEACHER_GUIDE_URL; return; }
+        pendingPortalRedirect = true;
+        document.getElementById('pinError').textContent = '';
+        document.getElementById('pinInput').value = '';
+        document.getElementById('pinModal').classList.add('is-open');
+        setTimeout(function () { document.getElementById('pinInput').focus(); }, 40);
+      };
+      window.closePinModal = function () {
+        pendingPortalRedirect = false;
+        document.getElementById('pinModal').classList.remove('is-open');
+      };
+      window.submitPin = function (e) {
+        e.preventDefault();
+        const val = (document.getElementById('pinInput').value || '').trim();
+        if (isValidTeacherPin(val)) {
+          const goPortal = pendingPortalRedirect;
+          pendingPortalRedirect = false;
+          try { sessionStorage.setItem('ld-coordinator-auth', 'granted'); } catch (_) {}
+          setTeacherMode(true);
+          window.closePinModal();
+          if (goPortal) window.location.href = TEACHER_GUIDE_URL;
+        } else {
+          document.getElementById('pinError').textContent = 'Incorrect PIN. Please try again.';
+        }
+      };
+
+      // Student Profile
+      function getStudentName() {
+        const p = new URLSearchParams(window.location.search);
+        const pn = (p.get('name') || '').trim();
+        if (pn) { try { localStorage.setItem('ld_student_name', pn); } catch (_) {} return pn; }
+        try { return (localStorage.getItem('ld_student_name') || '').trim() || 'Guest'; } catch (_) { return 'Guest'; }
+      }
+      function renderStudentName() {
+        const b = document.getElementById('studentNameBtn');
+        if (b) b.textContent = 'Student · ' + getStudentName();
+      }
+      window.openStudentModal = function () {
+        const c = getStudentName();
+        document.getElementById('studentNameField').value = c === 'Guest' ? '' : c;
+        document.getElementById('studentModal').classList.add('is-open');
+      };
+      window.closeStudentModal = function () { document.getElementById('studentModal').classList.remove('is-open'); };
+      window.saveStudentModal = function (e) {
+        e.preventDefault();
+        const clean = (document.getElementById('studentNameField').value || '').trim();
+        try {
+          if (clean) localStorage.setItem('ld_student_name', clean);
+          else localStorage.removeItem('ld_student_name');
+        } catch (_) {}
+        renderStudentName();
+        window.closeStudentModal();
+      };
+
+      // Tabs
+      const tabs = document.querySelectorAll('.module-tab');
+      const panels = document.querySelectorAll('.module-panel');
+      window.goToTab = function (id) {
+        tabs.forEach(function (t) {
+          const m = t.dataset.tab === id;
+          t.classList.toggle('active', m);
+          t.setAttribute('aria-selected', m ? 'true' : 'false');
+        });
+        panels.forEach(function (p) { p.classList.toggle('active', p.id === id); });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+      tabs.forEach(function (t) { t.addEventListener('click', function () { window.goToTab(t.dataset.tab); }); });
+
+      // Stage A/B Audio Handler (NO TTS)
+      let currentAudio = null;
+      let activeBtn = null;
+      let origHtml = '';
+      window.playLessonAudio = function (src, btn) {
+        const st = document.getElementById('audioStatusGlobal');
+        if (currentAudio) { currentAudio.pause(); currentAudio = null; }
+        if (activeBtn) { activeBtn.innerHTML = origHtml; activeBtn = null; }
+        origHtml = btn.innerHTML;
+        activeBtn = btn;
+        btn.innerHTML = '&#9632; Playing...';
+        const audio = new Audio(src);
+        currentAudio = audio;
+        audio.onended = function () {
+          if (activeBtn === btn) { btn.innerHTML = origHtml; activeBtn = null; }
+        };
+        audio.play().then(function () {
+          if (st) st.textContent = '';
+        }).catch(function () {
+          if (activeBtn === btn) { btn.innerHTML = origHtml; activeBtn = null; }
+          if (st) st.textContent = 'Listen to your teacher read this aloud.';
+        });
+      };
+
+      // M01 Warmup
+      const wuAns = ['yes', 'no'];
+      window.checkWarmup = function (idx, choice, btn) {
+        const row = btn.closest('.hook-actions');
+        row.querySelectorAll('.choice-chip').forEach(function (c) { c.classList.remove('selected'); });
+        btn.classList.add('selected');
+        const st = document.getElementById('wu-st-' + idx);
+        const ok = choice === wuAns[idx];
+        st.className = 'status-pill ' + (ok ? 'status-ok' : 'status-err');
+        st.textContent = ok ? 'Correct!' : 'Look again';
+      };
+
+      // M02 Number Sets 0-20
+      const numSets = [
+        {
+          label: 'Set 1 (0–5)',
+          audio: './audio/pa03-num-set1.mp3',
+          checkAudio: './audio/pa03-check-set1.mp3',
+          checkAnswer: '0',
+          options: ['0', '3', '5'],
+          items: [
+            { d: '0', w: 'zero', note: 'recognition' },
+            { d: '1', w: 'one' },
+            { d: '2', w: 'two' },
+            { d: '3', w: 'three' },
+            { d: '4', w: 'four' },
+            { d: '5', w: 'five' }
+          ]
+        },
+        {
+          label: 'Set 2 (6–10)',
+          audio: './audio/pa03-num-set2.mp3',
+          checkAudio: './audio/pa03-check-set2.mp3',
+          checkAnswer: '8',
+          options: ['6', '8', '10'],
+          items: [
+            { d: '6', w: 'six' },
+            { d: '7', w: 'seven' },
+            { d: '8', w: 'eight' },
+            { d: '9', w: 'nine' },
+            { d: '10', w: 'ten' }
+          ]
+        },
+        {
+          label: 'Set 3 (11–15)',
+          audio: './audio/pa03-num-set3.mp3',
+          checkAudio: './audio/pa03-check-set3.mp3',
+          checkAnswer: '13',
+          options: ['11', '13', '15'],
+          items: [
+            { d: '11', w: 'eleven' },
+            { d: '12', w: 'twelve' },
+            { d: '13', w: 'thirteen' },
+            { d: '14', w: 'fourteen' },
+            { d: '15', w: 'fifteen' }
+          ]
+        },
+        {
+          label: 'Set 4 (16–20)',
+          audio: './audio/pa03-num-set4.mp3',
+          checkAudio: './audio/pa03-check-set4.mp3',
+          checkAnswer: '19',
+          options: ['16', '18', '19'],
+          items: [
+            { d: '16', w: 'sixteen' },
+            { d: '17', w: 'seventeen' },
+            { d: '18', w: 'eighteen' },
+            { d: '19', w: 'nineteen' },
+            { d: '20', w: 'twenty' }
+          ]
+        }
+      ];
+      let activeSetIdx = 0;
+
+      window.selectNumSet = function (idx, btn) {
+        activeSetIdx = idx;
+        document.querySelectorAll('.set-tabs .choice-chip').forEach(function (b) { b.classList.remove('selected'); });
+        if (btn) btn.classList.add('selected');
+        renderNumSet();
+      };
+      window.playNumSetAudio = function (btn) {
+        window.playLessonAudio(numSets[activeSetIdx].audio, btn);
+      };
+      window.playSetCheckAudio = function (btn) {
+        window.playLessonAudio(numSets[activeSetIdx].checkAudio, btn);
+      };
+      function renderNumSet() {
+        const s = numSets[activeSetIdx];
+        document.getElementById('numSetAudioBtn').innerHTML = '&#9654; Listen to ' + s.label;
+        document.getElementById('setCheckPrompt').textContent = 'Check ' + s.label + ': Listen and tap the number.';
+        const grid = document.getElementById('numGrid');
+        grid.innerHTML = s.items.map(function (it) {
+          return '<div class="num-tile">' +
+            '<span class="num-digit">' + it.d + '</span>' +
+            '<span class="num-word">' + it.w + '</span>' +
+            (it.note ? '<span class="num-note">' + it.note + '</span>' : '') +
+            '</div>';
+        }).join('');
+        const opts = document.getElementById('setCheckOptions');
+        opts.innerHTML = s.options.map(function (op) {
+          return '<button type="button" class="choice-chip" onclick="checkSetItem(\'' + op + '\', this)">' + op + '</button>';
+        }).join('') + '<span class="status-pill" id="setCheckSt"></span>';
+      }
+      window.checkSetItem = function (val, btn) {
+        document.querySelectorAll('#setCheckOptions .choice-chip').forEach(function (b) { b.classList.remove('selected'); });
+        btn.classList.add('selected');
+        const ok = val === numSets[activeSetIdx].checkAnswer;
+        const st = document.getElementById('setCheckSt');
+        st.className = 'status-pill ' + (ok ? 'status-ok' : 'status-err');
+        st.textContent = ok ? 'Correct!' : 'Listen again';
+      };
+
+      // M02 Bin Sort
+      const binAns = ['ROOM', 'TIME', 'PRICE', 'DAY'];
+      window.checkBin = function (idx, choice, btn) {
+        const card = btn.closest('.bin-item-card');
+        card.querySelectorAll('.choice-chip').forEach(function (b) { b.classList.remove('selected'); });
+        btn.classList.add('selected');
+        const ok = choice === binAns[idx];
+        const st = document.getElementById('bin-st-' + idx);
+        st.className = 'status-pill ' + (ok ? 'status-ok' : 'status-err');
+        st.textContent = ok ? 'Match!' : 'Listen again';
+      };
+
+      // M04 Listening
+      const liAns = ['r4', 't9', 'p1', 'fri', '0'];
+      const liDone = [false, false, false, false, false];
+      window.checkListen = function (idx, choice, btn) {
+        const item = btn.closest('.listen-item');
+        item.querySelectorAll('.choice-chip').forEach(function (b) { b.classList.remove('selected'); });
+        btn.classList.add('selected');
+        const ok = choice === liAns[idx];
+        const st = document.getElementById('li-st-' + idx);
+        st.className = 'status-pill ' + (ok ? 'status-ok' : 'status-err');
+        st.textContent = ok ? 'Correct!' : 'Listen again';
+        if (ok) liDone[idx] = true;
+        if (liDone.every(Boolean)) {
+          const box = document.getElementById('transcriptBox');
+          box.classList.remove('is-locked');
+          box.classList.add('is-unlocked');
+        }
+      };
+
+      // M05 Context
+      const ctxAns = ['a', 'b', 'a', 'b'];
+      window.checkContext = function (idx, choice, btn) {
+        const card = btn.closest('.context-card');
+        card.querySelectorAll('.choice-chip').forEach(function (b) { b.classList.remove('selected'); });
+        btn.classList.add('selected');
+        const ok = choice === ctxAns[idx];
+        const st = document.getElementById('ctx-st-' + idx);
+        st.className = 'status-pill ' + (ok ? 'status-ok' : 'status-err');
+        st.textContent = ok ? 'Correct!' : 'Try again';
+      };
+
+      // M06 Closed-Range Card Generator (NO TIMERS, NO ZERO)
+      const words1to20 = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'];
+      const daysList = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+      let currentCard = { cat: 'ROOM', val: 'Room two', num: '2' };
+
+      window.spinClosedCard = function () {
+        const cats = ['ROOM', 'TIME', 'PRICE', 'DAY'];
+        const cat = cats[Math.floor(Math.random() * cats.length)];
+        let val = '';
+        let num = '';
+        if (cat === 'ROOM') {
+          const n = Math.floor(Math.random() * 5) + 1; // 1-5
+          val = 'Room ' + words1to20[n];
+          num = String(n);
+        } else if (cat === 'TIME') {
+          const n = Math.floor(Math.random() * 12) + 1; // 1-12
+          val = words1to20[n].charAt(0).toUpperCase() + words1to20[n].slice(1) + " o'clock";
+          num = String(n);
+        } else if (cat === 'PRICE') {
+          const n = Math.floor(Math.random() * 20) + 1; // 1-20
+          val = n === 1 ? 'One peso' : words1to20[n].charAt(0).toUpperCase() + words1to20[n].slice(1) + ' pesos';
+          num = String(n);
+        } else {
+          val = daysList[Math.floor(Math.random() * daysList.length)]; // DAY no number
+          num = val.toLowerCase();
+        }
+        currentCard = { cat: cat, val: val, num: num };
+        document.getElementById('spinnerCat').textContent = cat;
+        document.getElementById('spinnerVal').textContent = val;
+        document.getElementById('partnerRecordInput').value = '';
+        const st = document.getElementById('pairCheckStatus');
+        st.className = 'status-pill';
+        st.textContent = '';
+      };
+
+      window.checkPairRecord = function () {
+        const raw = (document.getElementById('partnerRecordInput').value || '').trim().toLowerCase();
+        const st = document.getElementById('pairCheckStatus');
+        if (!raw) {
+          st.className = 'status-pill status-err';
+          st.textContent = 'Write a note first';
+          return;
+        }
+        const match = raw.includes(currentCard.num) || raw.includes(currentCard.val.toLowerCase());
+        st.className = 'status-pill ' + (match ? 'status-ok' : 'status-err');
+        st.textContent = match ? 'Matches Card!' : 'Check Card & Repeat';
+      };
+
+      window.selectSupport = function (lvl, btn) {
+        btn.parentElement.querySelectorAll('.choice-chip').forEach(function (b) { b.classList.remove('selected'); });
+        btn.classList.add('selected');
+      };
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') { window.closePinModal(); window.closeStudentModal(); }
+      });
+
+      window.addEventListener('DOMContentLoaded', function () {
+        renderStudentName();
+        renderNumSet();
+        let hasAuth = false;
+        try { hasAuth = sessionStorage.getItem('ld-coordinator-auth') === 'granted'; } catch (_) {}
+        if (hasAuth) setTeacherMode(true);
+      });
+    })();
+  </script>
+</body>
+</html>
