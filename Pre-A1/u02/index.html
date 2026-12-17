@@ -3,496 +3,83 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pre-A1 &middot; Unit 02: People &amp; Immediate Objects | L&amp;D Studio</title>
+  <title>Pre-A1 &middot; Unit 02: Practical Information | L&amp;D Studio</title>
   <link rel="icon" type="image/png" sizes="64x64" href="../../assets/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --navy-950: #071527;
-      --navy-900: #001F54;
-      --navy-700: #133E68;
-      --gold-600: #B57C00;
-      --gold-500: #D4A843;
-      --gold-400: #E5A922;
-      --gold-border: rgba(212, 168, 67, 0.35);
-      --teal-800: #0F766E;
-      --teal-700: #007A87;
-      --teal-500: #14B8A6;
-      --teal-50: #F0FDFA;
-      --slate-50: #F8FAFC;
-      --slate-100: #F1F5F9;
-      --slate-200: #E2E8F0;
-      --slate-300: #CBD5E1;
-      --slate-500: #64748B;
-      --slate-600: #475569;
-      --slate-700: #334155;
-      --slate-900: #0A192F;
-      --danger-600: #DC2626;
-      --white: #FFFFFF;
-      --radius-sm: 8px;
-      --radius-md: 12px;
-      --radius-lg: 18px;
-      --radius-full: 9999px;
-      --shadow-sm: 0 2px 6px rgba(10, 25, 47, 0.05);
-      --shadow-md: 0 8px 24px -4px rgba(10, 25, 47, 0.08);
+      --navy-950: #071527; --navy-900: #001F54; --navy-700: #133E68;
+      --gold-600: #B57C00; --gold-500: #D4A843; --gold-400: #E5A922; --gold-border: rgba(212, 168, 67, 0.35);
+      --teal-800: #0F766E; --teal-700: #007A87; --teal-500: #14B8A6; --teal-50: #F0FDFA;
+      --slate-50: #F8FAFC; --slate-100: #F1F5F9; --slate-200: #E2E8F0; --slate-300: #CBD5E1; --slate-500: #64748B; --slate-600: #475569; --slate-700: #334155; --slate-900: #0A192F;
+      --danger-600: #DC2626; --white: #FFFFFF;
+      --radius-sm: 8px; --radius-md: 12px; --radius-lg: 18px; --radius-full: 9999px;
+      --shadow-sm: 0 2px 6px rgba(10, 25, 47, 0.05); --shadow-md: 0 8px 24px -4px rgba(10, 25, 47, 0.08);
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-      background: var(--slate-50);
-      color: var(--slate-900);
-      line-height: 1.6;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    .font-mono { font-family: 'IBM Plex Mono', monospace; }
-
-    /* === HEADER (A1.1/u01 & PA-U01 PARITY) === */
-    .site-header {
-      background: rgba(7, 21, 39, 0.94);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid rgba(212, 168, 67, 0.28);
-      color: var(--white);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-    .header-inner {
-      max-width: 1320px;
-      margin: 0 auto;
-      padding: 0 24px;
-      height: 72px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-    }
-    .brand-lockup {
-      display: inline-flex;
-      align-items: center;
-      gap: 14px;
-      text-decoration: none;
-      color: inherit;
-      min-width: 0;
-    }
-    .brand-logo-wrap {
-      display: inline-flex;
-      align-items: center;
-      height: 52px;
-      overflow: hidden;
-      flex-shrink: 0;
-    }
-    .brand-logo-white {
-      height: 92px;
-      width: auto;
-      object-fit: contain;
-      margin: -20px 0;
-      display: block;
-      flex-shrink: 0;
-    }
-    .brand-divider {
-      width: 1px;
-      height: 22px;
-      background: rgba(255, 255, 255, 0.18);
-      flex-shrink: 0;
-    }
-    .brand-course-label {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--slate-200);
-      letter-spacing: 0.01em;
-      white-space: nowrap;
-    }
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-    .header-student-btn {
-      background: none;
-      border: none;
-      color: var(--slate-200);
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      padding: 4px 0;
-      transition: color 0.15s;
-    }
-    .header-student-btn:hover { color: var(--white); }
-    .nav-back-link {
-      color: var(--slate-200);
-      text-decoration: none;
-      font-size: 0.85rem;
-      font-weight: 700;
-      padding: 7px 16px;
-      border-radius: var(--radius-full);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      transition: all 0.2s;
-      white-space: nowrap;
-    }
-    .nav-back-link:hover {
-      color: var(--white);
-      border-color: var(--gold-400);
-      background: rgba(212, 168, 67, 0.15);
-    }
-
-    /* === MAIN CONTENT === */
-    .content-wrapper {
-      max-width: 1200px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 36px 24px 72px;
-      flex: 1;
-    }
-
+    body { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; background: var(--slate-50); color: var(--slate-900); line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+    .site-header { background: rgba(7, 21, 39, 0.94); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(212, 168, 67, 0.28); color: var(--white); position: sticky; top: 0; z-index: 100; }
+    .header-inner { max-width: 1320px; margin: 0 auto; padding: 0 24px; height: 72px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .brand-lockup { display: inline-flex; align-items: center; gap: 14px; text-decoration: none; color: inherit; min-width: 0; }
+    .brand-logo-wrap { display: inline-flex; align-items: center; height: 52px; overflow: hidden; flex-shrink: 0; }
+    .brand-logo-white { height: 92px; width: auto; object-fit: contain; margin: -20px 0; display: block; }
+    .brand-divider { width: 1px; height: 22px; background: rgba(255, 255, 255, 0.18); }
+    .brand-course-label { font-size: 13px; font-weight: 600; color: var(--slate-200); white-space: nowrap; }
+    .header-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .header-student-btn { background: none; border: none; color: var(--slate-200); font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; padding: 4px 0; }
+    .nav-back-link { color: var(--slate-200); text-decoration: none; font-size: 0.85rem; font-weight: 700; padding: 7px 16px; border-radius: var(--radius-full); border: 1px solid rgba(255, 255, 255, 0.22); white-space: nowrap; }
+    .content-wrapper { max-width: 1200px; width: 100%; margin: 0 auto; padding: 36px 24px 72px; flex: 1; }
     .workspace-hero-banner {
-      border-radius: 20px;
-      overflow: hidden;
-      position: relative;
-      background-size: cover;
-      background-position: center 35%;
-      background-repeat: no-repeat;
-      min-height: 280px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 56px 48px;
-      margin-bottom: 28px;
-      color: var(--white);
-      background-color: var(--navy-950);
-      border: 1px solid rgba(212, 168, 67, 0.28);
+      border-radius: 20px; overflow: hidden; position: relative; min-height: 280px; display: flex; flex-direction: column; justify-content: center;
+      padding: 56px 48px; margin-bottom: 28px; color: var(--white); background-color: var(--navy-950); border: 1px solid rgba(212, 168, 67, 0.28);
       box-shadow: 0 24px 48px -12px rgba(7, 21, 39, 0.35);
-      background-image:
-        linear-gradient(95deg, rgba(7, 21, 39, 0.94) 0%, rgba(11, 31, 58, 0.72) 52%, rgba(7, 21, 39, 0.32) 100%),
-        url('../../assets/pre-a1/unit-02-classroom.jpg');
+      background-image: linear-gradient(95deg, rgba(7, 21, 39, 0.94) 0%, rgba(11, 31, 58, 0.72) 52%, rgba(7, 21, 39, 0.32) 100%), url('../../assets/pre-a1/unit-03-numbers-prices.jpg');
+      background-size: cover; background-position: center 35%;
     }
-    .hero-title {
-      font-size: clamp(36px, 4.4vw, 48px);
-      font-weight: 800;
-      line-height: 1.15;
-      letter-spacing: -0.02em;
-      margin-bottom: 14px;
-      max-width: 24ch;
-    }
+    .hero-title { font-size: clamp(36px, 4.4vw, 48px); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 14px; }
     .hero-title span { color: var(--gold-500); }
-    .hero-desc {
-      font-size: clamp(15px, 1.4vw, 17px);
-      color: #E2E8F0;
-      max-width: 62ch;
-      line-height: 1.6;
-    }
-
-    /* === MODE SWITCH BAR === */
-    .mode-switch-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-bottom: 24px;
-      padding: 12px 18px;
-      background: var(--white);
-      border: 1px solid var(--slate-200);
-      border-radius: var(--radius-md);
-      box-shadow: var(--shadow-sm);
-    }
-    .mode-switch-group {
-      display: inline-flex;
-      background: var(--slate-100);
-      border: 1px solid var(--slate-200);
-      border-radius: var(--radius-full);
-      padding: 4px;
-      gap: 4px;
-      max-width: 100%;
-    }
-    .mode-switch-btn {
-      border: none;
-      background: transparent;
-      color: var(--slate-600);
-      font-family: inherit;
-      font-size: 0.82rem;
-      font-weight: 700;
-      padding: 7px 16px;
-      border-radius: var(--radius-full);
-      cursor: pointer;
-      transition: all 0.2s;
-      white-space: nowrap;
-    }
+    .hero-desc { font-size: clamp(15px, 1.4vw, 17px); color: #E2E8F0; max-width: 62ch; }
+    .mode-switch-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; margin-bottom: 24px; padding: 12px 18px; background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); }
+    .mode-switch-group { display: inline-flex; background: var(--slate-100); border: 1px solid var(--slate-200); border-radius: var(--radius-full); padding: 4px; gap: 4px; }
+    .mode-switch-btn { border: none; background: transparent; color: var(--slate-600); font-family: inherit; font-size: 0.82rem; font-weight: 700; padding: 7px 16px; border-radius: var(--radius-full); cursor: pointer; white-space: nowrap; }
     .mode-switch-btn.active.exp { background: var(--navy-900); color: var(--white); }
     .mode-switch-btn.active.expl { background: var(--teal-700); color: var(--white); }
-    .mode-switch-hint {
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: var(--slate-600);
-    }
-
-    /* === LESSON CARDS GRID === */
-    .lessons-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
-      gap: 22px;
-    }
-    .lesson-card {
-      background: var(--white);
-      border: 1px solid var(--slate-200);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-    .lesson-card:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-md);
-    }
-    .card-visual {
-      position: relative;
-      height: 176px;
-      overflow: hidden;
-      background: var(--navy-950);
-    }
-    .card-photo {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 35%;
-      display: block;
-      transition: transform 0.35s ease;
-    }
-    .lesson-card:hover .card-photo { transform: scale(1.04); }
-    .card-visual-gradient {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(7, 21, 39, 0.12) 0%, rgba(7, 21, 39, 0.72) 100%);
-    }
-    .card-badges {
-      position: absolute;
-      bottom: 12px;
-      left: 14px;
-      right: 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-    .lesson-code {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--white);
-      background: rgba(7, 21, 39, 0.85);
-      border: 1px solid rgba(212, 168, 67, 0.45);
-      padding: 4px 10px;
-      border-radius: var(--radius-full);
-    }
-    .status-badge {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.68rem;
-      font-weight: 700;
-      color: var(--teal-50);
-      background: rgba(15, 118, 110, 0.90);
-      border: 1px solid rgba(20, 184, 166, 0.45);
-      padding: 3px 10px;
-      border-radius: var(--radius-full);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-    .card-body {
-      padding: 20px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 16px;
-    }
-    .lesson-title {
-      font-size: 1.12rem;
-      font-weight: 800;
-      color: var(--navy-900);
-      margin-bottom: 6px;
-      line-height: 1.3;
-    }
-    .lesson-desc {
-      font-size: 0.9rem;
-      color: var(--slate-600);
-      margin-bottom: 12px;
-      line-height: 1.55;
-    }
-    .lesson-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    .pill {
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--slate-600);
-      background: var(--slate-100);
-      border: 1px solid var(--slate-200);
-      padding: 3px 9px;
-      border-radius: var(--radius-full);
-    }
-    .explore-active .pill {
-      background: var(--teal-50);
-      border-color: rgba(0, 122, 135, 0.22);
-      color: var(--teal-800);
-    }
-    .btn-open {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      width: 100%;
-      padding: 11px 16px;
-      border-radius: var(--radius-md);
-      background: var(--navy-900);
-      border: 1px solid var(--navy-900);
-      color: var(--white);
-      font-size: 0.85rem;
-      font-weight: 700;
-      text-decoration: none;
-      transition: background 0.18s ease, border-color 0.18s ease;
-    }
-    .btn-open:hover { background: var(--navy-700); border-color: var(--navy-700); }
-    .explore-active .btn-open { background: var(--teal-700); border-color: var(--teal-700); }
-    .explore-active .btn-open:hover { background: var(--teal-800); border-color: var(--teal-800); }
-
-    /* === FOOTER === */
-    .studio-site-footer {
-      background: var(--navy-950);
-      border-top: 1px solid rgba(212, 168, 67, 0.28);
-      color: var(--slate-200);
-      padding: 28px 24px;
-      margin-top: 24px;
-    }
-    .footer-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 16px;
-      font-size: 0.84rem;
-    }
-    .footer-brand-row {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
+    .mode-switch-hint { font-size: 0.84rem; font-weight: 600; color: var(--slate-600); }
+    .lessons-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 22px; }
+    .lesson-card { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-lg); overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow-sm); }
+    .card-visual { position: relative; height: 176px; overflow: hidden; background: var(--navy-950); }
+    .card-photo { width: 100%; height: 100%; object-fit: cover; object-position: center 35%; display: block; }
+    .card-visual-gradient { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7, 21, 39, 0.12) 0%, rgba(7, 21, 39, 0.72) 100%); }
+    .card-badges { position: absolute; bottom: 12px; left: 14px; right: 14px; display: flex; justify-content: space-between; align-items: center; }
+    .lesson-code { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; font-weight: 700; color: var(--white); background: rgba(7, 21, 39, 0.85); border: 1px solid rgba(212, 168, 67, 0.45); padding: 4px 10px; border-radius: var(--radius-full); }
+    .status-badge { font-family: 'IBM Plex Mono', monospace; font-size: 0.68rem; font-weight: 700; color: var(--teal-50); background: rgba(15, 118, 110, 0.90); border: 1px solid rgba(20, 184, 166, 0.45); padding: 3px 10px; border-radius: var(--radius-full); text-transform: uppercase; }
+    .card-body { padding: 20px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+    .lesson-title { font-size: 1.12rem; font-weight: 800; color: var(--navy-900); margin-bottom: 6px; }
+    .lesson-desc { font-size: 0.9rem; color: var(--slate-600); margin-bottom: 12px; }
+    .lesson-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill { font-size: 0.72rem; font-weight: 600; color: var(--slate-600); background: var(--slate-100); border: 1px solid var(--slate-200); padding: 3px 9px; border-radius: var(--radius-full); }
+    .explore-active .pill { background: var(--teal-50); border-color: rgba(0, 122, 135, 0.22); color: var(--teal-800); }
+    .btn-open { display: inline-flex; align-items: center; justify-content: center; width: 100%; padding: 11px 16px; border-radius: var(--radius-md); background: var(--navy-900); color: var(--white); font-size: 0.85rem; font-weight: 700; text-decoration: none; }
+    .explore-active .btn-open { background: var(--teal-700); }
+    .studio-site-footer { background: var(--navy-950); border-top: 1px solid rgba(212, 168, 67, 0.28); color: var(--slate-200); padding: 28px 24px; margin-top: 24px; }
+    .footer-inner { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; font-size: 0.84rem; }
+    .footer-brand-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
     .footer-logo-wrap { display: inline-flex; align-items: center; height: 36px; overflow: hidden; }
     .footer-logo-white { height: 68px; width: auto; object-fit: contain; margin: -16px 0; display: block; }
-    .footer-teacher-link {
-      background: transparent;
-      color: var(--gold-400);
-      font-family: inherit;
-      font-size: 0.84rem;
-      font-weight: 700;
-      padding: 7px 15px;
-      border-radius: var(--radius-full);
-      border: 1px solid rgba(212, 168, 67, 0.4);
-      cursor: pointer;
-      transition: background 0.16s, color 0.16s;
-    }
-    .footer-teacher-link:hover {
-      background: rgba(212, 168, 67, 0.14);
-      color: var(--white);
-    }
-
-    /* === MODAL === */
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(7, 21, 39, 0.72);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      z-index: 300;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
+    .footer-teacher-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .footer-teacher-link { background: transparent; color: var(--gold-400); font-family: inherit; font-size: 0.84rem; font-weight: 700; padding: 7px 15px; border-radius: var(--radius-full); border: 1px solid rgba(212, 168, 67, 0.4); cursor: pointer; }
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(7, 21, 39, 0.72); z-index: 300; align-items: center; justify-content: center; padding: 20px; }
     .modal-backdrop.is-open { display: flex; }
-    .modal-card {
-      background: var(--white);
-      border: 1px solid var(--slate-200);
-      border-radius: var(--radius-lg);
-      padding: 26px;
-      width: 100%;
-      max-width: 440px;
-      box-shadow: var(--shadow-md);
-      color: var(--slate-900);
-    }
-    .modal-kicker {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.74rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--teal-700);
-      margin-bottom: 6px;
-    }
-    .modal-card h3 {
-      font-size: 1.2rem;
-      font-weight: 800;
-      color: var(--navy-900);
-      margin-bottom: 8px;
-      line-height: 1.3;
-    }
-    .modal-desc {
-      font-size: 0.9rem;
-      color: var(--slate-600);
-      margin-bottom: 16px;
-      line-height: 1.55;
-    }
-    .text-input {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--slate-300);
-      border-radius: var(--radius-sm);
-      font-family: inherit;
-      font-size: 0.92rem;
-      color: var(--navy-900);
-      background: var(--white);
-    }
-    .text-input:focus { outline: 2px solid var(--teal-500); border-color: var(--teal-700); }
+    .modal-card { background: var(--white); border-radius: var(--radius-lg); padding: 26px; width: 100%; max-width: 440px; }
+    .modal-kicker { font-family: 'IBM Plex Mono', monospace; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; color: var(--teal-700); margin-bottom: 6px; }
+    .text-input { width: 100%; padding: 10px 12px; border: 1px solid var(--slate-300); border-radius: var(--radius-sm); font-family: inherit; margin-top: 10px; }
     .modal-error { margin-top: 8px; font-size: 0.82rem; font-weight: 600; color: var(--danger-600); min-height: 18px; }
-    .modal-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 10px;
-      margin-top: 18px;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-family: inherit;
-      font-size: 0.85rem;
-      font-weight: 700;
-      padding: 9px 18px;
-      border-radius: var(--radius-full);
-      cursor: pointer;
-      transition: background 0.16s, border-color 0.16s;
-    }
-    .btn-outline { background: var(--white); color: var(--slate-700); border: 1px solid var(--slate-300); }
-    .btn-outline:hover { background: var(--slate-100); }
-    .btn-primary { background: var(--navy-900); color: var(--white); border: 1px solid var(--navy-900); }
-    .btn-primary:hover { background: var(--navy-700); border-color: var(--navy-700); }
-
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+    .btn { font-family: inherit; font-size: 0.85rem; font-weight: 700; padding: 9px 18px; border-radius: var(--radius-full); cursor: pointer; border: 1px solid transparent; }
+    .btn-outline { background: var(--white); color: var(--slate-700); border-color: var(--slate-300); }
+    .btn-primary { background: var(--navy-900); color: var(--white); }
     @media (max-width: 720px) {
       .header-inner { height: auto; padding: 10px 16px; flex-wrap: wrap; }
       .brand-divider, .brand-course-label { display: none; }
@@ -513,7 +100,7 @@
           <img src="../../assets/logo-white-lockup.webp" onerror="this.onerror=null;this.src='https://learning-development-studio.github.io/english-hub/assets/logo-white-lockup.webp';" alt="Learning &amp; Development Studio" class="brand-logo-white">
         </span>
         <span class="brand-divider" aria-hidden="true"></span>
-        <span class="brand-course-label">English Hub &middot; Level Pre-A1</span>
+        <span class="brand-course-label">English Hub &middot; Level Pre-A1 &middot; Unit 02</span>
       </a>
       <div class="header-actions">
         <button type="button" class="header-student-btn" id="studentNameBtn" onclick="openStudentModal()">Student &middot; Guest</button>
@@ -524,8 +111,8 @@
 
   <main class="content-wrapper">
     <header class="workspace-hero-banner">
-      <h1 class="hero-title">People &amp; <span>Immediate Objects</span></h1>
-      <p class="hero-desc">Follow class directions by demonstration, name everyday Studio objects, and confirm choices with Yes or No.</p>
+      <h1 class="hero-title">Practical <span>Information</span></h1>
+      <p class="hero-desc">Use numbers 0&ndash;20, days, and signs to ask Where?, What time?, How much?, and What day?, and share short answers clearly.</p>
     </header>
 
     <div class="mode-switch-bar">
@@ -539,24 +126,47 @@
     <section class="lessons-grid" id="lessonsGrid">
       <article class="lesson-card">
         <div class="card-visual">
-          <img class="card-photo" src="../../assets/pre-a1/unit-02-classroom.jpg" alt="Survival and Classroom English">
+          <img class="card-photo" src="./numbers-and-practical-data/img/studio-cards.jpg" alt="Numbers and Practical Data">
           <div class="card-visual-gradient"></div>
           <div class="card-badges">
-            <span class="lesson-code">PA-02</span>
+            <span class="lesson-code">PA-03</span>
             <span class="status-badge">Ready</span>
           </div>
         </div>
         <div class="card-body">
           <div>
-            <h2 class="lesson-title">Survival &amp; Classroom English</h2>
-            <p class="lesson-desc" id="lessonDesc">Follow class directions, name Studio objects, confirm with Yes or No, and say &ldquo;Can you repeat that?&rdquo;.</p>
+            <h2 class="lesson-title">Numbers &amp; Practical Data</h2>
+            <p class="lesson-desc" id="desc-pa-03">Use numbers 0&ndash;20, days Monday&ndash;Sunday, and ROOM, TIME, PRICE, and DAY labels with short answers.</p>
             <div class="lesson-pills">
-              <span class="pill">What is this? &rarr; A pen</span>
-              <span class="pill">Yes / No</span>
-              <span class="pill">Can you repeat that?</span>
+              <span class="pill">Numbers 0&ndash;20</span>
+              <span class="pill">ROOM &middot; TIME &middot; PRICE &middot; DAY</span>
+              <span class="pill">Monday&ndash;Sunday</span>
             </div>
           </div>
-          <a href="./survival-and-classroom-english/index.html" class="btn-open" id="link-pa-02">Open Lesson &rarr;</a>
+          <a href="./numbers-and-practical-data/index.html" class="btn-open" id="link-pa-03">Open Lesson &rarr;</a>
+        </div>
+      </article>
+
+      <article class="lesson-card">
+        <div class="card-visual">
+          <img class="card-photo" src="./everyday-signs-and-prices/img/reception-desk.jpg" alt="Everyday Signs and Prices">
+          <div class="card-visual-gradient"></div>
+          <div class="card-badges">
+            <span class="lesson-code">PA-04</span>
+            <span class="status-badge">Ready</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <div>
+            <h2 class="lesson-title">Everyday Signs &amp; Prices</h2>
+            <p class="lesson-desc" id="desc-pa-04">Read illustrated Studio signs, say times with At + hour, rooms 1&ndash;5, prices 1&ndash;20 pesos, and check partner notes.</p>
+            <div class="lesson-pills">
+              <span class="pill">Room two &middot; At five</span>
+              <span class="pill">One peso &middot; Ten pesos</span>
+              <span class="pill">Signs &amp; Check</span>
+            </div>
+          </div>
+          <a href="./everyday-signs-and-prices/index.html" class="btn-open" id="link-pa-04">Open Lesson &rarr;</a>
         </div>
       </article>
     </section>
@@ -570,18 +180,19 @@
         </span>
         <div>Learning &amp; Development Studio &middot; Educate &bull; Design &bull; Grow &middot; English Hub &middot; Pre-A1 &middot; Unit 02</div>
       </div>
-      <button type="button" class="footer-teacher-link" onclick="openTeacherPortal()">Teacher's Guide &amp; Printable Plan &rarr;</button>
+      <div class="footer-teacher-actions">
+        <button type="button" class="footer-teacher-link" onclick="openTeacherPortal('pa03')">PA-03 Teacher's Guide &rarr;</button>
+        <button type="button" class="footer-teacher-link" onclick="openTeacherPortal('pa04')">PA-04 Teacher's Guide &rarr;</button>
+      </div>
     </div>
   </footer>
 
-  <!-- STUDENT NAME MODAL -->
-  <div class="modal-backdrop" id="studentModal" role="dialog" aria-modal="true" aria-labelledby="studentModalTitle" onclick="if(event.target===this)closeStudentModal()">
+  <div class="modal-backdrop" id="studentModal" role="dialog" aria-modal="true" onclick="if(event.target===this)closeStudentModal()">
     <div class="modal-card" onclick="event.stopPropagation()">
       <div class="modal-kicker">Student Profile</div>
-      <h3 id="studentModalTitle">Your Name</h3>
-      <p class="modal-desc">Enter your first name or a chosen nickname for this session.</p>
+      <h3>Your Name</h3>
       <form onsubmit="saveStudentModal(event)">
-        <input type="text" id="studentNameField" class="text-input" placeholder="e.g. Tomas" autocomplete="given-name">
+        <input type="text" id="studentNameField" class="text-input" placeholder="e.g. Elena" autocomplete="given-name">
         <div class="modal-actions">
           <button type="button" class="btn btn-outline" onclick="closeStudentModal()">Cancel</button>
           <button type="submit" class="btn btn-primary">Save</button>
@@ -590,12 +201,11 @@
     </div>
   </div>
 
-  <!-- TEACHER PIN MODAL -->
-  <div class="modal-backdrop" id="pinModal" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle" onclick="if(event.target===this)closePinModal()">
+  <div class="modal-backdrop" id="pinModal" role="dialog" aria-modal="true" onclick="if(event.target===this)closePinModal()">
     <div class="modal-card" onclick="event.stopPropagation()">
       <div class="modal-kicker">Faculty Access</div>
-      <h3 id="pinModalTitle">Teacher's Guide</h3>
-      <p class="modal-desc">Enter your authorized faculty PIN to open the PA-02 Complete Printable Lesson Plan.</p>
+      <h3>Teacher's Guide</h3>
+      <p style="font-size:0.88rem; color:var(--slate-600);" id="pinModalDesc">Enter your authorized faculty PIN.</p>
       <form onsubmit="submitTeacherPin(event)">
         <input type="password" id="teacherPinInput" class="text-input" placeholder="Faculty PIN" required>
         <div class="modal-error" id="teacherPinError"></div>
@@ -612,159 +222,77 @@
       const TEACHER_PIN_HASHES = ['d21f960d', '745058e0'];
       function isValidTeacherPin(pin) {
         let h = 2166136261;
-        for (let i = 0; i < pin.length; i++) {
-          h ^= pin.charCodeAt(i);
-          h = Math.imul(h, 16777619);
-        }
+        for (let i = 0; i < pin.length; i++) { h ^= pin.charCodeAt(i); h = Math.imul(h, 16777619); }
         return TEACHER_PIN_HASHES.includes((h >>> 0).toString(16));
       }
-      const TEACHER_GUIDE_URL = '../../teacher-hub/Pre-A1/survival-and-classroom-english/index.html';
+      const TEACHER_GUIDE_URLS = {
+        pa03: '../../teacher-hub/Pre-A1/numbers-and-practical-data/index.html',
+        pa04: '../../teacher-hub/Pre-A1/everyday-signs-and-prices/index.html'
+      };
+      let pendingGuideKey = 'pa03';
       const params = new URLSearchParams(window.location.search);
       let currentMode = params.get('mode') === 'explore' ? 'explore' : 'experience';
 
       function getStudentName() {
-        const paramName = (params.get('name') || '').trim();
-        if (paramName) {
-          try { localStorage.setItem('ld_student_name', paramName); } catch (_) {}
-          return paramName;
-        }
-        try {
-          const stored = (localStorage.getItem('ld_student_name') || '').trim();
-          if (stored) return stored;
-          const raw = localStorage.getItem('ld-english-hub');
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            return (parsed.name || parsed.studentName || '').trim() || 'Guest';
-          }
-        } catch (_) {}
-        return 'Guest';
+        const pn = (params.get('name') || '').trim();
+        if (pn) { try { localStorage.setItem('ld_student_name', pn); } catch (_) {} return pn; }
+        try { return (localStorage.getItem('ld_student_name') || '').trim() || 'Guest'; } catch (_) { return 'Guest'; }
       }
-
-      function renderStudentName() {
-        const btn = document.getElementById('studentNameBtn');
-        if (btn) btn.textContent = 'Student · ' + getStudentName();
-      }
-
-      window.openStudentModal = function () {
-        const curr = getStudentName();
-        document.getElementById('studentNameField').value = curr === 'Guest' ? '' : curr;
-        document.getElementById('studentModal').classList.add('is-open');
-        setTimeout(function () { document.getElementById('studentNameField').focus(); }, 40);
-      };
-
-      window.closeStudentModal = function () {
-        document.getElementById('studentModal').classList.remove('is-open');
-      };
-
+      function renderStudentName() { const b = document.getElementById('studentNameBtn'); if (b) b.textContent = 'Student · ' + getStudentName(); }
+      window.openStudentModal = function () { document.getElementById('studentNameField').value = getStudentName() === 'Guest' ? '' : getStudentName(); document.getElementById('studentModal').classList.add('is-open'); };
+      window.closeStudentModal = function () { document.getElementById('studentModal').classList.remove('is-open'); };
       window.saveStudentModal = function (e) {
         e.preventDefault();
-        const clean = (document.getElementById('studentNameField').value || '').trim();
-        try {
-          if (clean) {
-            localStorage.setItem('ld_student_name', clean);
-            const raw = localStorage.getItem('ld-english-hub');
-            const data = raw ? JSON.parse(raw) : {};
-            data.name = clean;
-            data.studentName = clean;
-            localStorage.setItem('ld-english-hub', JSON.stringify(data));
-          } else {
-            localStorage.removeItem('ld_student_name');
-          }
-        } catch (_) {}
-        renderStudentName();
-        applyMode(currentMode);
-        window.closeStudentModal();
+        const c = (document.getElementById('studentNameField').value || '').trim();
+        try { if (c) localStorage.setItem('ld_student_name', c); else localStorage.removeItem('ld_student_name'); } catch (_) {}
+        renderStudentName(); applyMode(currentMode); window.closeStudentModal();
       };
-
-      function buildQuery(extraParams) {
-        const q = [];
-        Object.keys(extraParams).forEach(function (k) {
-          if (extraParams[k]) q.push(k + '=' + encodeURIComponent(extraParams[k]));
-        });
-        const name = getStudentName();
-        if (name && name !== 'Guest') q.push('name=' + encodeURIComponent(name));
+      function buildQuery(extra) {
+        const q = []; Object.keys(extra).forEach(function (k) { if (extra[k]) q.push(k + '=' + encodeURIComponent(extra[k])); });
+        const n = getStudentName(); if (n && n !== 'Guest') q.push('name=' + encodeURIComponent(n));
         return q.length ? '?' + q.join('&') : '';
       }
-
       function applyMode(mode) {
         currentMode = mode === 'explore' ? 'explore' : 'experience';
         const isExplore = currentMode === 'explore';
-        const btnExp = document.getElementById('uSwitchExp');
-        const btnExpl = document.getElementById('uSwitchExpl');
-        const hint = document.getElementById('uSwitchHint');
-        const grid = document.getElementById('lessonsGrid');
-        const desc = document.getElementById('lessonDesc');
-        const link = document.getElementById('link-pa-02');
-        const backQuery = buildQuery(isExplore ? { mode: 'explore' } : {});
-
-        btnExp.classList.toggle('active', !isExplore);
-        btnExp.setAttribute('aria-selected', isExplore ? 'false' : 'true');
-        btnExpl.classList.toggle('active', isExplore);
-        btnExpl.setAttribute('aria-selected', isExplore ? 'true' : 'false');
-        grid.classList.toggle('explore-active', isExplore);
-
-        hint.textContent = isExplore
-          ? 'Mode: Explore (Workbook & Practice)'
-          : 'Mode: Experience (Communicative Lesson)';
-
-        desc.textContent = isExplore
-          ? 'Practice Studio objects, full class formulas, Yes / No confirmation, and writing.'
-          : 'Follow class directions, name Studio objects, confirm with Yes or No, and say "Can you repeat that?".';
-
-        document.getElementById('brandHomeLink').href = '../../pre-a1_workspace.html' + backQuery;
-        document.getElementById('backPreA1Link').href = '../../pre-a1_workspace.html' + backQuery;
-
-        const targetBase = isExplore
-          ? './survival-and-classroom-english/explore.html'
-          : './survival-and-classroom-english/index.html';
-        link.href = targetBase + buildQuery({});
-        link.innerHTML = isExplore ? 'Open Explore &rarr;' : 'Open Lesson &rarr;';
+        document.getElementById('uSwitchExp').classList.toggle('active', !isExplore);
+        document.getElementById('uSwitchExpl').classList.toggle('active', isExplore);
+        document.getElementById('lessonsGrid').classList.toggle('explore-active', isExplore);
+        document.getElementById('uSwitchHint').textContent = isExplore ? 'Mode: Explore (Workbook & Practice)' : 'Mode: Experience (Communicative Lesson)';
+        document.getElementById('desc-pa-03').textContent = isExplore
+          ? 'Practice numbers 0–20 by sets, question-to-category radar, singular one peso, and scrambled days.'
+          : 'Use numbers 0–20, days Monday–Sunday, and ROOM, TIME, PRICE, and DAY labels with short answers.';
+        document.getElementById('desc-pa-04').textContent = isExplore
+          ? 'Scan illustrated signs, match At + hour digital clocks, verify partner notes, and record slow Reception data.'
+          : 'Read illustrated Studio signs, say times with At + hour, rooms 1–5, prices 1–20 pesos, and check partner notes.';
+        const bq = buildQuery(isExplore ? { mode: 'explore' } : {});
+        document.getElementById('brandHomeLink').href = '../../pre-a1_workspace.html' + bq;
+        document.getElementById('backPreA1Link').href = '../../pre-a1_workspace.html' + bq;
+        const l3 = document.getElementById('link-pa-03'), l4 = document.getElementById('link-pa-04');
+        l3.href = (isExplore ? './numbers-and-practical-data/explore.html' : './numbers-and-practical-data/index.html') + buildQuery({});
+        l4.href = (isExplore ? './everyday-signs-and-prices/explore.html' : './everyday-signs-and-prices/index.html') + buildQuery({});
+        l3.innerHTML = isExplore ? 'Open Explore &rarr;' : 'Open Lesson &rarr;';
+        l4.innerHTML = isExplore ? 'Open Explore &rarr;' : 'Open Lesson &rarr;';
       }
-
-      window.openTeacherPortal = function () {
-        let hasSession = false;
-        try { hasSession = sessionStorage.getItem('ld-coordinator-auth') === 'granted'; } catch (_) {}
-        if (hasSession) {
-          window.location.href = TEACHER_GUIDE_URL;
-          return;
-        }
-        document.getElementById('teacherPinError').textContent = '';
-        document.getElementById('teacherPinInput').value = '';
+      window.openTeacherPortal = function (key) {
+        pendingGuideKey = key === 'pa04' ? 'pa04' : 'pa03';
+        let hasSession = false; try { hasSession = sessionStorage.getItem('ld-coordinator-auth') === 'granted'; } catch (_) {}
+        if (hasSession) { window.location.href = TEACHER_GUIDE_URLS[pendingGuideKey]; return; }
+        document.getElementById('pinModalDesc').textContent = 'Enter your authorized faculty PIN to open the ' + (pendingGuideKey === 'pa04' ? 'PA-04' : 'PA-03') + ' Complete Printable Lesson Plan.';
+        document.getElementById('teacherPinError').textContent = ''; document.getElementById('teacherPinInput').value = '';
         document.getElementById('pinModal').classList.add('is-open');
-        setTimeout(function () { document.getElementById('teacherPinInput').focus(); }, 40);
       };
-
-      window.closePinModal = function () {
-        document.getElementById('pinModal').classList.remove('is-open');
-      };
-
+      window.closePinModal = function () { document.getElementById('pinModal').classList.remove('is-open'); };
       window.submitTeacherPin = function (e) {
         e.preventDefault();
-        const pin = (document.getElementById('teacherPinInput').value || '').trim();
-        if (isValidTeacherPin(pin)) {
+        if (isValidTeacherPin((document.getElementById('teacherPinInput').value || '').trim())) {
           try { sessionStorage.setItem('ld-coordinator-auth', 'granted'); } catch (_) {}
-          window.closePinModal();
-          window.location.href = TEACHER_GUIDE_URL;
-          return;
-        }
-        document.getElementById('teacherPinError').textContent = 'Incorrect PIN. Please verify with Direction.';
-        document.getElementById('teacherPinInput').focus();
+          window.closePinModal(); window.location.href = TEACHER_GUIDE_URLS[pendingGuideKey];
+        } else { document.getElementById('teacherPinError').textContent = 'Incorrect PIN.'; }
       };
-
       document.getElementById('uSwitchExp').addEventListener('click', function () { applyMode('experience'); });
       document.getElementById('uSwitchExpl').addEventListener('click', function () { applyMode('explore'); });
-
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') {
-          window.closePinModal();
-          window.closeStudentModal();
-        }
-      });
-
-      window.addEventListener('DOMContentLoaded', function () {
-        renderStudentName();
-        applyMode(currentMode);
-      });
+      window.addEventListener('DOMContentLoaded', function () { renderStudentName(); applyMode(currentMode); });
     })();
   </script>
 </body>
