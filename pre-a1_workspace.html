@@ -1,0 +1,1429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pre-A1 Student Workspace | Learning &amp; Development Studio</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="./assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #D4A843;
+      --gold-dark: #B57C00;
+      --gold-light: #FEF8EB;
+      --gold-border: rgba(212, 168, 67, 0.35);
+      --navy-deep: #071527;
+      --navy-main: #0B1F3A;
+      --navy-brand: #001F54;
+      --navy-soft: #1E293B;
+      --teal: #14B8A6;
+      --teal-light: #F0FDFA;
+      --teal-dark: #0F766E;
+      --teal-700: #007A87;
+      --teal-border: rgba(20, 184, 166, 0.4);
+      --surface: #F8FAFC;
+      --paper: #FFFFFF;
+      --paper-card: #FFFFFF;
+      --line: #E2E8F0;
+      --line-subtle: #F1F5F9;
+      --muted: #475569;
+      --muted-light: #64748B;
+      --danger-600: #DC2626;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-full: 999px;
+      --shadow-sm: 0 1px 3px rgba(11, 31, 58, 0.05);
+      --shadow-card: 0 4px 18px -2px rgba(11, 31, 58, 0.07), 0 2px 6px -1px rgba(11, 31, 58, 0.04);
+      --shadow-hover: 0 16px 36px -4px rgba(212, 168, 67, 0.22), 0 6px 12px -2px rgba(11, 31, 58, 0.08);
+      --shadow-hover-teal: 0 16px 36px -4px rgba(20, 184, 166, 0.25), 0 6px 12px -2px rgba(11, 31, 58, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--surface);
+      color: var(--navy-main);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      position: relative;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-mono { font-family: "IBM Plex Mono", monospace; }
+
+    .ambient-backdrop {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 480px;
+      background: linear-gradient(180deg, #071527 0%, #0B1F3A 65%, #F8FAFC 100%);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* === TOP NAVIGATION (A1.1 PARITY) === */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      background: rgba(7, 21, 39, 0.94);
+      border-bottom: 1px solid rgba(212, 168, 67, 0.22);
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 70px;
+    }
+
+    .brand-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .brand-wrap {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      height: 48px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-img {
+      height: 90px;
+      width: auto;
+      object-fit: contain;
+      margin: -21px 0;
+      display: block;
+      transition: transform 0.25s ease, filter 0.25s ease;
+    }
+    .brand-wrap:hover .brand-logo-img {
+      transform: scale(1.02);
+      filter: drop-shadow(0 0 10px rgba(212, 168, 67, 0.35));
+    }
+
+    .brand-divider {
+      width: 1px;
+      height: 20px;
+      background: rgba(255, 255, 255, 0.18);
+      flex-shrink: 0;
+    }
+    .brand-course-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #E2E8F0;
+      white-space: nowrap;
+    }
+
+    .nav-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .user-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-full);
+      padding: 5px 13px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #E2E8F0;
+      font-family: inherit;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .user-badge:hover {
+      border-color: var(--gold-border);
+      background: rgba(255, 255, 255, 0.1);
+    }
+    .user-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: var(--navy-deep);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 11px;
+      flex-shrink: 0;
+    }
+    .student-level-tag {
+      background: rgba(212, 168, 67, 0.2);
+      color: #FEF3C7;
+      border: 1px solid var(--gold-border);
+      padding: 1px 8px;
+      border-radius: var(--radius-full);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .role-switch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(20, 184, 166, 0.15);
+      border: 1px solid var(--teal-border);
+      color: #5EEAD4;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 13px;
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .role-switch-btn:hover {
+      background: rgba(20, 184, 166, 0.28);
+      border-color: var(--teal);
+      transform: translateY(-1px);
+    }
+    .role-switch-btn.is-active {
+      background: rgba(212, 168, 67, 0.22);
+      border-color: var(--gold);
+      color: #FEF3C7;
+    }
+    .role-switch-btn svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    .exit-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: #F8FAFC;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 15px;
+      border-radius: var(--radius-full);
+      border: 1px solid rgba(212, 168, 67, 0.35);
+      background: rgba(212, 168, 67, 0.12);
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .exit-link:hover {
+      color: #071527;
+      border-color: var(--gold);
+      background: var(--gold);
+      box-shadow: 0 0 14px rgba(212, 168, 67, 0.4);
+      transform: translateY(-1px);
+    }
+
+    /* === CONTAINER & HERO BANNER === */
+    .container {
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 36px 24px 64px;
+      position: relative;
+      z-index: 1;
+      flex: 1;
+    }
+
+    .workspace-hero-banner {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      position: relative;
+      background-color: var(--navy-deep);
+      background-image:
+        linear-gradient(95deg, rgba(7, 21, 39, 0.94) 0%, rgba(11, 31, 58, 0.72) 48%, rgba(7, 21, 39, 0.30) 100%),
+        url('./assets/pre-a1/hero-pre-a1.jpg');
+      background-size: cover;
+      background-position: center 45%;
+      background-repeat: no-repeat;
+      min-height: 280px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 56px 48px;
+      border: 1px solid rgba(212, 168, 67, 0.28);
+      box-shadow: 0 24px 48px -12px rgba(7, 21, 39, 0.35);
+      margin-bottom: 36px;
+      color: #FFFFFF;
+    }
+
+    .hero-banner-title {
+      font-size: clamp(36px, 4.4vw, 48px);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 14px;
+      max-width: 24ch;
+      letter-spacing: -0.015em;
+    }
+    .gold-accent { color: var(--gold); }
+
+    .hero-banner-desc {
+      font-size: clamp(15px, 1.4vw, 17px);
+      color: #E2E8F0;
+      line-height: 1.6;
+      max-width: 60ch;
+      font-weight: 400;
+    }
+
+    /* === EDITORIAL SWITCHER (A1.1 PARITY) === */
+    .controls-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 28px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .switch-wrapper {
+      display: inline-flex;
+      background: #E2E8F0;
+      padding: 4px;
+      border-radius: var(--radius-full);
+      gap: 4px;
+      max-width: 100%;
+    }
+    .switch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 22px;
+      border-radius: var(--radius-full);
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      white-space: nowrap;
+    }
+    .switch-btn svg {
+      width: 16px;
+      height: 16px;
+      stroke-width: 2.2;
+      flex-shrink: 0;
+    }
+    .switch-btn.active.gold-mode {
+      background: var(--navy-main);
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(11, 31, 58, 0.20);
+    }
+    .switch-btn.active.gold-mode svg { stroke: var(--gold); }
+    .switch-btn.active.teal-mode {
+      background: var(--teal-dark);
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(15, 118, 110, 0.25);
+    }
+    .switch-btn.active.teal-mode svg { stroke: #5EEAD4; }
+
+    .switch-legend {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .legend-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .legend-indicator span {
+      font-weight: 700;
+      color: var(--navy-main);
+    }
+
+    /* === CINEMA CARDS GRID (A1.1 PARITY) === */
+    .classes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 28px;
+      transition: opacity 0.2s ease;
+    }
+
+    .cinema-card {
+      background: var(--paper-card);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+      position: relative;
+    }
+    .cinema-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+      border-color: rgba(212, 168, 67, 0.45);
+    }
+    .teal-theme .cinema-card:hover {
+      box-shadow: var(--shadow-hover-teal);
+      border-color: rgba(20, 184, 166, 0.45);
+    }
+
+    .cinema-card.is-soon {
+      opacity: 0.78;
+      background: #F8FAFC;
+    }
+    .cinema-card.is-soon:hover {
+      transform: none;
+      box-shadow: var(--shadow-card);
+      opacity: 0.90;
+    }
+    .cinema-card.is-soon .card-photo {
+      filter: grayscale(65%) saturate(0.55) brightness(0.92);
+    }
+    .cinema-card.is-soon:hover .card-photo { transform: none; }
+
+    .card-visual {
+      position: relative;
+      height: 190px;
+      overflow: hidden;
+      background: var(--navy-deep);
+    }
+    .card-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+    .cinema-card:hover .card-photo { transform: scale(1.05); }
+    .card-visual-gradient {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(7, 21, 39, 0.12) 0%, rgba(7, 21, 39, 0.72) 100%);
+    }
+
+    .card-badges {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      z-index: 2;
+    }
+    .unit-tag {
+      background: rgba(7, 21, 39, 0.85);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #F8FAFC;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .badge-live {
+      background: rgba(16, 185, 129, 0.92);
+      color: #FFFFFF;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      box-shadow: 0 2px 8px rgba(16, 185, 129, 0.35);
+    }
+    .badge-soon {
+      background: rgba(148, 163, 184, 0.92);
+      color: #0F172A;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .card-body {
+      padding: 22px 24px 20px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+    .card-title {
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 8px;
+      color: var(--navy-main);
+    }
+    .card-tagline {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.55;
+      margin-bottom: 18px;
+      flex-grow: 1;
+    }
+
+    .card-pills-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .pill-chip {
+      background: var(--line-subtle);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: var(--radius-full);
+    }
+    .pill-chip.highlight {
+      background: var(--gold-light);
+      border-color: var(--gold-border);
+      color: var(--gold-dark);
+    }
+    .teal-theme .pill-chip.highlight {
+      background: var(--teal-light);
+      border-color: var(--teal-border);
+      color: var(--teal-dark);
+    }
+
+    .card-footer {
+      border-top: 1px solid var(--line-subtle);
+      padding-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .card-duration {
+      font-size: 12px;
+      color: var(--muted-light);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .duration-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--muted-light);
+      flex-shrink: 0;
+    }
+
+    .btn-launch {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--navy-main);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px 18px;
+      border-radius: var(--radius-full);
+      transition: all 0.2s ease;
+      border: 1px solid rgba(212, 168, 67, 0.35);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-launch:hover {
+      background: var(--gold);
+      color: var(--navy-deep);
+      border-color: var(--gold);
+      transform: translateX(2px);
+    }
+    .teal-theme .btn-launch {
+      background: var(--teal-dark);
+      border-color: var(--teal-border);
+    }
+    .teal-theme .btn-launch:hover {
+      background: var(--teal);
+      color: #FFFFFF;
+      border-color: var(--teal);
+    }
+
+    .btn-soon {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #F1F5F9;
+      color: #64748B;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 15px;
+      border-radius: var(--radius-full);
+      border: 1px dashed #CBD5E1;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-soon:hover {
+      background: #E2E8F0;
+      color: #334155;
+    }
+    .btn-soon svg { width: 13px; height: 13px; flex-shrink: 0; }
+
+    /* === TEACHER COURSE MAP (INJECTED ONLY AFTER PIN) === */
+    #teacherPanelMount { margin-top: 34px; }
+    .teacher-note-box {
+      background: #FFFDF7;
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .teacher-panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--gold-border);
+    }
+    .teacher-panel-kicker {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--gold-dark);
+      margin-bottom: 4px;
+    }
+    .teacher-panel-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--navy-brand);
+    }
+    .teacher-panel-sub {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 4px;
+      max-width: 72ch;
+    }
+    .teacher-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: var(--paper);
+      margin-bottom: 18px;
+    }
+    .teacher-map-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      text-align: left;
+    }
+    .teacher-map-table th {
+      background: var(--line-subtle);
+      color: var(--navy-brand);
+      font-weight: 700;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+    .teacher-map-table td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--line-subtle);
+      color: var(--muted);
+      vertical-align: top;
+    }
+    .teacher-map-table td:first-child { white-space: nowrap; }
+    .teacher-map-table tr:last-child td { border-bottom: none; }
+    .teacher-grid-two {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .teacher-subcard {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .teacher-subcard h4 {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--navy-brand);
+      margin-bottom: 8px;
+    }
+    .teacher-subcard ul, .teacher-subcard ol {
+      padding-left: 18px;
+      display: grid;
+      gap: 5px;
+    }
+    .teacher-subcard code {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.78rem;
+      background: var(--line-subtle);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: var(--navy-brand);
+    }
+
+    /* === FOOTER === */
+    .studio-site-footer {
+      position: relative;
+      z-index: 1;
+      background: var(--navy-deep);
+      border-top: 1px solid rgba(212, 168, 67, 0.28);
+      color: #E2E8F0;
+      padding: 28px 24px;
+      margin-top: 24px;
+    }
+    .footer-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.84rem;
+    }
+    .footer-brand-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .footer-logo-wrap { display: inline-flex; align-items: center; height: 36px; overflow: hidden; }
+    .footer-logo-white { height: 68px; width: auto; object-fit: contain; margin: -16px 0; display: block; }
+    .footer-teacher-link {
+      background: transparent;
+      color: #E5A922;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 7px 15px;
+      border-radius: var(--radius-full);
+      border: 1px solid rgba(212, 168, 67, 0.4);
+      cursor: pointer;
+      transition: background 0.16s, color 0.16s;
+    }
+    .footer-teacher-link:hover {
+      background: rgba(212, 168, 67, 0.14);
+      color: #FFFFFF;
+    }
+
+    /* === MODALS (CLEAN 1PX EXECUTIVE BORDERS) === */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 21, 39, 0.75);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.is-open { display: flex; }
+    .modal-card {
+      background: #FFFFFF;
+      border-radius: var(--radius-lg);
+      max-width: 500px;
+      width: 100%;
+      border: 1px solid var(--line);
+      box-shadow: 0 25px 50px -12px rgba(7, 21, 39, 0.4);
+      overflow: hidden;
+    }
+    .modal-header {
+      background: var(--navy-deep);
+      color: #FFFFFF;
+      padding: 22px 26px 18px;
+      border-bottom: 1px solid rgba(212, 168, 67, 0.35);
+    }
+    .modal-kicker {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .modal-title { font-size: 20px; font-weight: 800; line-height: 1.25; }
+    .modal-unit { font-size: 12px; color: #94A3B8; margin-top: 4px; }
+    .modal-body { padding: 22px 26px; }
+    .modal-desc { font-size: 14px; color: var(--navy-soft); line-height: 1.6; margin-bottom: 16px; }
+    .modal-box-list { display: grid; gap: 10px; margin-bottom: 16px; }
+    .modal-info-panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+    }
+    .modal-info-label {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--muted-light);
+      font-weight: 700;
+      display: block;
+      margin-bottom: 2px;
+    }
+    .modal-info-value { font-size: 13.5px; font-weight: 600; color: var(--navy-main); }
+    .roadmap-note {
+      font-size: 12.5px;
+      color: var(--muted);
+      background: var(--gold-light);
+      border: 1px solid var(--gold-border);
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      line-height: 1.5;
+    }
+    .text-input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #CBD5E1;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.94rem;
+      color: var(--navy-main);
+      background: #FFFFFF;
+    }
+    .text-input:focus { outline: 2px solid var(--teal); border-color: var(--teal-700); }
+    .modal-error { margin-top: 8px; font-size: 0.82rem; font-weight: 600; color: var(--danger-600); min-height: 18px; }
+    .modal-footer {
+      padding: 16px 26px;
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 20px;
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .btn-outline { background: #FFFFFF; color: var(--muted); border: 1px solid #CBD5E1; }
+    .btn-outline:hover { background: #F1F5F9; }
+    .btn-modal-close {
+      background: var(--navy-main);
+      color: #FFFFFF;
+      border: 1px solid var(--navy-main);
+    }
+    .btn-modal-close:hover { background: var(--gold-dark); border-color: var(--gold-dark); }
+
+    @media (max-width: 768px) {
+      .top-nav { padding: 10px 16px; flex-wrap: wrap; height: auto; }
+      .brand-divider, .brand-course-label { display: none; }
+      .nav-meta { gap: 8px; }
+      .container { padding: 22px 16px 48px; }
+      .workspace-hero-banner { padding: 36px 24px; min-height: 220px; }
+      .switch-wrapper { width: 100%; }
+      .switch-btn { flex: 1 1 0; justify-content: center; padding: 9px 10px; font-size: 12px; }
+      .classes-grid { grid-template-columns: 1fr; }
+      .teacher-grid-two { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-backdrop"></div>
+
+  <nav class="top-nav">
+    <div class="brand-left">
+      <a href="./index.html" class="brand-wrap">
+        <img src="./assets/logo-white-lockup.webp" onerror="this.onerror=null;this.src='https://learning-development-studio.github.io/english-hub/assets/logo-white-lockup.webp';" alt="Learning &amp; Development Studio" class="brand-logo-img">
+      </a>
+      <span class="brand-divider" aria-hidden="true"></span>
+      <span class="brand-course-label">English Hub &middot; Pre-A1</span>
+    </div>
+
+    <div class="nav-meta">
+      <button type="button" class="user-badge" id="studentBadgeBtn" onclick="openStudentNameModal()" title="Click to edit your name">
+        <span class="user-icon" id="studentInitial">G</span>
+        <span id="studentNameLabel">Guest</span>
+        <span class="student-level-tag">Pre-A1</span>
+      </button>
+
+      <button type="button" class="role-switch-btn" id="teacherToggleBtn" onclick="handleTeacherToggle()" title="Toggle Faculty Course Map">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+        <span id="teacherToggleLabel">Teacher's Version</span>
+      </button>
+
+      <a href="./index.html" class="exit-link" title="Return to English Hub Main Portal">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+        English Hub Home
+      </a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <header class="workspace-hero-banner">
+      <h1 class="hero-banner-title">First Contact &amp; <span class="gold-accent">Survival</span></h1>
+      <p class="hero-banner-desc">Say hello, share your name, identify everyday things around you, and handle simple numbers, prices, and times in real situations.</p>
+    </header>
+
+    <div class="controls-bar">
+      <div class="switch-wrapper" role="tablist" aria-label="Course Mode">
+        <button type="button" class="switch-btn active gold-mode" id="switchExp" role="tab" aria-selected="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+          </svg>
+          Communicative Experiences
+        </button>
+
+        <button type="button" class="switch-btn" id="switchExpl" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="21" x2="4" y2="14"></line>
+            <line x1="4" y1="10" x2="4" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12" y2="3"></line>
+            <line x1="20" y1="21" x2="20" y2="16"></line>
+            <line x1="20" y1="12" x2="20" y2="3"></line>
+            <line x1="1" y1="14" x2="7" y2="14"></line>
+            <line x1="9" y1="8" x2="15" y2="8"></line>
+            <line x1="17" y1="16" x2="23" y2="16"></line>
+          </svg>
+          Explore Labs
+        </button>
+      </div>
+
+      <div class="switch-legend" id="switchLegend">
+        <div class="legend-indicator">
+          <span>Mode:</span> Real-World Tasks &amp; Formulaic First Contact
+        </div>
+      </div>
+    </div>
+
+    <main id="unitsGrid" class="classes-grid" aria-label="Pre-A1 Units"></main>
+
+    <section id="teacherPanelMount" aria-live="polite"></section>
+  </div>
+
+  <footer class="studio-site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand-row">
+        <span class="footer-logo-wrap">
+          <img src="./assets/logo-white-lockup.webp" onerror="this.onerror=null;this.src='https://learning-development-studio.github.io/english-hub/assets/logo-white-lockup.webp';" alt="Learning &amp; Development Studio" class="footer-logo-white">
+        </span>
+        <div>Learning &amp; Development Studio &middot; Educate &bull; Design &bull; Grow &middot; English Hub &middot; Pre-A1</div>
+      </div>
+      <button type="button" class="footer-teacher-link" onclick="handleTeacherToggle()">Teacher's Portal &amp; Course Map &rarr;</button>
+    </div>
+  </footer>
+
+  <!-- UNIT PREVIEW MODAL -->
+  <div class="modal-backdrop" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="previewModalTitle" onclick="closeBackdropModal(event, 'previewModal')">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <div class="modal-kicker">Curriculum Roadmap &middot; Coming Soon</div>
+        <h3 class="modal-title" id="previewModalTitle">Unit Title</h3>
+        <p class="modal-unit" id="previewModalCode">Unit Code: PA-U03</p>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc" id="previewModalDesc"></p>
+        <div class="modal-box-list">
+          <div class="modal-info-panel">
+            <span class="modal-info-label">Planned Lessons</span>
+            <div class="modal-info-value" id="previewModalLessons"></div>
+          </div>
+          <div class="modal-info-panel">
+            <span class="modal-info-label">Target Student Outcome</span>
+            <div class="modal-info-value" id="previewModalOutcome"></div>
+          </div>
+        </div>
+        <div class="roadmap-note">This unit is part of the approved L&amp;D Studio Pre-A1 Scope &amp; Sequence v2. Advancement follows observable understanding, never fixed schedules.</div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-modal-close" onclick="closeModal('previewModal')">Got It</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STUDENT NAME MODAL -->
+  <div class="modal-backdrop" id="studentNameModal" role="dialog" aria-modal="true" aria-labelledby="studentModalTitle" onclick="closeBackdropModal(event, 'studentNameModal')">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <div class="modal-kicker">Student Profile</div>
+        <h3 class="modal-title" id="studentModalTitle">Your Name</h3>
+      </div>
+      <form onsubmit="saveStudentName(event)">
+        <div class="modal-body">
+          <p class="modal-desc">Enter your first name or a chosen nickname for this session.</p>
+          <input type="text" id="studentNameField" class="text-input" placeholder="e.g. Sofia" autocomplete="given-name">
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('studentNameModal')">Cancel</button>
+          <button type="submit" class="btn btn-modal-close">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TEACHER PIN MODAL -->
+  <div class="modal-backdrop" id="teacherPinModal" role="dialog" aria-modal="true" aria-labelledby="teacherPinTitle" onclick="closeBackdropModal(event, 'teacherPinModal')">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <div class="modal-kicker">Faculty Access</div>
+        <h3 class="modal-title" id="teacherPinTitle">Teacher's Version</h3>
+      </div>
+      <form onsubmit="submitTeacherPin(event)">
+        <div class="modal-body">
+          <p class="modal-desc">Enter your authorized faculty PIN to view the Pre-A1 v2 production map and route registry.</p>
+          <input type="password" id="teacherPinInput" class="text-input" placeholder="Faculty PIN" required>
+          <div class="modal-error" id="teacherPinError"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('teacherPinModal')">Cancel</button>
+          <button type="submit" class="btn btn-modal-close">Unlock</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const LOCK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>';
+      const TEACHER_PIN_HASHES = ['d21f960d', '745058e0'];
+      function isValidTeacherPin(pin) {
+        let h = 2166136261;
+        for (let i = 0; i < pin.length; i++) {
+          h ^= pin.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return TEACHER_PIN_HASHES.includes((h >>> 0).toString(16));
+      }
+
+      const UNITS = [
+        {
+          code: 'PA-U01',
+          title: 'First Contact & Identity',
+          href: './Pre-A1/u01/index.html',
+          live: true,
+          lessons: ['PA-01 · First Contact & Hello'],
+          expDesc: 'Greet someone, share your name, and ask to hear it again when you do not understand.',
+          explDesc: 'Practice greeting formulas, sharing your name, and asking for repetition.',
+          pill1: 'Hello & Good morning',
+          pill2: 'Again, please',
+          footerText: '1 Lesson · Ready',
+          outcome: 'Greet someone, say your name with a clear formula, and use "Again, please" when you do not catch a detail.',
+          photo: './assets/pre-a1/unit-01-first-contact.jpg'
+        },
+        {
+          code: 'PA-U02',
+          title: 'People & Immediate Objects',
+          href: './Pre-A1/u02/index.html',
+          live: true,
+          lessons: ['PA-02 · Survival & Classroom English'],
+          expDesc: 'Follow simple classroom directions, name objects in front of you, and confirm choices with Yes or No.',
+          explDesc: 'Practice classroom directions, immediate object names, and Yes / No confirmation.',
+          pill1: 'What is this? → A pen',
+          pill2: 'Can you repeat that?',
+          footerText: '1 Lesson · Ready',
+          outcome: 'Follow demonstrated classroom directions, identify immediate objects, and confirm a choice with Yes or No.',
+          photo: './assets/pre-a1/unit-02-classroom.jpg'
+        },
+        {
+          code: 'PA-U03',
+          title: 'Practical Information',
+          href: './Pre-A1/u03/index.html',
+          live: false,
+          lessons: ['PA-03 · Numbers & Practical Data', 'PA-04 · Everyday Signs & Prices'],
+          expDesc: 'Use numbers 0–20, ask for the time, day, or room, and say simple prices in pesos and times on the hour.',
+          explDesc: 'Practice numbers 0–20, ROOM 1–5 labels, prices from 1–20 pesos, days, and times on the hour.',
+          pill1: 'Numbers 0–20 · Time',
+          pill2: "It's [X] pesos",
+          footerText: '2 Lessons · Scheduled',
+          outcome: 'Say numbers 0–20, ask for time, day, or room with set formulas, and give prices in pesos and times on the hour.',
+          photo: './assets/pre-a1/unit-03-numbers-prices.jpg'
+        },
+        {
+          code: 'PA-U04',
+          title: 'Brief Familiar Information',
+          href: './Pre-A1/u04/index.html',
+          live: false,
+          lessons: ['New v2 Task · Phone Numbers & Contact Exchange'],
+          expDesc: 'Ask for and give a phone number digit by digit and confirm simple contact details in a brief exchange.',
+          explDesc: 'Practice asking for a phone number, reading digits one by one, and checking the PHONE NUMBER field.',
+          pill1: 'Phone number, please?',
+          pill2: 'Digits one by one',
+          footerText: '1 Lesson · Scheduled',
+          outcome: 'Ask for and share a phone number with separate digits and confirm the contact detail.',
+          photo: './assets/pre-a1/unit-04-time-contacts.jpg'
+        },
+        {
+          code: 'PA-U05',
+          title: 'First Visit to the Studio',
+          href: './Pre-A1/u05/index.html',
+          live: false,
+          lessons: ['PA-05 · Pre-A1 Capstone Studio'],
+          expDesc: 'Put together greetings, names, classroom objects, signs, prices, and phone numbers during a first visit to the Studio.',
+          explDesc: 'Connect all formulas from Units 01–04 in one guided Studio visit with no new grammar added.',
+          pill1: 'Capstone Integration',
+          pill2: 'Units 01–04 Formulas',
+          footerText: '1 Capstone · Scheduled',
+          outcome: 'Complete a guided first visit to the Studio using only the formulas learned across Units 01–04.',
+          photo: './assets/pre-a1/unit-05-capstone.jpg'
+        }
+      ];
+
+      let currentMode = 'experience';
+      let isTeacherMode = false;
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function getStudentName() {
+        const params = new URLSearchParams(window.location.search);
+        const paramName = (params.get('name') || '').trim();
+        if (paramName) {
+          try { localStorage.setItem('ld_student_name', paramName); } catch (_) {}
+          return paramName;
+        }
+        try {
+          const direct = (localStorage.getItem('ld_student_name') || '').trim();
+          if (direct) return direct;
+          const raw = localStorage.getItem('ld-english-hub');
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            const storedName = (parsed.name || parsed.studentName || '').trim();
+            if (storedName) return storedName;
+          }
+        } catch (_) {}
+        return 'Guest';
+      }
+
+      function renderStudentName() {
+        const name = getStudentName();
+        const label = document.getElementById('studentNameLabel');
+        const initial = document.getElementById('studentInitial');
+        if (label) label.textContent = name;
+        if (initial) initial.textContent = name.charAt(0).toUpperCase() || 'G';
+      }
+
+      function buildUnitHref(baseHref) {
+        const query = [];
+        if (currentMode === 'explore') query.push('mode=explore');
+        const name = getStudentName();
+        if (name && name !== 'Guest') query.push('name=' + encodeURIComponent(name));
+        return query.length ? baseHref + '?' + query.join('&') : baseHref;
+      }
+
+      function renderUnits() {
+        const grid = document.getElementById('unitsGrid');
+        const isExplore = currentMode === 'explore';
+        grid.className = isExplore ? 'classes-grid teal-theme' : 'classes-grid';
+
+        grid.innerHTML = UNITS.map(function (u) {
+          const desc = isExplore ? u.explDesc : u.expDesc;
+          const badgeHtml = u.live
+            ? '<span class="badge-live">Active</span>'
+            : '<span class="badge-soon">Soon</span>';
+
+          const actionHtml = u.live
+            ? '<a href="' + escapeHtml(buildUnitHref(u.href)) + '" class="btn-launch">' +
+              (isExplore ? 'Open Explore' : 'Open Unit') + ' &rarr;</a>'
+            : '<button type="button" class="btn-soon" data-preview="' + escapeHtml(u.code) + '">' +
+              LOCK_SVG + ' Soon</button>';
+
+          return (
+            '<article class="cinema-card ' + (u.live ? '' : 'is-soon') + '">' +
+              '<div class="card-visual">' +
+                '<img class="card-photo" src="' + escapeHtml(u.photo) + '" alt="' + escapeHtml(u.title) + '" loading="lazy">' +
+                '<div class="card-visual-gradient"></div>' +
+                '<div class="card-badges">' +
+                  '<span class="unit-tag">' + escapeHtml(u.code) + '</span>' +
+                  badgeHtml +
+                '</div>' +
+              '</div>' +
+              '<div class="card-body">' +
+                '<h2 class="card-title">' + escapeHtml(u.title) + '</h2>' +
+                '<p class="card-tagline">' + escapeHtml(desc) + '</p>' +
+                '<div class="card-pills-row">' +
+                  '<span class="pill-chip highlight">' + escapeHtml(u.pill1) + '</span>' +
+                  '<span class="pill-chip">' + escapeHtml(u.pill2) + '</span>' +
+                '</div>' +
+                '<div class="card-footer">' +
+                  '<div class="card-duration">' +
+                    '<span class="duration-dot" aria-hidden="true"></span>' +
+                    escapeHtml(u.footerText) +
+                  '</div>' +
+                  actionHtml +
+                '</div>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      function applyMode(mode, animate) {
+        currentMode = mode === 'explore' ? 'explore' : 'experience';
+        const isExplore = currentMode === 'explore';
+        const btnExp = document.getElementById('switchExp');
+        const btnExpl = document.getElementById('switchExpl');
+        const legend = document.getElementById('switchLegend');
+        const grid = document.getElementById('unitsGrid');
+
+        btnExp.className = isExplore ? 'switch-btn' : 'switch-btn active gold-mode';
+        btnExp.setAttribute('aria-selected', isExplore ? 'false' : 'true');
+        btnExpl.className = isExplore ? 'switch-btn active teal-mode' : 'switch-btn';
+        btnExpl.setAttribute('aria-selected', isExplore ? 'true' : 'false');
+
+        legend.innerHTML = isExplore
+          ? '<div class="legend-indicator"><span>Mode:</span> Formula Mechanics &amp; Personal Review</div>'
+          : '<div class="legend-indicator"><span>Mode:</span> Real-World Tasks &amp; Formulaic First Contact</div>';
+
+        if (animate) {
+          grid.style.opacity = '0.35';
+          setTimeout(function () {
+            renderUnits();
+            grid.style.opacity = '1';
+          }, 110);
+        } else {
+          renderUnits();
+        }
+      }
+
+      function buildTeacherPanelHtml() {
+        return (
+          '<div class="teacher-note-box">' +
+            '<div class="teacher-panel-head">' +
+              '<div>' +
+                '<div class="teacher-panel-kicker">Docente &middot; Mapa de Producci&oacute;n Pre-A1 (Scope &amp; Sequence v2)</div>' +
+                '<h2 class="teacher-panel-title">Mapa Curricular Pre-A1 (PA-U01 a PA-U05)</h2>' +
+                '<p class="teacher-panel-sub">Modelo dual separado: Experience (Student\'s Book) y Explore (pr&aacute;ctica formulaica). Todo Pre-A1 se ense&ntilde;a como f&oacute;rmula/chunk, sin an&aacute;lisis de <em>be</em>, sin Present Simple y sin edad.</p>' +
+              '</div>' +
+            '</div>' +
+            '<div class="teacher-table-wrap">' +
+              '<table class="teacher-map-table">' +
+                '<thead>' +
+                  '<tr>' +
+                    '<th>Unidad</th>' +
+                    '<th>Mapeo Base &rarr; v2</th>' +
+                    '<th>Repertorio [N]</th>' +
+                    '<th>Lista [F] (Prohibido)</th>' +
+                    '<th>Estado</th>' +
+                  '</tr>' +
+                '</thead>' +
+                '<tbody>' +
+                  '<tr>' +
+                    '<td><code>PA-U01</code></td>' +
+                    '<td>PA-01 First Contact &amp; Hello (se mantiene + adici&oacute;n v2)</td>' +
+                    '<td>Hello, Hi, Good morning, My name is&hellip;, I am&hellip; (chunk), Again, please</td>' +
+                    '<td>An&aacute;lisis de <em>be</em>, Present Simple, edad, pasado, posesivos como sistema</td>' +
+                    '<td>Est&aacute;ndar Dorado (Etapa A: lectura en vivo; 17 MP3 al final)</td>' +
+                  '</tr>' +
+                  '<tr>' +
+                    '<td><code>PA-U02</code></td>' +
+                    '<td>PA-02 Survival &amp; Classroom English (se mantiene + adici&oacute;n v2)</td>' +
+                    '<td>What is this? &rarr; A pen&hellip;, Point, Show me&hellip;, Write, Yes / No, Can you repeat that?</td>' +
+                    '<td>An&aacute;lisis de <em>be</em> o imperativos, this/these como sistema, Present Simple, edad</td>' +
+                    '<td>Aprobada (Etapa A: lectura en vivo; 20 MP3 al final)</td>' +
+                  '</tr>' +
+                  '<tr>' +
+                    '<td><code>PA-U03</code></td>' +
+                    '<td>PA-03 (n&uacute;meros) + PA-04 Everyday Signs &amp; Prices (correcci&oacute;n pesos)</td>' +
+                    '<td>N&uacute;meros 0&ndash;20, What time? / What day? / Where?, ROOM 1&ndash;5, It\'s [X] pesos (1&ndash;20), horas en punto</td>' +
+                    '<td>Edad, minutos / medias horas, precios fuera de 1&ndash;20 pesos u otra moneda, Present Simple</td>' +
+                    '<td>En preparaci&oacute;n</td>' +
+                  '</tr>' +
+                  '<tr>' +
+                    '<td><code>PA-U04</code></td>' +
+                    '<td>PA-03 (parte) + Encargo 1 (nuevo v2)</td>' +
+                    '<td>Phone number, please?; d&iacute;gitos separados; campo PHONE NUMBER</td>' +
+                    '<td>Edad y fechas de nacimiento, Present Simple, posesivos como sistema, pasado</td>' +
+                    '<td>En preparaci&oacute;n</td>' +
+                  '</tr>' +
+                  '<tr>' +
+                    '<td><code>PA-U05</code></td>' +
+                    '<td>PA-05 Pre-A1 Capstone Studio (se mantiene)</td>' +
+                    '<td>Integraci&oacute;n con inventario cerrado PA-U01 a PA-U04 (sin [N] nuevo)</td>' +
+                    '<td>Todo [F] de U01&ndash;U04; nada de A1.1 en adelante en est&iacute;mulos ni reactivos</td>' +
+                    '<td>En preparaci&oacute;n</td>' +
+                  '</tr>' +
+                '</tbody>' +
+              '</table>' +
+            '</div>' +
+            '<div class="teacher-grid-two">' +
+              '<div class="teacher-subcard">' +
+                '<h4>Rutas y Pol&iacute;tica de Audios (2 Etapas)</h4>' +
+                '<ul>' +
+                  '<li>Lecciones: <code>Pre-A1/u01/</code> a <code>Pre-A1/u05/</code> y gu&iacute;as en <code>teacher-hub/Pre-A1/</code>.</li>' +
+                  '<li><strong>Etapa A:</strong> Aprobaci&oacute;n pedag&oacute;gica, visual y operativa; el docente lee el guion en vivo.</li>' +
+                  '<li><strong>Etapa B:</strong> Lote final de MP3 en <code>audio/</code> una vez aprobadas las unidades.</li>' +
+                '</ul>' +
+              '</div>' +
+              '<div class="teacher-subcard">' +
+                '<h4>Gate QA Guardian (4 Pilares Bloqueantes)</h4>' +
+                '<ol>' +
+                  '<li>Pedag&oacute;gico estricto P / P? / N / L / F (Scope &amp; Sequence v2).</li>' +
+                  '<li>Visual y fotograf&iacute;a editorial local alineada con A1.1.</li>' +
+                  '<li>Docente operativo anti-par&aacute;frasis, seguridad PIN y cero TTS.</li>' +
+                '</ol>' +
+              '</div>' +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      function setTeacherMode(active) {
+        isTeacherMode = !!active;
+        const btn = document.getElementById('teacherToggleBtn');
+        const label = document.getElementById('teacherToggleLabel');
+        const mount = document.getElementById('teacherPanelMount');
+
+        if (isTeacherMode) {
+          btn.classList.add('is-active');
+          label.textContent = 'Teacher Mode Active';
+          mount.innerHTML = buildTeacherPanelHtml();
+        } else {
+          btn.classList.remove('is-active');
+          label.textContent = "Teacher's Version";
+          mount.innerHTML = '';
+        }
+        renderUnits();
+      }
+
+      function openPreviewModal(code) {
+        const unit = UNITS.find(function (u) { return u.code === code; });
+        if (!unit) return;
+        document.getElementById('previewModalCode').textContent = 'Unit Code: ' + unit.code;
+        document.getElementById('previewModalTitle').textContent = unit.title;
+        document.getElementById('previewModalDesc').textContent = currentMode === 'explore' ? unit.explDesc : unit.expDesc;
+        document.getElementById('previewModalLessons').textContent = unit.lessons.join(' · ');
+        document.getElementById('previewModalOutcome').textContent = unit.outcome;
+        document.getElementById('previewModal').classList.add('is-open');
+      }
+
+      window.openStudentNameModal = function () {
+        const field = document.getElementById('studentNameField');
+        const current = getStudentName();
+        field.value = current === 'Guest' ? '' : current;
+        document.getElementById('studentNameModal').classList.add('is-open');
+        setTimeout(function () { field.focus(); }, 50);
+      };
+
+      window.saveStudentName = function (e) {
+        e.preventDefault();
+        const val = (document.getElementById('studentNameField').value || '').trim();
+        const clean = val || 'Guest';
+        try {
+          if (clean === 'Guest') {
+            localStorage.removeItem('ld_student_name');
+          } else {
+            localStorage.setItem('ld_student_name', clean);
+            const raw = localStorage.getItem('ld-english-hub');
+            const data = raw ? JSON.parse(raw) : {};
+            data.name = clean;
+            data.studentName = clean;
+            localStorage.setItem('ld-english-hub', JSON.stringify(data));
+          }
+        } catch (_) {}
+        renderStudentName();
+        renderUnits();
+        window.closeModal('studentNameModal');
+      };
+
+      window.handleTeacherToggle = function () {
+        if (isTeacherMode) {
+          try { sessionStorage.removeItem('ld-coordinator-auth'); } catch (_) {}
+          setTeacherMode(false);
+          return;
+        }
+        document.getElementById('teacherPinError').textContent = '';
+        document.getElementById('teacherPinInput').value = '';
+        document.getElementById('teacherPinModal').classList.add('is-open');
+        setTimeout(function () { document.getElementById('teacherPinInput').focus(); }, 50);
+      };
+
+      window.submitTeacherPin = function (e) {
+        e.preventDefault();
+        const pin = (document.getElementById('teacherPinInput').value || '').trim();
+        if (isValidTeacherPin(pin)) {
+          try { sessionStorage.setItem('ld-coordinator-auth', 'granted'); } catch (_) {}
+          window.closeModal('teacherPinModal');
+          setTeacherMode(true);
+          return;
+        }
+        document.getElementById('teacherPinError').textContent = 'Incorrect PIN. Please verify with Direction.';
+        document.getElementById('teacherPinInput').focus();
+      };
+
+      window.closeModal = function (id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('is-open');
+      };
+
+      window.closeBackdropModal = function (e, id) {
+        if (e.target && e.target.id === id) window.closeModal(id);
+      };
+
+      document.getElementById('switchExp').addEventListener('click', function () { applyMode('experience', true); });
+      document.getElementById('switchExpl').addEventListener('click', function () { applyMode('explore', true); });
+
+      document.getElementById('unitsGrid').addEventListener('click', function (e) {
+        const btn = e.target.closest('button[data-preview]');
+        if (btn) openPreviewModal(btn.getAttribute('data-preview'));
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          window.closeModal('previewModal');
+          window.closeModal('studentNameModal');
+          window.closeModal('teacherPinModal');
+        }
+      });
+
+      window.addEventListener('DOMContentLoaded', function () {
+        renderStudentName();
+        const params = new URLSearchParams(window.location.search);
+        const initialMode = params.get('mode') === 'explore' ? 'explore' : 'experience';
+        let hasTeacherSession = false;
+        try { hasTeacherSession = sessionStorage.getItem('ld-coordinator-auth') === 'granted'; } catch (_) {}
+        applyMode(initialMode, false);
+        setTeacherMode(hasTeacherSession);
+      });
+    })();
+  </script>
+</body>
+</html>

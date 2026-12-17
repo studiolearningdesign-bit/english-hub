@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher's Hub &middot; PA-02 Survival &amp; Classroom English | L&amp;D Studio</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="../../../assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-950: #071527;
+      --navy-900: #001F54;
+      --navy-700: #133E68;
+      --teal-800: #0F766E;
+      --teal-700: #007A87;
+      --teal-50: #F0FDFA;
+      --gold-600: #B57C00;
+      --gold-500: #D4A843;
+      --gold-400: #E5A922;
+      --gold-100: #FEF8EB;
+      --gold-border: rgba(212, 168, 67, 0.35);
+      --white: #FFFFFF;
+      --slate-50: #F8FAFC;
+      --slate-100: #F1F5F9;
+      --slate-200: #E2E8F0;
+      --slate-300: #CBD5E1;
+      --slate-500: #64748B;
+      --slate-600: #475569;
+      --slate-800: #1E293B;
+      --slate-900: #0A192F;
+      --danger-600: #DC2626;
+      --danger-50: #FEF2F2;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --shadow-sm: 0 2px 6px rgba(10, 25, 47, 0.05);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--slate-50);
+      color: var(--slate-900);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-mono { font-family: 'IBM Plex Mono', monospace; }
+
+    /* === HEADER === */
+    .site-header {
+      background: var(--navy-950);
+      border-bottom: 1px solid rgba(212, 168, 67, 0.25);
+      color: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 68px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .brand-lockup { display: inline-flex; align-items: center; gap: 14px; text-decoration: none; color: inherit; min-width: 0; }
+    .brand-logo-wrap { display: inline-flex; align-items: center; height: 46px; overflow: hidden; flex-shrink: 0; }
+    .brand-logo-white { height: 84px; width: auto; object-fit: contain; margin: -19px 0; display: block; }
+    .brand-divider { width: 1px; height: 20px; background: rgba(255, 255, 255, 0.18); flex-shrink: 0; }
+    .brand-course-label { font-size: 13px; font-weight: 600; color: var(--slate-200); white-space: nowrap; }
+    .header-actions { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .header-link { color: var(--gold-500); text-decoration: none; font-size: 13px; font-weight: 700; }
+    .header-link:hover { color: var(--gold-400); }
+    .header-back-link { color: var(--slate-200); text-decoration: none; font-size: 13px; font-weight: 600; }
+    .header-back-link:hover { color: var(--white); }
+    .header-lock-btn {
+      background: transparent;
+      color: var(--gold-400);
+      border: 1px solid rgba(212, 168, 67, 0.4);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .header-lock-btn:hover { background: rgba(212, 168, 67, 0.14); color: var(--white); }
+
+    /* === MAIN === */
+    .page-container { max-width: 1060px; margin: 0 auto; padding: 30px 24px 64px; }
+
+    .hub-hero {
+      background-color: var(--navy-950);
+      background-image:
+        linear-gradient(120deg, rgba(7, 21, 39, 0.94) 0%, rgba(0, 31, 84, 0.80) 60%, rgba(19, 62, 104, 0.56) 100%),
+        url('../../../assets/pre-a1/unit-02-classroom.jpg');
+      background-size: cover;
+      background-position: center 35%;
+      color: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 34px 36px;
+      margin-bottom: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 20px;
+      border: 1px solid rgba(212, 168, 67, 0.28);
+    }
+    .hub-hero h1 { font-size: 1.85rem; font-weight: 800; line-height: 1.2; margin-bottom: 6px; }
+    .hub-hero h1 span { color: var(--gold-500); }
+    .hub-hero p { color: var(--slate-200); font-size: 0.94rem; max-width: 64ch; }
+
+    .btn-print {
+      background: var(--gold-500);
+      color: var(--navy-950);
+      border: 1px solid var(--gold-500);
+      border-radius: var(--radius-sm);
+      padding: 10px 18px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-print:hover { background: var(--gold-400); }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .meta-item {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+    .meta-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--teal-700);
+      margin-bottom: 4px;
+    }
+    .meta-val { font-size: 0.87rem; font-weight: 600; color: var(--navy-900); }
+
+    .hub-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 26px 28px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .hub-kicker {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--teal-700);
+      margin-bottom: 4px;
+    }
+    .hub-title { font-size: 1.24rem; font-weight: 800; color: var(--navy-900); margin-bottom: 14px; }
+    .hub-lead { font-size: 0.89rem; color: var(--slate-600); margin-bottom: 14px; }
+
+    /* === SECCION 00 PREPARACION === */
+    .prep-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .prep-card {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      font-size: 0.86rem;
+      color: var(--slate-800);
+    }
+    .prep-card strong {
+      display: block;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      color: var(--gold-600);
+      margin-bottom: 5px;
+    }
+
+    /* === SECCION 01 PLAN COMPLETO OPERATIVO === */
+    .stage-block {
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      background: var(--slate-50);
+    }
+    .stage-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--slate-200);
+    }
+    .stage-head h3 { font-size: 1.02rem; font-weight: 800; color: var(--navy-900); }
+    .stage-tag {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--teal-800);
+      background: var(--teal-50);
+      border: 1px solid rgba(15, 118, 110, 0.22);
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+    .stage-goal {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      font-size: 0.84rem;
+      color: var(--navy-900);
+      margin-bottom: 12px;
+    }
+    .stage-cols {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px;
+      font-size: 0.85rem;
+    }
+    .stage-col {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      color: var(--slate-800);
+    }
+    .stage-col strong.col-kicker {
+      display: block;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.71rem;
+      text-transform: uppercase;
+      color: var(--gold-600);
+      margin-bottom: 5px;
+    }
+    .stage-col code {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.76rem;
+      background: var(--slate-100);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: var(--navy-900);
+    }
+
+    /* === BOARD PLAN === */
+    .board-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .board-box {
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      border: 1px solid var(--slate-200);
+      font-size: 0.86rem;
+    }
+    .board-box.is-yes { background: var(--teal-50); border-color: rgba(15, 118, 110, 0.25); }
+    .board-box.is-no { background: var(--danger-50); border-color: rgba(220, 38, 38, 0.25); }
+    .board-box h3 { font-size: 0.94rem; font-weight: 800; margin-bottom: 8px; }
+    .board-box.is-yes h3 { color: var(--teal-800); }
+    .board-box.is-no h3 { color: var(--danger-600); }
+    .board-box ul { padding-left: 18px; display: grid; gap: 6px; }
+    .board-sketch {
+      margin-top: 10px;
+      background: var(--navy-950);
+      color: var(--white);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.78rem;
+      line-height: 1.65;
+    }
+    .board-sketch span { color: var(--gold-400); }
+
+    /* === PNF & GUARDRAILS === */
+    .pnf-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 16px; }
+    .pnf-box { border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 15px; background: var(--slate-50); }
+    .pnf-box.is-f { background: var(--danger-50); border-color: rgba(220, 38, 38, 0.25); }
+    .pnf-box h3 { font-size: 0.91rem; font-weight: 800; color: var(--navy-900); margin-bottom: 6px; }
+    .pnf-box.is-f h3 { color: var(--danger-600); }
+    .pnf-box p { font-size: 0.86rem; color: var(--slate-800); }
+
+    .guardrail-box {
+      background: var(--gold-100);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      font-size: 0.87rem;
+      color: var(--slate-800);
+    }
+    .guardrail-box h3 { font-size: 0.94rem; font-weight: 800; color: var(--navy-900); margin-bottom: 8px; }
+    .guardrail-box ul { padding-left: 18px; display: grid; gap: 6px; }
+
+    /* === KEYS === */
+    .keys-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+    .key-card {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      font-size: 0.86rem;
+      color: var(--slate-800);
+    }
+    .key-card h3 { font-size: 0.94rem; font-weight: 800; color: var(--navy-900); margin-bottom: 8px; }
+    .key-card ul { padding-left: 18px; display: grid; gap: 6px; }
+
+    /* === TABLES === */
+    .table-wrap { overflow-x: auto; border: 1px solid var(--slate-200); border-radius: var(--radius-md); margin-top: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th { background: var(--navy-900); color: var(--white); text-align: left; padding: 10px 12px; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.03em; }
+    td { padding: 10px 12px; border-bottom: 1px solid var(--slate-200); vertical-align: top; color: var(--slate-800); }
+    tr:last-child td { border-bottom: none; }
+    tr:nth-child(even) td { background: var(--slate-50); }
+
+    /* === OBSERVATION LOG SHEET (PRINT-READY) === */
+    .support-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .support-item {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 13px 15px;
+      font-size: 0.84rem;
+    }
+    .support-item strong { color: var(--navy-900); display: block; margin-bottom: 4px; }
+
+    .obs-meta-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+      padding: 12px 14px;
+      border: 1px solid var(--slate-300);
+      border-radius: var(--radius-md);
+      background: var(--slate-50);
+      font-size: 0.83rem;
+    }
+    .obs-line {
+      border-bottom: 1px solid var(--slate-300);
+      padding-bottom: 4px;
+      font-weight: 600;
+      color: var(--navy-900);
+    }
+    .obs-check-cell {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.78rem;
+      white-space: nowrap;
+      line-height: 1.7;
+    }
+    .decision-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border: 1px solid var(--slate-300);
+      border-radius: var(--radius-md);
+      background: var(--slate-50);
+      font-size: 0.84rem;
+      display: grid;
+      gap: 6px;
+    }
+
+    /* === FOOTER & GATE === */
+    .studio-site-footer {
+      background: var(--navy-950);
+      border-top: 1px solid rgba(212, 168, 67, 0.25);
+      color: var(--slate-200);
+      padding: 24px 24px;
+    }
+    .footer-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.82rem;
+    }
+    .footer-brand-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .footer-logo-wrap { display: inline-flex; align-items: center; height: 36px; overflow: hidden; flex-shrink: 0; }
+    .footer-logo-white { height: 68px; width: auto; object-fit: contain; margin: -16px 0; display: block; }
+
+    .guide-protected { display: none; }
+    body.auth-unlocked .guide-protected { display: block; }
+    .teacher-gate {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: linear-gradient(135deg, #071527 0%, #001F54 65%, #133E68 100%);
+    }
+    body.auth-unlocked .teacher-gate { display: none; }
+    .gate-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      width: 100%;
+      max-width: 440px;
+      color: var(--slate-900);
+      box-shadow: 0 18px 40px rgba(7, 21, 39, 0.35);
+    }
+    .gate-kicker {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--teal-700);
+      margin-bottom: 6px;
+    }
+    .gate-card h1 { font-size: 1.3rem; font-weight: 800; color: var(--navy-900); margin-bottom: 8px; }
+    .gate-card p { font-size: 0.9rem; color: var(--slate-600); margin-bottom: 16px; }
+    .gate-input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--slate-300);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.94rem;
+      color: var(--navy-900);
+    }
+    .gate-input:focus { outline: 2px solid var(--teal-700); border-color: var(--teal-700); }
+    .gate-error { margin-top: 8px; font-size: 0.82rem; font-weight: 600; color: var(--danger-600); min-height: 18px; }
+    .gate-actions { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+    .gate-back { color: var(--slate-600); text-decoration: none; font-size: 0.84rem; font-weight: 600; }
+    .gate-back:hover { color: var(--navy-900); }
+    .gate-btn {
+      background: var(--navy-900);
+      color: var(--white);
+      border: 1px solid var(--navy-900);
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .gate-btn:hover { background: var(--navy-700); }
+
+    @media (max-width: 720px) {
+      .header-inner { height: auto; padding: 12px 16px; flex-wrap: wrap; }
+      .brand-divider, .brand-course-label { display: none; }
+      .page-container { padding: 20px 16px 48px; }
+      .hub-hero, .hub-card { padding: 20px 16px; }
+      .board-grid { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      @page { size: letter; margin: 13mm 14mm; }
+      .site-header, .btn-print, .studio-site-footer, #teacherGate, body:not(.auth-unlocked) #guideProtected { display: none !important; }
+      body { background: #fff; font-size: 10pt; line-height: 1.45; }
+      .page-container { padding: 0; max-width: 100%; }
+      .hub-hero {
+        background: #001F54 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        padding: 16px 20px;
+        margin-bottom: 14px;
+      }
+      .hub-card { box-shadow: none; padding: 14px 16px; margin-bottom: 14px; }
+      .meta-grid, .prep-grid, .stage-block, .board-grid, .key-card, .guardrail-box, tr {
+        box-shadow: none;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .obs-sheet {
+        break-before: page;
+        page-break-before: always;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section id="teacherGate" class="teacher-gate" aria-label="Faculty Access Gate">
+    <div class="gate-card">
+      <div class="gate-kicker">Faculty Access &middot; L&amp;D Studio</div>
+      <h1>Teacher's Hub &middot; PA-U02</h1>
+      <p>Ingresa tu PIN docente autorizado para abrir el manual de clase completo, Board Plan, glosario IPA, claves de Experience y Explore, guion de 20 audios y hoja imprimible de observaci&oacute;n D1&ndash;D6.</p>
+      <form onsubmit="submitGatePin(event)">
+        <input type="password" id="gatePinInput" class="gate-input" placeholder="PIN docente" required>
+        <div id="gatePinError" class="gate-error"></div>
+        <div class="gate-actions">
+          <a href="../../../Pre-A1/u02/index.html" class="gate-back">&larr; Volver a PA-U02</a>
+          <button type="submit" class="gate-btn">Desbloquear Gu&iacute;a</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <div id="guideProtected" class="guide-protected">
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../../../Pre-A1/u02/index.html" class="brand-lockup">
+        <span class="brand-logo-wrap">
+          <img src="../../../assets/logo-white-lockup.webp" onerror="this.onerror=null;this.src='https://learning-development-studio.github.io/english-hub/assets/logo-white-lockup.webp';" alt="Learning &amp; Development Studio" class="brand-logo-white">
+        </span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-course-label">Teacher's Hub &middot; Pre-A1</span>
+      </a>
+      <div class="header-actions">
+        <a href="../../../Pre-A1/u02/survival-and-classroom-english/index.html" class="header-link">Open Live Lesson &#8599;</a>
+        <a href="../../../Pre-A1/u02/survival-and-classroom-english/explore.html" class="header-link">Open Explore &#8599;</a>
+        <a href="../../../Pre-A1/u02/index.html" class="header-back-link">&larr; Back to PA-U02</a>
+        <button type="button" class="header-lock-btn" onclick="lockTeacherGuide()">Lock Guide</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <header class="hub-hero">
+      <div>
+        <h1>Manual de Clase: <span>Survival &amp; Classroom English</span></h1>
+        <p>PA-U02 &middot; Lecci&oacute;n PA-02 (Personas y objetos inmediatos &mdash; Scope &amp; Sequence v2). Manual operativo listo para impartir en aula 1-a-1 o grupo: guion literal por demostraci&oacute;n, orden adaptado 03&rarr;04, Board Plan, errores L1, claves, guion de 20 audios y hoja imprimible de observaci&oacute;n D1&ndash;D6.</p>
+      </div>
+      <button type="button" class="btn-print" onclick="window.print()">Print Teacher Guide</button>
+    </header>
+
+    <div class="meta-grid">
+      <div class="meta-item">
+        <div class="meta-label">Unidad &amp; Lecci&oacute;n</div>
+        <div class="meta-val">PA-U02 &middot; Personas y objetos inmediatos (PA-02)</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Outcome Observable</div>
+        <div class="meta-val">Sigue consignas de clase por demostraci&oacute;n, identifica un objeto inmediato (<em>What is this? &rarr; A pen&hellip;</em>) y confirma una selecci&oacute;n con <em>Yes / No</em>.</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Principio de Tiempo</div>
+        <div class="meta-val">Tiempo flexible (<em>Understanding Comes Before Advancement</em> &mdash; sin duraciones ni calendarios fijos).</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Audios (Etapa A / B)</div>
+        <div class="meta-val">Etapa A: 20 guiones exactos para lectura viva del docente. Etapa B: lote MP3 final tras aprobar unidades.</div>
+      </div>
+    </div>
+
+    <!-- SECCION 00: PREPARACION RAPIDA -->
+    <section class="hub-card">
+      <div class="hub-kicker">Secci&oacute;n 00 &middot; Preparaci&oacute;n R&aacute;pida (Antes de Empezar)</div>
+      <h2 class="hub-title">Antes de Empezar la Sesi&oacute;n</h2>
+      <div class="prep-grid">
+        <div class="prep-card">
+          <strong>1. Proyecci&oacute;n y Pantalla</strong>
+          Abre <code>Experience</code> en M&oacute;dulo 01 (modo alumno sin notas visibles). Desbloquea tu <code>Teacher's Version</code> solo en tu dispositivo de apoyo si necesitas consultar el guion en vivo.
+        </div>
+        <div class="prep-card">
+          <strong>2. Kit F&iacute;sico de 6 Objetos Reales</strong>
+          Ten sobre la mesa exactamente los 6 objetos del Studio: <em>a pen</em>, <em>a pencil</em>, <em>a notebook</em>, <em>a book</em>, <em>a bag</em> y <em>a chair</em> junto a ti. Ense&ntilde;ar por demostraci&oacute;n f&iacute;sica evita traducir.
+        </div>
+        <div class="prep-card">
+          <strong>3. Adaptaci&oacute;n 03 &rarr; 04 Declarada</strong>
+          Por regla vigente del 14 dic 2026, el orden de PA-02 es <strong>03 Listening &rarr; 04 Key Formulas</strong>: los chunks funcionales (<em>What is this?</em>, <em>Yes./No.</em>, <em>Can you repeat that?</em> y consignas) se encuentran primero en uso y las tarjetas de repaso quedan colapsadas al cierre de M04.
+        </div>
+        <div class="prep-card">
+          <strong>4. Regla de Audios (Etapa A)</strong>
+          Mientras se produce el lote final de 20 MP3, lee t&uacute; en voz alta los guiones exactos de la Secci&oacute;n 05 con ritmo pausado y claro, manteniendo bloqueada la transcripci&oacute;n de M03 hasta responder los 5 reactivos visuales.
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCION 01: PLAN OPERATIVO COMPLETO -->
+    <section class="hub-card">
+      <div class="hub-kicker">Secci&oacute;n 01 &middot; Secuencia Did&aacute;ctica Operativa</div>
+      <h2 class="hub-title">Plan de Clase Completo Paso a Paso (M&oacute;dulos 01&ndash;07)</h2>
+      <p class="hub-lead">Cada bloque indica exactamente qu&eacute; hacer, qu&eacute; decir, qu&eacute; esperar del alumno, c&oacute;mo corregir interferencias L1 y c&oacute;mo adaptar en clase 1-a-1 o grupo sin tiempos fijos.</p>
+
+      <!-- M01 -->
+      <div class="stage-block">
+        <div class="stage-head">
+          <h3>01 &middot; Warm-Up: First Moment in Class (1A &amp; 1B)</h3>
+          <span class="stage-tag">Exclusivamente [P] &middot; Mystery Audio Hook</span>
+        </div>
+        <div class="stage-goal"><strong>Objetivo:</strong> Recuperar saludos, despedida y f&oacute;rmula de nombre de PA-U01 mediante reconocimiento auditivo y burbujas en vivo sin introducir todav&iacute;a objetos nuevos ni consignas [N].</div>
+        <div class="stage-cols">
+          <div class="stage-col">
+            <strong class="col-kicker">Haz + Di (Guion literal)</strong>
+            <strong>Haz:</strong> No saques todav&iacute;a los objetos del kit ni preguntes <em>What is this?</em> Se&ntilde;ala <strong>Audio A</strong> y entra caminando un paso con gesto de saludo; en <strong>Audio B</strong> gira hacia la puerta con la mano arriba.<br>
+            <strong>Di:</strong> <em>&laquo;Listen to Audio A. Tap the photo!&raquo;</em> En 1B se&ntilde;ala la escena de Andrea y Tom&aacute;s: <em>&laquo;Good morning! My name is [Tu Nombre].&raquo;</em>
+          </div>
+          <div class="stage-col">
+            <strong class="col-kicker">Respuesta + CCQs + Claves + Paso</strong>
+            <strong>Claves 1A:</strong> Audio A &rarr; <em>Hello! &middot; In</em> &middot; Audio B &rarr; <em>Goodbye! &middot; Out</em>.<br>
+            <strong>CCQ:</strong> (se&ntilde;alando foto de puerta) <em>&laquo;Hello or Goodbye?&raquo;</em> &rarr; Goodbye.<br>
+            <strong>Paso:</strong> Identifica llegada/salida y dice una burbuja de saludo en voz alta en [P].
+          </div>
+          <div class="stage-col">
+            <strong class="col-kicker">Errores L1 + Diferenciaci&oacute;n</strong>
+            <strong>Error com&uacute;n:</strong> Decir solo el nombre sin <em>My name is&hellip;</em> o dudar en Audio B.<br>
+            <strong>Apoyo A:</strong> Demostraci&oacute;n f&iacute;sica de entrada y salida; si no capt&oacute; Audio B, invita con gesto de o&iacute;do a usar <em>&laquo;Again, please.&raquo;</em><br>
+            <strong>Grupo:</strong> Cada estudiante elige su burbuja en 1B y saluda a la persona de al lado antes de abrir M02.
+          </div>
+        </div>
+      </div>
+
+      <!-- M02 -->
+      <div class="stage-block">
+        <div class="stage-head">
+          <h3>02 &middot; Studio Objects: In the Studio (2A&ndash;2C)</h3>
+          <span class="stage-tag">6 Flip Cards + Sound Focus + Studio Map</span>
+        </div>
+        <div class="stage-goal"><strong>Objetivo:</strong> Asociar sonido, imagen real y forma escrita de los 6 objetos inmediatos (<em>a pen, a pencil, a notebook, a book, a bag, a chair</em>) y ubicarlos en el mapa visual por s&iacute;mbolos de color sin usar n&uacute;meros.</div>
+        <div class="stage-cols">
+          <div class="stage-col">
+            <strong class="col-kicker">Haz + Di (Guion literal)</strong>
+            <strong>Haz:</strong> Toma cada objeto f&iacute;sico real antes de mostrar la tarjeta correspondiente. En <strong>Sound Focus</strong> levanta primero la pluma y el l&aacute;piz; luego el libro y la mochila.<br>
+            <strong>Di:</strong> <em>&laquo;Look. Listen. A pen... A pencil... A notebook... A book... A bag... A chair.&raquo;</em> Sin traducir ni explicar el art&iacute;culo <code>a</code>.
+          </div>
+          <div class="stage-col">
+            <strong class="col-kicker">CCQs + Claves Map + Paso</strong>
+            <strong>CCQ:</strong> (toca tu silla) <em>&laquo;A bag or a chair?&raquo;</em> &rarr; A chair.<br>
+            <strong>Claves 2C (s&iacute;mbolo de color):</strong> ● Azul marino &rarr; <em>a chair</em> &middot; ◆ Rombo teal &rarr; <em>a book</em> &middot; ▲ Tri&aacute;ngulo dorado &rarr; <em>a notebook</em> &middot; ■ Cuadro azul &rarr; <em>a pen</em> &middot; ★ Estrella cian &rarr; <em>a pencil</em> &middot; ◉ Aro bronce &rarr; <em>a bag</em>.<br>
+            <strong>Paso:</strong> Empareja los 6 s&iacute;mbolos del mapa y pronuncia cada objeto de forma comprensible.
+          </div>
+          <div class="stage-col">
+            <strong class="col-kicker">Errores L1 + Guardarra&iacute;l [F]</strong>
+            <strong>1) Confundir <em>book</em> vs. <em>notebook</em>:</strong> abre las hojas rayadas en blanco (<em>notebook</em>) vs. pasta dura cerrada (<em>book</em>).<br>
+            <strong>2) /bʊk/ vs /bæɡ/ o /tʃɛr/ (&laquo;cheir&raquo;):</strong> modela con calma en Sound Focus.<br>
+            <strong>Prohibido [F]:</strong> Cero <code>an</code>, cero plurales, cero n&uacute;meros 1&ndash;6 en el mapa, cero objetos fuera de los 6.<br>
+            <strong>Apoyo B:</strong> Volver a mostrar el objeto real o tarjeta fotogr&aacute;fica antes de reintentar.
+          </div>
+        </div>
+      </div>
+
+      <!-- M03 -->
+      <div class="stage-block">
+        <div class="stage-head">
+          <h3>03 &middot; Listening: First Class with Andrea (3A &amp; 3B)</h3>
+          <span class="stage-tag">Orden 03 &rarr; 04 &middot; Transcripci&oacute;n Bloqueada</span>
+        </div>
+        <div class="stage-goal"><strong>Objetivo:</strong> Encontrar en uso real las consignas (<em>Listen, Look, Repeat, Point, Show me&hellip;, Write</em>), <em>What is this?</em>, <em>Yes./No.</em> y <em>Can you repeat that?</em> antes de sistematizarlas en M04.</div>
+        <div class="stage-cols">
+          <div class="stage-col">
+            <strong class="col-kicker">Haz + Di (Pre / While / Post)</strong>
+            <strong>Pre:</strong> Se&ntilde;ala avatares de <strong>Andrea (Teacher)</strong> y <strong>Tom&aacute;s (Student)</strong>. Confirma que la transcripci&oacute;n est&aacute; bloqueada.<br>
+            <strong>While 1:</strong> <em>&laquo;Hands off! Just listen.&raquo;</em> Pregunta gist: <em>&laquo;First object: a pen or a chair?&raquo;</em><br>
+            <strong>While 2:</strong> <em>&laquo;Listen again. Tap the match.&raquo;</em><br>
+            <strong>Post:</strong> Al contestar los 5 reactivos se habilita <strong>Show Transcript</strong> para notar juntos <em>Can you repeat that?</em> y <em>No. A notebook.</em>
+          </div>
+          <div class="stage-col">
+            <strong class="col-kicker">Claves 3B + CCQ + Paso</strong>
+            <strong>Claves 3B:</strong> A. <em>A pen.</em> &middot; B. <em>A notebook.</em> &middot; C. <em>Can you repeat that?</em> &middot; D. <em>No. A notebook.</em> &middot; E. <em>A chair.</em><br>
+            <strong>CCQ Post:</strong> Se&ntilde;alando la l&iacute;nea de Tom&aacute;s en la transcripci&oacute;n: <em>&laquo;&iquest;Tom&aacute;s escuch&oacute; bien la indicaci&oacute;n?&raquo;</em> &rarr; No, pidi&oacute; repetir con <em>Can you repeat that?</em><br>
+            <strong>Paso:</strong> Logra comprensi&oacute;n auditiva en al menos 4 de los 5 reactivos visuales sin ayuda de texto previo.
+          </div>
+          <div class="stage-col">
+            <strong class="col-kicker">Errores L1 + Lectura en Vivo</strong>
+            <strong>Error com&uacute;n:</strong> Ansiedad por escuchar frases nuevas completas.<br>
+            <strong>Apoyo A:</strong> Tranquiliza en espa&ntilde;ol breve antes de iniciar: <em>&laquo;Solo atrapa el objeto y qui&eacute;n pide repetir.&raquo;</em><br>
+            <strong>Etapa A:</strong> Cambia postura ligeramente entre Andrea y Tom&aacute;s leyendo el di&aacute;logo de la Secci&oacute;n 05 con pausa clara antes de <em>&laquo;No. A notebook.&raquo;</em>
+          </div>
+        </div>
+      </div>
+
+      <!-- M04 -->
+      <div class="stage-block">
+        <div class="stage-head">
+          <h3>04 &middot; Key Formulas: Directions &amp; Repair (4A &amp; Support)</h3>
+          <span class="stage-tag">Del Uso al Apoyo &middot; Demostraci&oacute;n F&iacute;sica</span>
+        </div>
+        <div class="stage-goal"><strong>Objetivo:</strong> Seguir y reconocer las 6 consignas por demostraci&oacute;n f&iacute;sica y el chunk de reparaci&oacute;n <em>Can you repeat that?</em>, usando las tarjetas de repaso solo al final como apoyo.</div>
+        <div class="stage-cols">
+          <div class="stage-col">
+            <strong class="col-kicker">Haz + Di (Guion literal)</strong>
+            <strong>Haz:</strong> Mant&eacute;n cerrado <strong>Review Cards (Support)</strong> al empezar. Act&uacute;a en vivo: mano al o&iacute;do (<em>Listen</em>), mano hacia el libro (<em>Look</em>), palmas hacia adelante (<em>Repeat</em>), dedo a la silla (<em>Point</em>), levantar libreta (<em>Show me</em>), trazar sobre papel (<em>Write</em>).<br>
+            <strong>Di:</strong> Modela en orden y luego haz un gesto ambiguo o susurra bajo para provocar <em>&laquo;Can you repeat that?&raquo;</em>
+          </div>
+          <div class="stage-col">
+            <strong class="col-kicker">Claves 4A + CCQ + Paso</strong>
+            <strong>Claves 4A:</strong> 1. <em>Listen.</em> &middot; 2. <em>Look.</em> &middot; 3. <em>Repeat.</em> &middot; 4. <em>Point.</em> &middot; 5. <em>Show me a notebook.</em> &middot; 6. <em>Write.</em> &middot; 7. <em>Can you repeat that?</em><br>
+            <strong>CCQ:</strong> Di sin hacer gesto <em>&laquo;Point: a bag.&raquo;</em> y verifica si se&ntilde;ala la mochila.<br>
+            <strong>Paso:</strong> Responde f&iacute;sicamente a las 6 consignas sin traducci&oacute;n y abre el acorde&oacute;n de repaso solo al cierre.
+          </div>
+          <div class="stage-col">
+            <strong class="col-kicker">Errores L1 + Guardarra&iacute;l [F]</strong>
+            <strong>1) Confundir <em>Listen</em> y <em>Look</em>:</strong> alterna en silencio solo con el gesto de o&iacute;do vs. mirada.<br>
+            <strong>2) &laquo;Grait&raquo; en <em>Write</em>:</strong> modela /raɪt/ sin /ɡ/.<br>
+            <strong>Prohibido [F]:</strong> Cero explicaci&oacute;n de imperativos, cero <em>can</em> modal, cero <em>Open your book</em> o <em>How do you spell that?</em><br>
+            <strong>Grupo:</strong> En ronda corta, t&uacute; das una consigna al grupo y todos ejecutan el gesto al mismo tiempo.
+          </div>
+        </div>
+      </div>
+
+      <!-- M05 -->
+      <div class="stage-block">
+        <div class="stage-head">
+          <h3>05 &middot; Formula Focus: Ask, Name &amp; Confirm (5A&ndash;5C)</h3>
+          <span class="stage-tag">Sin Tabla Gramatical &middot; N&uacute;cleo PA-U02</span>
+        </div>
+        <div class="stage-goal"><strong>Objetivo:</strong> Consolidar la secuencia fija <em>What is this? &rarr; A pen. &rarr; Yes. / No. &rarr; Can you repeat that?</em> y validar o corregir propuestas err&oacute;neas sin analizar gram&aacute;tica.</div>
+        <div class="stage-cols">
+          <div class="stage-col">
+            <strong class="col-kicker">Haz + Di (Guion literal)</strong>
+            <strong>Haz:</strong> Se&ntilde;ala primero los retratos de Andrea y Tom&aacute;s y las 4 tarjetas de flujo (<em>Ask &rarr; Name &rarr; Confirm &rarr; Repair</em>). Toma un l&aacute;piz real en tu mano.<br>
+            <strong>Di:</strong> <em>&laquo;Look: What is this? A pencil. Now... A pen?&raquo;</em> (cara de duda amable mostrando el l&aacute;piz) <em>&laquo;No! A pencil.&raquo;</em>
+          </div>
+          <div class="stage-col">
+            <strong class="col-kicker">Claves 5B / 5C + CCQ + Paso</strong>
+            <strong>Claves 5B:</strong> 1. <em>No.</em> &rarr; <em>A pencil.</em> &middot; 2. <em>Yes.</em> &middot; 3. <em>No.</em> &rarr; <em>A bag.</em> &middot; 4. <em>Yes.</em><br>
+            <strong>Claves 5C:</strong> A. <em>A book.</em> &middot; B. <em>A pen.</em> &middot; C. <em>Can you repeat that?</em> &middot; D. <em>Write.</em><br>
+            <strong>CCQ:</strong> Levanta un libro y pregunta <em>&laquo;A chair?&raquo;</em> &rarr; Espera <em>&laquo;No. A book.&raquo;</em>
+          </div>
+          <div class="stage-col">
+            <strong class="col-kicker">Errores L1 + Guardarra&iacute;l [F]</strong>
+            <strong>Error com&uacute;n:</strong> Decir solo <em>&laquo;No&raquo;</em> sin corregir el objeto o agregar <em>&laquo;It's a...&raquo;</em> si ya lo oy&oacute; fuera.<br>
+            <strong>Guardarra&iacute;l [F]:</strong> Cero cuadros de <em>be</em>, cero <em>It is / This is / these / those</em>.<br>
+            <strong>Apoyo B:</strong> Se&ntilde;ala en silencio las tarjetas <em>Confirm</em> y <em>Name</em> arriba cuando dude en 5B.
+          </div>
+        </div>
+      </div>
+
+      <!-- M06 -->
+      <div class="stage-block">
+        <div class="stage-head">
+          <h3>06 &middot; Speaking: Studio Mystery Bag (Round A &amp; Round B)</h3>
+          <span class="stage-tag">Transferencia Real &middot; R&uacute;brica D1&ndash;D6</span>
+        </div>
+        <div class="stage-goal"><strong>Objetivo:</strong> Integrar consignas, identificaci&oacute;n de objetos, confirmaci&oacute;n <em>Yes./No.</em> y reparaci&oacute;n <em>Can you repeat that?</em> ante un objeto y secuencia distintos de los modelados, invirtiendo roles en Round B.</div>
+        <div class="stage-cols">
+          <div class="stage-col">
+            <strong class="col-kicker">Haz + Di (Round A y Round B)</strong>
+            <strong>Haz:</strong> Deja visible <em>Language Support Card</em> (Apoyo B v&aacute;lido). En Round A presiona <strong>Pull Next Object</strong> y combina objetos reales sobre la mesa.<br>
+            <strong>Round A:</strong> <em>&laquo;Show me a bag. What is this? A chair?&raquo;</em> Baja el volumen en una indicaci&oacute;n para provocar <em>&laquo;Can you repeat that?&raquo;</em><br>
+            <strong>Round B:</strong> Invierte el rol; ahora el alumno presiona <strong>Pull</strong>, te da consignas y confirma tus respuestas con <em>Yes./No.</em>
+          </div>
+          <div class="stage-col">
+            <strong class="col-kicker">Turno + Evidencia Observable</strong>
+            <strong>Flujo:</strong> Round A (alumno sigue, nombra y confirma) &rarr; pausa breve positiva &rarr; Round B (alumno dirige y eval&uacute;a con <em>Yes./No.</em>).<br>
+            <strong>Criterio:</strong> No interrumpas el turno oral. Asegura que en Round B use un objeto o secuencia distinta a la practicada en M02 y M05 para verificar transferencia (D6).
+          </div>
+          <div class="stage-col">
+            <strong class="col-kicker">Errores L1 + Diferenciaci&oacute;n</strong>
+            <strong>1) Quedarse callado si no entendi&oacute;:</strong> espera con calma sonriendo y toca el bot&oacute;n <em>Need help? Can you repeat that?</em><br>
+            <strong>2) Usar espa&ntilde;ol al corregir:</strong> se&ntilde;ala con el dedo <em>No.</em> y el objeto en <em>Language Support</em>.<br>
+            <strong>Grupo:</strong> En parejas, Alumno A saca carta en pantalla y dirige; Alumno B responde y luego invierten con otra carta.
+          </div>
+        </div>
+      </div>
+
+      <!-- M07 -->
+      <div class="stage-block">
+        <div class="stage-head">
+          <h3>07 &middot; Exit Ticket &amp; Can-Do Statements (7A&ndash;7C)</h3>
+          <span class="stage-tag">Espacio en Blanco &middot; Evidencia D5</span>
+        </div>
+        <div class="stage-goal"><strong>Objetivo:</strong> Registrar en espacios totalmente en blanco el nombre escrito de 3 objetos inmediatos y una f&oacute;rmula completa de clase sin plantilla copiable.</div>
+        <div class="stage-cols">
+          <div class="stage-col">
+            <strong class="col-kicker">Haz + Di (Guion literal)</strong>
+            <strong>Haz:</strong> Muestra las 3 fotos limpias (l&aacute;piz, silla, mochila) con sus cuadros vac&iacute;os y el cuadro inferior.<br>
+            <strong>Di:</strong> <em>&laquo;Look. Write the object. Now write one class phrase.&raquo;</em> Si est&aacute; dudoso, aclara breve: <em>&laquo;Escribe sin copiar ejemplos; t&oacute;mate tu tiempo.&raquo;</em>
+          </div>
+          <div class="stage-col">
+            <strong class="col-kicker">Claves Admisibles + Decisi&oacute;n</strong>
+            <strong>Claves 7A:</strong> 1. <em>a pencil</em> (o <em>pencil</em>) &middot; 2. <em>a chair</em> (o <em>chair</em>) &middot; 3. <em>a bag</em> (o <em>bag</em>).<br>
+            <strong>7B:</strong> Cualquier f&oacute;rmula comprensible de PA-U02 (ej. <em>What is this?</em>, <em>Show me a book.</em>, <em>Can you repeat that?</em>).<br>
+            <strong>Avance:</strong> E2/E3 en D1&ndash;D6 &rarr; asigna <code>Explore</code> PA-02.
+          </div>
+          <div class="stage-col">
+            <strong class="col-kicker">Adaptaci&oacute;n + Guardarra&iacute;l</strong>
+            <strong>Separaci&oacute;n de evidencia:</strong> La escritura de M07 mide D5 y <strong>nunca sustituye</strong> la observaci&oacute;n oral y f&iacute;sica de D1&ndash;D4.<br>
+            <strong>Barrera motriz (Apoyo A):</strong> Permite dictado o selecci&oacute;n asistida sin bajar calificaci&oacute;n oral.<br>
+            <strong>Cierre:</strong> Desp&iacute;dete en vivo: <em>&laquo;Goodbye, [Nombre]!&raquo;</em>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REFERENCIA DOCENTE DE LAS 15 TARJETAS -->
+    <section class="hub-card">
+      <div class="hub-kicker">Referencia Docente &middot; 15 Expresiones (Categor&iacute;a, IPA, Ejemplo y Definici&oacute;n)</div>
+      <h2 class="hub-title">Glosario Operativo de las 15 Expresiones (Solo Gu&iacute;a Docente)</h2>
+      <p style="font-size: 0.86rem; color: var(--slate-600); margin-bottom: 12px;">En la vista del alumno las tarjetas muestran exclusivamente la expresi&oacute;n, foto de situaci&oacute;n y audio. La categor&iacute;a gramatical/funcional, transcripci&oacute;n IPA, ejemplo en uso y definici&oacute;n quedan reservados aqu&iacute; para tu modelado docente.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Expresi&oacute;n</th>
+              <th>Categor&iacute;a / Funci&oacute;n</th>
+              <th>IPA</th>
+              <th>Ejemplo en Uso</th>
+              <th>Definici&oacute;n / Uso en Aula</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>a pen</strong></td><td>object (sustantivo + <em>a</em>)</td><td class="font-mono">/ə pɛn/</td><td><em>&ldquo;What is this? A pen.&rdquo;</em></td><td>Bol&iacute;grafo inmediato sobre la mesa de trabajo del Studio.</td></tr>
+            <tr><td><strong>a pencil</strong></td><td>object (sustantivo + <em>a</em>)</td><td class="font-mono">/ə ˈpɛnsəl/</td><td><em>&ldquo;Repeat: a pencil.&rdquo;</em></td><td>L&aacute;piz de grafito inmediato sobre la mesa del Studio.</td></tr>
+            <tr><td><strong>a notebook</strong></td><td>object (sustantivo + <em>a</em>)</td><td class="font-mono">/ə ˈnoʊtbʊk/</td><td><em>&ldquo;Show me a notebook.&rdquo;</em></td><td>Libreta o cuaderno rayado abierto para anotar en clase.</td></tr>
+            <tr><td><strong>a book</strong></td><td>object (sustantivo + <em>a</em>)</td><td class="font-mono">/ə bʊk/</td><td><em>&ldquo;No. A book.&rdquo;</em></td><td>Libro de pasta s&oacute;lida presente sobre la mesa del sal&oacute;n.</td></tr>
+            <tr><td><strong>a bag</strong></td><td>object (sustantivo + <em>a</em>)</td><td class="font-mono">/ə bæɡ/</td><td><em>&ldquo;Show me a bag.&rdquo;</em></td><td>Mochila o bolso personal del alumno adulto junto a la mesa.</td></tr>
+            <tr><td><strong>a chair</strong></td><td>object (sustantivo + <em>a</em>)</td><td class="font-mono">/ə tʃɛr/</td><td><em>&ldquo;Point: a chair.&rdquo;</em></td><td>Silla de estudio inmediata junto a la mesa de trabajo.</td></tr>
+            <tr><td><strong>Listen.</strong></td><td>class direction (consigna)</td><td class="font-mono">/ˈlɪsən/</td><td><em>&ldquo;Look. Listen.&rdquo;</em></td><td>Indicaci&oacute;n fija por demostraci&oacute;n (mano detr&aacute;s del o&iacute;do) para escuchar.</td></tr>
+            <tr><td><strong>Look.</strong></td><td>class direction (consigna)</td><td class="font-mono">/lʊk/</td><td><em>&ldquo;Look. What is this?&rdquo;</em></td><td>Indicaci&oacute;n fija por demostraci&oacute;n para dirigir la vista al objeto.</td></tr>
+            <tr><td><strong>Repeat.</strong></td><td>class direction (consigna)</td><td class="font-mono">/rɪˈpiːt/</td><td><em>&ldquo;Repeat: a pencil.&rdquo;</em></td><td>Indicaci&oacute;n fija por demostraci&oacute;n para repetir tras el modelo.</td></tr>
+            <tr><td><strong>Point.</strong></td><td>class direction (consigna)</td><td class="font-mono">/pɔɪnt/</td><td><em>&ldquo;Point: a chair.&rdquo;</em></td><td>Indicaci&oacute;n fija por demostraci&oacute;n para se&ntilde;alar el objeto con el dedo.</td></tr>
+            <tr><td><strong>Show me&hellip;</strong></td><td>class direction (consigna)</td><td class="font-mono">/ʃoʊ miː/</td><td><em>&ldquo;Show me a notebook.&rdquo;</em></td><td>Indicaci&oacute;n fija por demostraci&oacute;n para mostrar o acercar el objeto pedido.</td></tr>
+            <tr><td><strong>Write.</strong></td><td>class direction (consigna)</td><td class="font-mono">/raɪt/</td><td><em>&ldquo;Yes! Write.&rdquo;</em></td><td>Indicaci&oacute;n fija por demostraci&oacute;n para escribir en libreta o formulario.</td></tr>
+            <tr><td><strong>What is this?</strong></td><td>identification question (chunk)</td><td class="font-mono">/wʌt ɪz ðɪs/</td><td><em>&ldquo;What is this? A pen.&rdquo;</em></td><td>Pregunta fija indivisible para identificar un objeto inmediato (sin analizar demostrativos).</td></tr>
+            <tr><td><strong>Yes. / No.</strong></td><td>confirmation (confirmaci&oacute;n)</td><td class="font-mono">/jɛs/ &middot; /noʊ/</td><td><em>&ldquo;No. A notebook.&rdquo;</em></td><td>Confirmaci&oacute;n o negaci&oacute;n directa de una selecci&oacute;n antes de nombrar el objeto correcto.</td></tr>
+            <tr><td><strong>Can you repeat that?</strong></td><td>repair (chunk)</td><td class="font-mono">/kæn juː rɪˈpiːt ðæt/</td><td><em>&ldquo;Can you repeat that?&rdquo;</em></td><td>F&oacute;rmula de reparaci&oacute;n de PA-U02 para pedir repetici&oacute;n (distinta de <em>Again, please.</em>).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECCION 02: BOARD PLAN -->
+    <section class="hub-card">
+      <div class="hub-kicker">Secci&oacute;n 02 &middot; Esquema Visual de Pizarr&oacute;n</div>
+      <h2 class="hub-title">Board Plan: Qu&eacute; S&Iacute; Escribir vs. Qu&eacute; NUNCA Escribir</h2>
+      <div class="board-grid">
+        <div class="board-box is-yes">
+          <h3>S&Iacute; escribir en el pizarr&oacute;n (solo [N] y [L])</h3>
+          <ul>
+            <li><strong>Columna Izquierda (Objects):</strong> <em>a pen &middot; a pencil &middot; a notebook &middot; a book &middot; a bag &middot; a chair</em> (acompa&ntilde;ados del objeto real en mesa).</li>
+            <li><strong>Columna Central (F&oacute;rmulas fijas):</strong>
+              <div class="board-sketch">
+                <span>Directions:</span> Listen. &middot; Look. &middot; Repeat. &middot; Point. &middot; Show me&hellip; &middot; Write.<br>
+                <span>Ask:</span> What is this?<br>
+                <span>Name:</span> A pen. / A notebook. / A chair.<br>
+                <span>Confirm:</span> Yes. / No.<br>
+                <span>Repair:</span> Can you repeat that?
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="board-box is-no">
+          <h3>NUNCA escribir en el pizarr&oacute;n ([F] prohibido)</h3>
+          <ul>
+            <li><strong>Cero sistema de <em>be</em> ni demostrativos:</strong> no escribir <em>It is a pen</em>, <em>This is a pen</em>, ni contrastes <em>this / that / these / those</em>.</li>
+            <li><strong>Cero tabla de imperativos ni posesivos:</strong> no escribir <em>Don't&hellip;</em>, ni <em>my / your / his / her</em>, ni <em>Open your book</em>.</li>
+            <li><strong>Cero n&uacute;meros ni deletreo:</strong> no numerar del 1 al 6 en el mapa (n&uacute;meros son PA-U03) ni escribir <em>How do you spell that?</em></li>
+            <li><strong>Cero contraste <em>a / an</em> ni plurales:</strong> mantener los 6 objetos en singular con <code>a</code>.</li>
+            <li><strong>Cero pronunciaci&oacute;n figurada en espa&ntilde;ol:</strong> no anotar <em>&laquo;guat is dis&raquo;</em> ni <em>&laquo;cheir&raquo;</em>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCION 03: P / P? / N / L / F -->
+    <section class="hub-card">
+      <div class="hub-kicker">Secci&oacute;n 03 &middot; Control Ling&uuml;&iacute;stico y Guardarra&iacute;les</div>
+      <h2 class="hub-title">Delimitaci&oacute;n Curricular P / P? / N / L / F</h2>
+      <div class="pnf-grid">
+        <div class="pnf-box">
+          <h3>[P] &amp; [P?] Entrada</h3>
+          <p><strong>Recuperado de PA-U01:</strong> <em>Hello, Hi, Good morning, Goodbye, My name is&hellip;, I am&hellip;, What's your name?, Nice to meet you., Again, please., NAME.</em> <strong>[P?]:</strong> asociar gesto f&iacute;sico con acci&oacute;n sin bloqueo.</p>
+        </div>
+        <div class="pnf-box">
+          <h3>[N] Repertorio Nuevo</h3>
+          <p><strong>Consignas:</strong> <em>Listen., Look., Repeat., Point., Show me&hellip;, Write.</em><br><strong>Objetos:</strong> <em>a pen, a pencil, a notebook, a book, a bag, a chair.</em><br><strong>N&uacute;cleo:</strong> <em>What is this? &rarr; A pen&hellip;</em> &middot; <em>Yes. / No.</em></p>
+        </div>
+        <div class="pnf-box">
+          <h3>[L] Chunks Funcionales</h3>
+          <p>Consignas de clase como bloques fijos; <em>What is this?</em>; <em>Can you repeat that?</em> (chunk de reparaci&oacute;n de PA-U02, distinto de <em>Again, please.</em> de PA-U01).</p>
+        </div>
+        <div class="pnf-box is-f">
+          <h3>[F] Lista Prohibida</h3>
+          <p>Analizar <em>be</em> o imperativos como sistema; <em>this/that/these/those</em> como sistema; <em>It's a&hellip; / This is a&hellip;</em>; posesivos (<em>my/your/his/her</em>, <em>Open your book</em>); <em>How do you spell that?</em>; n&uacute;meros como contenido evaluable; <em>a/an</em>; plurales; edad; Present Simple; pasado; vocabulario B1+.</p>
+        </div>
+      </div>
+      <div class="guardrail-box">
+        <h3>Protocolo de Demostraci&oacute;n, Espa&ntilde;ol M&iacute;nimo y Respuestas [F] Espont&aacute;neas</h3>
+        <ul>
+          <li><strong>Regla de demostraci&oacute;n directa:</strong> en PA-U02 se ense&ntilde;a por gesto, objeto real y foto, nunca mediante explicaciones gramaticales en espa&ntilde;ol.</li>
+          <li><strong>Cu&aacute;ndo s&iacute; cabe espa&ntilde;ol brevis&iacute;mo (Apoyo A):</strong> &uacute;nicamente para bajar ansiedad antes de la primera escucha en M03 o confirmar en M07 que el espacio es libre en blanco (no cuenta como producci&oacute;n en ingl&eacute;s).</li>
+          <li><strong>Si el alumno trae una [F] espont&aacute;nea</strong> (ej. responde <em>&laquo;It's a pen&raquo;</em> o pregunta <em>&laquo;How do you spell?&raquo;</em>): ac&eacute;ptalo con calidez sin reprender, pero no lo eval&uacute;es ni lo incorpores al pizarr&oacute;n; vuelve con naturalidad a <em>&laquo;Yes! A pen.&raquo;</em></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SECCION 04: CLAVES Y EXPLORE -->
+    <section class="hub-card">
+      <div class="hub-kicker">Secci&oacute;n 04 &middot; Claves Completas y Gesti&oacute;n de Explore</div>
+      <h2 class="hub-title">Claves de Experience y Explore + Pauta de Revisi&oacute;n</h2>
+      <div class="keys-grid">
+        <div class="key-card">
+          <h3>Experience (M&oacute;dulos 01&ndash;07)</h3>
+          <ul>
+            <li><strong>1A Mystery Audio Hook:</strong> Audio A &rarr; <em>Hello! &middot; In</em> &middot; Audio B &rarr; <em>Goodbye! &middot; Out</em>.</li>
+            <li><strong>2C Studio Map:</strong> ● Azul marino &rarr; <em>a chair</em> &middot; ◆ Rombo teal &rarr; <em>a book</em> &middot; ▲ Tri&aacute;ngulo dorado &rarr; <em>a notebook</em> &middot; ■ Cuadro azul &rarr; <em>a pen</em> &middot; ★ Estrella cian &rarr; <em>a pencil</em> &middot; ◉ Aro bronce &rarr; <em>a bag</em>.</li>
+            <li><strong>3B Listening Check:</strong> A. <em>A pen.</em> &middot; B. <em>A notebook.</em> &middot; C. <em>Can you repeat that?</em> &middot; D. <em>No. A notebook.</em> &middot; E. <em>A chair.</em></li>
+            <li><strong>4A Tap the Direction:</strong> 1. <em>Listen.</em> &middot; 2. <em>Look.</em> &middot; 3. <em>Repeat.</em> &middot; 4. <em>Point.</em> &middot; 5. <em>Show me a notebook.</em> &middot; 6. <em>Write.</em> &middot; 7. <em>Can you repeat that?</em></li>
+            <li><strong>5B Check &amp; Fix:</strong> 1. <em>No.</em> &rarr; <em>A pencil.</em> &middot; 2. <em>Yes.</em> &middot; 3. <em>No.</em> &rarr; <em>A bag.</em> &middot; 4. <em>Yes.</em></li>
+            <li><strong>5C Classroom Response:</strong> A. <em>A book.</em> &middot; B. <em>A pen.</em> &middot; C. <em>Can you repeat that?</em> &middot; D. <em>Write.</em></li>
+            <li><strong>7A / 7B Exit Ticket:</strong> 7A: <em>a pencil</em>, <em>a chair</em>, <em>a bag</em> (aceptar sin <code>a</code> si hay barrera inicial, registrando apoyo). 7B: cualquier f&oacute;rmula completa del repertorio [N]/[L].</li>
+          </ul>
+        </div>
+        <div class="key-card">
+          <h3>Explore (Parts 01&ndash;04) &amp; C&oacute;mo Asignarlo</h3>
+          <ul>
+            <li><strong>Part 01 (Photo &rarr; Object):</strong> A. <em>a chair</em> &middot; B. <em>a book</em> &middot; C. <em>a pen</em> &middot; D. <em>a bag</em> &middot; E. <em>a pencil</em> &middot; F. <em>a notebook</em>.</li>
+            <li><strong>Part 02 (Full Formulas):</strong> A. <em>Listen.</em> &middot; B. <em>Point.</em> &middot; C. <em>Show me a notebook.</em> &middot; D. <em>Write.</em> &middot; E. <em>Can you repeat that?</em></li>
+            <li><strong>Part 03 (Yes or No?):</strong> A. <em>Yes.</em> &middot; B. <em>No.</em> &rarr; <em>A book.</em> &middot; C. <em>No.</em> &rarr; <em>A chair.</em> &middot; D. <em>Yes.</em></li>
+            <li><strong>Part 04 (Write Practice):</strong> Aceptar escritura comprensible de <em>a notebook</em>, <em>a bag</em>, <em>a pen</em> y dos f&oacute;rmulas completas de clase del repertorio [N]/[L].</li>
+            <li><strong>Pauta de revisi&oacute;n:</strong> Asigna <code>Explore</code> al cerrar M07 si logr&oacute; E2/E3; en la revisi&oacute;n breve al abrir la siguiente sesi&oacute;n valida en vivo Part 03 y haz que se&ntilde;ale un objeto real de su propio espacio.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCION 05: GUION DE AUDIOS -->
+    <section class="hub-card">
+      <div class="hub-kicker">Secci&oacute;n 05 &middot; Lectura en Vivo (Etapa A) y Grabaci&oacute;n Final (Etapa B)</div>
+      <h2 class="hub-title">Guion Maestro de Audios (20 Pistas MP3)</h2>
+      <div style="background:var(--gold-100); border:1px solid var(--gold-border); border-radius:var(--radius-sm); padding:10px 14px; font-size:0.86rem; color:var(--slate-800); margin-bottom:12px;">
+        <strong>Pol&iacute;tica de Audios en 2 Etapas:</strong> <strong>Etapa A (Actual):</strong> Los MP3 de estudio se producir&aacute;n en lote tras aprobar las unidades; hoy el docente lee en voz alta siguiendo este guion exacto (prohibido usar TTS). <strong>Etapa B (Cierre):</strong> Subir las 20 pistas exactas a <code>Pre-A1/u02/survival-and-classroom-english/audio/</code>.
+      </div>
+      <p style="font-size:0.86rem; color:var(--slate-600); margin-bottom:10px;"><strong>Direcci&oacute;n de voz Pre-A1:</strong> Voz c&aacute;lida, articulaci&oacute;n n&iacute;tida y ritmo pausado y claro, con pausa breve entre pares de contraste y entonaci&oacute;n amable ascendente en <em>What is this?</em> y <em>Can you repeat that?</em></p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Archivo MP3 (<span class="font-mono">./audio/</span>)</th>
+              <th>Texto exacto para lectura viva / grabaci&oacute;n de estudio</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="font-mono">pa02-warmup-1.mp3</td><td>&ldquo;Good morning! My name is Andrea.&rdquo;</td></tr>
+            <tr><td class="font-mono">pa02-warmup-2.mp3</td><td>&ldquo;Goodbye, Tom&aacute;s!&rdquo;</td></tr>
+            <tr><td class="font-mono">pa02-vocab-pen.mp3</td><td>&ldquo;A pen.&rdquo;</td></tr>
+            <tr><td class="font-mono">pa02-vocab-pencil.mp3</td><td>&ldquo;A pencil.&rdquo;</td></tr>
+            <tr><td class="font-mono">pa02-vocab-notebook.mp3</td><td>&ldquo;A notebook.&rdquo;</td></tr>
+            <tr><td class="font-mono">pa02-vocab-book.mp3</td><td>&ldquo;A book.&rdquo;</td></tr>
+            <tr><td class="font-mono">pa02-vocab-bag.mp3</td><td>&ldquo;A bag.&rdquo;</td></tr>
+            <tr><td class="font-mono">pa02-vocab-chair.mp3</td><td>&ldquo;A chair.&rdquo;</td></tr>
+            <tr><td class="font-mono">pa02-pron-pen-pencil.mp3</td><td>&ldquo;A pen. [pausa breve] A pencil.&rdquo;</td></tr>
+            <tr><td class="font-mono">pa02-pron-book-bag.mp3</td><td>&ldquo;A book. [pausa breve] A bag.&rdquo;</td></tr>
+            <tr>
+              <td class="font-mono">pa02-listening-classroom.mp3</td>
+              <td>
+                <strong>Andrea:</strong> Good morning, Tom&aacute;s!<br>
+                <strong>Tom&aacute;s:</strong> Good morning, Andrea!<br>
+                <strong>Andrea:</strong> Look. Listen.<br>
+                <strong>Andrea:</strong> What is this?<br>
+                <strong>Tom&aacute;s:</strong> A pen.<br>
+                <strong>Andrea:</strong> Yes! A pen.<br>
+                <strong>Andrea:</strong> Show me a notebook.<br>
+                <strong>Tom&aacute;s:</strong> Can you repeat that?<br>
+                <strong>Andrea:</strong> Show me a notebook.<br>
+                <strong>Tom&aacute;s:</strong> A book?<br>
+                <strong>Andrea:</strong> No. A notebook.<br>
+                <strong>Tom&aacute;s:</strong> A notebook!<br>
+                <strong>Andrea:</strong> Yes! Point: a chair.<br>
+                <strong>Tom&aacute;s:</strong> A chair.<br>
+                <strong>Andrea:</strong> Yes! Repeat: a pencil.<br>
+                <strong>Tom&aacute;s:</strong> A pencil.<br>
+                <strong>Andrea:</strong> Yes! Write.
+              </td>
+            </tr>
+            <tr><td class="font-mono">pa02-dir-listen.mp3</td><td>&ldquo;Listen.&rdquo;</td></tr>
+            <tr><td class="font-mono">pa02-dir-look.mp3</td><td>&ldquo;Look.&rdquo;</td></tr>
+            <tr><td class="font-mono">pa02-dir-repeat.mp3</td><td>&ldquo;Repeat.&rdquo;</td></tr>
+            <tr><td class="font-mono">pa02-dir-point.mp3</td><td>&ldquo;Point.&rdquo;</td></tr>
+            <tr><td class="font-mono">pa02-dir-show-me.mp3</td><td>&ldquo;Show me a pen.&rdquo;</td></tr>
+            <tr><td class="font-mono">pa02-dir-write.mp3</td><td>&ldquo;Write.&rdquo;</td></tr>
+            <tr><td class="font-mono">pa02-chunk-what-is-this.mp3</td><td>&ldquo;What is this?&rdquo;</td></tr>
+            <tr><td class="font-mono">pa02-chunk-yes-no.mp3</td><td>&ldquo;Yes. [pausa breve] No.&rdquo;</td></tr>
+            <tr><td class="font-mono">pa02-chunk-repeat-that.mp3</td><td>&ldquo;Can you repeat that?&rdquo;</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECCION 06: HOJA IMPRIMIBLE DE OBSERVACION -->
+    <section class="hub-card obs-sheet">
+      <div class="hub-kicker">Secci&oacute;n 06 &middot; Hoja Imprimible de Registro en Aula</div>
+      <h2 class="hub-title">Registro de Evidencia Observable (D1&ndash;D6) y Apoyos (A/B/C)</h2>
+
+      <div class="obs-meta-bar">
+        <div class="obs-line">Estudiante / Grupo: ________________________</div>
+        <div class="obs-line">Sesi&oacute;n / Modalidad: &nbsp; &#9744; 1-a-1 &nbsp; &#9744; Grupo</div>
+        <div class="obs-line">Objetos nuevos usados en Round B: ____________</div>
+      </div>
+
+      <div class="support-grid">
+        <div class="support-item">
+          <strong>Apoyo A &middot; Contextual / Acceso</strong>
+          Demostraci&oacute;n f&iacute;sica con objetos reales, gesto visual, espa&ntilde;ol breve de acceso y adaptaci&oacute;n motriz. No cuenta como producci&oacute;n en ingl&eacute;s.
+        </div>
+        <div class="support-item">
+          <strong>Apoyo B &middot; Ling&uuml;&iacute;stico Previsto</strong>
+          <em>Language Support Card</em> visible, habla pausada, repetici&oacute;n del est&iacute;mulo y se&ntilde;alamiento de tarjeta fotogr&aacute;fica. V&aacute;lido en Pre-A1; registrarlo.
+        </div>
+        <div class="support-item">
+          <strong>Apoyo C &middot; Aporta la Respuesta</strong>
+          El docente nombra el objeto o completa la respuesta por el alumno. Contar solo como producci&oacute;n asistida, no aut&oacute;noma.
+        </div>
+      </div>
+
+      <p style="font-size:0.84rem; color:var(--slate-600); margin-bottom:10px;"><strong>Regla de juicio:</strong> Eval&uacute;a D1&ndash;D6 por separado sin promedios compensatorios. Si falt&oacute; oportunidad v&aacute;lida de observar una dimensi&oacute;n, marca <strong>NO (No observado)</strong> &mdash; nunca <strong>E0</strong>.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Dimensi&oacute;n</th>
+              <th>Descriptor de Evidencia E2 / E3 (Lo que buscas en vivo)</th>
+              <th>Nivel Observado</th>
+              <th>Apoyo</th>
+              <th>Nota r&aacute;pida</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>D1</strong><br>Consignas de clase</td>
+              <td>Responde f&iacute;sicamente o se&ntilde;ala con precisi&oacute;n ante <em>Listen, Look, Repeat, Point, Show me&hellip;, Write</em> demostradas en secuencia nueva.</td>
+              <td class="obs-check-cell">&#9744; E0 &nbsp;&#9744; E1 &nbsp;&#9744; E2 &nbsp;&#9744; E3 &nbsp;&#9744; NO</td>
+              <td class="obs-check-cell">&#9744; A &nbsp;&#9744; B &nbsp;&#9744; C</td>
+              <td>&nbsp;</td>
+            </tr>
+            <tr>
+              <td><strong>D2</strong><br>Identificaci&oacute;n de objetos</td>
+              <td>Ante <em>What is this?</em> nombra comprensiblemente un objeto inmediato (<em>A pen / a pencil / a notebook / a book / a bag / a chair</em>) con los apoyos B previstos.</td>
+              <td class="obs-check-cell">&#9744; E0 &nbsp;&#9744; E1 &nbsp;&#9744; E2 &nbsp;&#9744; E3 &nbsp;&#9744; NO</td>
+              <td class="obs-check-cell">&#9744; A &nbsp;&#9744; B &nbsp;&#9744; C</td>
+              <td>&nbsp;</td>
+            </tr>
+            <tr>
+              <td><strong>D3</strong><br>Confirmaci&oacute;n <em>Yes / No</em></td>
+              <td>Valida o rechaza una selecci&oacute;n con <em>Yes.</em> / <em>No.</em> y corrige nombrando el objeto real en E2/E3.</td>
+              <td class="obs-check-cell">&#9744; E0 &nbsp;&#9744; E1 &nbsp;&#9744; E2 &nbsp;&#9744; E3 &nbsp;&#9744; NO</td>
+              <td class="obs-check-cell">&#9744; A &nbsp;&#9744; B &nbsp;&#9744; C</td>
+              <td>&nbsp;</td>
+            </tr>
+            <tr>
+              <td><strong>D4</strong><br>Reparaci&oacute;n oportuna</td>
+              <td>Formula <em>Can you repeat that?</em> de forma inteligible ante una consigna poco clara o r&aacute;pida (sin adivinar ni callar).</td>
+              <td class="obs-check-cell">&#9744; E0 &nbsp;&#9744; E1 &nbsp;&#9744; E2 &nbsp;&#9744; E3 &nbsp;&#9744; NO</td>
+              <td class="obs-check-cell">&#9744; A &nbsp;&#9744; B &nbsp;&#9744; C</td>
+              <td>&nbsp;</td>
+            </tr>
+            <tr>
+              <td><strong>D5</strong><br>Escritura b&aacute;sica (<code>Write</code>)</td>
+              <td>Escribe comprensiblemente en espacio en blanco 3 objetos y 1 f&oacute;rmula de clase sin copiar plantilla (no sustituye D1&ndash;D4 orales).</td>
+              <td class="obs-check-cell">&#9744; E0 &nbsp;&#9744; E1 &nbsp;&#9744; E2 &nbsp;&#9744; E3 &nbsp;&#9744; NO</td>
+              <td class="obs-check-cell">&#9744; A &nbsp;&#9744; B &nbsp;&#9744; C</td>
+              <td>&nbsp;</td>
+            </tr>
+            <tr>
+              <td><strong>D6</strong><br>Transferencia (Round B)</td>
+              <td>Dirige al interlocutor (<em>Point / Show me / What is this?</em>) con un objeto distinto del modelado y confirma la respuesta con <em>Yes./No.</em></td>
+              <td class="obs-check-cell">&#9744; E0 &nbsp;&#9744; E1 &nbsp;&#9744; E2 &nbsp;&#9744; E3 &nbsp;&#9744; NO</td>
+              <td class="obs-check-cell">&#9744; A &nbsp;&#9744; B &nbsp;&#9744; C</td>
+              <td>&nbsp;</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="decision-box">
+        <div><strong>Decisi&oacute;n Local de Avance (Understanding Comes Before Advancement):</strong></div>
+        <div>&#9744; <strong>Consolidado (E2/E3 en nodos de PA-02):</strong> Asignar <code>Explore</code> PA-02 y habilitar siguiente unidad (<code>PA-U03</code>). &nbsp;|&nbsp; &#9744; <strong>Refuerzo focalizado:</strong> Repetir nodo antes de avanzar: ________________________</div>
+        <div style="font-size:0.79rem; color:var(--slate-600);"><strong>Escala r&aacute;pida:</strong> <strong>E0</strong> No logrado tras apoyo accesible &middot; <strong>E1</strong> Parcial / imitaci&oacute;n inmediata &middot; <strong>E2</strong> Logrado con apoyos B y transferencia local &middot; <strong>E3</strong> Mayor flexibilidad dentro de la funci&oacute;n (PA-U02 no acredita salida de Pre-A1).</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="studio-site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand-row">
+        <span class="footer-logo-wrap">
+          <img src="../../../assets/logo-white-lockup.webp" onerror="this.onerror=null;this.src='https://learning-development-studio.github.io/english-hub/assets/logo-white-lockup.webp';" alt="Learning &amp; Development Studio" class="footer-logo-white">
+        </span>
+        <div><strong>Learning &amp; Development Studio</strong> &middot; Educate &bull; Design &bull; Grow</div>
+      </div>
+      <div>Teacher's Hub &middot; PA-U02 &middot; PA-02 Survival &amp; Classroom English</div>
+    </div>
+  </footer>
+  </div>
+
+  <script>
+    (function () {
+      const TEACHER_PIN_HASHES = ['d21f960d', '745058e0'];
+      function isValidTeacherPin(pin) {
+        let h = 2166136261;
+        for (let i = 0; i < pin.length; i++) {
+          h ^= pin.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return TEACHER_PIN_HASHES.includes((h >>> 0).toString(16));
+      }
+
+      function syncAuth() {
+        let unlocked = false;
+        try { unlocked = sessionStorage.getItem('ld-coordinator-auth') === 'granted'; } catch (_) {}
+        document.body.classList.toggle('auth-unlocked', unlocked);
+        if (!unlocked) {
+          const input = document.getElementById('gatePinInput');
+          if (input) setTimeout(function () { input.focus(); }, 40);
+        }
+      }
+
+      window.submitGatePin = function (e) {
+        e.preventDefault();
+        const input = document.getElementById('gatePinInput');
+        const err = document.getElementById('gatePinError');
+        const val = (input.value || '').trim();
+        if (isValidTeacherPin(val)) {
+          try { sessionStorage.setItem('ld-coordinator-auth', 'granted'); } catch (_) {}
+          err.textContent = '';
+          input.value = '';
+          syncAuth();
+          return;
+        }
+        err.textContent = 'PIN incorrecto. Verifica con Direcci\u00f3n.';
+        input.focus();
+      };
+
+      window.lockTeacherGuide = function () {
+        try { sessionStorage.removeItem('ld-coordinator-auth'); } catch (_) {}
+        syncAuth();
+      };
+
+      window.addEventListener('DOMContentLoaded', syncAuth);
+    })();
+  </script>
+</body>
+</html>
