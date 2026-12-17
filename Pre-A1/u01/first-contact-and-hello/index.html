@@ -420,7 +420,20 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: border-color 0.16s, box-shadow 0.16s;
+      width: 100%;
+      padding: 0;
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.16s, box-shadow 0.16s, background-color 0.16s;
+    }
+    .moment-card:hover {
+      border-color: var(--teal-700);
+      box-shadow: var(--shadow-sm);
+    }
+    .moment-card:focus-visible {
+      outline: 2px solid var(--teal-500);
+      outline-offset: 2px;
     }
     .moment-card.selected {
       background: var(--white);
@@ -435,22 +448,12 @@
       display: block;
     }
     .moment-body {
-      padding: 16px 18px;
+      padding: 14px 18px;
       display: flex;
-      flex-direction: column;
-      gap: 10px;
-      flex: 1;
+      align-items: center;
       justify-content: space-between;
     }
-    .moment-label {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--teal-700);
-    }
-    .moment-title { font-size: 1.06rem; font-weight: 800; color: var(--navy-900); }
-    .moment-sub { font-size: 0.88rem; color: var(--slate-600); }
+    .moment-title { font-size: 1.02rem; font-weight: 800; color: var(--navy-900); }
     .moment-reply {
       background: var(--teal-50);
       border: 1px solid rgba(15, 118, 110, 0.22);
@@ -547,6 +550,9 @@
       border: 1px solid var(--slate-200);
       border-radius: var(--radius-sm);
       padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
     }
     .id-field-label {
       font-family: 'IBM Plex Mono', monospace;
@@ -612,7 +618,16 @@
     .flip-word-chunk { font-size: 1.14rem; font-weight: 800; color: var(--navy-900); line-height: 1.24; }
     .flip-audio-row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
     .flip-back-word { font-size: 1.35rem; font-weight: 800; color: var(--gold-400); }
-    .flip-back-example { font-size: 0.94rem; color: var(--slate-100); max-width: 28ch; }
+    .flip-back .audio-btn {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.28);
+      color: var(--white);
+    }
+    .flip-back .audio-btn:hover {
+      background: var(--teal-500);
+      border-color: var(--teal-500);
+      color: var(--white);
+    }
     .flip-hint { font-size: 0.72rem; color: var(--slate-400); }
 
     /* === FUNCTIONAL LANGUAGE REVIEW SUPPORT === */
@@ -707,6 +722,16 @@
       gap: 12px;
     }
     .scene-match-cue { font-weight: 600; color: var(--navy-900); font-size: 0.93rem; }
+    .scene-cue-wrap { display: flex; align-items: center; gap: 10px; }
+    .scene-cue-thumb {
+      width: 48px;
+      height: 36px;
+      border-radius: 6px;
+      object-fit: cover;
+      object-position: center 22%;
+      border: 1px solid var(--slate-200);
+      flex-shrink: 0;
+    }
     .scene-match-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 
     .status-pill { font-size: 0.78rem; font-weight: 700; padding: 4px 10px; border-radius: var(--radius-full); display: inline-block; }
@@ -1168,47 +1193,37 @@
         <div class="section-header">
           <div class="section-kicker">01 &middot; Engage</div>
           <h2 class="section-title">First Moment at the Studio</h2>
-          <p class="section-lead">1. Tap A or B. 2. Write your name.</p>
+          <p class="section-lead">Tap Photo A or Photo B. Write your name.</p>
         </div>
 
         <details class="teacher-note-box">
-          <summary>Guion Docente en Vivo &middot; M&oacute;dulo 01: Llegada, Salida y Tarjeta de Visitante <span class="teacher-note-badge">Ingreso Abierto &middot; Sin [N]</span></summary>
+          <summary>Guion Docente en Vivo &middot; M&oacute;dulo 01: Photo A / Photo B y Visitor Card (3 Pasos) <span class="teacher-note-badge">Ingreso Abierto &middot; Sin [N]</span></summary>
           <div class="teacher-note-body">
-            <div class="teacher-meta-line"><strong>Objetivo observable:</strong> Distinguir situaci&oacute;n de llegada vs. despedida y conectar la etiqueta escrita <code>NAME</code> con un nombre real o elegido sin exigir todav&iacute;a f&oacute;rmulas en ingl&eacute;s. <strong>Frontera [P]/[F]:</strong> Ingreso abierto sin requisitos previos; permitido demostraci&oacute;n, se&ntilde;alamiento y aclaraci&oacute;n breve en espa&ntilde;ol (no cuenta como producci&oacute;n). Prohibido exigir <em>My name is&hellip;</em>, apellidos ni edad.</div>
+            <div class="teacher-meta-line"><strong>Objetivo observable:</strong> Distinguir con m&iacute;mica la situaci&oacute;n de llegada (<strong>Photo A &rarr; Hello!</strong>) vs. despedida (<strong>Photo B &rarr; Goodbye!</strong>) y abrir la sesi&oacute;n conectando la etiqueta <code>NAME</code> en la <strong>Visitor Card</strong> sin exigir producci&oacute;n en ingl&eacute;s todav&iacute;a. <strong>Frontera [P]/[F]:</strong> Ingreso abierto sin requisitos previos; permitido demostraci&oacute;n y aclaraci&oacute;n breve en espa&ntilde;ol (no cuenta como producci&oacute;n). Prohibido exigir <em>My name is&hellip;</em>, apellidos ni edad.</div>
             <div class="teacher-steps-grid">
-              <div class="teacher-step-item"><strong class="step-kicker">1 &middot; Haz</strong>Se&ntilde;ala primero la foto A (entrada al estudio) dando dos pasos hacia el escritorio con la mano arriba. Luego se&ntilde;ala la foto B (puerta de salida) girando el cuerpo y despidi&eacute;ndote. En tu propia pantalla o gafete, teclea tu nombre antes de pasarle el turno.</div>
-              <div class="teacher-step-item"><strong class="step-kicker">2 &middot; Di (Guion literal)</strong><em>&laquo;Look: Moment A — arriving.&raquo;</em> (gesto de llegar). <em>&laquo;Moment B — leaving.&raquo;</em> (gesto de salir). Aclaraci&oacute;n breve si est&aacute; en cero: <em>&laquo;Vamos a ubicarnos sin prisa: &iquest;llegas o te vas? Elige A o B y pon el nombre que quieras usar hoy.&raquo;</em></div>
-              <div class="teacher-step-item"><strong class="step-kicker">3 &middot; Alumno + Turno</strong>Modela t&uacute; primero &rarr; pide al alumno tocar <strong>Arriving</strong> o <strong>Leaving</strong> &rarr; inv&iacute;talo a escribir su nombre o tocar una ficha (Sofia, Carlos, Elena, Diego). Confirma visualmente el gafete antes de avanzar.</div>
-              <div class="teacher-step-item"><strong class="step-kicker">4 &middot; Errores L1 + Correcci&oacute;n</strong><strong>Error t&iacute;pico:</strong> miedo a escribir su dato real o par&aacute;lisis por no saber c&oacute;mo decirlo en ingl&eacute;s. <strong>Correcci&oacute;n en vivo:</strong> se&ntilde;ala los chips de nombres ficticios y di con calidez <em>&laquo;No hace falta tu apellido ni tu nombre real si prefieres otro; elige uno para jugar en clase.&raquo;</em></div>
-              <div class="teacher-step-item"><strong class="step-kicker">5 &middot; CCQ + Clave + Paso</strong><strong>CCQ:</strong> (se&ntilde;alando foto B) <em>&laquo;&iquest;Llega o sale?&raquo;</em> &rarr; Sale / Leaving. (se&ntilde;alando la palabra <code>NAME</code> en el gafete) <em>&laquo;&iquest;Qu&eacute; va aqu&iacute;?&raquo;</em> &rarr; Su nombre. <strong>Clave:</strong> activaci&oacute;n abierta. <strong>Paso:</strong> pasa a M02 cuando reconozca llegada/salida y vea su nombre en el gafete.</div>
-              <div class="teacher-step-item"><strong class="step-kicker">6 &middot; Apoyos A/B/C + Audio en vivo</strong><strong>Si se traba (Apoyo A):</strong> haz t&uacute; la m&iacute;mica de tocar la puerta vs. salir y deja que se&ntilde;ale A o B. <strong>Si domina r&aacute;pido:</strong> p&iacute;dele decir qu&eacute; parte del estudio reconoce en voz baja en su idioma y cambia r&aacute;pido a M02. <strong>Audio:</strong> este m&oacute;dulo es 100% visual sin pistas MP3.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">1 &middot; Paso 1 (Entrar &rarr; Photo A)</strong>Haz la m&iacute;mica de entrar por la puerta sonriendo y saludando con la mano. Di: <em>&laquo;Look: I come in! Tap Photo A.&raquo;</em> Al tocar <strong>Photo A</strong> aparece <strong>Hello!</strong> abajo; conf&iacute;rmalo con sonrisa y gesto sin exigir que lo repita todav&iacute;a.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">2 &middot; Paso 2 (Despedirse &rarr; Photo B)</strong>Gira el cuerpo hacia la puerta haciendo la m&iacute;mica de despedirte. Di: <em>&laquo;Now I go! Tap Photo B.&raquo;</em> Al tocar <strong>Photo B</strong> la pantalla revela <strong>Goodbye!</strong>.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">3 &middot; Paso 3 (Cierre &rarr; Visitor Card NAME)</strong>Conecta con la clase real: <em>&laquo;Now we start class! Tap Photo A to come in.&raquo;</em> Apunta a <code>NAME</code> en la <strong>Visitor Card</strong>, teclea primero tu nombre como modelo y luego di en espa&ntilde;ol breve: <em>&laquo;Ahora pon tu nombre (o toca una ficha) para entrar al Studio con tu gafete.&raquo;</em></div>
+              <div class="teacher-step-item"><strong class="step-kicker">4 &middot; Errores L1 + Correcci&oacute;n</strong><strong>Error t&iacute;pico:</strong> miedo a equivocarse o dudar por privacidad en el gafete. <strong>Correcci&oacute;n en vivo:</strong> se&ntilde;ala los chips de nombres ficticios y di con calidez <em>&laquo;No hace falta tu apellido ni tu nombre real si prefieres otro; elige uno para jugar en clase.&raquo;</em></div>
+              <div class="teacher-step-item"><strong class="step-kicker">5 &middot; CCQ + Clave + Paso</strong><strong>CCQ:</strong> haz la m&iacute;mica de despedida sin hablar y pregunta: <em>&laquo;Photo A or Photo B?&raquo;</em> &rarr; Photo B (<em>Goodbye!</em>). Se&ntilde;alando <code>NAME</code>: <em>&laquo;&iquest;Qu&eacute; va aqu&iacute;?&raquo;</em> &rarr; Su nombre. <strong>Paso:</strong> pasa a M02 cuando reconozca ambas m&iacute;micas y vea su nombre en el gafete.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">6 &middot; Apoyos A/B/C + Audio en vivo</strong><strong>Si se traba (Apoyo A):</strong> haz m&aacute;s lenta la m&iacute;mica de entrar vs. salir por la puerta y deja que toque Photo A o Photo B. <strong>Si domina r&aacute;pido:</strong> p&iacute;dele se&ntilde;alar Photo A o Photo B tras dos m&iacute;micas r&aacute;pidas alternadas y cambia a M02. <strong>Audio:</strong> este m&oacute;dulo es 100% visual sin pistas MP3.</div>
             </div>
           </div>
         </details>
 
         <div class="moment-grid">
-          <div class="moment-card" id="momentArrivingCard">
-            <img class="moment-photo" src="./img/m01-arriving.jpg" alt="Arriving at the Studio">
+          <button type="button" class="moment-card" id="momentArrivingCard" onclick="selectMoment('arriving')" aria-pressed="false">
+            <img class="moment-photo" src="./img/m01-arriving.jpg" alt="Studio entrance scene">
             <div class="moment-body">
-              <div>
-                <div class="moment-label">Moment A</div>
-                <div class="moment-title">Arriving</div>
-                <p class="moment-sub">In &middot; Studio door</p>
-              </div>
-              <button type="button" class="btn btn-outline btn-sm" onclick="selectMoment('arriving')">Arriving</button>
+              <div class="moment-title">Photo A</div>
             </div>
-          </div>
-          <div class="moment-card" id="momentLeavingCard">
-            <img class="moment-photo" src="./img/m01-leaving.jpg" alt="Leaving the Studio">
+          </button>
+          <button type="button" class="moment-card" id="momentLeavingCard" onclick="selectMoment('leaving')" aria-pressed="false">
+            <img class="moment-photo" src="./img/m01-leaving.jpg" alt="Studio exit scene">
             <div class="moment-body">
-              <div>
-                <div class="moment-label">Moment B</div>
-                <div class="moment-title">Leaving</div>
-                <p class="moment-sub">Out &middot; Studio door</p>
-              </div>
-              <button type="button" class="btn btn-outline btn-sm" onclick="selectMoment('leaving')">Leaving</button>
+              <div class="moment-title">Photo B</div>
             </div>
-          </div>
+          </button>
         </div>
         <div class="moment-reply" id="momentReply"></div>
 
@@ -1254,12 +1269,12 @@
           <div class="teacher-note-body">
             <div class="teacher-meta-line"><strong>Objetivo observable:</strong> Reconocer y pronunciar comprensiblemente <em>Hello, Hi, Good morning, Goodbye</em> y localizar la etiqueta <code>NAME</code>. <strong>Frontera [N]/[F]:</strong> Ense&ntilde;ar solo estas 5 piezas; no introducir <em>Good afternoon/evening</em> ni distinguir <em>first name / last name</em> (eso es A1.1 L01).</div>
             <div class="teacher-steps-grid">
-              <div class="teacher-step-item"><strong class="step-kicker">1 &middot; Haz</strong>Se&ntilde;ala el pase visual de <strong>Carlos</strong> antes de voltear tarjetas: apunta al bloque <code>ARRIVING</code> con gesto de llegada, <code>MORNING</code> haciendo un sol naciente con la mano, <code>NAME: Carlos</code> tocando el recuadro y <code>LEAVING</code> mirando la puerta. Luego reproduce las 5 tarjetas de frente (Meaning &rarr; Form &rarr; Pronunciation).</div>
-              <div class="teacher-step-item"><strong class="step-kicker">2 &middot; Di (Guion literal)</strong><em>&laquo;Listen first — no flipping yet.&raquo;</em> Lee pausado: <em>&laquo;Hello... Hello, Ana! / Hi... Hi, Luis! / Good morning... Good morning, Elena! / Goodbye... Goodbye, Carlos! / Name... Name: Sofia.&raquo;</em> En 2B marca el contraste f&iacute;sico: mano al pecho entrando (<em>Hello</em>) vs. mano en puerta saliendo (<em>Goodbye</em>).</div>
+              <div class="teacher-step-item"><strong class="step-kicker">1 &middot; Haz</strong>Se&ntilde;ala el pase visual de <strong>Carlos</strong> antes de voltear tarjetas: apunta a <code>Hello!</code> con gesto de llegada, <code>Good morning!</code> con gesto de ma&ntilde;ana, <code>NAME: Carlos</code> tocando el recuadro y <code>Goodbye!</code> mirando la puerta. Luego reproduce las 5 tarjetas de frente (Meaning &rarr; Form &rarr; Pronunciation).</div>
+              <div class="teacher-step-item"><strong class="step-kicker">2 &middot; Di (Guion literal)</strong><em>&laquo;Listen first — no flipping yet.&raquo;</em> Modela cada expresi&oacute;n con el ejemplo oral de tu gu&iacute;a docente (<em>&laquo;Hello... Hello, Ana! / Hi... Hi, Luis! / Good morning... Good morning, Elena! / Goodbye... Goodbye, Carlos! / Name... Name: Sofia.&raquo;</em>). En 2B marca el contraste f&iacute;sico: mano al pecho entrando (<em>Hello!</em>) vs. mano en puerta saliendo (<em>Goodbye!</em>) y el aire suave /h/ de <em>Hello! vs. Hi!</em></div>
               <div class="teacher-step-item"><strong class="step-kicker">3 &middot; Alumno + Turno</strong>Modelado tuyo &rarr; eco coral o 1-a-1 (2 veces cada palabra) &rarr; turno individual donde t&uacute; haces el gesto de llegar o salir y el alumno responde sin mirar la traducci&oacute;n. Finalmente deja que haga <strong>Activity 2C</strong> en silencio sin darle pistas con la mano.</div>
               <div class="teacher-step-item"><strong class="step-kicker">4 &middot; Errores L1 + Correcci&oacute;n</strong><strong>1) /h/ muy raspada (&laquo;jelo&raquo; / &laquo;jai&raquo;):</strong> pon tu mano frente a la boca para mostrar aire suave (/h/) como al empa&ntilde;ar un vidrio. <strong>2) &laquo;NAME&raquo; le&iacute;do como &laquo;name&raquo; en espa&ntilde;ol:</strong> se&ntilde;ala /neɪm/ y exagera el cierre suave en /m/. <strong>3) &laquo;Good bye&raquo; cortado o sin /d/:</strong> &uacute;nelo en dos golpes r&iacute;tmicos claros.</div>
-              <div class="teacher-step-item"><strong class="step-kicker">5 &middot; CCQ + Clave + Paso</strong><strong>CCQ:</strong> (haz gesto de salir y pregunta) <em>&laquo;Good morning or Goodbye?&raquo;</em> &rarr; Goodbye. (muestra un reloj de 8:00 AM y di <em>&laquo;8 AM!&raquo;</em>) &rarr; Good morning. <strong>Claves 2C:</strong> 1. Good morning &middot; 2. Hi &middot; 3. Goodbye &middot; 4. NAME. <strong>Paso:</strong> m&iacute;nimo 3/4 aciertos claros en 2C y producci&oacute;n comprensible de 1 saludo + <em>Goodbye</em>.</div>
-              <div class="teacher-step-item"><strong class="step-kicker">6 &middot; Apoyos A/B/C + Audio en vivo</strong><strong>Si se traba (Apoyo B):</strong> vuelve a voltear solo la tarjeta confundida y repite el gesto antes de reintentar (no digas t&uacute; la opci&oacute;n de 2C). <strong>Si avanza r&aacute;pido:</strong> p&iacute;dele decir 1 saludo y <em>Goodbye</em> mirando solo tus gestos sin ver las tarjetas. <strong>Guion audio Etapa A (80&ndash;90 ppm &middot; MP3 tras aprobaci&oacute;n final):</strong> <code>pa01-vocab-hello.mp3</code> / <code>-ex.mp3</code> &laquo;Hello. / Hello, Ana!&raquo; &middot; <code>pa01-vocab-hi.mp3</code> / <code>-ex.mp3</code> &laquo;Hi. / Hi, Luis!&raquo; &middot; <code>pa01-vocab-good-morning.mp3</code> / <code>-ex.mp3</code> &laquo;Good morning. / Good morning, Elena!&raquo; &middot; <code>pa01-vocab-goodbye.mp3</code> / <code>-ex.mp3</code> &laquo;Goodbye. / Goodbye, Carlos!&raquo; &middot; <code>pa01-vocab-name.mp3</code> / <code>-ex.mp3</code> &laquo;Name. / Name: Sofia.&raquo; &middot; <code>pa01-pron-hello-goodbye.mp3</code> &laquo;Hello. [1s] Goodbye.&raquo; &middot; <code>pa01-pron-hi-bye.mp3</code> &laquo;Hi. [1s] Bye.&raquo;</div>
+              <div class="teacher-step-item"><strong class="step-kicker">5 &middot; CCQ + Clave + Paso</strong><strong>CCQ:</strong> (haz gesto de salir y pregunta) <em>&laquo;Good morning or Goodbye?&raquo;</em> &rarr; Goodbye. (muestra un reloj de 8:00 AM y di <em>&laquo;8 AM!&raquo;</em>) &rarr; Good morning. <strong>Claves 2C:</strong> Good morning &middot; Hi &middot; Goodbye &middot; NAME. <strong>Paso:</strong> m&iacute;nimo 3/4 aciertos claros en 2C y producci&oacute;n comprensible de 1 saludo + <em>Goodbye</em>.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">6 &middot; Apoyos A/B/C + Audio en vivo</strong><strong>Si se traba (Apoyo B):</strong> vuelve a voltear solo la tarjeta confundida y repite el gesto antes de reintentar (no digas t&uacute; la opci&oacute;n de 2C). <strong>Si avanza r&aacute;pido:</strong> p&iacute;dele decir 1 saludo y <em>Goodbye</em> mirando solo tus gestos sin ver las tarjetas. <strong>Guion audio Etapa A (80&ndash;90 ppm &middot; MP3 tras aprobaci&oacute;n final):</strong> <code>pa01-vocab-hello.mp3</code> &laquo;Hello.&raquo; &middot; <code>pa01-vocab-hi.mp3</code> &laquo;Hi.&raquo; &middot; <code>pa01-vocab-good-morning.mp3</code> &laquo;Good morning.&raquo; &middot; <code>pa01-vocab-goodbye.mp3</code> &laquo;Goodbye.&raquo; &middot; <code>pa01-vocab-name.mp3</code> &laquo;Name.&raquo; &middot; <code>pa01-pron-hello-goodbye.mp3</code> &laquo;Hello! [1s] Goodbye!&raquo; &middot; <code>pa01-pron-hello-hi.mp3</code> &laquo;Hello! [1s] Hi!&raquo;</div>
             </div>
           </div>
         </details>
@@ -1267,10 +1282,10 @@
         <div class="id-pass-visual">
           <img class="id-pass-avatar" src="./img/m02-visitor-carlos.jpg" alt="Carlos at the Studio">
           <div class="id-pass-fields">
-            <div class="id-field"><div class="id-field-label">Arriving</div><div class="id-field-val">Hello!</div></div>
-            <div class="id-field"><div class="id-field-label">Morning</div><div class="id-field-val">Good morning!</div></div>
+            <div class="id-field"><div class="id-field-val">Hello!</div></div>
+            <div class="id-field"><div class="id-field-val">Good morning!</div></div>
             <div class="id-field"><div class="id-field-label">NAME</div><div class="id-field-val">Carlos</div></div>
-            <div class="id-field"><div class="id-field-label">Leaving</div><div class="id-field-val">Goodbye!</div></div>
+            <div class="id-field"><div class="id-field-val">Goodbye!</div></div>
           </div>
         </div>
 
@@ -1278,16 +1293,17 @@
           <div class="flip-card" onclick="this.classList.toggle('is-flipped')">
             <div class="flip-card-inner">
               <div class="flip-face">
-                <img class="flip-photo" src="./img/m01-arriving.jpg" alt="Arriving at the Studio">
+                <img class="flip-photo" src="./img/m01-arriving.jpg" alt="Studio entrance greeting">
                 <div class="flip-word">Hello</div>
                 <div class="flip-audio-row" onclick="event.stopPropagation()">
-                  <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pa01-vocab-hello.mp3', this)">&#9654; Word</button>
-                  <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pa01-vocab-hello-ex.mp3', this)">&#9654; Example</button>
+                  <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pa01-vocab-hello.mp3', this)">&#9654; Listen</button>
                 </div>
               </div>
               <div class="flip-face flip-back">
                 <div class="flip-back-word">Hello</div>
-                <div class="flip-back-example">&ldquo;Hello, Ana!&rdquo;</div>
+                <div class="flip-audio-row" onclick="event.stopPropagation()">
+                  <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pa01-vocab-hello.mp3', this)">&#9654; Listen</button>
+                </div>
                 <div class="flip-hint">Tap to turn</div>
               </div>
             </div>
@@ -1299,13 +1315,14 @@
                 <img class="flip-photo" src="./img/m06-valeria.jpg" alt="Friendly Studio greeting">
                 <div class="flip-word">Hi</div>
                 <div class="flip-audio-row" onclick="event.stopPropagation()">
-                  <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pa01-vocab-hi.mp3', this)">&#9654; Word</button>
-                  <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pa01-vocab-hi-ex.mp3', this)">&#9654; Example</button>
+                  <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pa01-vocab-hi.mp3', this)">&#9654; Listen</button>
                 </div>
               </div>
               <div class="flip-face flip-back">
                 <div class="flip-back-word">Hi</div>
-                <div class="flip-back-example">&ldquo;Hi, Luis!&rdquo;</div>
+                <div class="flip-audio-row" onclick="event.stopPropagation()">
+                  <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pa01-vocab-hi.mp3', this)">&#9654; Listen</button>
+                </div>
                 <div class="flip-hint">Tap to turn</div>
               </div>
             </div>
@@ -1314,16 +1331,17 @@
           <div class="flip-card" onclick="this.classList.toggle('is-flipped')">
             <div class="flip-card-inner">
               <div class="flip-face">
-                <img class="flip-photo" src="./img/m03-desk-meeting.jpg" alt="Morning greeting at Studio reception">
+                <img class="flip-photo" src="./img/m03-desk-meeting.jpg" alt="Good morning at Studio reception">
                 <div class="flip-word">Good morning</div>
                 <div class="flip-audio-row" onclick="event.stopPropagation()">
-                  <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pa01-vocab-good-morning.mp3', this)">&#9654; Word</button>
-                  <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pa01-vocab-good-morning-ex.mp3', this)">&#9654; Example</button>
+                  <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pa01-vocab-good-morning.mp3', this)">&#9654; Listen</button>
                 </div>
               </div>
               <div class="flip-face flip-back">
                 <div class="flip-back-word">Good morning</div>
-                <div class="flip-back-example">&ldquo;Good morning, Elena!&rdquo;</div>
+                <div class="flip-audio-row" onclick="event.stopPropagation()">
+                  <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pa01-vocab-good-morning.mp3', this)">&#9654; Listen</button>
+                </div>
                 <div class="flip-hint">Tap to turn</div>
               </div>
             </div>
@@ -1332,16 +1350,17 @@
           <div class="flip-card" onclick="this.classList.toggle('is-flipped')">
             <div class="flip-card-inner">
               <div class="flip-face">
-                <img class="flip-photo" src="./img/m01-leaving.jpg" alt="Leaving the Studio">
+                <img class="flip-photo" src="./img/m01-leaving.jpg" alt="Studio exit farewell">
                 <div class="flip-word">Goodbye</div>
                 <div class="flip-audio-row" onclick="event.stopPropagation()">
-                  <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pa01-vocab-goodbye.mp3', this)">&#9654; Word</button>
-                  <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pa01-vocab-goodbye-ex.mp3', this)">&#9654; Example</button>
+                  <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pa01-vocab-goodbye.mp3', this)">&#9654; Listen</button>
                 </div>
               </div>
               <div class="flip-face flip-back">
                 <div class="flip-back-word">Goodbye</div>
-                <div class="flip-back-example">&ldquo;Goodbye, Carlos!&rdquo;</div>
+                <div class="flip-audio-row" onclick="event.stopPropagation()">
+                  <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pa01-vocab-goodbye.mp3', this)">&#9654; Listen</button>
+                </div>
                 <div class="flip-hint">Tap to turn</div>
               </div>
             </div>
@@ -1353,13 +1372,14 @@
                 <img class="flip-photo" src="./img/m02-visitor-carlos.jpg" alt="Visitor pass NAME at Studio reception">
                 <div class="flip-word">NAME</div>
                 <div class="flip-audio-row" onclick="event.stopPropagation()">
-                  <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pa01-vocab-name.mp3', this)">&#9654; Word</button>
-                  <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pa01-vocab-name-ex.mp3', this)">&#9654; Example</button>
+                  <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pa01-vocab-name.mp3', this)">&#9654; Listen</button>
                 </div>
               </div>
               <div class="flip-face flip-back">
                 <div class="flip-back-word">NAME</div>
-                <div class="flip-back-example">&ldquo;NAME: Sofia&rdquo;</div>
+                <div class="flip-audio-row" onclick="event.stopPropagation()">
+                  <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pa01-vocab-name.mp3', this)">&#9654; Listen</button>
+                </div>
                 <div class="flip-hint">Tap to turn</div>
               </div>
             </div>
@@ -1367,16 +1387,16 @@
         </div>
 
         <div class="pron-contrast-box">
-          <h3>Sound Focus: Arrival vs. Leaving</h3>
-          <p class="section-lead">Listen to both words.</p>
+          <h3>Sound Focus</h3>
+          <p class="section-lead">Listen and compare.</p>
           <div class="pron-pairs">
             <div class="pron-pair-card">
-              <div class="pron-pair-label">Hello &nbsp;vs.&nbsp; Goodbye</div>
+              <div class="pron-pair-label">Hello! &nbsp;vs.&nbsp; Goodbye!</div>
               <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pa01-pron-hello-goodbye.mp3', this)">&#9654; Listen &amp; Compare</button>
             </div>
             <div class="pron-pair-card">
-              <div class="pron-pair-label">Hi &nbsp;vs.&nbsp; Bye</div>
-              <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pa01-pron-hi-bye.mp3', this)">&#9654; Listen &amp; Compare</button>
+              <div class="pron-pair-label">Hello! &nbsp;vs.&nbsp; Hi!</div>
+              <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pa01-pron-hello-hi.mp3', this)">&#9654; Listen &amp; Compare</button>
             </div>
           </div>
         </div>
@@ -1400,19 +1420,19 @@
         <div class="section-header">
           <div class="section-kicker">03 &middot; Listening</div>
           <h2 class="section-title">At the Studio Reception</h2>
-          <p class="section-lead">1. Listen. 2. Tap 1&ndash;5.</p>
+          <p class="section-lead">Listen first. Tap the match.</p>
         </div>
 
         <details class="teacher-note-box">
           <summary>Guion Docente en Vivo &middot; M&oacute;dulo 03: At the Studio Reception (3A &amp; 3B) <span class="teacher-note-badge">Transcripci&oacute;n Bloqueada &middot; Guion</span></summary>
           <div class="teacher-note-body">
-            <div class="teacher-meta-line"><strong>Objetivo observable:</strong> Escuchar primero los chunks naturales en contexto real (Elena y Diego en recepci&oacute;n): qui&eacute;n saluda primero, los dos nombres, la reparaci&oacute;n <em>Again, please?</em> y la despedida sin leer texto previo. <strong>Regla QA:</strong> La transcripci&oacute;n permanece bloqueada al alumno hasta responder 1&ndash;5; no la abras antes de la segunda escucha.</div>
+            <div class="teacher-meta-line"><strong>Objetivo observable:</strong> Escuchar primero los chunks naturales en contexto real (Elena y Diego en recepci&oacute;n): qui&eacute;n saluda primero, los dos nombres, la reparaci&oacute;n <em>Again, please?</em> y la despedida sin leer texto previo. <strong>Regla QA:</strong> La transcripci&oacute;n permanece bloqueada al alumno hasta responder los reactivos; no la abras antes de la segunda escucha.</div>
             <div class="teacher-steps-grid">
-              <div class="teacher-step-item"><strong class="step-kicker">1 &middot; Haz</strong>Pre-listening: se&ntilde;ala el avatar de <strong>Elena (Studio Host)</strong> y el de <strong>Diego (New Visitor)</strong>. Apaga o cierra el cuadro de transcripci&oacute;n (est&aacute; bloqueado para el alumno) y prepara 2 escuchas separadas: escucha 1 de comprensi&oacute;n global (sin tocar botones) y escucha 2 para contestar 1&ndash;5.</div>
-              <div class="teacher-step-item"><strong class="step-kicker">2 &middot; Di (Guion literal)</strong>Antes de dar Play o leer: <em>&laquo;Listen to Elena and Diego. Hands off! Just listen first.&raquo;</em> Tras la primera escucha pregunta r&aacute;pido: <em>&laquo;Who says Good morning first — Elena or Diego?&raquo;</em> Luego di: <em>&laquo;Listen again. Tap 1 to 5.&raquo;</em></div>
-              <div class="teacher-step-item"><strong class="step-kicker">3 &middot; Alumno + Turno</strong>Escucha 1 completa &rarr; verificaci&oacute;n oral de gist (nombres) &rarr; Escucha 2 con clic en reactivos 1&ndash;5 &rarr; al llegar a <code>5/5</code> se desbloquea <strong>Show Transcript</strong> para notar juntos d&oacute;nde aparecen las frases naturales antes de pasar al M&oacute;dulo 04.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">1 &middot; Haz</strong>Pre-listening: se&ntilde;ala el avatar de <strong>Elena (Studio Host)</strong> y el de <strong>Diego (New Visitor)</strong>. Apaga o cierra el cuadro de transcripci&oacute;n (est&aacute; bloqueado para el alumno) y prepara 2 escuchas separadas: escucha 1 de comprensi&oacute;n global (sin tocar botones) y escucha 2 para contestar los reactivos.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">2 &middot; Di (Guion literal)</strong>Antes de dar Play o leer: <em>&laquo;Listen to Elena and Diego. Hands off! Just listen first.&raquo;</em> Tras la primera escucha pregunta r&aacute;pido: <em>&laquo;Who says Good morning first — Elena or Diego?&raquo;</em> Luego di: <em>&laquo;Listen again. Tap the match.&raquo;</em></div>
+              <div class="teacher-step-item"><strong class="step-kicker">3 &middot; Alumno + Turno</strong>Escucha 1 completa &rarr; verificaci&oacute;n oral de gist (nombres) &rarr; Escucha 2 marcando cada opci&oacute;n &rarr; al completar los 5 reactivos se desbloquea <strong>Show Transcript</strong> para notar juntos d&oacute;nde aparecen las frases naturales antes de pasar al M&oacute;dulo 04.</div>
               <div class="teacher-step-item"><strong class="step-kicker">4 &middot; Errores L1 + Correcci&oacute;n</strong><strong>1) P&aacute;nico auditivo (&laquo;no entend&iacute; nada&raquo;):</strong> calma al alumno en espa&ntilde;ol breve: <em>&laquo;No necesitas entender todo, solo atrapa los nombres y el saludo.&raquo;</em> <strong>2) Confundir qui&eacute;n pregunta vs. qui&eacute;n responde:</strong> cambia ligeramente el timbre/postura para Elena (izquierda) y Diego (derecha) si lees en vivo.</div>
-              <div class="teacher-step-item"><strong class="step-kicker">5 &middot; CCQ + Clave + Paso</strong><strong>Claves 3B:</strong> 1. Elena &middot; 2. Diego &middot; 3. Good morning &middot; 4. Again, please. &middot; 5. Goodbye. <strong>CCQ Post-listening:</strong> (se&ntilde;alando <em>Elena: Again, please?</em> en la transcripci&oacute;n abierta) <em>&laquo;&iquest;Elena escuch&oacute; bien o no escuch&oacute;?&raquo;</em> &rarr; No escuch&oacute;. <strong>Paso:</strong> identifica Host/Visitor y 4/5 aciertos auditivos.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">5 &middot; CCQ + Clave + Paso</strong><strong>Claves 3B:</strong> Host &rarr; Elena &middot; Visitor &rarr; Diego &middot; First hello &rarr; Good morning &middot; Elena says (again?) &rarr; Again, please. &middot; End &rarr; Goodbye. <strong>CCQ Post-listening:</strong> (se&ntilde;alando <em>Elena: Again, please?</em> en la transcripci&oacute;n abierta) <em>&laquo;&iquest;Elena escuch&oacute; bien o no escuch&oacute;?&raquo;</em> &rarr; No escuch&oacute;. <strong>Paso:</strong> identifica Host/Visitor y 4/5 aciertos auditivos.</div>
               <div class="teacher-step-item"><strong class="step-kicker">6 &middot; Apoyos A/B/C + Audio en vivo</strong><strong>Si se traba (Apoyo B):</strong> repite la l&iacute;nea clave con pausa entre turnos de Elena y Diego y se&ntilde;ala la pregunta correspondiente sin marcar la respuesta correcta (evita Apoyo C). <strong>Si avanza r&aacute;pido:</strong> tras abrir la transcripci&oacute;n, p&iacute;dele predecir en vivo qu&eacute; dir&iacute;a Elena si no oy&oacute; el nombre (<em>&laquo;Again, please?&raquo;</em>) sin mirar el texto. <strong>Guion audio Etapa A (<code>pa01-listening-reception.mp3</code>, 80&ndash;90 ppm, 2 voces · MP3 tras aprobaci&oacute;n final):</strong><br><strong>Elena:</strong> &laquo;Good morning! Hello!&raquo; / <strong>Diego:</strong> &laquo;Good morning!&raquo; / <strong>E:</strong> &laquo;My name is Elena. What's your name?&raquo; / <strong>D:</strong> &laquo;Hi, Elena. My name is Diego.&raquo; / <strong>E:</strong> &laquo;Again, please?&raquo; / <strong>D:</strong> &laquo;Diego. I am Diego.&raquo; / <strong>E:</strong> &laquo;Diego! Nice to meet you, Diego.&raquo; / <strong>D:</strong> &laquo;Nice to meet you, Elena!&raquo; / <strong>E:</strong> &laquo;Goodbye, Diego!&raquo; / <strong>D:</strong> &laquo;Goodbye, Elena!&raquo;</div>
             </div>
           </div>
@@ -1436,7 +1456,7 @@
             </div>
             <div style="display: flex; gap: 10px; flex-wrap: wrap;">
               <button type="button" class="btn btn-teal btn-sm" onclick="playLessonAudio('./audio/pa01-listening-reception.mp3', this)">&#9654; Play Dialogue</button>
-              <button type="button" class="btn btn-outline btn-sm" id="toggleTranscriptBtn" onclick="toggleTranscript()" disabled>Transcript locked (0/5)</button>
+              <button type="button" class="btn btn-outline btn-sm" id="toggleTranscriptBtn" onclick="toggleTranscript()" disabled>Transcript locked</button>
             </div>
           </div>
           <div class="transcript-panel" id="transcriptPanel">
@@ -1515,7 +1535,9 @@
                   </div>
                   <div class="flip-face flip-back">
                     <div class="flip-back-word">What's your name?</div>
-                    <div class="flip-back-example">&ldquo;Hello! What's your name?&rdquo;</div>
+                    <div class="flip-audio-row" onclick="event.stopPropagation()">
+                      <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pa01-chunk-whats-your-name.mp3', this)">&#9654; Listen</button>
+                    </div>
                     <div class="flip-hint">Tap to turn</div>
                   </div>
                 </div>
@@ -1532,7 +1554,9 @@
                   </div>
                   <div class="flip-face flip-back">
                     <div class="flip-back-word">My name is&hellip; / I am&hellip;</div>
-                    <div class="flip-back-example">&ldquo;My name is Sofia. I am Carlos.&rdquo;</div>
+                    <div class="flip-audio-row" onclick="event.stopPropagation()">
+                      <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pa01-chunk-my-name-is.mp3', this)">&#9654; Listen</button>
+                    </div>
                     <div class="flip-hint">Tap to turn</div>
                   </div>
                 </div>
@@ -1549,7 +1573,9 @@
                   </div>
                   <div class="flip-face flip-back">
                     <div class="flip-back-word">Again, please.</div>
-                    <div class="flip-back-example">&ldquo;Again, please.&rdquo;</div>
+                    <div class="flip-audio-row" onclick="event.stopPropagation()">
+                      <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pa01-chunk-again-please.mp3', this)">&#9654; Listen</button>
+                    </div>
                     <div class="flip-hint">Tap to turn</div>
                   </div>
                 </div>
@@ -1566,7 +1592,9 @@
                   </div>
                   <div class="flip-face flip-back">
                     <div class="flip-back-word">Nice to meet you.</div>
-                    <div class="flip-back-example">&ldquo;Nice to meet you, Elena!&rdquo;</div>
+                    <div class="flip-audio-row" onclick="event.stopPropagation()">
+                      <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pa01-chunk-nice-to-meet-you.mp3', this)">&#9654; Listen</button>
+                    </div>
                     <div class="flip-hint">Tap to turn</div>
                   </div>
                 </div>
@@ -2048,10 +2076,14 @@
 
       // 01 WARM-UP
       window.selectMoment = function (choice) {
-        document.getElementById('momentArrivingCard').classList.toggle('selected', choice === 'arriving');
-        document.getElementById('momentLeavingCard').classList.toggle('selected', choice === 'leaving');
+        const cardA = document.getElementById('momentArrivingCard');
+        const cardB = document.getElementById('momentLeavingCard');
+        cardA.classList.toggle('selected', choice === 'arriving');
+        cardB.classList.toggle('selected', choice === 'leaving');
+        cardA.setAttribute('aria-pressed', choice === 'arriving' ? 'true' : 'false');
+        cardB.setAttribute('aria-pressed', choice === 'leaving' ? 'true' : 'false');
         const reply = document.getElementById('momentReply');
-        reply.textContent = choice === 'arriving' ? 'Moment A: Hello! (In)' : 'Moment B: Goodbye! (Out)';
+        reply.textContent = choice === 'arriving' ? 'Hello!' : 'Goodbye!';
         reply.classList.add('is-visible');
       };
 
@@ -2072,10 +2104,10 @@
 
       // 02C VISUAL SCENE MATCH
       const sceneMatchItems = [
-        { cue: '1. Morning · Studio door', options: ['Good morning', 'Goodbye', 'NAME'], ans: 'Good morning' },
-        { cue: '2. Hello · Friend', options: ['Hi', 'Goodbye', 'NAME'], ans: 'Hi' },
-        { cue: '3. Leaving · Studio door', options: ['Hello', 'Good morning', 'Goodbye'], ans: 'Goodbye' },
-        { cue: '4. Visitor card: ___', options: ['Hi', 'Goodbye', 'NAME'], ans: 'NAME' }
+        { img: './img/m03-desk-meeting.jpg', cue: 'Hello!', options: ['Good morning', 'Goodbye', 'NAME'], ans: 'Good morning' },
+        { img: './img/m06-valeria.jpg', cue: 'Hello!', options: ['Hi', 'Goodbye', 'NAME'], ans: 'Hi' },
+        { img: './img/m01-leaving.jpg', cue: 'Photo B', options: ['Hello', 'Good morning', 'Goodbye'], ans: 'Goodbye' },
+        { img: './img/m02-visitor-carlos.jpg', cue: '___ : Carlos', options: ['Hi', 'Goodbye', 'NAME'], ans: 'NAME' }
       ];
       function renderSceneMatch() {
         const container = document.getElementById('sceneMatchList');
@@ -2086,7 +2118,7 @@
             return '<button type="button" class="choice-chip" onclick="checkSceneMatch(' + idx + ', \'' + opt.replace(/'/g, "\\'") + '\', this)">' + opt + '</button>';
           }).join('');
           row.innerHTML =
-            '<div class="scene-match-cue">' + item.cue + '</div>' +
+            '<div class="scene-match-cue"><div class="scene-cue-wrap"><img class="scene-cue-thumb" src="' + item.img + '" alt=""><span>' + item.cue + '</span></div></div>' +
             '<div class="scene-match-actions">' + btnsHtml + '<span id="sm-st-' + idx + '"></span></div>';
           container.appendChild(row);
         });
@@ -2101,13 +2133,13 @@
         st.textContent = ok ? 'Match!' : 'Try again';
       };
 
-      // 04 LISTENING
+      // 03 LISTENING
       const listeningItems = [
-        { q: '1. Host — NAME:', options: ['Elena', 'Diego'], ans: 'Elena' },
-        { q: '2. Visitor — NAME:', options: ['Diego', 'Carlos'], ans: 'Diego' },
-        { q: '3. First hello:', options: ['Good morning', 'Goodbye'], ans: 'Good morning' },
-        { q: '4. Elena says (again?):', options: ['Again, please.', 'Goodbye.'], ans: 'Again, please.' },
-        { q: '5. End:', options: ['Goodbye', 'Good morning'], ans: 'Goodbye' }
+        { q: 'Host — NAME:', options: ['Elena', 'Diego'], ans: 'Elena' },
+        { q: 'Visitor — NAME:', options: ['Diego', 'Carlos'], ans: 'Diego' },
+        { q: 'First hello:', options: ['Good morning', 'Goodbye'], ans: 'Good morning' },
+        { q: 'Elena says (again?):', options: ['Again, please.', 'Goodbye.'], ans: 'Again, please.' },
+        { q: 'End:', options: ['Goodbye', 'Good morning'], ans: 'Goodbye' }
       ];
       const listeningAnswered = new Set();
 
@@ -2123,7 +2155,7 @@
         btn.disabled = !unlocked;
         if (!unlocked) {
           panel.classList.remove('is-open');
-          btn.textContent = 'Transcript locked (' + listeningAnswered.size + '/' + listeningItems.length + ')';
+          btn.textContent = 'Transcript locked';
         } else {
           btn.textContent = panel.classList.contains('is-open') ? 'Hide Transcript' : 'Show Transcript';
         }
