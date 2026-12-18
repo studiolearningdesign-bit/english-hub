@@ -559,6 +559,29 @@
           <a href="./first-contact-and-hello/index.html" class="btn-open" id="link-pa-01">Open Lesson &rarr;</a>
         </div>
       </article>
+
+      <article class="lesson-card">
+        <div class="card-visual">
+          <img class="card-photo" src="../../assets/pre-a1/unit-02-classroom.jpg" alt="Survival and Classroom English">
+          <div class="card-visual-gradient"></div>
+          <div class="card-badges">
+            <span class="lesson-code">PA-02</span>
+            <span class="status-badge">Ready</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <div>
+            <h2 class="lesson-title">Survival &amp; Classroom English</h2>
+            <p class="lesson-desc" id="lessonDesc2">Follow class directions, name Studio objects, confirm with Yes or No, and say &ldquo;Can you repeat that?&rdquo;.</p>
+            <div class="lesson-pills">
+              <span class="pill">What is this? &rarr; A pen</span>
+              <span class="pill">Yes / No</span>
+              <span class="pill">Can you repeat that?</span>
+            </div>
+          </div>
+          <a href="./survival-and-classroom-english/index.html" class="btn-open" id="link-pa-02">Open Lesson &rarr;</a>
+        </div>
+      </article>
     </section>
   </main>
 
@@ -570,7 +593,10 @@
         </span>
         <div>Learning &amp; Development Studio &middot; Educate &bull; Design &bull; Grow &middot; English Hub &middot; Pre-A1 &middot; Unit 01</div>
       </div>
-      <button type="button" class="footer-teacher-link" onclick="openTeacherPortal()">Teacher's Guide &amp; Printable Plan &rarr;</button>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button type="button" class="footer-teacher-link" onclick="openTeacherPortal('pa01')">PA-01 Teacher's Guide &rarr;</button>
+        <button type="button" class="footer-teacher-link" onclick="openTeacherPortal('pa02')">PA-02 Teacher's Guide &rarr;</button>
+      </div>
     </div>
   </footer>
 
@@ -595,7 +621,7 @@
     <div class="modal-card" onclick="event.stopPropagation()">
       <div class="modal-kicker">Faculty Access</div>
       <h3 id="pinModalTitle">Teacher's Guide</h3>
-      <p class="modal-desc">Enter your authorized faculty PIN to open the PA-01 Complete Printable Lesson Plan.</p>
+      <p class="modal-desc" id="pinModalDesc">Enter your authorized faculty PIN to open the Complete Printable Lesson Plan.</p>
       <form onsubmit="submitTeacherPin(event)">
         <input type="password" id="teacherPinInput" class="text-input" placeholder="Faculty PIN" required>
         <div class="modal-error" id="teacherPinError"></div>
@@ -618,7 +644,11 @@
         }
         return TEACHER_PIN_HASHES.includes((h >>> 0).toString(16));
       }
-      const TEACHER_GUIDE_URL = '../../teacher-hub/Pre-A1/first-contact-and-hello/index.html';
+      const TEACHER_GUIDE_URLS = {
+        pa01: '../../teacher-hub/Pre-A1/first-contact-and-hello/index.html',
+        pa02: '../../teacher-hub/Pre-A1/survival-and-classroom-english/index.html'
+      };
+      let pendingGuideKey = 'pa01';
       const params = new URLSearchParams(window.location.search);
       let currentMode = params.get('mode') === 'explore' ? 'explore' : 'experience';
 
@@ -694,7 +724,9 @@
         const hint = document.getElementById('uSwitchHint');
         const grid = document.getElementById('lessonsGrid');
         const desc = document.getElementById('lessonDesc');
+        const desc2 = document.getElementById('lessonDesc2');
         const link = document.getElementById('link-pa-01');
+        const link2 = document.getElementById('link-pa-02');
         const backQuery = buildQuery(isExplore ? { mode: 'explore' } : {});
 
         btnExp.classList.toggle('active', !isExplore);
@@ -711,23 +743,28 @@
           ? 'Practice hello, your name, "Again, please.", and NAME.'
           : 'Say hello, say your name, and say "Again, please."';
 
+        desc2.textContent = isExplore
+          ? 'Practice Studio objects, full class formulas, Yes / No confirmation, and writing.'
+          : 'Follow class directions, name Studio objects, confirm with Yes or No, and say "Can you repeat that?".';
+
         document.getElementById('brandHomeLink').href = '../../pre-a1_workspace.html' + backQuery;
         document.getElementById('backPreA1Link').href = '../../pre-a1_workspace.html' + backQuery;
 
-        const targetBase = isExplore
-          ? './first-contact-and-hello/explore.html'
-          : './first-contact-and-hello/index.html';
-        link.href = targetBase + buildQuery({});
+        link.href = (isExplore ? './first-contact-and-hello/explore.html' : './first-contact-and-hello/index.html') + buildQuery({});
+        link2.href = (isExplore ? './survival-and-classroom-english/explore.html' : './survival-and-classroom-english/index.html') + buildQuery({});
         link.innerHTML = isExplore ? 'Open Explore &rarr;' : 'Open Lesson &rarr;';
+        link2.innerHTML = isExplore ? 'Open Explore &rarr;' : 'Open Lesson &rarr;';
       }
 
-      window.openTeacherPortal = function () {
+      window.openTeacherPortal = function (key) {
+        pendingGuideKey = key === 'pa02' ? 'pa02' : 'pa01';
         let hasSession = false;
         try { hasSession = sessionStorage.getItem('ld-coordinator-auth') === 'granted'; } catch (_) {}
         if (hasSession) {
-          window.location.href = TEACHER_GUIDE_URL;
+          window.location.href = TEACHER_GUIDE_URLS[pendingGuideKey];
           return;
         }
+        document.getElementById('pinModalDesc').textContent = 'Enter your authorized faculty PIN to open the ' + (pendingGuideKey === 'pa02' ? 'PA-02' : 'PA-01') + ' Complete Printable Lesson Plan.';
         document.getElementById('teacherPinError').textContent = '';
         document.getElementById('teacherPinInput').value = '';
         document.getElementById('pinModal').classList.add('is-open');
@@ -744,7 +781,7 @@
         if (isValidTeacherPin(pin)) {
           try { sessionStorage.setItem('ld-coordinator-auth', 'granted'); } catch (_) {}
           window.closePinModal();
-          window.location.href = TEACHER_GUIDE_URL;
+          window.location.href = TEACHER_GUIDE_URLS[pendingGuideKey];
           return;
         }
         document.getElementById('teacherPinError').textContent = 'Incorrect PIN. Please verify with Direction.';

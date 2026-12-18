@@ -1031,40 +1031,26 @@
       const UNITS = [
         {
           code: 'PA-U01',
-          title: 'First Contact & Identity',
+          title: 'First Contact',
           href: './Pre-A1/u01/index.html',
           live: true,
-          lessons: ['PA-01 · First Contact & Hello'],
-          expDesc: 'Greet someone, share your name, and ask to hear it again when you do not understand.',
-          explDesc: 'Practice greeting formulas, sharing your name, and asking for repetition.',
-          pill1: 'Hello & Good morning',
-          pill2: 'Again, please',
-          footerText: '1 Lesson · Ready',
-          outcome: 'Greet someone, say your name with a clear formula, and use "Again, please" when you do not catch a detail.',
+          lessons: ['PA-01 · First Contact & Hello', 'PA-02 · Survival & Classroom English'],
+          expDesc: 'Greet someone, share your name, follow classroom directions, name objects, and ask for repetition.',
+          explDesc: 'Practice greeting formulas, sharing your name, classroom directions, immediate objects, and Yes / No confirmation.',
+          pill1: 'Hello & My name is…',
+          pill2: 'What is this? · Again, please',
+          footerText: '2 Lessons · Ready',
+          outcome: 'Greet someone, share your name, follow demonstrated classroom directions, name immediate objects, and ask for repetition.',
           photo: './assets/pre-a1/unit-01-first-contact.jpg'
         },
         {
           code: 'PA-U02',
-          title: 'People & Immediate Objects',
+          title: 'Practical Information',
           href: './Pre-A1/u02/index.html',
           live: true,
-          lessons: ['PA-02 · Survival & Classroom English'],
-          expDesc: 'Follow simple classroom directions, name objects in front of you, and confirm choices with Yes or No.',
-          explDesc: 'Practice classroom directions, immediate object names, and Yes / No confirmation.',
-          pill1: 'What is this? → A pen',
-          pill2: 'Can you repeat that?',
-          footerText: '1 Lesson · Ready',
-          outcome: 'Follow demonstrated classroom directions, identify immediate objects, and confirm a choice with Yes or No.',
-          photo: './assets/pre-a1/unit-02-classroom.jpg'
-        },
-        {
-          code: 'PA-U03',
-          title: 'Practical Information',
-          href: './Pre-A1/u03/index.html',
-          live: true,
           lessons: ['PA-03 · Numbers & Practical Data', 'PA-04 · Everyday Signs & Prices'],
-          expDesc: 'Use numbers 0–20, ask for the time, day, or room, and say simple prices in pesos and times on the hour.',
-          explDesc: 'Practice numbers 0–20, ROOM 1–5 labels, prices from 1–20 pesos, days, and times on the hour.',
+          expDesc: 'Use numbers 0–20, days, and signs to ask Where?, What time?, How much?, and What day?, and give short answers.',
+          explDesc: 'Practice numbers 0–20, ROOM 1–5 labels, prices 1–20 pesos, days, and At + hour digital clocks.',
           pill1: 'Numbers 0–20 · Days',
           pill2: 'Room two · One peso · At five',
           footerText: '2 Lessons · Ready',
@@ -1072,31 +1058,17 @@
           photo: './assets/pre-a1/unit-03-numbers-prices.jpg'
         },
         {
-          code: 'PA-U04',
-          title: 'Brief Familiar Information',
-          href: './Pre-A1/u04/index.html',
+          code: 'PA-U03',
+          title: 'Familiar Information & Capstone',
+          href: './Pre-A1/u03/index.html',
           live: false,
-          lessons: ['New v2 Task · Phone Numbers & Contact Exchange'],
-          expDesc: 'Ask for and give a phone number digit by digit and confirm simple contact details in a brief exchange.',
-          explDesc: 'Practice asking for a phone number, reading digits one by one, and checking the PHONE NUMBER field.',
+          lessons: ['PA-05 · Phone Numbers & Contact Exchange', 'PA-06 · First Visit to the Studio (Capstone)'],
+          expDesc: 'Ask for a phone number digit by digit and connect all Studio formulas in one guided visit.',
+          explDesc: 'Practice phone digits one by one and integrate all Pre-A1 formulas with no new grammar added.',
           pill1: 'Phone number, please?',
-          pill2: 'Digits one by one',
-          footerText: '1 Lesson · Scheduled',
-          outcome: 'Ask for and share a phone number with separate digits and confirm the contact detail.',
-          photo: './assets/pre-a1/unit-04-time-contacts.jpg'
-        },
-        {
-          code: 'PA-U05',
-          title: 'First Visit to the Studio',
-          href: './Pre-A1/u05/index.html',
-          live: false,
-          lessons: ['PA-05 · Pre-A1 Capstone Studio'],
-          expDesc: 'Put together greetings, names, classroom objects, signs, prices, and phone numbers during a first visit to the Studio.',
-          explDesc: 'Connect all formulas from Units 01–04 in one guided Studio visit with no new grammar added.',
-          pill1: 'Capstone Integration',
-          pill2: 'Units 01–04 Formulas',
-          footerText: '1 Capstone · Scheduled',
-          outcome: 'Complete a guided first visit to the Studio using only the formulas learned across Units 01–04.',
+          pill2: 'Capstone Studio Visit',
+          footerText: '2 Lessons · Soon',
+          outcome: 'Ask for a phone number with separate digits and complete a guided first visit to the Studio using only learned formulas.',
           photo: './assets/pre-a1/unit-05-capstone.jpg'
         }
       ];
@@ -1157,7 +1129,7 @@
         grid.innerHTML = UNITS.map(function (u) {
           const desc = isExplore ? u.explDesc : u.expDesc;
           const badgeHtml = u.live
-            ? '<span class="badge-live">Active</span>'
+            ? '<span class="badge-live">Ready</span>'
             : '<span class="badge-soon">Soon</span>';
 
           const actionHtml = u.live
@@ -1230,7 +1202,7 @@
             '<div class="teacher-panel-head">' +
               '<div>' +
                 '<div class="teacher-panel-kicker">Docente &middot; Mapa de Producci&oacute;n Pre-A1 (Scope &amp; Sequence v2)</div>' +
-                '<h2 class="teacher-panel-title">Mapa Curricular Pre-A1 (PA-U01 a PA-U05)</h2>' +
+                '<h2 class="teacher-panel-title">Mapa Curricular Pre-A1 (3 Unidades &times; 2 Lecciones)</h2>' +
                 '<p class="teacher-panel-sub">Modelo dual separado: Experience (Student\'s Book) y Explore (pr&aacute;ctica formulaica). Todo Pre-A1 se ense&ntilde;a como f&oacute;rmula/chunk, sin an&aacute;lisis de <em>be</em>, sin Present Simple y sin edad.</p>' +
               '</div>' +
             '</div>' +
@@ -1239,7 +1211,7 @@
                 '<thead>' +
                   '<tr>' +
                     '<th>Unidad</th>' +
-                    '<th>Mapeo Base &rarr; v2</th>' +
+                    '<th>Lecciones</th>' +
                     '<th>Repertorio [N]</th>' +
                     '<th>Lista [F] (Prohibido)</th>' +
                     '<th>Estado</th>' +
@@ -1248,38 +1220,24 @@
                 '<tbody>' +
                   '<tr>' +
                     '<td><code>PA-U01</code></td>' +
-                    '<td>PA-01 First Contact &amp; Hello (se mantiene + adici&oacute;n v2)</td>' +
-                    '<td>Hello, Hi, Good morning, My name is&hellip;, I am&hellip; (chunk), Again, please</td>' +
-                    '<td>An&aacute;lisis de <em>be</em>, Present Simple, edad, pasado, posesivos como sistema</td>' +
-                    '<td>Est&aacute;ndar Dorado (Etapa A: lectura en vivo; 12 MP3 al final)</td>' +
+                    '<td>PA-01 First Contact &amp; Hello + PA-02 Survival &amp; Classroom English</td>' +
+                    '<td>Hello, Hi, Good morning, My name is&hellip;, Again, please; What is this? &rarr; A pen&hellip;, Point, Show me&hellip;, Write, Yes / No, Can you repeat that?</td>' +
+                    '<td>An&aacute;lisis de <em>be</em> o imperativos, this/these como sistema, Present Simple, edad</td>' +
+                    '<td>Ready (Etapa A: lectura en vivo)</td>' +
                   '</tr>' +
                   '<tr>' +
                     '<td><code>PA-U02</code></td>' +
-                    '<td>PA-02 Survival &amp; Classroom English (se mantiene + adici&oacute;n v2)</td>' +
-                    '<td>What is this? &rarr; A pen&hellip;, Point, Show me&hellip;, Write, Yes / No, Can you repeat that?</td>' +
-                    '<td>An&aacute;lisis de <em>be</em> o imperativos, this/these como sistema, Present Simple, edad</td>' +
-                    '<td>Aprobada (Etapa A: lectura en vivo; 20 MP3 al final)</td>' +
+                    '<td>PA-03 Numbers &amp; Practical Data + PA-04 Everyday Signs &amp; Prices</td>' +
+                    '<td>N&uacute;meros 0&ndash;20, Monday&ndash;Sunday, What time? / What day? / Where? / How much?, ROOM 1&ndash;5, One peso / 2&ndash;20 pesos, At + hora</td>' +
+                    '<td>It\'s [X] pesos, edad, minutos / medias horas, precios fuera de 1&ndash;20 pesos u otra moneda, Present Simple</td>' +
+                    '<td>Ready (Etapa A: lectura en vivo)</td>' +
                   '</tr>' +
                   '<tr>' +
                     '<td><code>PA-U03</code></td>' +
-                    '<td>PA-03 (n&uacute;meros) + PA-04 Everyday Signs &amp; Prices (correcci&oacute;n pesos)</td>' +
-                    '<td>N&uacute;meros 0&ndash;20, Monday&ndash;Sunday, What time? / What day? / Where? / How much?, ROOM 1&ndash;5, One peso / 2&ndash;20 pesos, At + hora</td>' +
-                    '<td>It\'s [X] pesos, edad, minutos / medias horas, precios fuera de 1&ndash;20 pesos u otra moneda, Present Simple</td>' +
-                    '<td>Aprobada (Etapa A: lectura en vivo; MP3 por producir)</td>' +
-                  '</tr>' +
-                  '<tr>' +
-                    '<td><code>PA-U04</code></td>' +
-                    '<td>PA-03 (parte) + Encargo 1 (nuevo v2)</td>' +
-                    '<td>Phone number, please?; d&iacute;gitos separados; campo PHONE NUMBER</td>' +
-                    '<td>Edad y fechas de nacimiento, Present Simple, posesivos como sistema, pasado</td>' +
-                    '<td>En preparaci&oacute;n</td>' +
-                  '</tr>' +
-                  '<tr>' +
-                    '<td><code>PA-U05</code></td>' +
-                    '<td>PA-05 Pre-A1 Capstone Studio (se mantiene)</td>' +
-                    '<td>Integraci&oacute;n con inventario cerrado PA-U01 a PA-U04 (sin [N] nuevo)</td>' +
-                    '<td>Todo [F] de U01&ndash;U04; nada de A1.1 en adelante en est&iacute;mulos ni reactivos</td>' +
-                    '<td>En preparaci&oacute;n</td>' +
+                    '<td>PA-05 Phone Numbers &amp; Contact Exchange + PA-06 First Visit to the Studio (Capstone)</td>' +
+                    '<td>Phone number, please?; d&iacute;gitos separados; campo PHONE NUMBER; integraci&oacute;n cerrada</td>' +
+                    '<td>Edad, fechas de nacimiento, Present Simple, posesivos como sistema</td>' +
+                    '<td>Soon</td>' +
                   '</tr>' +
                 '</tbody>' +
               '</table>' +
