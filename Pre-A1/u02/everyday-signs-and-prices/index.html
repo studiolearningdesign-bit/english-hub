@@ -151,7 +151,7 @@
 <body>
   <header class="site-header">
     <div class="header-inner">
-      <a href="../index.html" class="brand-lockup">
+      <a href="../index.html" class="brand-lockup" id="brandMenuLink">
         <span class="brand-logo-wrap">
           <img src="../../../assets/logo-white-lockup.webp" onerror="this.onerror=null;this.src='https://learning-development-studio.github.io/english-hub/assets/logo-white-lockup.webp';" alt="Learning &amp; Development Studio" class="brand-logo-white">
         </span>
@@ -160,8 +160,8 @@
       </a>
       <div class="header-actions">
         <button type="button" class="header-student-btn" id="studentNameBtn" onclick="openStudentModal()">Student &middot; Guest</button>
-        <button type="button" class="header-teacher-link" id="teacherToggleBtn" onclick="openTeacherModal()">Teacher's Version</button>
-        <a href="../index.html" class="header-back-link">&larr; Unit 02 Hub</a>
+        <button type="button" class="header-teacher-link" id="teacherToggleBtn" onclick="openTeacherModal()">Teacher's Version &#8599;</button>
+        <a href="../index.html" class="header-back-link" id="backMenuLink">&larr; Back to Menu</a>
       </div>
     </div>
   </header>
@@ -178,7 +178,7 @@
       <button type="button" class="module-tab active" data-tab="m01" role="tab" aria-selected="true"><span class="tab-num">01</span> Warm-Up</button>
       <button type="button" class="module-tab" data-tab="m02" role="tab" aria-selected="false"><span class="tab-num">02</span> Days &amp; Times</button>
       <button type="button" class="module-tab" data-tab="m03" role="tab" aria-selected="false"><span class="tab-num">03</span> Listening</button>
-      <button type="button" class="module-tab" data-tab="m04" role="tab" aria-selected="false"><span class="tab-num">04</span> Studio Signs</button>
+      <button type="button" class="module-tab" data-tab="m04" role="tab" aria-selected="false"><span class="tab-num">04</span> Key Formulas</button>
       <button type="button" class="module-tab" data-tab="m05" role="tab" aria-selected="false"><span class="tab-num">05</span> Check &amp; Fix</button>
       <button type="button" class="module-tab" data-tab="m06" role="tab" aria-selected="false"><span class="tab-num">06</span> Pair Practice</button>
       <button type="button" class="module-tab" data-tab="m07" role="tab" aria-selected="false"><span class="tab-num">07</span> Exit Ticket</button>
@@ -414,7 +414,7 @@
 
       <div class="module-footer-nav">
         <button type="button" class="btn btn-outline" onclick="goToTab('m02')">&larr; Days &amp; Times</button>
-        <button type="button" class="btn btn-primary" onclick="goToTab('m04')">Next: Studio Signs &rarr;</button>
+        <button type="button" class="btn btn-primary" onclick="goToTab('m04')">Next: Key Formulas &rarr;</button>
       </div>
     </section>
 
@@ -534,7 +534,7 @@
       </div>
 
       <div class="module-footer-nav">
-        <button type="button" class="btn btn-outline" onclick="goToTab('m04')">&larr; Studio Signs</button>
+        <button type="button" class="btn btn-outline" onclick="goToTab('m04')">&larr; Key Formulas</button>
         <button type="button" class="btn btn-primary" onclick="goToTab('m06')">Next: Pair Practice &rarr;</button>
       </div>
     </section>
@@ -656,7 +656,7 @@
 
       <div class="module-footer-nav">
         <button type="button" class="btn btn-outline" onclick="goToTab('m06')">&larr; Pair Practice</button>
-        <a href="./explore.html" class="btn btn-teal">Open Explore Lab &rarr;</a>
+        <a href="./explore.html" class="btn btn-teal" id="exploreNextLink">Open Explore Lab &rarr;</a>
       </div>
     </section>
   </main>
@@ -717,7 +717,7 @@
       function setTeacherMode(active) {
         document.body.classList.toggle('teacher-mode', active);
         const btn = document.getElementById('teacherToggleBtn');
-        if (btn) { btn.classList.toggle('is-active', active); btn.textContent = active ? "Teacher's Version (Active)" : "Teacher's Version"; }
+        if (btn) { btn.classList.toggle('is-active', active); btn.innerHTML = active ? "Teacher's Version (On) &times;" : "Teacher's Version &#8599;"; }
         if (active) {
           const box = document.getElementById('transcriptBox');
           if (box) { box.classList.remove('is-locked'); box.classList.add('is-unlocked'); }
@@ -751,7 +751,23 @@
         if (pn) { try { localStorage.setItem('ld_student_name', pn); } catch (_) {} return pn; }
         try { return (localStorage.getItem('ld_student_name') || '').trim() || 'Guest'; } catch (_) { return 'Guest'; }
       }
-      function renderStudentName() { const b = document.getElementById('studentNameBtn'); if (b) b.textContent = 'Student · ' + getStudentName(); }
+      function updateNavLinks() {
+        const urlMode = new URLSearchParams(window.location.search).get('mode');
+        const name = getStudentName();
+        const q = [];
+        if (urlMode === 'explore' || urlMode === 'experience') q.push('mode=' + encodeURIComponent(urlMode));
+        if (name && name !== 'Guest') q.push('name=' + encodeURIComponent(name));
+        const qs = q.length ? '?' + q.join('&') : '';
+        const qExpl = ['mode=explore'];
+        if (name && name !== 'Guest') qExpl.push('name=' + encodeURIComponent(name));
+        const bm = document.getElementById('brandMenuLink');
+        const bk = document.getElementById('backMenuLink');
+        const ex = document.getElementById('exploreNextLink');
+        if (bm) bm.href = '../index.html' + qs;
+        if (bk) bk.href = '../index.html' + qs;
+        if (ex) ex.href = './explore.html?' + qExpl.join('&');
+      }
+      function renderStudentName() { const b = document.getElementById('studentNameBtn'); if (b) b.textContent = 'Student · ' + getStudentName(); updateNavLinks(); }
       window.openStudentModal = function () { document.getElementById('studentNameField').value = getStudentName() === 'Guest' ? '' : getStudentName(); document.getElementById('studentModal').classList.add('is-open'); };
       window.closeStudentModal = function () { document.getElementById('studentModal').classList.remove('is-open'); };
       window.saveStudentModal = function (e) {
