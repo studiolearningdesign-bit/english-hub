@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PA-05 &middot; Phone Numbers &amp; Contact Exchange | English Hub &middot; L&amp;D Studio</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="../../../assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-950: #071527; --navy-900: #001F54; --navy-800: #0B2545; --navy-700: #133E68;
+      --teal-800: #0F766E; --teal-700: #007A87; --teal-500: #14B8A6; --teal-300: #4DD0E1; --teal-50: #F0FDFA;
+      --gold-600: #B57C00; --gold-500: #D4A843; --gold-400: #E5A922; --gold-100: #FEF8EB; --gold-border: rgba(212, 168, 67, 0.35);
+      --white: #FFFFFF; --slate-50: #F8FAFC; --slate-100: #F1F5F9; --slate-200: #E2E8F0; --slate-300: #CBD5E1; --slate-500: #64748B; --slate-600: #475569; --slate-700: #334155; --slate-800: #1E293B; --slate-900: #0A192F;
+      --danger-600: #DC2626; --danger-50: #FEF2F2;
+      --radius-sm: 8px; --radius-md: 12px; --radius-lg: 18px; --radius-full: 9999px;
+      --shadow-sm: 0 2px 6px rgba(10, 25, 47, 0.05); --shadow-md: 0 10px 26px -6px rgba(10, 25, 47, 0.09);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: var(--slate-50); color: var(--slate-900); line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+    .font-mono { font-family: 'IBM Plex Mono', monospace; }
+    .svg-ico { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; display: inline-block; vertical-align: middle; }
+    .svg-ico-sm { width: 15px; height: 15px; }
+    .svg-ico-lg { width: 22px; height: 22px; }
+
+    .site-header { background: var(--navy-950); border-bottom: 1px solid rgba(212, 168, 67, 0.25); color: var(--white); position: sticky; top: 0; z-index: 100; }
+    .header-inner { max-width: 1120px; margin: 0 auto; padding: 0 24px; height: 68px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .brand-lockup { display: inline-flex; align-items: center; gap: 14px; text-decoration: none; color: inherit; }
+    .brand-logo-wrap { display: inline-flex; align-items: center; height: 46px; overflow: hidden; flex-shrink: 0; }
+    .brand-logo-white { height: 84px; width: auto; object-fit: contain; margin: -19px 0; display: block; }
+    .brand-divider { width: 1px; height: 20px; background: rgba(255, 255, 255, 0.18); }
+    .brand-course-label { font-size: 13px; font-weight: 600; color: var(--slate-200); white-space: nowrap; }
+    .header-actions { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .header-student-btn, .header-teacher-link { background: none; border: none; font-family: inherit; font-size: 13px; cursor: pointer; padding: 4px 0; }
+    .header-student-btn { color: var(--slate-200); font-weight: 500; }
+    .header-teacher-link { color: var(--gold-500); font-weight: 700; }
+    .header-teacher-link.is-active { color: var(--teal-300); }
+    .header-back-link { color: var(--slate-200); text-decoration: none; font-size: 13px; font-weight: 600; white-space: nowrap; }
+
+    .page-container { max-width: 1120px; width: 100%; margin: 0 auto; padding: 28px 24px 64px; flex: 1; }
+    .workspace-hero-banner {
+      position: relative; border-radius: var(--radius-lg); overflow: hidden; min-height: 215px; display: flex; align-items: flex-end;
+      padding: 36px 40px; margin-bottom: 24px; color: var(--white);
+      background: linear-gradient(120deg, rgba(7, 21, 39, 0.92) 0%, rgba(0, 31, 84, 0.76) 55%, rgba(19, 62, 104, 0.48) 100%), url('../../../assets/pre-a1/unit-04-time-contacts.jpg') center 35%/cover no-repeat;
+      border: 1px solid rgba(212, 168, 67, 0.24); box-shadow: var(--shadow-md);
+    }
+    .hero-title { font-size: clamp(1.75rem, 3.2vw, 2.45rem); font-weight: 800; line-height: 1.15; margin-bottom: 10px; }
+    .hero-title span { color: var(--gold-500); }
+    .hero-subtitle { font-size: 0.98rem; color: var(--slate-200); max-width: 60ch; }
+
+    .module-nav-grid { display: flex; gap: 4px; background: var(--slate-100); border: 1px solid var(--slate-200); padding: 5px; border-radius: var(--radius-md); margin-bottom: 14px; overflow-x: auto; }
+    .module-tab { flex: 1 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: transparent; border: 1px solid transparent; border-radius: var(--radius-sm); padding: 10px 14px; font-family: inherit; font-size: 0.85rem; font-weight: 600; color: var(--slate-600); cursor: pointer; white-space: nowrap; }
+    .module-tab .tab-num { font-family: 'IBM Plex Mono', monospace; font-size: 0.76rem; font-weight: 700; color: var(--slate-500); }
+    .module-tab.active { background: var(--white); color: var(--navy-900); box-shadow: var(--shadow-sm); border-color: var(--slate-200); font-weight: 700; }
+    .module-tab.active .tab-num { color: var(--teal-700); }
+    .audio-status-bar { font-family: 'IBM Plex Mono', monospace; font-size: 0.76rem; color: var(--gold-600); font-weight: 600; min-height: 20px; margin-bottom: 14px; padding: 0 4px; }
+
+    .module-panel { display: none; }
+    .module-panel.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .section-card { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-lg); padding: 32px; box-shadow: var(--shadow-sm); margin-bottom: 22px; }
+    .section-header { margin-bottom: 22px; }
+    .section-kicker { font-family: 'IBM Plex Mono', monospace; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal-700); margin-bottom: 6px; }
+    .section-title { font-size: 1.45rem; font-weight: 800; color: var(--navy-900); line-height: 1.25; margin-bottom: 6px; }
+    .section-lead { font-size: 0.95rem; color: var(--slate-600); }
+
+    /* TEACHER NOTE BOX */
+    .teacher-note-box { display: none; background: var(--gold-100); border: 1px solid var(--gold-border); border-radius: var(--radius-md); margin-bottom: 20px; overflow: hidden; }
+    body.teacher-mode .teacher-note-box { display: block; }
+    .teacher-note-box summary { padding: 12px 16px; font-size: 0.86rem; font-weight: 700; color: var(--navy-900); cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    .teacher-note-box summary::-webkit-details-marker { display: none; }
+    .teacher-note-badge { font-family: 'IBM Plex Mono', monospace; font-size: 0.71rem; font-weight: 700; text-transform: uppercase; color: var(--gold-600); background: var(--white); border: 1px solid var(--gold-border); padding: 2px 9px; border-radius: var(--radius-full); }
+    .teacher-note-body { padding: 12px 16px 16px; font-size: 0.84rem; color: var(--slate-800); border-top: 1px solid rgba(212, 168, 67, 0.24); }
+    .teacher-meta-line { font-size: 0.82rem; color: var(--navy-900); margin-bottom: 10px; background: var(--white); border: 1px solid rgba(212, 168, 67, 0.28); border-radius: var(--radius-sm); padding: 9px 12px; line-height: 1.5; }
+    .teacher-steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+    .teacher-step-item { background: var(--white); border: 1px solid rgba(212, 168, 67, 0.28); border-radius: var(--radius-sm); padding: 11px 13px; line-height: 1.52; }
+    .teacher-step-item strong.step-kicker { display: block; font-size: 0.73rem; font-family: 'IBM Plex Mono', monospace; color: var(--gold-600); margin-bottom: 5px; text-transform: uppercase; }
+    .teacher-step-item code { font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; background: var(--slate-100); padding: 1px 5px; border-radius: 4px; color: var(--navy-900); }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-family: inherit; font-size: 0.86rem; font-weight: 700; padding: 10px 18px; border-radius: var(--radius-sm); border: 1px solid transparent; cursor: pointer; text-decoration: none; }
+    .btn-primary { background: var(--navy-900); color: var(--white); }
+    .btn-teal { background: var(--teal-700); color: var(--white); }
+    .btn-outline { background: var(--white); color: var(--navy-900); border-color: var(--slate-300); }
+    .btn-sm { padding: 7px 12px; font-size: 0.8rem; }
+    .btn-icon { width: 38px; height: 38px; padding: 0; border-radius: var(--radius-sm); display: inline-flex; align-items: center; justify-content: center; }
+    .audio-btn { display: inline-flex; align-items: center; gap: 7px; background: var(--teal-50); color: var(--teal-800); border: 1px solid rgba(15, 118, 110, 0.25); border-radius: var(--radius-full); padding: 6px 14px; font-family: inherit; font-size: 0.78rem; font-weight: 700; cursor: pointer; align-self: flex-start; }
+    .audio-btn:hover { background: var(--teal-700); color: var(--white); }
+    .choice-chip { background: var(--white); border: 1px solid var(--slate-300); border-radius: var(--radius-full); padding: 8px 15px; font-family: inherit; font-size: 0.86rem; font-weight: 600; color: var(--slate-800); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+    .choice-chip.selected { background: var(--navy-900); color: var(--white); border-color: var(--navy-900); }
+    .status-pill { display: inline-flex; align-items: center; gap: 5px; font-family: 'IBM Plex Mono', monospace; font-size: 0.74rem; font-weight: 700; padding: 3px 10px; border-radius: var(--radius-full); }
+    .status-ok { background: var(--teal-50); color: var(--teal-800); border: 1px solid rgba(15, 118, 110, 0.25); }
+    .status-err { background: var(--danger-50); color: var(--danger-600); border: 1px solid rgba(220, 38, 38, 0.25); }
+
+    /* SCENE CARDS (M01) */
+    .scene-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .scene-card { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); overflow: hidden; display: flex; flex-direction: column; }
+    .scene-visual { height: 156px; background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-700) 100%); display: flex; align-items: center; justify-content: center; padding: 14px; }
+    .scene-body { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+
+    /* CONTACT CARD & KEYPAD (M02) */
+    .contact-anchor-card { background: var(--navy-950); color: var(--white); border: 1px solid var(--gold-border); border-radius: var(--radius-md); padding: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 22px; }
+    .contact-field { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: var(--radius-sm); padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; }
+    .contact-field.is-focus { background: rgba(20, 184, 166, 0.16); border-color: rgba(77, 208, 225, 0.55); }
+    .contact-field-label { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; font-weight: 700; color: var(--gold-400); display: inline-flex; align-items: center; gap: 6px; letter-spacing: 0.05em; }
+    .contact-field-val { font-size: 1.05rem; font-weight: 800; color: var(--white); }
+
+    .keypad-layout { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; align-items: start; }
+    .seq-list { display: flex; flex-direction: column; gap: 10px; }
+    .seq-card { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; cursor: pointer; }
+    .seq-card.is-active { background: var(--white); border-color: var(--teal-700); box-shadow: var(--shadow-sm); }
+    .seq-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .seq-meta { font-size: 0.86rem; font-weight: 700; color: var(--navy-900); }
+    .seq-day { font-family: 'IBM Plex Mono', monospace; font-size: 0.74rem; color: var(--slate-500); margin-left: 6px; }
+
+    .keypad-panel { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+    .digit-screen { background: var(--navy-950); color: var(--gold-400); border: 1px solid var(--gold-border); border-radius: var(--radius-sm); padding: 14px 16px; font-family: 'IBM Plex Mono', monospace; font-size: 1.55rem; font-weight: 700; letter-spacing: 0.12em; text-align: center; }
+    .keypad-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .key-btn { background: var(--white); border: 1px solid var(--slate-300); border-radius: var(--radius-sm); padding: 12px 8px; font-family: 'IBM Plex Mono', monospace; font-size: 1.15rem; font-weight: 700; color: var(--navy-900); cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+    .key-btn:hover { background: var(--teal-50); border-color: var(--teal-700); }
+    .key-sub { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.68rem; font-weight: 700; color: var(--teal-800); text-transform: lowercase; }
+    .key-btn.key-action { background: var(--slate-100); color: var(--navy-900); }
+    .key-btn.key-ok { background: var(--teal-700); color: var(--white); border-color: var(--teal-700); }
+
+    /* LISTENING (M03) */
+    .speaker-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 18px; }
+    .speaker-card { display: flex; align-items: center; gap: 14px; background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 12px 16px; }
+    .speaker-avatar-svg { width: 54px; height: 54px; border-radius: 50%; flex-shrink: 0; border: 1px solid var(--gold-border); overflow: hidden; }
+    .listen-item { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 16px 18px; margin-bottom: 12px; display: flex; flex-direction: column; gap: 10px; }
+    .transcript-box { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 16px; margin-top: 14px; }
+    .transcript-box.is-locked .transcript-lines { display: none; }
+    .transcript-box.is-unlocked .transcript-lock-msg { display: none; }
+
+    /* KEY FORMULAS (M04) */
+    .formula-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+    .formula-card { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+    .formula-text { font-size: 1.08rem; font-weight: 800; color: var(--navy-900); line-height: 1.4; }
+    .formula-mono { font-family: 'IBM Plex Mono', monospace; font-size: 1.05rem; font-weight: 700; color: var(--teal-800); }
+
+    /* CHECK & FIX (M05) */
+    .draft-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; }
+    .draft-card { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+    .draft-source { background: var(--white); border: 1px solid var(--slate-300); border-radius: var(--radius-sm); padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; }
+    .draft-num { font-family: 'IBM Plex Mono', monospace; font-size: 1.25rem; font-weight: 800; color: var(--navy-900); letter-spacing: 0.08em; }
+
+    /* PAIR PRACTICE (M06) */
+    .pair-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; margin-bottom: 20px; }
+    .pair-box { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+    .pair-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .source-card-dark { background: var(--navy-950); color: var(--white); border-radius: var(--radius-md); padding: 18px; border: 1px solid var(--gold-border); display: flex; flex-direction: column; gap: 12px; }
+    .source-meta-row { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 0.86rem; color: var(--slate-200); }
+    .source-phone-val { font-family: 'IBM Plex Mono', monospace; font-size: 1.55rem; font-weight: 800; color: var(--gold-400); letter-spacing: 0.1em; text-align: center; padding: 10px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: var(--radius-sm); }
+    .split-phone-row { display: flex; align-items: center; gap: 10px; }
+    .phone-part-input { width: 100%; max-width: 120px; padding: 10px 12px; border: 1px solid var(--slate-300); border-radius: var(--radius-sm); font-family: 'IBM Plex Mono', monospace; font-size: 1.2rem; font-weight: 700; text-align: center; letter-spacing: 0.12em; color: var(--navy-900); background: var(--white); }
+    .phone-part-input.is-ok { border-color: var(--teal-700); background: var(--teal-50); }
+    .phone-part-input.is-err { border-color: var(--danger-600); background: var(--danger-50); }
+    .phone-dash { font-family: 'IBM Plex Mono', monospace; font-size: 1.3rem; font-weight: 700; color: var(--slate-500); }
+    .given-context-box { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-sm); padding: 12px 14px; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 0.88rem; }
+    .given-context-box span strong { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; color: var(--teal-800); margin-right: 6px; }
+
+    .checklist-box { background: var(--teal-50); border: 1px solid rgba(15, 118, 110, 0.25); border-radius: var(--radius-md); padding: 18px; margin-top: 14px; }
+    .check-row { display: flex; align-items: center; gap: 10px; margin: 9px 0; font-size: 0.92rem; font-weight: 700; color: var(--navy-900); cursor: pointer; }
+    .exit-card { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 20px; margin-bottom: 18px; display: flex; flex-direction: column; gap: 14px; }
+    .field-label-mono { display: inline-flex; align-items: center; gap: 7px; font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem; font-weight: 700; color: var(--navy-900); text-transform: uppercase; margin-bottom: 6px; }
+
+    .text-input { width: 100%; padding: 10px 12px; border: 1px solid var(--slate-300); border-radius: var(--radius-sm); font-family: inherit; font-size: 0.92rem; color: var(--navy-900); background: var(--white); }
+    .module-footer-nav { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 12px; }
+    .studio-site-footer { background: var(--navy-950); border-top: 1px solid rgba(212, 168, 67, 0.28); color: var(--slate-200); padding: 26px 24px; margin-top: 32px; }
+    .footer-inner { max-width: 1120px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; font-size: 0.84rem; }
+    .footer-brand-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .footer-logo-wrap { display: inline-flex; align-items: center; height: 34px; overflow: hidden; }
+    .footer-logo-white { height: 64px; width: auto; object-fit: contain; margin: -15px 0; display: block; }
+    .footer-teacher-btn { background: transparent; color: var(--gold-400); font-family: inherit; font-size: 0.84rem; font-weight: 700; padding: 7px 15px; border-radius: var(--radius-full); border: 1px solid rgba(212, 168, 67, 0.4); cursor: pointer; }
+
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(7, 21, 39, 0.72); z-index: 300; align-items: center; justify-content: center; padding: 20px; }
+    .modal-backdrop.is-open { display: flex; }
+    .modal-card { background: var(--white); border-radius: var(--radius-lg); padding: 26px; width: 100%; max-width: 440px; box-shadow: var(--shadow-md); }
+    .modal-kicker { font-family: 'IBM Plex Mono', monospace; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; color: var(--teal-700); margin-bottom: 6px; }
+    .modal-error { margin-top: 8px; font-size: 0.82rem; font-weight: 600; color: var(--danger-600); min-height: 18px; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+
+    @media (max-width: 720px) {
+      .header-inner { height: auto; padding: 10px 16px; flex-wrap: wrap; }
+      .brand-divider, .brand-course-label { display: none; }
+      .page-container { padding: 18px 14px 48px; }
+      .workspace-hero-banner { padding: 26px 20px; min-height: 180px; }
+      .section-card { padding: 20px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../index.html" class="brand-lockup" id="brandMenuLink">
+        <span class="brand-logo-wrap">
+          <img src="../../../assets/logo-white-lockup.webp" onerror="this.onerror=null;this.src='https://learning-development-studio.github.io/english-hub/assets/logo-white-lockup.webp';" alt="Learning &amp; Development Studio" class="brand-logo-white">
+        </span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-course-label">Pre-A1 &middot; Unit 03 &middot; PA-05</span>
+      </a>
+      <div class="header-actions">
+        <button type="button" class="header-student-btn" id="studentNameBtn" onclick="openStudentModal()">Student &middot; Guest</button>
+        <button type="button" class="header-teacher-link" id="teacherToggleBtn" onclick="openTeacherModal()">Teacher's Version &#8599;</button>
+        <a href="../index.html" class="header-back-link" id="backMenuLink">&larr; Back to Menu</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <header class="workspace-hero-banner">
+      <div class="hero-content">
+        <h1 class="hero-title">Phone Numbers &amp; <span>Contact Exchange</span></h1>
+        <p class="hero-subtitle">Ask for a phone number, say six digits (3 + 3), repeat to confirm, and fix a number.</p>
+      </div>
+    </header>
+
+    <nav class="module-nav-grid" role="tablist" aria-label="Lesson Modules">
+      <button type="button" class="module-tab active" data-tab="m01" role="tab" aria-selected="true"><span class="tab-num">01</span> Warm-Up</button>
+      <button type="button" class="module-tab" data-tab="m02" role="tab" aria-selected="false"><span class="tab-num">02</span> Contact &amp; Digits</button>
+      <button type="button" class="module-tab" data-tab="m03" role="tab" aria-selected="false"><span class="tab-num">03</span> Listening</button>
+      <button type="button" class="module-tab" data-tab="m04" role="tab" aria-selected="false"><span class="tab-num">04</span> Key Formulas</button>
+      <button type="button" class="module-tab" data-tab="m05" role="tab" aria-selected="false"><span class="tab-num">05</span> Check &amp; Fix</button>
+      <button type="button" class="module-tab" data-tab="m06" role="tab" aria-selected="false"><span class="tab-num">06</span> Pair Practice</button>
+      <button type="button" class="module-tab" data-tab="m07" role="tab" aria-selected="false"><span class="tab-num">07</span> Exit Ticket</button>
+    </nav>
+
+    <div class="audio-status-bar" id="audioStatusGlobal" aria-live="polite"></div>
+
+    <!-- MODULE 01 -->
+    <section class="module-panel active" id="m01" role="tabpanel">
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-kicker">Module 01 &middot; Studio Desk</div>
+          <h2 class="section-title">Warm-Up</h2>
+          <p class="section-lead">1. Look. 2. Listen. 3. Tap the answer.</p>
+        </div>
+
+        <details class="teacher-note-box">
+          <summary>Guion Docente en Vivo &middot; M&oacute;dulo 01: Warm-Up ([P] Puro con Contexto Visual) <span class="teacher-note-badge">Modelar Clara antes del &iacute;tem 1</span></summary>
+          <div class="teacher-note-body">
+            <div class="teacher-meta-line"><strong>Objetivo observable:</strong> Reactivar <code>[P]</code> (nombre, d&iacute;a, aula/d&iacute;gito) derivando la respuesta del contexto visual, sin introducir <code>PHONE NUMBER</code> todav&iacute;a. <strong>Frontera [F]:</strong> Cero <code>Thank you</code>, cero edad, cero deletreo.</div>
+            <div class="teacher-steps-grid">
+              <div class="teacher-step-item"><strong class="step-kicker">1 &middot; Haz</strong><strong>Antes del &iacute;tem 1</strong>, se&ntilde;ala la tarjeta 1 y presenta a Clara visualmente. Luego se&ntilde;ala el calendario con <code>Monday</code> marcado (&iacute;tem 2) y la puerta con <code>4</code> (&iacute;tem 3).</div>
+              <div class="teacher-step-item"><strong class="step-kicker">2 &middot; Di (Guion literal)</strong>&ldquo;Look. This is Clara.&rdquo; (en espa&ntilde;ol breve si hace falta: <em>&ldquo;Ella es Clara&rdquo;</em>). Luego reproduce el audio 1: &ldquo;Hello. What's your name?&rdquo;</div>
+              <div class="teacher-step-item"><strong class="step-kicker">3 &middot; Alumno + Turno</strong>Modelado del personaje &rarr; escucha sin pista escrita &rarr; selecci&oacute;n individual &rarr; lectura en voz alta de la respuesta elegida.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">4 &middot; Errores L1 + Correcci&oacute;n</strong>Si elige <code>My name is Diego.</code>, se&ntilde;ala de nuevo la tarjeta de Clara y repite lento. Si confunde <code>Room 4</code> y <code>Room 2</code>, se&ntilde;ala el n&uacute;mero <code>4</code> en la puerta.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">5 &middot; CCQ + Clave + Paso</strong>Claves: 1) <code>My name is Clara.</code>, 2) <code>Monday.</code>, 3) <code>Room 4.</code> Avanza a M02 cuando reconozca los 3 contextos. <code>NAME</code> y <code>DAY</code> son solo contexto, no se eval&uacute;an.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">6 &middot; Apoyos A/B/C + Audio en vivo</strong><strong>A:</strong> sin ayuda extra. <strong>B:</strong> repetir audio lento. <strong>C:</strong> se&ntilde;alar el elemento visual clave.<br><strong>Audios:</strong> <code>pa05-wu-1</code> (&ldquo;Hello. What's your name?&rdquo;), <code>pa05-wu-2</code> (&ldquo;What day?&rdquo;), <code>pa05-wu-3</code> (&ldquo;Where?&rdquo;).</div>
+            </div>
+          </div>
+        </details>
+
+        <div class="scene-grid">
+          <div class="scene-card">
+            <div class="scene-visual" aria-label="Clara at the Studio">
+              <svg viewBox="0 0 220 130" width="220" height="130" role="img" aria-label="Clara portrait card">
+                <rect x="10" y="10" width="200" height="110" rx="14" fill="#0B2545" stroke="#D4A843" stroke-opacity="0.55"/>
+                <circle cx="72" cy="54" r="22" fill="#133E68" stroke="#4DD0E1" stroke-width="2"/>
+                <path d="M52 50c3-14 14-20 20-20s17 6 20 20" fill="none" stroke="#E5A922" stroke-width="2.2" stroke-linecap="round"/>
+                <circle cx="65" cy="55" r="2" fill="#FFFFFF"/><circle cx="79" cy="55" r="2" fill="#FFFFFF"/>
+                <path d="M66 64c3 3 9 3 12 0" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+                <path d="M44 102c4-16 14-24 28-24s24 8 28 24" fill="#0F766E" stroke="#4DD0E1" stroke-width="1.5"/>
+                <rect x="116" y="40" width="76" height="48" rx="8" fill="rgba(255,255,255,0.08)" stroke="rgba(212,168,67,0.5)"/>
+                <text x="154" y="60" text-anchor="middle" fill="#E5A922" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="700">STUDIO</text>
+                <text x="154" y="77" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="800">CLARA</text>
+              </svg>
+            </div>
+            <div class="scene-body">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                <strong>1.</strong>
+                <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pa05-wu-1.mp3', this)">
+                  <svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg> Listen
+                </button>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                <button type="button" class="choice-chip" onclick="checkWu(0, 'clara', this)">My name is Clara.</button>
+                <button type="button" class="choice-chip" onclick="checkWu(0, 'diego', this)">My name is Diego.</button>
+                <span class="status-pill" id="wu5-st-0"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="scene-card">
+            <div class="scene-visual" aria-label="Studio Calendar showing Monday">
+              <svg viewBox="0 0 220 130" width="220" height="130" role="img" aria-label="Calendar highlighting Monday">
+                <rect x="24" y="12" width="172" height="106" rx="12" fill="#FFFFFF" stroke="#D4A843" stroke-width="1.5"/>
+                <rect x="24" y="12" width="172" height="28" rx="12" fill="#001F54"/>
+                <rect x="24" y="28" width="172" height="12" fill="#001F54"/>
+                <text x="110" y="31" text-anchor="middle" fill="#E5A922" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700">STUDIO WEEK</text>
+                <rect x="34" y="50" width="46" height="54" rx="8" fill="#0F766E"/>
+                <text x="57" y="75" text-anchor="middle" fill="#FFFFFF" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700">MON</text>
+                <circle cx="57" cy="91" r="4" fill="#E5A922"/>
+                <rect x="86" y="50" width="46" height="54" rx="8" fill="#F1F5F9" stroke="#CBD5E1"/>
+                <text x="109" y="80" text-anchor="middle" fill="#64748B" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700">TUE</text>
+                <rect x="138" y="50" width="46" height="54" rx="8" fill="#F1F5F9" stroke="#CBD5E1"/>
+                <text x="161" y="80" text-anchor="middle" fill="#64748B" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700">FRI</text>
+              </svg>
+            </div>
+            <div class="scene-body">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                <strong>2.</strong>
+                <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pa05-wu-2.mp3', this)">
+                  <svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg> Listen
+                </button>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                <button type="button" class="choice-chip" onclick="checkWu(1, 'mon', this)">Monday.</button>
+                <button type="button" class="choice-chip" onclick="checkWu(1, 'fri', this)">Friday.</button>
+                <span class="status-pill" id="wu5-st-1"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="scene-card">
+            <div class="scene-visual" aria-label="Studio Door Number 4">
+              <svg viewBox="0 0 220 130" width="220" height="130" role="img" aria-label="Door showing number 4">
+                <rect x="58" y="8" width="104" height="114" rx="8" fill="#133E68" stroke="#D4A843" stroke-width="1.5"/>
+                <rect x="76" y="24" width="68" height="44" rx="6" fill="#071527" stroke="#4DD0E1" stroke-opacity="0.6"/>
+                <text x="110" y="56" text-anchor="middle" fill="#E5A922" font-family="IBM Plex Mono, monospace" font-size="28" font-weight="700">4</text>
+                <circle cx="148" cy="84" r="5" fill="#D4A843"/>
+              </svg>
+            </div>
+            <div class="scene-body">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                <strong>3.</strong>
+                <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pa05-wu-3.mp3', this)">
+                  <svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg> Listen
+                </button>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                <button type="button" class="choice-chip" onclick="checkWu(2, 'r4', this)">Room 4.</button>
+                <button type="button" class="choice-chip" onclick="checkWu(2, 'r2', this)">Room 2.</button>
+                <span class="status-pill" id="wu5-st-2"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="module-footer-nav">
+        <span></span>
+        <button type="button" class="btn btn-primary" onclick="goToTab('m02')">Next: Contact &amp; Digits &rarr;</button>
+      </div>
+    </section>
+
+    <!-- MODULE 02 -->
+    <section class="module-panel" id="m02" role="tabpanel">
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-kicker">Module 02 &middot; Phone Number &amp; Keypad (0&ndash;9)</div>
+          <h2 class="section-title">Contact &amp; Digits</h2>
+          <p class="section-lead">1. Listen. 2. Tap 6 numbers (3 + 3).</p>
+        </div>
+
+        <details class="teacher-note-box">
+          <summary>Guion Docente en Vivo &middot; M&oacute;dulo 02: Campo PHONE NUMBER y Teclado 0&ndash;9 (zero) <span class="teacher-note-badge">U04-A &middot; U04-B</span></summary>
+          <div class="teacher-note-body">
+            <div class="teacher-meta-line"><strong>Objetivo observable:</strong> Vincular visualmente el encabezado <code>PHONE NUMBER</code> (<code>NAME</code> y <code>DAY</code> son solo contexto dado) y marcar secuencias ficticias de 6 d&iacute;gitos (<code>3 + 3</code> con pausa) usando <code>zero</code>. <strong>Frontera [F]:</strong> Cero <code>oh</code>, cero <code>double</code>, cero n&uacute;meros reales.</div>
+            <div class="teacher-steps-grid">
+              <div class="teacher-step-item"><strong class="step-kicker">1 &middot; Haz</strong>Se&ntilde;ala el &iacute;cono de tel&eacute;fono y la etiqueta <code>PHONE NUMBER</code> en la tarjeta oscura antes de pedir tocar el teclado.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">2 &middot; Di (Guion literal)</strong>&ldquo;Look: PHONE NUMBER.&rdquo; (reproduce <code>pa05-m02-field</code>). &ldquo;Listen: four, zero, eight... [pausa] two, one, nine. Tap the six numbers.&rdquo;</div>
+              <div class="teacher-step-item"><strong class="step-kicker">3 &middot; Alumno + Turno</strong>Modela el bloque 1 (3 d&iacute;gitos), pausa corta, bloque 2 (3 d&iacute;gitos) &rarr; alumno marca en teclado y presiona el bot&oacute;n de verificaci&oacute;n.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">4 &middot; Errores L1 + Correcci&oacute;n</strong>Distinguir <strong>no o&iacute;r</strong> (modelar <code>Again, please.</code>) de <strong>tocar otro d&iacute;gito</strong> (ej. <code>6/7</code> o <code>0</code>). Siempre modelar <code>zero</code>, nunca <code>oh</code>.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">5 &middot; CCQ + Clave + Paso</strong>&ldquo;0: zero or oh?&rdquo; &rarr; <code>zero</code>. Claves: 1) <code>408-219</code>, 2) <code>730-562</code>, 3) <code>914-085</code>.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">6 &middot; Apoyos A/B/C + Audio en vivo</strong><strong>Audios:</strong> <code>pa05-m02-field</code> (&ldquo;Phone number.&rdquo;), <code>pa05-m02-1</code> (&ldquo;4-0-8 [pausa] 2-1-9&rdquo;), <code>pa05-m02-2</code> (&ldquo;7-3-0 [pausa] 5-6-2&rdquo;), <code>pa05-m02-3</code> (&ldquo;9-1-4 [pausa] 0-8-5&rdquo;).</div>
+            </div>
+          </div>
+        </details>
+
+        <div class="contact-anchor-card" aria-label="Studio Contact Card">
+          <div class="contact-field">
+            <span class="contact-field-label">
+              <svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              NAME
+            </span>
+            <span class="contact-field-val">Clara</span>
+          </div>
+          <div class="contact-field">
+            <span class="contact-field-label">
+              <svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              DAY
+            </span>
+            <span class="contact-field-val">Monday</span>
+          </div>
+          <div class="contact-field is-focus">
+            <span class="contact-field-label">
+              <svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              PHONE NUMBER
+            </span>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-top:2px;">
+              <span class="contact-field-val font-mono">___ - ___</span>
+              <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pa05-m02-field.mp3', this)">
+                <svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg> Listen
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="keypad-layout">
+          <div class="seq-list">
+            <div class="seq-card is-active" id="seqCard0" onclick="selectSeq(0)">
+              <div class="seq-head">
+                <span class="seq-meta">1. Clara <span class="seq-day">Monday</span></span>
+                <span class="status-pill" id="kp-st-0"></span>
+              </div>
+              <button type="button" class="audio-btn" onclick="event.stopPropagation(); selectSeq(0); playLessonAudio('./audio/pa05-m02-1.mp3', this)">
+                <svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg> Listen 1
+              </button>
+            </div>
+            <div class="seq-card" id="seqCard1" onclick="selectSeq(1)">
+              <div class="seq-head">
+                <span class="seq-meta">2. Diego <span class="seq-day">Wednesday</span></span>
+                <span class="status-pill" id="kp-st-1"></span>
+              </div>
+              <button type="button" class="audio-btn" onclick="event.stopPropagation(); selectSeq(1); playLessonAudio('./audio/pa05-m02-2.mp3', this)">
+                <svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg> Listen 2
+              </button>
+            </div>
+            <div class="seq-card" id="seqCard2" onclick="selectSeq(2)">
+              <div class="seq-head">
+                <span class="seq-meta">3. Sofia <span class="seq-day">Friday</span></span>
+                <span class="status-pill" id="kp-st-2"></span>
+              </div>
+              <button type="button" class="audio-btn" onclick="event.stopPropagation(); selectSeq(2); playLessonAudio('./audio/pa05-m02-3.mp3', this)">
+                <svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg> Listen 3
+              </button>
+            </div>
+          </div>
+
+          <div class="keypad-panel">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="field-label-mono" style="margin:0;">
+                <svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                PHONE NUMBER &middot; <span id="kpActiveLabel">1. Clara</span>
+              </span>
+            </div>
+            <div class="digit-screen" id="kpDisplay">_ _ _ - _ _ _</div>
+            <div class="keypad-grid">
+              <button type="button" class="key-btn" onclick="tapKey('1')">1</button>
+              <button type="button" class="key-btn" onclick="tapKey('2')">2</button>
+              <button type="button" class="key-btn" onclick="tapKey('3')">3</button>
+              <button type="button" class="key-btn" onclick="tapKey('4')">4</button>
+              <button type="button" class="key-btn" onclick="tapKey('5')">5</button>
+              <button type="button" class="key-btn" onclick="tapKey('6')">6</button>
+              <button type="button" class="key-btn" onclick="tapKey('7')">7</button>
+              <button type="button" class="key-btn" onclick="tapKey('8')">8</button>
+              <button type="button" class="key-btn" onclick="tapKey('9')">9</button>
+              <button type="button" class="key-btn key-action" onclick="clearKey()" aria-label="Delete last digit">
+                <svg class="svg-ico" viewBox="0 0 24 24"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/><line x1="18" y1="9" x2="12" y2="15"/><line x1="12" y1="9" x2="18" y2="15"/></svg>
+              </button>
+              <button type="button" class="key-btn" onclick="tapKey('0')">0<span class="key-sub">zero</span></button>
+              <button type="button" class="key-btn key-ok" onclick="checkKeypad()" aria-label="Verify number">
+                <svg class="svg-ico" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="module-footer-nav">
+        <button type="button" class="btn btn-outline" onclick="goToTab('m01')">&larr; Warm-Up</button>
+        <button type="button" class="btn btn-primary" onclick="goToTab('m03')">Next: Listening &rarr;</button>
+      </div>
+    </section>
+
+    <!-- MODULE 03 -->
+    <section class="module-panel" id="m03" role="tabpanel">
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-kicker">Module 03 &middot; Studio Reception</div>
+          <h2 class="section-title">Listening</h2>
+          <p class="section-lead">1. Listen. 2. Tap the phone number.</p>
+        </div>
+
+        <details class="teacher-note-box">
+          <summary>Guion Docente en Vivo &middot; M&oacute;dulo 03: Listening (Clara y Diego &middot; Transcripci&oacute;n Bloqueada) <span class="teacher-note-badge">U04-B &middot; &Iacute;tem 3 nuevo</span></summary>
+          <div class="teacher-note-body">
+            <div class="teacher-meta-line"><strong>Objetivo observable:</strong> Identificar secuencias ficticias de 6 d&iacute;gitos (<code>3 + 3</code> con pausa) en di&aacute;logos lentos de recepci&oacute;n, incluyendo exposici&oacute;n receptiva a <code>No, + d&iacute;gitos</code> en el &iacute;tem 3 con n&uacute;mero nuevo. Transcripci&oacute;n bloqueada hasta completar los 3 reactivos.</div>
+            <div class="teacher-steps-grid">
+              <div class="teacher-step-item"><strong class="step-kicker">1 &middot; Haz</strong>Reproduce cada audio sin abrir la transcripci&oacute;n. Permite pedir <code>Again, please.</code> antes de elegir.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">2 &middot; Di (Guion literal)</strong>&ldquo;Listen to Clara and Diego. Tap the phone number.&rdquo; En el &iacute;tem 3, avisa: &ldquo;Listen carefully to Clara's final number.&rdquo;</div>
+              <div class="teacher-step-item"><strong class="step-kicker">3 &middot; Alumno + Turno</strong>Escucha &rarr; selecci&oacute;n individual &rarr; confirmaci&oacute;n coral del bloque <code>3 + 3</code>.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">4 &middot; Errores L1 + Correcci&oacute;n</strong>Si en el &iacute;tem 3 elige <code>6-2-0 &middot; 4-7-5</code>, repite lento marcando <code>No, 6-2-0 [pausa] 4-7-9.</code></div>
+              <div class="teacher-step-item"><strong class="step-kicker">5 &middot; CCQ + Clave + Paso</strong>Claves: 1) <code>3-0-7 &middot; 6-4-1</code>, 2) <code>8-5-0 &middot; 2-9-3</code>, 3) <code>6-2-0 &middot; 4-7-9</code>. Al completar los 3 se desbloquea el guion.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">6 &middot; Apoyos A/B/C + Audio en vivo</strong><strong>Audios:</strong> <code>pa05-m03-1</code> (&ldquo;Phone number, please?&rdquo; / &ldquo;3-0-7 [pausa] 6-4-1.&rdquo;), <code>pa05-m03-2</code> (&ldquo;Phone number, please?&rdquo; / &ldquo;8-5-0 [pausa] 2-9-3.&rdquo;), <code>pa05-m03-3</code> (&ldquo;6-2-0 [pausa] 4-7-5?&rdquo; / &ldquo;No, 6-2-0 [pausa] 4-7-9.&rdquo;).</div>
+            </div>
+          </div>
+        </details>
+
+        <div class="speaker-row">
+          <div class="speaker-card">
+            <div class="speaker-avatar-svg" aria-hidden="true">
+              <svg viewBox="0 0 60 60" width="54" height="54">
+                <rect width="60" height="60" fill="#0B2545"/>
+                <circle cx="30" cy="24" r="11" fill="#133E68" stroke="#4DD0E1" stroke-width="1.5"/>
+                <path d="M12 56c3-12 10-18 18-18s15 6 18 18" fill="#0F766E"/>
+                <text x="30" y="28" text-anchor="middle" fill="#E5A922" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800">C</text>
+              </svg>
+            </div>
+            <div><strong style="color:var(--navy-900);">Clara</strong><p style="font-size:0.84rem; color:var(--slate-600);">Studio</p></div>
+          </div>
+          <div class="speaker-card">
+            <div class="speaker-avatar-svg" aria-hidden="true">
+              <svg viewBox="0 0 60 60" width="54" height="54">
+                <rect width="60" height="60" fill="#0B2545"/>
+                <circle cx="30" cy="24" r="11" fill="#133E68" stroke="#D4A843" stroke-width="1.5"/>
+                <path d="M12 56c3-12 10-18 18-18s15 6 18 18" fill="#007A87"/>
+                <text x="30" y="28" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800">D</text>
+              </svg>
+            </div>
+            <div><strong style="color:var(--navy-900);">Diego</strong><p style="font-size:0.84rem; color:var(--slate-600);">Studio</p></div>
+          </div>
+        </div>
+
+        <div class="listen-item">
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; align-items:center;">
+            <strong>1. Clara <span class="seq-day">Tuesday</span></strong>
+            <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pa05-m03-1.mp3', this)">
+              <svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg> Listen
+            </button>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <button type="button" class="choice-chip font-mono" onclick="checkLi5(0, 'a', this)">3-0-7 &middot; 6-4-1</button>
+            <button type="button" class="choice-chip font-mono" onclick="checkLi5(0, 'b', this)">3-0-7 &middot; 6-4-9</button>
+            <button type="button" class="choice-chip font-mono" onclick="checkLi5(0, 'c', this)">3-8-7 &middot; 6-4-1</button>
+            <span class="status-pill" id="li5-st-0"></span>
+          </div>
+        </div>
+
+        <div class="listen-item">
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; align-items:center;">
+            <strong>2. Diego <span class="seq-day">Thursday</span></strong>
+            <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pa05-m03-2.mp3', this)">
+              <svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg> Listen
+            </button>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <button type="button" class="choice-chip font-mono" onclick="checkLi5(1, 'a', this)">8-5-0 &middot; 2-3-9</button>
+            <button type="button" class="choice-chip font-mono" onclick="checkLi5(1, 'b', this)">8-5-0 &middot; 2-9-3</button>
+            <button type="button" class="choice-chip font-mono" onclick="checkLi5(1, 'c', this)">8-6-0 &middot; 2-9-3</button>
+            <span class="status-pill" id="li5-st-1"></span>
+          </div>
+        </div>
+
+        <div class="listen-item">
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; align-items:center;">
+            <strong>3. Clara <span class="seq-day">Saturday</span></strong>
+            <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pa05-m03-3.mp3', this)">
+              <svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg> Listen
+            </button>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <button type="button" class="choice-chip font-mono" onclick="checkLi5(2, 'a', this)">6-2-0 &middot; 4-7-5</button>
+            <button type="button" class="choice-chip font-mono" onclick="checkLi5(2, 'b', this)">6-2-0 &middot; 4-7-9</button>
+            <button type="button" class="choice-chip font-mono" onclick="checkLi5(2, 'c', this)">6-2-9 &middot; 4-7-5</button>
+            <span class="status-pill" id="li5-st-2"></span>
+          </div>
+        </div>
+
+        <div class="transcript-box is-locked" id="transcriptBox">
+          <strong style="color:var(--navy-900); font-size:0.9rem;">Audio Script</strong>
+          <p class="transcript-lock-msg" style="font-size:0.86rem; color:var(--slate-600); margin-top:4px;">Answer 1, 2, 3.</p>
+          <div class="transcript-lines" style="font-size:0.86rem; color:var(--slate-700); margin-top:6px;">
+            <p>1. Diego: &ldquo;Phone number, please?&rdquo; &mdash; Clara: &ldquo;Three, zero, seven. Six, four, one.&rdquo;</p>
+            <p>2. Clara: &ldquo;Phone number, please?&rdquo; &mdash; Diego: &ldquo;Eight, five, zero. Two, nine, three.&rdquo;</p>
+            <p>3. Diego: &ldquo;Six, two, zero. Four, seven, five?&rdquo; &mdash; Clara: &ldquo;No, six, two, zero. Four, seven, nine.&rdquo;</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="module-footer-nav">
+        <button type="button" class="btn btn-outline" onclick="goToTab('m02')">&larr; Contact &amp; Digits</button>
+        <button type="button" class="btn btn-primary" onclick="goToTab('m04')">Next: Key Formulas &rarr;</button>
+      </div>
+    </section>
+
+    <!-- MODULE 04 -->
+    <section class="module-panel" id="m04" role="tabpanel">
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-kicker">Module 04 &middot; Key Formulas</div>
+          <h2 class="section-title">Key Formulas</h2>
+          <p class="section-lead">Listen and repeat.</p>
+        </div>
+
+        <details class="teacher-note-box">
+          <summary>Guion Docente en Vivo &middot; M&oacute;dulo 04: Bloques &Iacute;ntegros + No, + d&iacute;gitos <span class="teacher-note-badge">Sin an&aacute;lisis gramatical</span></summary>
+          <div class="teacher-note-body">
+            <div class="teacher-meta-line"><strong>Objetivo observable:</strong> Fijar las 4 f&oacute;rmulas &iacute;ntegras de <code>[N]</code> incluyendo <code>No, + d&iacute;gitos</code> y <code>Again, please.</code> antes de M05 y M06. <strong>Stop list [F] (NO escribir ni exigir):</strong> <code>Thank you</code>, <code>My phone number is&hellip;</code>, <code>Is that correct?</code>, <code>oh</code>, <code>double</code>, <code>How old&hellip;</code>, deletreo.</div>
+            <div class="teacher-steps-grid">
+              <div class="teacher-step-item"><strong class="step-kicker">1 &middot; Haz</strong>Se&ntilde;ala cada tarjeta en orden. En la tarjeta 2 y 3 marca con la mano la pausa entre el bloque 1 y el bloque 2 (<code>3 + 3</code>).</div>
+              <div class="teacher-step-item"><strong class="step-kicker">2 &middot; Di (Guion literal)</strong>&ldquo;Phone number, please?&rdquo; &rarr; &ldquo;Five, zero, three. [pausa] Eight, one, four.&rdquo; &rarr; &ldquo;Five, zero, three. [pausa] Eight, one, four? Yes.&rdquo; &rarr; &ldquo;Five, zero, three. [pausa] Eight, one, nine? No, five, zero, three. [pausa] Eight, one, four.&rdquo;</div>
+              <div class="teacher-step-item"><strong class="step-kicker">3 &middot; Alumno + Turno</strong>Modelado docente &rarr; eco coral &rarr; turno individual &rarr; inversi&oacute;n (el alumno pregunta y el docente responde con un error a prop&oacute;sito para provocar <code>No, + d&iacute;gitos</code>).</div>
+              <div class="teacher-step-item"><strong class="step-kicker">4 &middot; Errores L1 + Correcci&oacute;n</strong>Si intenta decir <em>&ldquo;My phone number is...&rdquo;</em> o <em>&ldquo;Is that correct?&rdquo;</em>, simplifica amablemente al bloque puro: <code>5-0-3 [pausa] 8-1-4?</code> &rarr; <code>Yes.</code> / <code>No, 5-0-3 [pausa] 8-1-4.</code></div>
+              <div class="teacher-step-item"><strong class="step-kicker">5 &middot; CCQ + Clave + Paso</strong>&ldquo;Wrong number: Yes or No?&rdquo; &rarr; <code>No, 5-0-3 [pausa] 8-1-4.</code> Pasa a M05 cuando el alumno produzca el eco y <code>No, + d&iacute;gitos</code>.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">6 &middot; Apoyos A/B/C + Audio en vivo</strong><strong>Audios:</strong> <code>pa05-m04-1</code>, <code>pa05-m04-2</code>, <code>pa05-m04-3</code>, <code>pa05-m04-4</code>, <code>pa05-m04-5</code> (<code>Again, please.</code>).</div>
+            </div>
+          </div>
+        </details>
+
+        <div class="formula-grid">
+          <div class="formula-card">
+            <div>
+              <div class="field-label-mono">
+                <svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                01
+              </div>
+              <div class="formula-text">Phone number, please?</div>
+            </div>
+            <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pa05-m04-1.mp3', this)">
+              <svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg> Listen
+            </button>
+          </div>
+
+          <div class="formula-card">
+            <div>
+              <div class="field-label-mono">
+                <svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                02 &middot; 3 + 3
+              </div>
+              <div class="formula-mono">5 - 0 - 3 &middot; 8 - 1 - 4</div>
+              <div style="font-size:0.82rem; color:var(--slate-600); margin-top:4px;">0 = zero</div>
+            </div>
+            <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pa05-m04-2.mp3', this)">
+              <svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg> Listen
+            </button>
+          </div>
+
+          <div class="formula-card">
+            <div>
+              <div class="field-label-mono">
+                <svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                03
+              </div>
+              <div class="formula-mono">5 - 0 - 3 &middot; 8 - 1 - 4?</div>
+              <div class="formula-text" style="margin-top:4px;">Yes.</div>
+            </div>
+            <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pa05-m04-3.mp3', this)">
+              <svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg> Listen
+            </button>
+          </div>
+
+          <div class="formula-card">
+            <div>
+              <div class="field-label-mono">
+                <svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                04
+              </div>
+              <div class="formula-mono">5 - 0 - 3 &middot; 8 - 1 - 9?</div>
+              <div class="formula-text" style="margin-top:4px;">No, 5 - 0 - 3 &middot; 8 - 1 - 4.</div>
+              <div style="font-size:0.86rem; font-weight:700; color:var(--teal-800); margin-top:6px;">Again, please.</div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pa05-m04-4.mp3', this)">
+                <svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg> No, 5-0-3...
+              </button>
+              <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pa05-m04-5.mp3', this)">
+                <svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg> Again, please.
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="module-footer-nav">
+        <button type="button" class="btn btn-outline" onclick="goToTab('m03')">&larr; Listening</button>
+        <button type="button" class="btn btn-primary" onclick="goToTab('m05')">Next: Check &amp; Fix &rarr;</button>
+      </div>
+    </section>
+
+    <!-- MODULE 05 -->
+    <section class="module-panel" id="m05" role="tabpanel">
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-kicker">Module 05 &middot; Check &amp; Fix</div>
+          <h2 class="section-title">Check &amp; Fix</h2>
+          <p class="section-lead">1. Look at the card. 2. Listen. 3. Tap Yes or No and say the number.</p>
+        </div>
+
+        <details class="teacher-note-box">
+          <summary>Guion Docente en Vivo &middot; M&oacute;dulo 05: Eco en Pregunta + Producci&oacute;n Oral de No, + d&iacute;gitos <span class="teacher-note-badge">Sin opciones corregidas en pantalla</span></summary>
+          <div class="teacher-note-body">
+            <div class="teacher-meta-line"><strong>Objetivo observable:</strong> Contrastar el eco o&iacute;do (solo pregunta, sin <code>Yes/No</code> ni correcci&oacute;n en el audio) contra la ficha en pantalla, decidir <code>Yes.</code> o <code>No.</code> y <strong>producir oralmente</strong> <code>Yes.</code> o <code>No, [3+3].</code> Incluye 1 borrador correcto (&iacute;tem 2) y errores en posici&oacute;n variable (pos. 2 y pos. 5).</div>
+            <div class="teacher-steps-grid">
+              <div class="teacher-step-item"><strong class="step-kicker">1 &middot; Haz</strong>Se&ntilde;ala el n&uacute;mero escrito en la ficha antes de reproducir el eco. No muestres opciones de correcci&oacute;n: el alumno corrige leyendo su propia ficha en voz alta.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">2 &middot; Di (Guion literal)</strong>&ldquo;Look at Clara's card: 6-1-2, 4-0-5. Listen to the question. Yes or No? Now say it.&rdquo;</div>
+              <div class="teacher-step-item"><strong class="step-kicker">3 &middot; Alumno + Turno</strong>Escucha el eco &rarr; toca <code>Yes.</code> o <code>No.</code> &rarr; dice en voz alta <code>Yes.</code> o <code>No, 6-1-2 [pausa] 4-0-5.</code></div>
+              <div class="teacher-step-item"><strong class="step-kicker">4 &middot; Errores L1 + Correcci&oacute;n</strong>Si solo dice <code>No.</code> sin los d&iacute;gitos, se&ntilde;ala la ficha y haz gesto de <code>3 + 3</code> para elicitar <code>No, 6-1-2 [pausa] 4-0-5.</code></div>
+              <div class="teacher-step-item"><strong class="step-kicker">5 &middot; CCQ + Clave + Paso</strong>Claves: 1) <code>No.</code> (error pos. 2: oye <code>6-9-2</code>, corrige <code>No, 6-1-2 &middot; 4-0-5.</code>), 2) <code>Yes.</code> (borrador correcto), 3) <code>No.</code> (error pos. 5: oye <code>1-8-6</code>, corrige <code>No, 5-4-0 &middot; 1-2-6.</code>).</div>
+              <div class="teacher-step-item"><strong class="step-kicker">6 &middot; Apoyos A/B/C + Audio en vivo</strong><strong>Audios (solo pregunta):</strong> <code>pa05-m05-1</code> (&ldquo;6-9-2 [pausa] 4-0-5?&rdquo;), <code>pa05-m05-2</code> (&ldquo;2-0-8 [pausa] 7-3-4?&rdquo;), <code>pa05-m05-3</code> (&ldquo;5-4-0 [pausa] 1-8-6?&rdquo;).</div>
+            </div>
+          </div>
+        </details>
+
+        <div class="draft-grid">
+          <div class="draft-card">
+            <div class="draft-source">
+              <div style="font-size:0.82rem; font-weight:700; color:var(--slate-600);">1. Clara &middot; Monday</div>
+              <div class="draft-num">6-1-2 &middot; 4-0-5</div>
+            </div>
+            <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pa05-m05-1.mp3', this)">
+              <svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg> Listen
+            </button>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+              <button type="button" class="choice-chip" onclick="checkFix5(0, 'yes', this)">Yes.</button>
+              <button type="button" class="choice-chip" onclick="checkFix5(0, 'no', this)">No.</button>
+              <span class="status-pill" id="fix5-st-0"></span>
+            </div>
+          </div>
+
+          <div class="draft-card">
+            <div class="draft-source">
+              <div style="font-size:0.82rem; font-weight:700; color:var(--slate-600);">2. Diego &middot; Wednesday</div>
+              <div class="draft-num">2-0-8 &middot; 7-3-4</div>
+            </div>
+            <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pa05-m05-2.mp3', this)">
+              <svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg> Listen
+            </button>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+              <button type="button" class="choice-chip" onclick="checkFix5(1, 'yes', this)">Yes.</button>
+              <button type="button" class="choice-chip" onclick="checkFix5(1, 'no', this)">No.</button>
+              <span class="status-pill" id="fix5-st-1"></span>
+            </div>
+          </div>
+
+          <div class="draft-card">
+            <div class="draft-source">
+              <div style="font-size:0.82rem; font-weight:700; color:var(--slate-600);">3. Sofia &middot; Friday</div>
+              <div class="draft-num">5-4-0 &middot; 1-2-6</div>
+            </div>
+            <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pa05-m05-3.mp3', this)">
+              <svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg> Listen
+            </button>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+              <button type="button" class="choice-chip" onclick="checkFix5(2, 'yes', this)">Yes.</button>
+              <button type="button" class="choice-chip" onclick="checkFix5(2, 'no', this)">No.</button>
+              <span class="status-pill" id="fix5-st-2"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="module-footer-nav">
+        <button type="button" class="btn btn-outline" onclick="goToTab('m04')">&larr; Key Formulas</button>
+        <button type="button" class="btn btn-primary" onclick="goToTab('m06')">Next: Pair Practice &rarr;</button>
+      </div>
+    </section>
+
+    <!-- MODULE 06 -->
+    <section class="module-panel" id="m06" role="tabpanel">
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-kicker">Module 06 &middot; Pair Practice</div>
+          <h2 class="section-title">Pair Practice</h2>
+          <p class="section-lead">1. Ask: Phone number, please? 2. Write (3 + 3). 3. Repeat to confirm.</p>
+        </div>
+
+        <details class="teacher-note-box">
+          <summary>Guion Docente en Vivo &middot; M&oacute;dulo 06: Info-Gap Privado + Cambio de Roles + A/B/C como Apoyo <span class="teacher-note-badge">U04-C &middot; U04-D</span></summary>
+          <div class="teacher-note-body">
+            <div class="teacher-meta-line"><strong>Objetivo observable:</strong> Intercambio real con ficha privada, confirmaci&oacute;n por eco (<code>Yes.</code> / <code>No, + d&iacute;gitos</code>), verificaci&oacute;n contra la ficha fuente y <strong>cambio de roles</strong> con tarjeta distinta (<code>1 / 2 / 3</code>). <code>NAME</code> y <code>DAY</code> son solo contexto dado.</div>
+            <div class="teacher-steps-grid">
+              <div class="teacher-step-item"><strong class="step-kicker">1 &middot; Haz</strong>Explica brevemente los &iacute;conos: <code>1 / 2 / 3</code> cambia de tarjeta; el &iacute;cono de ojo oculta/muestra el n&uacute;mero fuente; el bot&oacute;n <code>&#10003;</code> compara los 6 d&iacute;gitos escritos contra la ficha fuente.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">2 &middot; Di (Guion literal)</strong>&ldquo;Student B, ask: Phone number, please? Write 3 + 3. Repeat: 4-7-0... 9-2-3? Student A: Yes, or No, ... Check the card. Now change!&rdquo;</div>
+              <div class="teacher-step-item"><strong class="step-kicker">3 &middot; Alumno + Turno</strong><strong>Ronda 1:</strong> A muestra tarjeta 1 (oculta a B) &rarr; B pregunta, escribe, confirma por eco y verifica contra la fuente. <strong>Ronda 2 (intercambio):</strong> B elige tarjeta 2 o 3 y A pregunta, escribe, confirma y verifica.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">4 &middot; Errores L1 + Correcci&oacute;n</strong>Si hay diferencia entre el registro y la fuente, identifica si fue comprensi&oacute;n oral (<code>D1</code>), producci&oacute;n (<code>D4</code>) o escritura (<code>D5</code>) y retoma solo ese nodo.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">5 &middot; CCQ + Clave + Paso</strong>Tarjetas fuente: 1) <code>Clara &middot; Monday &rarr; 470-923</code>, 2) <code>Diego &middot; Wednesday &rarr; 106-582</code>, 3) <code>Mateo &middot; Friday &rarr; 729-046</code>.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">6 &middot; Apoyos A/B/C (NO evidencia)</strong>Los botones <code>A / B / C</code> registran <strong>apoyo usado</strong> (<code>A</code> = sin ayuda extra, <code>B</code> = repetici&oacute;n lenta / <code>Again, please</code>, <code>C</code> = consulta del modelo en pantalla). <strong>No son nota ni evidencia</strong>; la evidencia real se anota en <code>D1&ndash;D6</code> (<code>E0&ndash;E3 + NO</code>) en el Teacher Plan.</div>
+            </div>
+          </div>
+        </details>
+
+        <div class="pair-grid">
+          <div class="pair-box">
+            <div class="pair-toolbar">
+              <div style="display:flex; align-items:center; gap:6px;">
+                <svg class="svg-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                <button type="button" class="choice-chip selected" id="cardBtn0" onclick="selectPairCard(0)">1</button>
+                <button type="button" class="choice-chip" id="cardBtn1" onclick="selectPairCard(1)">2</button>
+                <button type="button" class="choice-chip" id="cardBtn2" onclick="selectPairCard(2)">3</button>
+              </div>
+              <button type="button" class="btn btn-outline btn-icon" id="eyeToggleBtn" onclick="toggleSourceMask()" aria-label="Toggle private number">
+                <svg class="svg-ico" id="eyeIconSvg" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+
+            <div class="source-card-dark">
+              <div class="source-meta-row">
+                <span><strong class="font-mono" style="color:var(--gold-400);">NAME</strong> <span id="srcName">Clara</span></span>
+                <span><strong class="font-mono" style="color:var(--gold-400);">DAY</strong> <span id="srcDay">Monday</span></span>
+              </div>
+              <div class="contact-field-label">
+                <svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                PHONE NUMBER
+              </div>
+              <div class="source-phone-val" id="srcPhone">4-7-0 &middot; 9-2-3</div>
+            </div>
+          </div>
+
+          <div class="pair-box">
+            <div class="given-context-box">
+              <span><strong>NAME</strong><span id="recName">Clara</span></span>
+              <span><strong>DAY</strong><span id="recDay">Monday</span></span>
+            </div>
+
+            <div>
+              <div class="field-label-mono">
+                <svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                PHONE NUMBER
+              </div>
+              <div class="split-phone-row">
+                <input type="text" id="pairP1" class="phone-part-input" maxlength="3" inputmode="numeric" pattern="[0-9]{3}" placeholder="___" autocomplete="off" aria-label="First 3 digits">
+                <span class="phone-dash">-</span>
+                <input type="text" id="pairP2" class="phone-part-input" maxlength="3" inputmode="numeric" pattern="[0-9]{3}" placeholder="___" autocomplete="off" aria-label="Last 3 digits">
+                <button type="button" class="btn btn-primary btn-icon" onclick="checkPairRecord()" aria-label="Verify against card">
+                  <svg class="svg-ico" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                </button>
+              </div>
+              <div style="margin-top:8px; min-height:24px;"><span class="status-pill" id="pairCheckStatus"></span></div>
+            </div>
+
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding-top:4px; border-top:1px solid var(--slate-200);">
+              <svg class="svg-ico" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--teal-800);"><path d="M18 11V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>
+              <button type="button" class="choice-chip" onclick="selectSupport('A', this)">A</button>
+              <button type="button" class="choice-chip" onclick="selectSupport('B', this)">B</button>
+              <button type="button" class="choice-chip" onclick="selectSupport('C', this)">C</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="checklist-box">
+          <strong style="color:var(--navy-900); font-size:0.92rem;">Speaking Checklist</strong>
+          <label class="check-row"><input type="checkbox"><svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Phone number, please?</label>
+          <label class="check-row"><input type="checkbox"><svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg> <span class="font-mono">0&ndash;9 (zero) &middot; ___ - ___</span></label>
+          <label class="check-row"><input type="checkbox"><svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg> <span class="font-mono">___ - ___?</span></label>
+          <label class="check-row"><input type="checkbox"><svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Yes.</label>
+          <label class="check-row"><input type="checkbox"><svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg> No, <span class="font-mono">___ - ___</span>.</label>
+          <label class="check-row"><input type="checkbox"><svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg> Again, please.</label>
+        </div>
+      </div>
+
+      <div class="module-footer-nav">
+        <button type="button" class="btn btn-outline" onclick="goToTab('m05')">&larr; Check &amp; Fix</button>
+        <button type="button" class="btn btn-primary" onclick="goToTab('m07')">Next: Exit Ticket &rarr;</button>
+      </div>
+    </section>
+
+    <!-- MODULE 07 -->
+    <section class="module-panel" id="m07" role="tabpanel">
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-kicker">Module 07 &middot; Exit Ticket</div>
+          <h2 class="section-title">Exit Ticket</h2>
+          <p class="section-lead">1. Listen. 2. Write the phone number (3 + 3).</p>
+        </div>
+
+        <details class="teacher-note-box">
+          <summary>Guion Docente en Vivo &middot; M&oacute;dulo 07: Evidencia en Blanco (Solo PHONE NUMBER) <span class="teacher-note-badge">N&uacute;mero nuevo &middot; Sin promediar</span></summary>
+          <div class="teacher-note-body">
+            <div class="teacher-meta-line"><strong>Objetivo observable:</strong> Registrar en blanco un n&uacute;mero ficticio distinto a M06 en el campo <code>PHONE NUMBER</code> y corregir oralmente un eco err&oacute;neo. <code>NAME: Elena</code> y <code>DAY: Thursday</code> son contexto dado y <strong>NO se eval&uacute;an</strong>.</div>
+            <div class="teacher-steps-grid">
+              <div class="teacher-step-item"><strong class="step-kicker">1 &middot; Haz</strong>Dicta lento en vivo un n&uacute;mero nuevo (distinto a M06): <code>9-0-5 [pausa] 3-7-1</code>. Observa si escribe desde audio (<code>D5</code>) sin plantilla prellenada.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">2 &middot; Di (Guion literal)</strong>&ldquo;Nine, zero, five. [pausa] Three, seven, one.&rdquo; Luego haz un eco con error en pos. 3: &ldquo;Nine, zero, eight. [pausa] Three, seven, one?&rdquo;</div>
+              <div class="teacher-step-item"><strong class="step-kicker">3 &middot; Alumno + Turno</strong>Escritura individual en <code>[ ___ ] - [ ___ ]</code> &rarr; respuesta oral de correcci&oacute;n: <code>No, 9-0-5 [pausa] 3-7-1.</code></div>
+              <div class="teacher-step-item"><strong class="step-kicker">4 &middot; Errores L1 + Correcci&oacute;n</strong>Si falla un d&iacute;gito, observa si fue comprensi&oacute;n oral o escritura; retoma con un n&uacute;mero equivalente en otra sesi&oacute;n.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">5 &middot; CCQ + Clave + Paso</strong>Clave dictado: <code>905-371</code>. Anota <code>D1&ndash;D6</code> por separado en <code>E0&ndash;E3 + No observado</code> (sin promediar) y <code>A/B/C</code> aparte como apoyo.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">6 &middot; Apoyos A/B/C + Audio en vivo</strong>Lectura directa del docente en vivo; sin audio MP3 en Exit Ticket.</div>
+            </div>
+          </div>
+        </details>
+
+        <div class="exit-card">
+          <div class="given-context-box">
+            <span><strong>NAME</strong>Elena</span>
+            <span><strong>DAY</strong>Thursday</span>
+          </div>
+          <div>
+            <label class="field-label-mono" for="et5P1">
+              <svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              PHONE NUMBER
+            </label>
+            <div class="split-phone-row">
+              <input type="text" id="et5P1" class="phone-part-input" maxlength="3" inputmode="numeric" pattern="[0-9]{3}" autocomplete="off" aria-label="Exit ticket first 3 digits">
+              <span class="phone-dash">-</span>
+              <input type="text" id="et5P2" class="phone-part-input" maxlength="3" inputmode="numeric" pattern="[0-9]{3}" autocomplete="off" aria-label="Exit ticket last 3 digits">
+            </div>
+          </div>
+        </div>
+
+        <div class="checklist-box">
+          <strong style="color:var(--navy-900); font-size:0.92rem;">Can-Do</strong>
+          <label class="check-row"><input type="checkbox"><svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Phone number, please?</label>
+          <label class="check-row"><input type="checkbox"><svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg> <span class="font-mono">0&ndash;9 (zero) &middot; 3 + 3</span></label>
+          <label class="check-row"><input type="checkbox"><svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg> <span class="font-mono">PHONE NUMBER</span></label>
+          <label class="check-row"><input type="checkbox"><svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> <span class="font-mono">5-0-3 &middot; 8-1-4? &rarr; Yes.</span></label>
+          <label class="check-row"><input type="checkbox"><svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg> <span class="font-mono">No, 5-0-3 &middot; 8-1-4. / Again, please.</span></label>
+        </div>
+      </div>
+
+      <div class="module-footer-nav">
+        <button type="button" class="btn btn-outline" onclick="goToTab('m06')">&larr; Pair Practice</button>
+        <a href="./explore.html" class="btn btn-teal" id="exploreNextLink">Open Explore Lab &rarr;</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="studio-site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand-row">
+        <span class="footer-logo-wrap">
+          <img src="../../../assets/logo-white-lockup.webp" onerror="this.onerror=null;this.src='https://learning-development-studio.github.io/english-hub/assets/logo-white-lockup.webp';" alt="Learning &amp; Development Studio" class="footer-logo-white">
+        </span>
+        <div>Learning &amp; Development Studio &middot; Educate &bull; Design &bull; Grow &middot; Pre-A1 &middot; PA-05</div>
+      </div>
+      <button type="button" class="footer-teacher-btn" onclick="openTeacherPortal()">Teacher's Portal &amp; Printable Version &rarr;</button>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="studentModal" role="dialog" aria-modal="true" onclick="if(event.target===this)closeStudentModal()">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div class="modal-kicker">Student Profile</div>
+      <h3>Your Name</h3>
+      <form onsubmit="saveStudentModal(event)">
+        <input type="text" id="studentNameField" class="text-input" placeholder="e.g. Clara" autocomplete="given-name" style="margin-top:10px;">
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" onclick="closeStudentModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="pinModal" role="dialog" aria-modal="true" onclick="if(event.target===this)closePinModal()">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div class="modal-kicker">Faculty Access</div>
+      <h3>Teacher's Version</h3>
+      <p style="font-size:0.88rem; color:var(--slate-600);">Enter your authorized faculty PIN.</p>
+      <form onsubmit="submitPin(event)">
+        <input type="password" id="pinInput" class="text-input" placeholder="Faculty PIN" required style="margin-top:10px;">
+        <div class="modal-error" id="pinError"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" onclick="closePinModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Unlock</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const TEACHER_PIN_HASHES = ['d21f960d', '745058e0'];
+      const TEACHER_GUIDE_URL = '../../../teacher-hub/Pre-A1/phone-numbers-and-contact-exchange/index.html';
+      let pendingPortalRedirect = false;
+
+      function isValidTeacherPin(pin) {
+        let h = 2166136261;
+        for (let i = 0; i < pin.length; i++) { h ^= pin.charCodeAt(i); h = Math.imul(h, 16777619); }
+        return TEACHER_PIN_HASHES.includes((h >>> 0).toString(16));
+      }
+      function setTeacherMode(active) {
+        document.body.classList.toggle('teacher-mode', active);
+        const btn = document.getElementById('teacherToggleBtn');
+        if (btn) { btn.classList.toggle('is-active', active); btn.innerHTML = active ? "Teacher's Version (On) &times;" : "Teacher's Version &#8599;"; }
+        if (active) {
+          const box = document.getElementById('transcriptBox');
+          if (box) { box.classList.remove('is-locked'); box.classList.add('is-unlocked'); }
+        }
+      }
+      window.openTeacherModal = function () {
+        pendingPortalRedirect = false;
+        if (document.body.classList.contains('teacher-mode')) { try { sessionStorage.removeItem('ld-coordinator-auth'); } catch (_) {} setTeacherMode(false); return; }
+        document.getElementById('pinError').textContent = ''; document.getElementById('pinInput').value = '';
+        document.getElementById('pinModal').classList.add('is-open');
+      };
+      window.openTeacherPortal = function () {
+        let hasAuth = false; try { hasAuth = sessionStorage.getItem('ld-coordinator-auth') === 'granted'; } catch (_) {}
+        if (hasAuth) { window.location.href = TEACHER_GUIDE_URL; return; }
+        pendingPortalRedirect = true; document.getElementById('pinError').textContent = ''; document.getElementById('pinInput').value = '';
+        document.getElementById('pinModal').classList.add('is-open');
+      };
+      window.closePinModal = function () { pendingPortalRedirect = false; document.getElementById('pinModal').classList.remove('is-open'); };
+      window.submitPin = function (e) {
+        e.preventDefault();
+        if (isValidTeacherPin((document.getElementById('pinInput').value || '').trim())) {
+          const go = pendingPortalRedirect; pendingPortalRedirect = false;
+          try { sessionStorage.setItem('ld-coordinator-auth', 'granted'); } catch (_) {}
+          setTeacherMode(true); window.closePinModal();
+          if (go) window.location.href = TEACHER_GUIDE_URL;
+        } else { document.getElementById('pinError').textContent = 'Incorrect PIN.'; }
+      };
+
+      function getStudentName() {
+        const pn = (new URLSearchParams(window.location.search).get('name') || '').trim();
+        if (pn) { try { localStorage.setItem('ld_student_name', pn); } catch (_) {} return pn; }
+        try { return (localStorage.getItem('ld_student_name') || '').trim() || 'Guest'; } catch (_) { return 'Guest'; }
+      }
+      function updateNavLinks() {
+        const urlMode = new URLSearchParams(window.location.search).get('mode');
+        const name = getStudentName();
+        const q = [];
+        if (urlMode === 'explore' || urlMode === 'experience') q.push('mode=' + encodeURIComponent(urlMode));
+        if (name && name !== 'Guest') q.push('name=' + encodeURIComponent(name));
+        const qs = q.length ? '?' + q.join('&') : '';
+        const qExpl = ['mode=explore'];
+        if (name && name !== 'Guest') qExpl.push('name=' + encodeURIComponent(name));
+        const bm = document.getElementById('brandMenuLink');
+        const bk = document.getElementById('backMenuLink');
+        const ex = document.getElementById('exploreNextLink');
+        if (bm) bm.href = '../index.html' + qs;
+        if (bk) bk.href = '../index.html' + qs;
+        if (ex) ex.href = './explore.html?' + qExpl.join('&');
+      }
+      function renderStudentName() { const b = document.getElementById('studentNameBtn'); if (b) b.textContent = 'Student · ' + getStudentName(); updateNavLinks(); }
+      window.openStudentModal = function () { document.getElementById('studentNameField').value = getStudentName() === 'Guest' ? '' : getStudentName(); document.getElementById('studentModal').classList.add('is-open'); };
+      window.closeStudentModal = function () { document.getElementById('studentModal').classList.remove('is-open'); };
+      window.saveStudentModal = function (e) {
+        e.preventDefault();
+        const c = (document.getElementById('studentNameField').value || '').trim();
+        try { if (c) localStorage.setItem('ld_student_name', c); else localStorage.removeItem('ld_student_name'); } catch (_) {}
+        renderStudentName(); window.closeStudentModal();
+      };
+
+      const tabs = document.querySelectorAll('.module-tab'), panels = document.querySelectorAll('.module-panel');
+      window.goToTab = function (id) {
+        tabs.forEach(function (t) { const m = t.dataset.tab === id; t.classList.toggle('active', m); t.setAttribute('aria-selected', m ? 'true' : 'false'); });
+        panels.forEach(function (p) { p.classList.toggle('active', p.id === id); });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+      tabs.forEach(function (t) { t.addEventListener('click', function () { window.goToTab(t.dataset.tab); }); });
+
+      let currentAudio = null, activeBtn = null, origHtml = '';
+      window.playLessonAudio = function (src, btn) {
+        const st = document.getElementById('audioStatusGlobal');
+        if (currentAudio) { currentAudio.pause(); currentAudio = null; }
+        if (activeBtn) { activeBtn.innerHTML = origHtml; activeBtn = null; }
+        origHtml = btn.innerHTML; activeBtn = btn; btn.textContent = '...';
+        const audio = new Audio(src); currentAudio = audio;
+        audio.onended = function () { if (activeBtn === btn) { btn.innerHTML = origHtml; activeBtn = null; } };
+        audio.play().then(function () { if (st) st.textContent = ''; }).catch(function () {
+          if (activeBtn === btn) { btn.innerHTML = origHtml; activeBtn = null; }
+          if (st) st.textContent = 'Listen to your teacher read this aloud.';
+        });
+      };
+
+      // M01
+      const wuAns = ['clara', 'mon', 'r4'];
+      window.checkWu = function (idx, ch, btn) {
+        btn.parentElement.querySelectorAll('.choice-chip').forEach(function (b) { b.classList.remove('selected'); });
+        btn.classList.add('selected');
+        const ok = ch === wuAns[idx], st = document.getElementById('wu5-st-' + idx);
+        st.className = 'status-pill ' + (ok ? 'status-ok' : 'status-err');
+        st.textContent = ok ? 'Yes' : 'No';
+      };
+
+      // M02 Keypad
+      const kpData = [
+        { label: '1. Clara', ans: '408219', val: '' },
+        { label: '2. Diego', ans: '730562', val: '' },
+        { label: '3. Sofia', ans: '914085', val: '' }
+      ];
+      let activeSeq = 0;
+      function renderKpDisplay() {
+        const s = kpData[activeSeq].val.padEnd(6, '_');
+        document.getElementById('kpDisplay').textContent = s[0] + ' ' + s[1] + ' ' + s[2] + ' - ' + s[3] + ' ' + s[4] + ' ' + s[5];
+        document.getElementById('kpActiveLabel').textContent = kpData[activeSeq].label;
+      }
+      window.selectSeq = function (idx) {
+        activeSeq = idx;
+        [0, 1, 2].forEach(function (i) { document.getElementById('seqCard' + i).classList.toggle('is-active', i === idx); });
+        renderKpDisplay();
+      };
+      window.tapKey = function (d) {
+        if (kpData[activeSeq].val.length < 6) { kpData[activeSeq].val += d; renderKpDisplay(); }
+      };
+      window.clearKey = function () {
+        kpData[activeSeq].val = kpData[activeSeq].val.slice(0, -1); renderKpDisplay();
+      };
+      window.checkKeypad = function () {
+        const cur = kpData[activeSeq], st = document.getElementById('kp-st-' + activeSeq);
+        const ok = cur.val === cur.ans;
+        st.className = 'status-pill ' + (ok ? 'status-ok' : 'status-err');
+        st.textContent = ok ? 'Yes' : 'No';
+      };
+
+      // M03 Listening
+      const liAns = ['a', 'b', 'b'], liDone = [false, false, false];
+      window.checkLi5 = function (idx, ch, btn) {
+        btn.parentElement.querySelectorAll('.choice-chip').forEach(function (b) { b.classList.remove('selected'); });
+        btn.classList.add('selected');
+        const ok = ch === liAns[idx], st = document.getElementById('li5-st-' + idx);
+        st.className = 'status-pill ' + (ok ? 'status-ok' : 'status-err');
+        st.textContent = ok ? 'Yes' : 'No';
+        if (ok) liDone[idx] = true;
+        if (liDone.every(Boolean)) {
+          const box = document.getElementById('transcriptBox');
+          box.classList.remove('is-locked'); box.classList.add('is-unlocked');
+        }
+      };
+
+      // M05 Check & Fix
+      const fixAns = ['no', 'yes', 'no'];
+      window.checkFix5 = function (idx, ch, btn) {
+        btn.parentElement.querySelectorAll('.choice-chip').forEach(function (b) { b.classList.remove('selected'); });
+        btn.classList.add('selected');
+        const ok = ch === fixAns[idx], st = document.getElementById('fix5-st-' + idx);
+        st.className = 'status-pill ' + (ok ? 'status-ok' : 'status-err');
+        st.textContent = ok ? 'Yes' : 'No';
+      };
+
+      // M06 Pair Practice
+      const pairCards = [
+        { name: 'Clara', day: 'Monday', p1: '470', p2: '923', disp: '4-7-0 · 9-2-3' },
+        { name: 'Diego', day: 'Wednesday', p1: '106', p2: '582', disp: '1-0-6 · 5-8-2' },
+        { name: 'Mateo', day: 'Friday', p1: '729', p2: '046', disp: '7-2-9 · 0-4-6' }
+      ];
+      let activeCard = 0, sourceHidden = false;
+      function renderPairCard() {
+        const c = pairCards[activeCard];
+        document.getElementById('srcName').textContent = c.name;
+        document.getElementById('srcDay').textContent = c.day;
+        document.getElementById('recName').textContent = c.name;
+        document.getElementById('recDay').textContent = c.day;
+        document.getElementById('srcPhone').textContent = sourceHidden ? '• • • · • • •' : c.disp;
+        const eye = document.getElementById('eyeIconSvg');
+        eye.innerHTML = sourceHidden
+          ? '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/>'
+          : '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>';
+      }
+      window.selectPairCard = function (idx) {
+        activeCard = idx;
+        [0, 1, 2].forEach(function (i) { document.getElementById('cardBtn' + i).classList.toggle('selected', i === idx); });
+        const i1 = document.getElementById('pairP1'), i2 = document.getElementById('pairP2');
+        i1.value = ''; i2.value = ''; i1.className = 'phone-part-input'; i2.className = 'phone-part-input';
+        const st = document.getElementById('pairCheckStatus'); st.className = 'status-pill'; st.textContent = '';
+        renderPairCard();
+      };
+      window.toggleSourceMask = function () { sourceHidden = !sourceHidden; renderPairCard(); };
+      window.checkPairRecord = function () {
+        const c = pairCards[activeCard];
+        const i1 = document.getElementById('pairP1'), i2 = document.getElementById('pairP2');
+        const v1 = i1.value.replace(/\D/g, ''), v2 = i2.value.replace(/\D/g, '');
+        const ok1 = v1 === c.p1, ok2 = v2 === c.p2;
+        i1.className = 'phone-part-input ' + (ok1 ? 'is-ok' : 'is-err');
+        i2.className = 'phone-part-input ' + (ok2 ? 'is-ok' : 'is-err');
+        const st = document.getElementById('pairCheckStatus');
+        st.className = 'status-pill ' + (ok1 && ok2 ? 'status-ok' : 'status-err');
+        st.textContent = (ok1 && ok2) ? 'Yes' : 'No';
+      };
+      window.selectSupport = function (lvl, btn) {
+        btn.parentElement.querySelectorAll('.choice-chip').forEach(function (b) { b.classList.remove('selected'); });
+        btn.classList.add('selected');
+      };
+
+      window.addEventListener('DOMContentLoaded', function () {
+        renderStudentName();
+        renderKpDisplay();
+        renderPairCard();
+        let hasAuth = false; try { hasAuth = sessionStorage.getItem('ld-coordinator-auth') === 'granted'; } catch (_) {}
+        if (hasAuth) setTeacherMode(true);
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PA-05 Explore &middot; Phone Numbers &amp; Contact Exchange | L&amp;D Studio</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="../../../assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-950: #071527; --navy-900: #001F54; --navy-700: #133E68;
+      --teal-800: #0F766E; --teal-700: #007A87; --teal-500: #14B8A6; --teal-50: #F0FDFA;
+      --gold-600: #B57C00; --gold-500: #D4A843; --gold-400: #E5A922; --gold-100: #FEF8EB; --gold-border: rgba(212, 168, 67, 0.35);
+      --white: #FFFFFF; --slate-50: #F8FAFC; --slate-100: #F1F5F9; --slate-200: #E2E8F0; --slate-300: #CBD5E1; --slate-500: #64748B; --slate-600: #475569; --slate-700: #334155; --slate-900: #0A192F;
+      --danger-600: #DC2626; --danger-50: #FEF2F2;
+      --radius-sm: 8px; --radius-md: 12px; --radius-lg: 18px; --radius-full: 9999px;
+      --shadow-sm: 0 2px 6px rgba(10, 25, 47, 0.05); --shadow-md: 0 10px 26px -6px rgba(10, 25, 47, 0.09);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: var(--slate-50); color: var(--slate-900); line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; }
+    .font-mono { font-family: 'IBM Plex Mono', monospace; }
+    .svg-ico { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; display: inline-block; vertical-align: middle; }
+    .svg-ico-sm { width: 15px; height: 15px; }
+
+    .site-header { background: var(--navy-950); border-bottom: 1px solid rgba(212, 168, 67, 0.25); color: var(--white); position: sticky; top: 0; z-index: 100; }
+    .header-inner { max-width: 1060px; margin: 0 auto; padding: 0 24px; height: 68px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .brand-lockup { display: inline-flex; align-items: center; gap: 14px; text-decoration: none; color: inherit; }
+    .brand-logo-wrap { display: inline-flex; align-items: center; height: 46px; overflow: hidden; }
+    .brand-logo-white { height: 84px; width: auto; object-fit: contain; margin: -19px 0; display: block; }
+    .brand-divider { width: 1px; height: 20px; background: rgba(255, 255, 255, 0.18); }
+    .brand-course-label { font-size: 13px; font-weight: 600; color: var(--slate-200); }
+    .header-actions { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .header-btn { background: none; border: none; font-family: inherit; font-size: 13px; font-weight: 700; color: var(--gold-500); cursor: pointer; }
+    .header-back { color: var(--slate-200); text-decoration: none; font-size: 13px; font-weight: 600; }
+
+    .page-container { max-width: 1060px; width: 100%; margin: 0 auto; padding: 28px 24px 64px; flex: 1; }
+    .hero-banner {
+      border-radius: var(--radius-lg); padding: 34px 36px; margin-bottom: 24px; color: var(--white);
+      background: linear-gradient(120deg, rgba(7, 21, 39, 0.94) 0%, rgba(15, 118, 110, 0.82) 100%), url('../../../assets/pre-a1/unit-04-time-contacts.jpg') center/cover no-repeat;
+      border: 1px solid rgba(20, 184, 166, 0.35); box-shadow: var(--shadow-md);
+    }
+    .hero-title { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; margin-bottom: 6px; }
+    .hero-title span { color: var(--gold-400); }
+    .hero-sub { font-size: 0.95rem; color: var(--slate-200); }
+    .audio-status-bar { font-family: 'IBM Plex Mono', monospace; font-size: 0.76rem; color: var(--gold-600); font-weight: 600; min-height: 20px; margin-bottom: 12px; }
+
+    .lab-card { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-lg); padding: 26px; margin-bottom: 20px; box-shadow: var(--shadow-sm); }
+    .lab-kicker { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; color: var(--teal-700); margin-bottom: 4px; }
+    .lab-title { font-size: 1.25rem; font-weight: 800; color: var(--navy-900); margin-bottom: 4px; }
+    .lab-lead { font-size: 0.9rem; color: var(--slate-600); margin-bottom: 16px; }
+
+    .item-row { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 14px 16px; margin-bottom: 12px; display: flex; flex-direction: column; gap: 10px; }
+    .choice-chip { background: var(--white); border: 1px solid var(--slate-300); border-radius: var(--radius-full); padding: 7px 14px; font-family: inherit; font-size: 0.85rem; font-weight: 600; color: var(--slate-800); cursor: pointer; }
+    .choice-chip.selected { background: var(--teal-700); color: var(--white); border-color: var(--teal-700); }
+    .audio-btn { display: inline-flex; align-items: center; gap: 6px; background: var(--teal-50); color: var(--teal-800); border: 1px solid rgba(15, 118, 110, 0.25); border-radius: var(--radius-full); padding: 6px 13px; font-family: inherit; font-size: 0.78rem; font-weight: 700; cursor: pointer; align-self: flex-start; }
+    .audio-btn:hover { background: var(--teal-700); color: var(--white); }
+    .status-pill { display: inline-block; font-family: 'IBM Plex Mono', monospace; font-size: 0.74rem; font-weight: 700; padding: 3px 10px; border-radius: var(--radius-full); }
+    .status-ok { background: var(--teal-50); color: var(--teal-800); border: 1px solid rgba(15, 118, 110, 0.25); }
+    .status-err { background: var(--danger-50); color: var(--danger-600); border: 1px solid rgba(220, 38, 38, 0.25); }
+
+    .keypad-layout { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; align-items: start; }
+    .seq-card { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; cursor: pointer; margin-bottom: 10px; }
+    .seq-card.is-active { background: var(--white); border-color: var(--teal-700); box-shadow: var(--shadow-sm); }
+    .keypad-panel { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+    .digit-screen { background: var(--navy-950); color: var(--gold-400); border: 1px solid var(--gold-border); border-radius: var(--radius-sm); padding: 12px 14px; font-family: 'IBM Plex Mono', monospace; font-size: 1.45rem; font-weight: 700; letter-spacing: 0.12em; text-align: center; }
+    .keypad-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .key-btn { background: var(--white); border: 1px solid var(--slate-300); border-radius: var(--radius-sm); padding: 11px 8px; font-family: 'IBM Plex Mono', monospace; font-size: 1.1rem; font-weight: 700; color: var(--navy-900); cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+    .key-sub { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.66rem; font-weight: 700; color: var(--teal-800); }
+    .key-btn.key-action { background: var(--slate-100); }
+    .key-btn.key-ok { background: var(--teal-700); color: var(--white); border-color: var(--teal-700); }
+
+    .split-phone-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .phone-part-input { width: 106px; padding: 9px 10px; border: 1px solid var(--slate-300); border-radius: var(--radius-sm); font-family: 'IBM Plex Mono', monospace; font-size: 1.15rem; font-weight: 700; text-align: center; letter-spacing: 0.12em; color: var(--navy-900); background: var(--white); }
+    .phone-part-input.is-ok { border-color: var(--teal-700); background: var(--teal-50); }
+    .phone-part-input.is-err { border-color: var(--danger-600); background: var(--danger-50); }
+    .phone-dash { font-family: 'IBM Plex Mono', monospace; font-size: 1.25rem; font-weight: 700; color: var(--slate-500); }
+    .given-meta { font-size: 0.86rem; color: var(--slate-700); font-weight: 700; }
+    .given-meta span { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; color: var(--teal-800); margin-right: 4px; }
+    .draft-num { font-family: 'IBM Plex Mono', monospace; font-size: 1.18rem; font-weight: 800; color: var(--navy-900); letter-spacing: 0.08em; }
+
+    .teacher-key-box { display: none; background: var(--gold-100); border: 1px solid var(--gold-border); border-radius: var(--radius-md); padding: 18px; margin-bottom: 20px; }
+    body.teacher-mode .teacher-key-box { display: block; }
+    .teacher-key-box h3 { font-size: 1rem; color: var(--navy-900); margin-bottom: 8px; }
+    .teacher-key-box ul { padding-left: 18px; font-size: 0.86rem; color: var(--slate-700); }
+    .teacher-key-box li { margin-bottom: 5px; }
+
+    .studio-site-footer { background: var(--navy-950); border-top: 1px solid rgba(212, 168, 67, 0.28); color: var(--slate-200); padding: 24px; margin-top: 24px; }
+    .footer-inner { max-width: 1060px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; font-size: 0.84rem; }
+    .footer-logo-wrap { display: inline-flex; align-items: center; height: 32px; overflow: hidden; }
+    .footer-logo-white { height: 60px; width: auto; object-fit: contain; margin: -14px 0; display: block; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; font-family: inherit; font-size: 0.84rem; font-weight: 700; padding: 9px 16px; border-radius: var(--radius-sm); border: 1px solid transparent; cursor: pointer; text-decoration: none; }
+    .btn-primary { background: var(--navy-900); color: var(--white); }
+    .btn-outline { background: var(--white); color: var(--navy-900); border-color: var(--slate-300); }
+    .btn-icon { width: 38px; height: 38px; padding: 0; }
+    .text-input { width: 100%; padding: 9px 12px; border: 1px solid var(--slate-300); border-radius: var(--radius-sm); font-family: inherit; font-size: 0.9rem; background: var(--white); }
+
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(7, 21, 39, 0.72); z-index: 300; align-items: center; justify-content: center; padding: 20px; }
+    .modal-backdrop.is-open { display: flex; }
+    .modal-card { background: var(--white); border-radius: var(--radius-lg); padding: 24px; width: 100%; max-width: 420px; }
+
+    @media print {
+      .site-header, .print-hide, .studio-site-footer, .teacher-key-box, body.teacher-mode .teacher-key-box, .modal-backdrop { display: none !important; }
+    }
+    @media (max-width: 720px) {
+      .brand-divider, .brand-course-label { display: none; }
+      .page-container { padding: 18px 14px 48px; }
+      .lab-card { padding: 18px 14px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../index.html?mode=explore" class="brand-lockup" id="brandMenuLink">
+        <span class="brand-logo-wrap">
+          <img src="../../../assets/logo-white-lockup.webp" onerror="this.onerror=null;this.src='https://learning-development-studio.github.io/english-hub/assets/logo-white-lockup.webp';" alt="Learning &amp; Development Studio" class="brand-logo-white">
+        </span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-course-label">Pre-A1 &middot; PA-05 Explore</span>
+      </a>
+      <div class="header-actions">
+        <button type="button" class="header-btn" id="teacherToggleBtn" onclick="openTeacherModal()">Teacher's Version &#8599;</button>
+        <a href="./index.html" class="header-back" id="expLessonLink">Experience Lesson &#8599;</a>
+        <a href="../index.html?mode=explore" class="header-back" id="backMenuLink">&larr; Back to Menu</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <header class="hero-banner">
+      <h1 class="hero-title">PA-05 Explore &middot; <span>Phone Numbers &amp; Contact Exchange</span></h1>
+      <p class="hero-sub">Practice 6-digit phone numbers (3 + 3), zero, echo checks, and writing.</p>
+    </header>
+
+    <div class="audio-status-bar" id="audioStatusGlobal" aria-live="polite"></div>
+
+    <div class="teacher-key-box">
+      <h3>Teacher Answer Key (Hidden from Students &amp; Print)</h3>
+      <ul>
+        <li><strong>Part 01 (Listen &amp; Pick):</strong> 1) <code>2-5-0 &middot; 6-1-8</code>, 2) <code>8-0-4 &middot; 3-9-7</code>, 3) <code>1-9-3 &middot; 0-5-2</code>.</li>
+        <li><strong>Part 02 (Digit Keypad):</strong> 1) <code>701-486</code>, 2) <code>369-024</code>.</li>
+        <li><strong>Part 03 (Echo Check &mdash; producci&oacute;n oral = auto-chequeo, NO evidencia oral):</strong> 1) <code>Yes.</code> (<code>4-2-0 &middot; 7-1-5</code>), 2) <code>No.</code> (audio <code>6-8-1 &middot; 3-0-9?</code>, auto-chequeo oral: <code>No, 6-8-5 &middot; 3-0-9.</code>), 3) <code>No.</code> (audio <code>5-0-7 &middot; 8-4-2?</code>, auto-chequeo oral: <code>No, 5-0-7 &middot; 8-4-9.</code>).</li>
+        <li><strong>Part 04 (Write 3 + 3 &mdash; NAME y DAY son solo contexto dado):</strong> 1) <code>940-263</code>, 2) <code>108-537</code>.</li>
+      </ul>
+    </div>
+
+    <!-- PART 01 -->
+    <section class="lab-card">
+      <div class="lab-kicker">Part 01 &middot; 3 + 3</div>
+      <h2 class="lab-title">Listen &amp; Tap</h2>
+      <p class="lab-lead">1. Listen. 2. Tap the phone number.</p>
+
+      <div class="item-row">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <strong>1.</strong>
+          <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pa05-exp-1.mp3', this)">
+            <svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg> Listen
+          </button>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <button type="button" class="choice-chip font-mono" onclick="checkP1(0, 'a', this)">2-5-0 &middot; 6-1-8</button>
+          <button type="button" class="choice-chip font-mono" onclick="checkP1(0, 'b', this)">2-5-0 &middot; 6-8-1</button>
+          <button type="button" class="choice-chip font-mono" onclick="checkP1(0, 'c', this)">2-0-5 &middot; 6-1-8</button>
+          <span class="status-pill" id="p1-st-0"></span>
+        </div>
+      </div>
+
+      <div class="item-row">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <strong>2.</strong>
+          <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pa05-exp-2.mp3', this)">
+            <svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg> Listen
+          </button>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <button type="button" class="choice-chip font-mono" onclick="checkP1(1, 'a', this)">8-4-0 &middot; 3-9-7</button>
+          <button type="button" class="choice-chip font-mono" onclick="checkP1(1, 'b', this)">8-0-4 &middot; 3-9-7</button>
+          <button type="button" class="choice-chip font-mono" onclick="checkP1(1, 'c', this)">8-0-4 &middot; 3-7-9</button>
+          <span class="status-pill" id="p1-st-1"></span>
+        </div>
+      </div>
+
+      <div class="item-row">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <strong>3.</strong>
+          <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pa05-exp-3.mp3', this)">
+            <svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg> Listen
+          </button>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <button type="button" class="choice-chip font-mono" onclick="checkP1(2, 'a', this)">1-9-3 &middot; 0-5-2</button>
+          <button type="button" class="choice-chip font-mono" onclick="checkP1(2, 'b', this)">1-9-3 &middot; 0-2-5</button>
+          <button type="button" class="choice-chip font-mono" onclick="checkP1(2, 'c', this)">1-3-9 &middot; 0-5-2</button>
+          <span class="status-pill" id="p1-st-2"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PART 02 -->
+    <section class="lab-card">
+      <div class="lab-kicker">Part 02 &middot; 0&ndash;9 (zero)</div>
+      <h2 class="lab-title">Keypad</h2>
+      <p class="lab-lead">1. Listen. 2. Tap 6 numbers (3 + 3).</p>
+
+      <div class="keypad-layout">
+        <div>
+          <div class="seq-card is-active" id="eSeq0" onclick="selectExpSeq(0)">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong>1.</strong>
+              <span class="status-pill" id="ekp-st-0"></span>
+            </div>
+            <button type="button" class="audio-btn" onclick="event.stopPropagation(); selectExpSeq(0); playLessonAudio('./audio/pa05-exp-4.mp3', this)">
+              <svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg> Listen 1
+            </button>
+          </div>
+          <div class="seq-card" id="eSeq1" onclick="selectExpSeq(1)">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong>2.</strong>
+              <span class="status-pill" id="ekp-st-1"></span>
+            </div>
+            <button type="button" class="audio-btn" onclick="event.stopPropagation(); selectExpSeq(1); playLessonAudio('./audio/pa05-exp-5.mp3', this)">
+              <svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg> Listen 2
+            </button>
+          </div>
+        </div>
+
+        <div class="keypad-panel">
+          <div class="digit-screen" id="ekpDisplay">_ _ _ - _ _ _</div>
+          <div class="keypad-grid">
+            <button type="button" class="key-btn" onclick="tapExpKey('1')">1</button>
+            <button type="button" class="key-btn" onclick="tapExpKey('2')">2</button>
+            <button type="button" class="key-btn" onclick="tapExpKey('3')">3</button>
+            <button type="button" class="key-btn" onclick="tapExpKey('4')">4</button>
+            <button type="button" class="key-btn" onclick="tapExpKey('5')">5</button>
+            <button type="button" class="key-btn" onclick="tapExpKey('6')">6</button>
+            <button type="button" class="key-btn" onclick="tapExpKey('7')">7</button>
+            <button type="button" class="key-btn" onclick="tapExpKey('8')">8</button>
+            <button type="button" class="key-btn" onclick="tapExpKey('9')">9</button>
+            <button type="button" class="key-btn key-action" onclick="clearExpKey()" aria-label="Delete last digit">
+              <svg class="svg-ico" viewBox="0 0 24 24"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/><line x1="18" y1="9" x2="12" y2="15"/><line x1="12" y1="9" x2="18" y2="15"/></svg>
+            </button>
+            <button type="button" class="key-btn" onclick="tapExpKey('0')">0<span class="key-sub">zero</span></button>
+            <button type="button" class="key-btn key-ok" onclick="checkExpKp()" aria-label="Verify number">
+              <svg class="svg-ico" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PART 03 -->
+    <section class="lab-card">
+      <div class="lab-kicker">Part 03 &middot; Yes / No</div>
+      <h2 class="lab-title">Check the Number</h2>
+      <p class="lab-lead">1. Look at the number. 2. Listen. 3. Tap Yes or No and say it aloud.</p>
+
+      <div class="item-row">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <span class="draft-num">1. 4-2-0 &middot; 7-1-5</span>
+          <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pa05-exp-6.mp3', this)">
+            <svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg> Listen
+          </button>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <button type="button" class="choice-chip" onclick="checkP3(0, 'yes', this)">Yes.</button>
+          <button type="button" class="choice-chip" onclick="checkP3(0, 'no', this)">No.</button>
+          <span class="status-pill" id="p3-st-0"></span>
+        </div>
+      </div>
+
+      <div class="item-row">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <span class="draft-num">2. 6-8-5 &middot; 3-0-9</span>
+          <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pa05-exp-7.mp3', this)">
+            <svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg> Listen
+          </button>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <button type="button" class="choice-chip" onclick="checkP3(1, 'yes', this)">Yes.</button>
+          <button type="button" class="choice-chip" onclick="checkP3(1, 'no', this)">No.</button>
+          <span class="status-pill" id="p3-st-1"></span>
+        </div>
+      </div>
+
+      <div class="item-row">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <span class="draft-num">3. 5-0-7 &middot; 8-4-9</span>
+          <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pa05-exp-8.mp3', this)">
+            <svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg> Listen
+          </button>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <button type="button" class="choice-chip" onclick="checkP3(2, 'yes', this)">Yes.</button>
+          <button type="button" class="choice-chip" onclick="checkP3(2, 'no', this)">No.</button>
+          <span class="status-pill" id="p3-st-2"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PART 04 -->
+    <section class="lab-card">
+      <div class="lab-kicker">Part 04 &middot; Write 3 + 3</div>
+      <h2 class="lab-title">PHONE NUMBER</h2>
+      <p class="lab-lead">1. Listen. 2. Write 3 + 3.</p>
+
+      <div class="item-row">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div class="given-meta"><span>NAME</span>Clara &nbsp;&middot;&nbsp; <span>DAY</span>Monday</div>
+          <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pa05-exp-9.mp3', this)">
+            <svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg> Listen 1
+          </button>
+        </div>
+        <div class="split-phone-row">
+          <input type="text" id="p4a1" class="phone-part-input" maxlength="3" inputmode="numeric" pattern="[0-9]{3}" placeholder="___" autocomplete="off" aria-label="Card 1 first 3 digits">
+          <span class="phone-dash">-</span>
+          <input type="text" id="p4a2" class="phone-part-input" maxlength="3" inputmode="numeric" pattern="[0-9]{3}" placeholder="___" autocomplete="off" aria-label="Card 1 last 3 digits">
+          <button type="button" class="btn btn-primary btn-icon" onclick="checkP4(0)" aria-label="Check number 1">
+            <svg class="svg-ico" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          </button>
+          <span class="status-pill" id="p4-st-0"></span>
+        </div>
+      </div>
+
+      <div class="item-row">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div class="given-meta"><span>NAME</span>Diego &nbsp;&middot;&nbsp; <span>DAY</span>Friday</div>
+          <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/pa05-exp-10.mp3', this)">
+            <svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg> Listen 2
+          </button>
+        </div>
+        <div class="split-phone-row">
+          <input type="text" id="p4b1" class="phone-part-input" maxlength="3" inputmode="numeric" pattern="[0-9]{3}" placeholder="___" autocomplete="off" aria-label="Card 2 first 3 digits">
+          <span class="phone-dash">-</span>
+          <input type="text" id="p4b2" class="phone-part-input" maxlength="3" inputmode="numeric" pattern="[0-9]{3}" placeholder="___" autocomplete="off" aria-label="Card 2 last 3 digits">
+          <button type="button" class="btn btn-primary btn-icon" onclick="checkP4(1)" aria-label="Check number 2">
+            <svg class="svg-ico" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          </button>
+          <span class="status-pill" id="p4-st-1"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="studio-site-footer">
+    <div class="footer-inner">
+      <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+        <span class="footer-logo-wrap">
+          <img src="../../../assets/logo-white-lockup.webp" onerror="this.onerror=null;this.src='https://learning-development-studio.github.io/english-hub/assets/logo-white-lockup.webp';" alt="Learning &amp; Development Studio" class="footer-logo-white">
+        </span>
+        <div>Learning &amp; Development Studio &middot; Educate &bull; Design &bull; Grow &middot; Pre-A1 &middot; PA-05 Explore</div>
+      </div>
+      <a href="../index.html?mode=explore" class="btn btn-outline print-hide" id="footerBackLink">&larr; Back to Menu</a>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="pinModal" role="dialog" aria-modal="true" onclick="if(event.target===this)closePinModal()">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:0.74rem; font-weight:700; color:var(--teal-700); text-transform:uppercase;">Faculty Access</div>
+      <h3 style="margin:6px 0 8px;">Teacher's Version</h3>
+      <form onsubmit="submitPin(event)">
+        <input type="password" id="pinInput" class="text-input" placeholder="Faculty PIN" required>
+        <div id="pinError" style="color:var(--danger-600); font-size:0.82rem; font-weight:600; min-height:18px; margin-top:6px;"></div>
+        <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:14px;">
+          <button type="button" class="btn btn-outline" onclick="closePinModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Unlock</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const TEACHER_PIN_HASHES = ['d21f960d', '745058e0'];
+      function isValidTeacherPin(pin) {
+        let h = 2166136261;
+        for (let i = 0; i < pin.length; i++) { h ^= pin.charCodeAt(i); h = Math.imul(h, 16777619); }
+        return TEACHER_PIN_HASHES.includes((h >>> 0).toString(16));
+      }
+      function setTeacherMode(active) {
+        document.body.classList.toggle('teacher-mode', active);
+        const btn = document.getElementById('teacherToggleBtn');
+        if (btn) btn.innerHTML = active ? "Teacher's Version (On) &times;" : "Teacher's Version &#8599;";
+      }
+      window.openTeacherModal = function () {
+        if (document.body.classList.contains('teacher-mode')) { try { sessionStorage.removeItem('ld-coordinator-auth'); } catch (_) {} setTeacherMode(false); return; }
+        document.getElementById('pinError').textContent = ''; document.getElementById('pinInput').value = '';
+        document.getElementById('pinModal').classList.add('is-open');
+      };
+      window.closePinModal = function () { document.getElementById('pinModal').classList.remove('is-open'); };
+      window.submitPin = function (e) {
+        e.preventDefault();
+        if (isValidTeacherPin((document.getElementById('pinInput').value || '').trim())) {
+          try { sessionStorage.setItem('ld-coordinator-auth', 'granted'); } catch (_) {}
+          setTeacherMode(true); window.closePinModal();
+        } else { document.getElementById('pinError').textContent = 'Incorrect PIN.'; }
+      };
+
+      function updateNavLinks() {
+        const params = new URLSearchParams(window.location.search);
+        const name = (params.get('name') || '').trim() || (function () { try { return (localStorage.getItem('ld_student_name') || '').trim(); } catch (_) { return ''; } })();
+        const qMenu = ['mode=explore'];
+        const qExp = ['mode=experience'];
+        if (name && name !== 'Guest') { qMenu.push('name=' + encodeURIComponent(name)); qExp.push('name=' + encodeURIComponent(name)); }
+        ['brandMenuLink', 'backMenuLink', 'footerBackLink'].forEach(function (id) {
+          const el = document.getElementById(id); if (el) el.href = '../index.html?' + qMenu.join('&');
+        });
+        const ex = document.getElementById('expLessonLink'); if (ex) ex.href = './index.html?' + qExp.join('&');
+      }
+
+      let currentAudio = null, activeBtn = null, origHtml = '';
+      window.playLessonAudio = function (src, btn) {
+        const st = document.getElementById('audioStatusGlobal');
+        if (currentAudio) { currentAudio.pause(); currentAudio = null; }
+        if (activeBtn) { activeBtn.innerHTML = origHtml; activeBtn = null; }
+        origHtml = btn.innerHTML; activeBtn = btn; btn.textContent = '...';
+        const audio = new Audio(src); currentAudio = audio;
+        audio.onended = function () { if (activeBtn === btn) { btn.innerHTML = origHtml; activeBtn = null; } };
+        audio.play().then(function () { if (st) st.textContent = ''; }).catch(function () {
+          if (activeBtn === btn) { btn.innerHTML = origHtml; activeBtn = null; }
+          if (st) st.textContent = 'Listen to your teacher read this aloud.';
+        });
+      };
+
+      // Part 01
+      const p1Ans = ['a', 'b', 'a'];
+      window.checkP1 = function (idx, ch, btn) {
+        btn.parentElement.querySelectorAll('.choice-chip').forEach(function (b) { b.classList.remove('selected'); });
+        btn.classList.add('selected');
+        const ok = ch === p1Ans[idx], st = document.getElementById('p1-st-' + idx);
+        st.className = 'status-pill ' + (ok ? 'status-ok' : 'status-err');
+        st.textContent = ok ? 'Yes' : 'No';
+      };
+
+      // Part 02 Keypad
+      const expKp = [
+        { ans: '701486', val: '' },
+        { ans: '369024', val: '' }
+      ];
+      let activeExpSeq = 0;
+      function renderExpKp() {
+        const s = expKp[activeExpSeq].val.padEnd(6, '_');
+        document.getElementById('ekpDisplay').textContent = s[0] + ' ' + s[1] + ' ' + s[2] + ' - ' + s[3] + ' ' + s[4] + ' ' + s[5];
+      }
+      window.selectExpSeq = function (idx) {
+        activeExpSeq = idx;
+        [0, 1].forEach(function (i) { document.getElementById('eSeq' + i).classList.toggle('is-active', i === idx); });
+        renderExpKp();
+      };
+      window.tapExpKey = function (d) { if (expKp[activeExpSeq].val.length < 6) { expKp[activeExpSeq].val += d; renderExpKp(); } };
+      window.clearExpKey = function () { expKp[activeExpSeq].val = expKp[activeExpSeq].val.slice(0, -1); renderExpKp(); };
+      window.checkExpKp = function () {
+        const ok = expKp[activeExpSeq].val === expKp[activeExpSeq].ans;
+        const st = document.getElementById('ekp-st-' + activeExpSeq);
+        st.className = 'status-pill ' + (ok ? 'status-ok' : 'status-err');
+        st.textContent = ok ? 'Yes' : 'No';
+      };
+
+      // Part 03 Echo Check
+      const p3Ans = ['yes', 'no', 'no'];
+      window.checkP3 = function (idx, ch, btn) {
+        btn.parentElement.querySelectorAll('.choice-chip').forEach(function (b) { b.classList.remove('selected'); });
+        btn.classList.add('selected');
+        const ok = ch === p3Ans[idx], st = document.getElementById('p3-st-' + idx);
+        st.className = 'status-pill ' + (ok ? 'status-ok' : 'status-err');
+        st.textContent = ok ? 'Yes' : 'No';
+      };
+
+      // Part 04 Write 3+3 block-by-block validation
+      const p4Keys = [
+        { i1: 'p4a1', i2: 'p4a2', k1: '940', k2: '263' },
+        { i1: 'p4b1', i2: 'p4b2', k1: '108', k2: '537' }
+      ];
+      window.checkP4 = function (idx) {
+        const cfg = p4Keys[idx];
+        const e1 = document.getElementById(cfg.i1), e2 = document.getElementById(cfg.i2);
+        const v1 = e1.value.replace(/\D/g, ''), v2 = e2.value.replace(/\D/g, '');
+        const ok1 = v1 === cfg.k1, ok2 = v2 === cfg.k2;
+        e1.className = 'phone-part-input ' + (ok1 ? 'is-ok' : 'is-err');
+        e2.className = 'phone-part-input ' + (ok2 ? 'is-ok' : 'is-err');
+        const st = document.getElementById('p4-st-' + idx);
+        st.className = 'status-pill ' + (ok1 && ok2 ? 'status-ok' : 'status-err');
+        st.textContent = (ok1 && ok2) ? 'Yes' : 'No';
+      };
+
+      window.addEventListener('DOMContentLoaded', function () {
+        updateNavLinks();
+        renderExpKp();
+        let hasAuth = false; try { hasAuth = sessionStorage.getItem('ld-coordinator-auth') === 'granted'; } catch (_) {}
+        if (hasAuth) setTeacherMode(true);
+      });
+    })();
+  </script>
+</body>
+</html>
