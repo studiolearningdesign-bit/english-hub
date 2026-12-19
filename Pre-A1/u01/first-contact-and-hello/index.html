@@ -1928,13 +1928,17 @@
       }
 
       function updateNavLinks() {
+        const urlMode = new URLSearchParams(window.location.search).get('mode');
         const q = [];
+        if (urlMode === 'explore' || urlMode === 'experience') q.push('mode=' + encodeURIComponent(urlMode));
         const name = getStudentName();
         if (name && name !== 'Guest') q.push('name=' + encodeURIComponent(name));
         const qs = q.length ? '?' + q.join('&') : '';
+        const qExpl = ['mode=explore'];
+        if (name && name !== 'Guest') qExpl.push('name=' + encodeURIComponent(name));
         document.getElementById('brandMenuLink').href = '../index.html' + qs;
         document.getElementById('backMenuLink').href = '../index.html' + qs;
-        document.getElementById('exploreNextLink').href = './explore.html' + qs;
+        document.getElementById('exploreNextLink').href = './explore.html?' + qExpl.join('&');
       }
 
       window.openStudentModal = function () {
