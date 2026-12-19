@@ -12,51 +12,84 @@
     :root {
       --navy-950: #071527; --navy-900: #001F54; --navy-700: #133E68;
       --gold-600: #B57C00; --gold-500: #D4A843; --gold-400: #E5A922; --gold-border: rgba(212, 168, 67, 0.35);
-      --teal-800: #0F766E; --teal-700: #007A87; --teal-50: #F0FDFA;
-      --slate-50: #F8FAFC; --slate-100: #F1F5F9; --slate-200: #E2E8F0; --slate-500: #64748B; --slate-600: #475569; --slate-900: #0A192F;
-      --white: #FFFFFF; --radius-md: 12px; --radius-lg: 18px; --radius-full: 9999px; --shadow-sm: 0 2px 6px rgba(10, 25, 47, 0.05);
+      --teal-800: #0F766E; --teal-700: #007A87; --teal-500: #14B8A6; --teal-50: #F0FDFA;
+      --slate-50: #F8FAFC; --slate-100: #F1F5F9; --slate-200: #E2E8F0; --slate-300: #CBD5E1; --slate-500: #64748B; --slate-600: #475569; --slate-700: #334155; --slate-900: #0A192F;
+      --danger-600: #DC2626; --white: #FFFFFF;
+      --radius-sm: 8px; --radius-md: 12px; --radius-lg: 18px; --radius-full: 9999px;
+      --shadow-sm: 0 2px 6px rgba(10, 25, 47, 0.05); --shadow-md: 0 8px 24px -4px rgba(10, 25, 47, 0.08);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; background: var(--slate-50); color: var(--slate-900); line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; }
-    .site-header { background: rgba(7, 21, 39, 0.94); border-bottom: 1px solid rgba(212, 168, 67, 0.28); color: var(--white); position: sticky; top: 0; z-index: 100; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; background: var(--slate-50); color: var(--slate-900); line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+    .site-header { background: rgba(7, 21, 39, 0.94); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(212, 168, 67, 0.28); color: var(--white); position: sticky; top: 0; z-index: 100; }
     .header-inner { max-width: 1320px; margin: 0 auto; padding: 0 24px; height: 72px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
-    .brand-lockup { display: inline-flex; align-items: center; gap: 14px; text-decoration: none; color: inherit; }
-    .brand-logo-wrap { display: inline-flex; align-items: center; height: 52px; overflow: hidden; }
+    .brand-lockup { display: inline-flex; align-items: center; gap: 14px; text-decoration: none; color: inherit; min-width: 0; }
+    .brand-logo-wrap { display: inline-flex; align-items: center; height: 52px; overflow: hidden; flex-shrink: 0; }
     .brand-logo-white { height: 92px; width: auto; object-fit: contain; margin: -20px 0; display: block; }
     .brand-divider { width: 1px; height: 22px; background: rgba(255, 255, 255, 0.18); }
-    .brand-course-label { font-size: 13px; font-weight: 600; color: var(--slate-200); }
-    .nav-back-link { color: var(--slate-200); text-decoration: none; font-size: 0.85rem; font-weight: 700; padding: 7px 16px; border-radius: var(--radius-full); border: 1px solid rgba(255, 255, 255, 0.22); }
+    .brand-course-label { font-size: 13px; font-weight: 600; color: var(--slate-200); white-space: nowrap; }
+    .header-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .header-student-btn { background: none; border: none; color: var(--slate-200); font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; padding: 4px 0; }
+    .nav-back-link { color: var(--slate-200); text-decoration: none; font-size: 0.85rem; font-weight: 700; padding: 7px 16px; border-radius: var(--radius-full); border: 1px solid rgba(255, 255, 255, 0.22); white-space: nowrap; }
     .content-wrapper { max-width: 1200px; width: 100%; margin: 0 auto; padding: 36px 24px 72px; flex: 1; }
     .workspace-hero-banner {
-      border-radius: 20px; overflow: hidden; min-height: 280px; display: flex; flex-direction: column; justify-content: center;
-      padding: 56px 48px; margin-bottom: 28px; color: var(--white); border: 1px solid rgba(212, 168, 67, 0.28);
-      background: linear-gradient(95deg, rgba(7, 21, 39, 0.94) 0%, rgba(11, 31, 58, 0.72) 52%, rgba(7, 21, 39, 0.32) 100%), url('../../assets/pre-a1/unit-05-capstone.jpg') center 35%/cover no-repeat;
+      border-radius: 20px; overflow: hidden; position: relative; min-height: 280px; display: flex; flex-direction: column; justify-content: center;
+      padding: 56px 48px; margin-bottom: 28px; color: var(--white); background-color: var(--navy-950); border: 1px solid rgba(212, 168, 67, 0.28);
+      box-shadow: 0 24px 48px -12px rgba(7, 21, 39, 0.35);
+      background-image: linear-gradient(95deg, rgba(7, 21, 39, 0.94) 0%, rgba(11, 31, 58, 0.72) 52%, rgba(7, 21, 39, 0.32) 100%), url('../../assets/pre-a1/unit-05-capstone.jpg');
+      background-size: cover; background-position: center 35%;
     }
-    .hero-title { font-size: clamp(34px, 4.2vw, 46px); font-weight: 800; line-height: 1.15; margin-bottom: 14px; }
+    .hero-title { font-size: clamp(36px, 4.4vw, 48px); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 14px; }
     .hero-title span { color: var(--gold-500); }
-    .hero-desc { font-size: 1rem; color: #E2E8F0; max-width: 62ch; }
+    .hero-desc { font-size: clamp(15px, 1.4vw, 17px); color: #E2E8F0; max-width: 62ch; }
+    .mode-switch-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; margin-bottom: 24px; padding: 12px 18px; background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); }
+    .mode-switch-group { display: inline-flex; background: var(--slate-100); border: 1px solid var(--slate-200); border-radius: var(--radius-full); padding: 4px; gap: 4px; }
+    .mode-switch-btn { border: none; background: transparent; color: var(--slate-600); font-family: inherit; font-size: 0.82rem; font-weight: 700; padding: 7px 16px; border-radius: var(--radius-full); cursor: pointer; white-space: nowrap; }
+    .mode-switch-btn.active.exp { background: var(--navy-900); color: var(--white); }
+    .mode-switch-btn.active.expl { background: var(--teal-700); color: var(--white); }
+    .mode-switch-hint { font-size: 0.84rem; font-weight: 600; color: var(--slate-600); }
     .lessons-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 22px; }
     .lesson-card { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-lg); overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow-sm); }
     .card-visual { position: relative; height: 176px; overflow: hidden; background: var(--navy-950); }
-    .card-photo { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0.88; }
-    .card-visual-gradient { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7, 21, 39, 0.12) 0%, rgba(7, 21, 39, 0.74) 100%); }
+    .card-photo { width: 100%; height: 100%; object-fit: cover; object-position: center 35%; display: block; }
+    .card-visual-gradient { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7, 21, 39, 0.12) 0%, rgba(7, 21, 39, 0.72) 100%); }
     .card-badges { position: absolute; bottom: 12px; left: 14px; right: 14px; display: flex; justify-content: space-between; align-items: center; }
     .lesson-code { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; font-weight: 700; color: var(--white); background: rgba(7, 21, 39, 0.85); border: 1px solid rgba(212, 168, 67, 0.45); padding: 4px 10px; border-radius: var(--radius-full); }
-    .status-badge { font-family: 'IBM Plex Mono', monospace; font-size: 0.68rem; font-weight: 700; color: var(--gold-400); background: rgba(7, 21, 39, 0.88); border: 1px solid rgba(212, 168, 67, 0.45); padding: 3px 10px; border-radius: var(--radius-full); text-transform: uppercase; }
+    .status-badge { font-family: 'IBM Plex Mono', monospace; font-size: 0.68rem; font-weight: 700; color: var(--teal-50); background: rgba(15, 118, 110, 0.90); border: 1px solid rgba(20, 184, 166, 0.45); padding: 3px 10px; border-radius: var(--radius-full); text-transform: uppercase; }
+    .status-badge.is-soon { color: var(--gold-400); background: rgba(7, 21, 39, 0.88); border-color: rgba(212, 168, 67, 0.45); }
     .card-body { padding: 20px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
     .lesson-title { font-size: 1.12rem; font-weight: 800; color: var(--navy-900); margin-bottom: 6px; }
     .lesson-desc { font-size: 0.9rem; color: var(--slate-600); margin-bottom: 12px; }
     .lesson-pills { display: flex; flex-wrap: wrap; gap: 6px; }
     .pill { font-size: 0.72rem; font-weight: 600; color: var(--slate-600); background: var(--slate-100); border: 1px solid var(--slate-200); padding: 3px 9px; border-radius: var(--radius-full); }
+    .explore-active .pill { background: var(--teal-50); border-color: rgba(0, 122, 135, 0.22); color: var(--teal-800); }
+    .btn-open { display: inline-flex; align-items: center; justify-content: center; width: 100%; padding: 11px 16px; border-radius: var(--radius-md); background: var(--navy-900); color: var(--white); font-size: 0.85rem; font-weight: 700; text-decoration: none; }
+    .explore-active .btn-open { background: var(--teal-700); }
     .btn-soon { display: inline-flex; align-items: center; justify-content: center; width: 100%; padding: 11px 16px; border-radius: var(--radius-md); background: var(--slate-100); border: 1px solid var(--slate-200); color: var(--slate-500); font-size: 0.85rem; font-weight: 700; cursor: default; }
     .studio-site-footer { background: var(--navy-950); border-top: 1px solid rgba(212, 168, 67, 0.28); color: var(--slate-200); padding: 28px 24px; margin-top: 24px; }
     .footer-inner { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; font-size: 0.84rem; }
+    .footer-brand-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
     .footer-logo-wrap { display: inline-flex; align-items: center; height: 36px; overflow: hidden; }
     .footer-logo-white { height: 68px; width: auto; object-fit: contain; margin: -16px 0; display: block; }
+    .footer-teacher-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .footer-teacher-link { background: transparent; color: var(--gold-400); font-family: inherit; font-size: 0.84rem; font-weight: 700; padding: 7px 15px; border-radius: var(--radius-full); border: 1px solid rgba(212, 168, 67, 0.4); cursor: pointer; }
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(7, 21, 39, 0.72); z-index: 300; align-items: center; justify-content: center; padding: 20px; }
+    .modal-backdrop.is-open { display: flex; }
+    .modal-card { background: var(--white); border-radius: var(--radius-lg); padding: 26px; width: 100%; max-width: 440px; }
+    .modal-kicker { font-family: 'IBM Plex Mono', monospace; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; color: var(--teal-700); margin-bottom: 6px; }
+    .text-input { width: 100%; padding: 10px 12px; border: 1px solid var(--slate-300); border-radius: var(--radius-sm); font-family: inherit; margin-top: 10px; }
+    .modal-error { margin-top: 8px; font-size: 0.82rem; font-weight: 600; color: var(--danger-600); min-height: 18px; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+    .btn { font-family: inherit; font-size: 0.85rem; font-weight: 700; padding: 9px 18px; border-radius: var(--radius-full); cursor: pointer; border: 1px solid transparent; }
+    .btn-outline { background: var(--white); color: var(--slate-700); border-color: var(--slate-300); }
+    .btn-primary { background: var(--navy-900); color: var(--white); }
     @media (max-width: 720px) {
+      .header-inner { height: auto; padding: 10px 16px; flex-wrap: wrap; }
       .brand-divider, .brand-course-label { display: none; }
       .content-wrapper { padding: 20px 16px 48px; }
       .workspace-hero-banner { padding: 36px 24px; min-height: 210px; }
+      .mode-switch-bar { padding: 10px 12px; }
+      .mode-switch-group { width: 100%; display: grid; grid-template-columns: 1fr 1fr; }
+      .mode-switch-btn { white-space: normal; text-align: center; line-height: 1.25; padding: 8px 8px; font-size: 0.76rem; min-width: 0; }
       .lessons-grid { grid-template-columns: 1fr; }
     }
   </style>
@@ -64,53 +97,65 @@
 <body>
   <header class="site-header">
     <div class="header-inner">
-      <a href="../../pre-a1_workspace.html" class="brand-lockup">
+      <a href="../../pre-a1_workspace.html" class="brand-lockup" id="brandHomeLink">
         <span class="brand-logo-wrap">
           <img src="../../assets/logo-white-lockup.webp" onerror="this.onerror=null;this.src='https://learning-development-studio.github.io/english-hub/assets/logo-white-lockup.webp';" alt="Learning &amp; Development Studio" class="brand-logo-white">
         </span>
         <span class="brand-divider" aria-hidden="true"></span>
         <span class="brand-course-label">English Hub &middot; Level Pre-A1 &middot; Unit 03</span>
       </a>
-      <a href="../../pre-a1_workspace.html" class="nav-back-link">&larr; Return to Pre-A1 Workspace</a>
+      <div class="header-actions">
+        <button type="button" class="header-student-btn" id="studentNameBtn" onclick="openStudentModal()">Student &middot; Guest</button>
+        <a href="../../pre-a1_workspace.html" class="nav-back-link" id="backPreA1Link">&larr; Return to Pre-A1 Workspace</a>
+      </div>
     </div>
   </header>
 
   <main class="content-wrapper">
     <header class="workspace-hero-banner">
       <h1 class="hero-title">Familiar Information &amp; <span>Capstone</span></h1>
-      <p class="hero-desc">Ask for a phone number digit by digit, confirm contact details, and complete a guided first visit to the Studio.</p>
+      <p class="hero-desc">Studio Desk &middot; Phone number, please? &middot; 5-0-3 &middot; 8-1-4. &middot; First Visit to the Studio.</p>
     </header>
 
-    <section class="lessons-grid">
+    <div class="mode-switch-bar">
+      <div class="mode-switch-group" role="tablist" aria-label="Lesson Mode">
+        <button type="button" class="mode-switch-btn active exp" id="uSwitchExp" role="tab" aria-selected="true">Experience (Student's Book)</button>
+        <button type="button" class="mode-switch-btn expl" id="uSwitchExpl" role="tab" aria-selected="false">Explore (Workbook)</button>
+      </div>
+      <div class="mode-switch-hint" id="uSwitchHint">Mode: Experience (Communicative Lesson)</div>
+    </div>
+
+    <section class="lessons-grid" id="lessonsGrid">
       <article class="lesson-card">
         <div class="card-visual">
           <img class="card-photo" src="../../assets/pre-a1/unit-04-time-contacts.jpg" alt="Phone Numbers and Contact Exchange">
           <div class="card-visual-gradient"></div>
           <div class="card-badges">
             <span class="lesson-code">PA-05</span>
-            <span class="status-badge">Soon</span>
+            <span class="status-badge">Ready</span>
           </div>
         </div>
         <div class="card-body">
           <div>
             <h2 class="lesson-title">Phone Numbers &amp; Contact Exchange</h2>
-            <p class="lesson-desc">Ask for and give a phone number digit by digit and confirm simple contact details in a brief exchange.</p>
+            <p class="lesson-desc" id="desc-pa-05">Phone number, please? &middot; 3 + 3 (0&ndash;9, zero) &middot; Yes. / No, 5-0-3 &middot; 8-1-4.</p>
             <div class="lesson-pills">
               <span class="pill">Phone number, please?</span>
-              <span class="pill">Digits one by one</span>
+              <span class="pill">3 + 3 &middot; zero</span>
+              <span class="pill">Yes. / No, + digits</span>
             </div>
           </div>
-          <button type="button" class="btn-soon" disabled>Soon</button>
+          <a href="./phone-numbers-and-contact-exchange/index.html" class="btn-open" id="link-pa-05">Open Lesson &rarr;</a>
         </div>
       </article>
 
       <article class="lesson-card">
         <div class="card-visual">
-          <img class="card-photo" src="../../assets/pre-a1/unit-05-capstone.jpg" alt="First Visit to the Studio Capstone">
+          <img class="card-photo" src="../../assets/pre-a1/unit-05-capstone.jpg" alt="First Visit to the Studio Capstone" style="opacity:0.88;">
           <div class="card-visual-gradient"></div>
           <div class="card-badges">
             <span class="lesson-code">PA-06</span>
-            <span class="status-badge">Soon</span>
+            <span class="status-badge is-soon">Soon</span>
           </div>
         </div>
         <div class="card-body">
@@ -130,13 +175,115 @@
 
   <footer class="studio-site-footer">
     <div class="footer-inner">
-      <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+      <div class="footer-brand-row">
         <span class="footer-logo-wrap">
           <img src="../../assets/logo-white-lockup.webp" onerror="this.onerror=null;this.src='https://learning-development-studio.github.io/english-hub/assets/logo-white-lockup.webp';" alt="Learning &amp; Development Studio" class="footer-logo-white">
         </span>
         <div>Learning &amp; Development Studio &middot; Educate &bull; Design &bull; Grow &middot; English Hub &middot; Pre-A1 &middot; Unit 03</div>
       </div>
+      <div class="footer-teacher-actions">
+        <button type="button" class="footer-teacher-link" onclick="openTeacherPortal('pa05')">PA-05 Teacher's Guide &rarr;</button>
+      </div>
     </div>
   </footer>
+
+  <div class="modal-backdrop" id="studentModal" role="dialog" aria-modal="true" onclick="if(event.target===this)closeStudentModal()">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div class="modal-kicker">Student Profile</div>
+      <h3>Your Name</h3>
+      <form onsubmit="saveStudentModal(event)">
+        <input type="text" id="studentNameField" class="text-input" placeholder="e.g. Clara" autocomplete="given-name">
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" onclick="closeStudentModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="pinModal" role="dialog" aria-modal="true" onclick="if(event.target===this)closePinModal()">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div class="modal-kicker">Faculty Access</div>
+      <h3>Teacher's Guide</h3>
+      <p style="font-size:0.88rem; color:var(--slate-600);" id="pinModalDesc">Enter your authorized faculty PIN.</p>
+      <form onsubmit="submitTeacherPin(event)">
+        <input type="password" id="teacherPinInput" class="text-input" placeholder="Faculty PIN" required>
+        <div class="modal-error" id="teacherPinError"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" onclick="closePinModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Unlock</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const TEACHER_PIN_HASHES = ['d21f960d', '745058e0'];
+      function isValidTeacherPin(pin) {
+        let h = 2166136261;
+        for (let i = 0; i < pin.length; i++) { h ^= pin.charCodeAt(i); h = Math.imul(h, 16777619); }
+        return TEACHER_PIN_HASHES.includes((h >>> 0).toString(16));
+      }
+      const TEACHER_GUIDE_URL = '../../teacher-hub/Pre-A1/phone-numbers-and-contact-exchange/index.html';
+      const params = new URLSearchParams(window.location.search);
+      let currentMode = params.get('mode') === 'explore' ? 'explore' : 'experience';
+
+      function getStudentName() {
+        const pn = (params.get('name') || '').trim();
+        if (pn) { try { localStorage.setItem('ld_student_name', pn); } catch (_) {} return pn; }
+        try { return (localStorage.getItem('ld_student_name') || '').trim() || 'Guest'; } catch (_) { return 'Guest'; }
+      }
+      function renderStudentName() { const b = document.getElementById('studentNameBtn'); if (b) b.textContent = 'Student · ' + getStudentName(); }
+      window.openStudentModal = function () { document.getElementById('studentNameField').value = getStudentName() === 'Guest' ? '' : getStudentName(); document.getElementById('studentModal').classList.add('is-open'); };
+      window.closeStudentModal = function () { document.getElementById('studentModal').classList.remove('is-open'); };
+      window.saveStudentModal = function (e) {
+        e.preventDefault();
+        const c = (document.getElementById('studentNameField').value || '').trim();
+        try { if (c) localStorage.setItem('ld_student_name', c); else localStorage.removeItem('ld_student_name'); } catch (_) {}
+        renderStudentName(); applyMode(currentMode); window.closeStudentModal();
+      };
+      function buildQuery(extra) {
+        const q = []; Object.keys(extra).forEach(function (k) { if (extra[k]) q.push(k + '=' + encodeURIComponent(extra[k])); });
+        const n = getStudentName(); if (n && n !== 'Guest') q.push('name=' + encodeURIComponent(n));
+        return q.length ? '?' + q.join('&') : '';
+      }
+      function applyMode(mode) {
+        currentMode = mode === 'explore' ? 'explore' : 'experience';
+        const isExplore = currentMode === 'explore';
+        document.getElementById('uSwitchExp').classList.toggle('active', !isExplore);
+        document.getElementById('uSwitchExpl').classList.toggle('active', isExplore);
+        document.getElementById('lessonsGrid').classList.toggle('explore-active', isExplore);
+        document.getElementById('uSwitchHint').textContent = isExplore ? 'Mode: Explore (Workbook & Practice)' : 'Mode: Experience (Communicative Lesson)';
+        document.getElementById('desc-pa-05').textContent = isExplore
+          ? 'Studio Desk · Phone number, please? · 0–9 (zero) · Yes. / No. · Write 3 + 3.'
+          : 'Phone number, please? · 3 + 3 (0–9, zero) · Yes. / No, 5-0-3 · 8-1-4.';
+        const bq = buildQuery(isExplore ? { mode: 'explore' } : {});
+        document.getElementById('brandHomeLink').href = '../../pre-a1_workspace.html' + bq;
+        document.getElementById('backPreA1Link').href = '../../pre-a1_workspace.html' + bq;
+        const l5 = document.getElementById('link-pa-05');
+        l5.href = (isExplore ? './phone-numbers-and-contact-exchange/explore.html' : './phone-numbers-and-contact-exchange/index.html') + buildQuery({});
+        l5.innerHTML = isExplore ? 'Open Explore &rarr;' : 'Open Lesson &rarr;';
+      }
+      window.openTeacherPortal = function () {
+        let hasSession = false; try { hasSession = sessionStorage.getItem('ld-coordinator-auth') === 'granted'; } catch (_) {}
+        if (hasSession) { window.location.href = TEACHER_GUIDE_URL; return; }
+        document.getElementById('pinModalDesc').textContent = 'Enter your authorized faculty PIN to open the PA-05 Complete Printable Lesson Plan.';
+        document.getElementById('teacherPinError').textContent = ''; document.getElementById('teacherPinInput').value = '';
+        document.getElementById('pinModal').classList.add('is-open');
+      };
+      window.closePinModal = function () { document.getElementById('pinModal').classList.remove('is-open'); };
+      window.submitTeacherPin = function (e) {
+        e.preventDefault();
+        if (isValidTeacherPin((document.getElementById('teacherPinInput').value || '').trim())) {
+          try { sessionStorage.setItem('ld-coordinator-auth', 'granted'); } catch (_) {}
+          window.closePinModal(); window.location.href = TEACHER_GUIDE_URL;
+        } else { document.getElementById('teacherPinError').textContent = 'Incorrect PIN.'; }
+      };
+      document.getElementById('uSwitchExp').addEventListener('click', function () { applyMode('experience'); });
+      document.getElementById('uSwitchExpl').addEventListener('click', function () { applyMode('explore'); });
+      window.addEventListener('DOMContentLoaded', function () { renderStudentName(); applyMode(currentMode); });
+    })();
+  </script>
 </body>
 </html>

@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher's Hub &middot; PA-05 Phone Numbers &amp; Contact Exchange | L&amp;D Studio</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="../../../assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-950: #071527; --navy-900: #001F54; --navy-700: #133E68;
+      --teal-800: #0F766E; --teal-700: #007A87; --teal-50: #F0FDFA;
+      --gold-600: #B57C00; --gold-500: #D4A843; --gold-400: #E5A922; --gold-100: #FEF8EB; --gold-border: rgba(212, 168, 67, 0.35);
+      --white: #FFFFFF; --slate-50: #F8FAFC; --slate-100: #F1F5F9; --slate-200: #E2E8F0; --slate-300: #CBD5E1; --slate-600: #475569; --slate-800: #1E293B; --slate-900: #0A192F;
+      --danger-600: #DC2626; --danger-50: #FEF2F2;
+      --radius-sm: 8px; --radius-md: 12px; --radius-lg: 18px; --shadow-sm: 0 2px 6px rgba(10, 25, 47, 0.05);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: var(--slate-50); color: var(--slate-900); line-height: 1.6; }
+    .site-header { background: var(--navy-950); border-bottom: 1px solid rgba(212, 168, 67, 0.25); color: var(--white); position: sticky; top: 0; z-index: 100; }
+    .header-inner { max-width: 1120px; margin: 0 auto; padding: 0 24px; height: 68px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .brand-lockup { display: inline-flex; align-items: center; gap: 14px; text-decoration: none; color: inherit; }
+    .brand-logo-wrap { display: inline-flex; align-items: center; height: 46px; overflow: hidden; }
+    .brand-logo-white { height: 84px; width: auto; object-fit: contain; margin: -19px 0; display: block; }
+    .brand-divider { width: 1px; height: 20px; background: rgba(255, 255, 255, 0.18); }
+    .brand-course-label { font-size: 13px; font-weight: 600; color: var(--slate-200); }
+    .header-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .header-link { color: var(--gold-500); text-decoration: none; font-size: 13px; font-weight: 700; }
+    .header-lock-btn { background: transparent; color: var(--gold-400); border: 1px solid rgba(212, 168, 67, 0.4); border-radius: 999px; padding: 4px 12px; font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+
+    .teacher-gate { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; background: var(--navy-950); }
+    body.auth-unlocked .teacher-gate { display: none; }
+    .teacher-protected-content { display: none; }
+    body.auth-unlocked .teacher-protected-content { display: block; }
+    .gate-card { background: var(--white); border-radius: var(--radius-lg); padding: 32px; width: 100%; max-width: 440px; }
+    .gate-kicker { font-family: 'IBM Plex Mono', monospace; font-size: 0.74rem; font-weight: 700; color: var(--teal-700); text-transform: uppercase; margin-bottom: 6px; }
+    .gate-input { width: 100%; padding: 11px 13px; border: 1px solid var(--slate-300); border-radius: var(--radius-sm); font-family: inherit; margin: 12px 0; }
+    .gate-error { color: var(--danger-600); font-size: 0.82rem; font-weight: 600; min-height: 18px; }
+
+    .page-container { max-width: 1040px; margin: 0 auto; padding: 28px 24px 64px; }
+    .hero-panel { background: var(--navy-900); color: var(--white); border-radius: var(--radius-lg); padding: 28px 32px; margin-bottom: 22px; border: 1px solid var(--gold-border); display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px; }
+    .hero-title { font-size: 1.75rem; font-weight: 800; line-height: 1.2; }
+    .hero-title span { color: var(--gold-400); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; font-family: inherit; font-size: 0.85rem; font-weight: 700; padding: 9px 16px; border-radius: var(--radius-sm); border: 1px solid transparent; cursor: pointer; text-decoration: none; }
+    .btn-primary { background: var(--navy-900); color: var(--white); }
+    .btn-gold { background: var(--gold-500); color: var(--navy-950); }
+    .btn-outline { background: var(--white); color: var(--navy-900); border-color: var(--slate-300); }
+
+    .guide-section { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-lg); padding: 24px 28px; margin-bottom: 20px; box-shadow: var(--shadow-sm); }
+    .sec-kicker { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; font-weight: 700; color: var(--teal-700); text-transform: uppercase; margin-bottom: 4px; }
+    .sec-title { font-size: 1.25rem; font-weight: 800; color: var(--navy-900); margin-bottom: 12px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .box { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 14px 16px; font-size: 0.88rem; }
+    .box.gold { background: var(--gold-100); border-color: var(--gold-border); }
+    .box.danger { background: var(--danger-50); border-color: rgba(220, 38, 38, 0.28); }
+    .step-block { border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 16px; margin-bottom: 14px; break-inside: avoid; }
+    .step-block h3 { font-size: 1.02rem; color: var(--navy-900); margin-bottom: 8px; }
+    .step-block p { font-size: 0.88rem; margin-bottom: 6px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; margin-top: 8px; }
+    th, td { border: 1px solid var(--slate-200); padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: var(--slate-100); font-weight: 700; color: var(--navy-900); }
+    code { font-family: 'IBM Plex Mono', monospace; font-size: 0.8em; background: var(--slate-100); padding: 1px 5px; border-radius: 4px; }
+
+    .studio-site-footer { background: var(--navy-950); border-top: 1px solid rgba(212, 168, 67, 0.28); color: var(--slate-200); padding: 24px; }
+    .footer-inner { max-width: 1040px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; font-size: 0.84rem; }
+    .footer-logo-wrap { display: inline-flex; align-items: center; height: 32px; overflow: hidden; }
+    .footer-logo-white { height: 60px; width: auto; object-fit: contain; margin: -14px 0; display: block; }
+
+    @page { size: letter; margin: 14mm; }
+    @media print {
+      body:not(.auth-unlocked) .teacher-protected-content, body:not(.auth-unlocked) .teacher-gate { display: none !important; }
+      .site-header, .print-hide, .studio-site-footer { display: none !important; }
+      body { background: #fff; }
+      .guide-section { box-shadow: none; border-color: #cbd5e1; page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="teacher-gate" id="teacherGate">
+    <div class="gate-card">
+      <div class="gate-kicker">Faculty Access &middot; PA-05</div>
+      <h2 style="color:var(--navy-900); margin-bottom:6px;">Printable Teacher Lesson Plan</h2>
+      <p style="font-size:0.88rem; color:var(--slate-600);">Ingresa el PIN docente para abrir el plan de clase completo de PA-05.</p>
+      <form onsubmit="submitGatePin(event)">
+        <input type="password" id="gatePinInput" class="gate-input" placeholder="PIN Docente" required>
+        <div class="gate-error" id="gatePinError"></div>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:8px;">
+          <a href="../../../Pre-A1/u03/phone-numbers-and-contact-exchange/index.html" class="btn btn-outline">&larr; Volver</a>
+          <button type="submit" class="btn btn-primary">Desbloquear</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="teacher-protected-content" id="teacherProtectedContent">
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="../../../Pre-A1/u03/index.html" class="brand-lockup">
+          <span class="brand-logo-wrap">
+            <img src="../../../assets/logo-white-lockup.webp" onerror="this.onerror=null;this.src='https://learning-development-studio.github.io/english-hub/assets/logo-white-lockup.webp';" alt="Learning &amp; Development Studio" class="brand-logo-white">
+          </span>
+          <span class="brand-divider"></span>
+          <span class="brand-course-label">Teacher's Hub &middot; Pre-A1 &middot; PA-05</span>
+        </a>
+        <div class="header-actions">
+          <a href="../../../Pre-A1/u03/phone-numbers-and-contact-exchange/index.html" class="header-link">Experience &rarr;</a>
+          <a href="../../../Pre-A1/u03/phone-numbers-and-contact-exchange/explore.html" class="header-link">Explore &rarr;</a>
+          <button type="button" class="header-lock-btn" onclick="lockTeacherGuide()">Bloquear</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-container">
+      <div class="hero-panel">
+        <div>
+          <div style="font-family:'IBM Plex Mono',monospace; font-size:0.75rem; color:var(--gold-400); text-transform:uppercase;">Unit 03 &middot; Familiar Information &amp; Capstone</div>
+          <h1 class="hero-title">PA-05 &middot; <span>Phone Numbers &amp; Contact Exchange</span></h1>
+          <p style="color:var(--slate-200); font-size:0.92rem; margin-top:4px;">Manual Operativo Docente &middot; Solo tel&eacute;fono + confirmaci&oacute;n (3 + 3 con pausa) &middot; Datos 100% ficticios</p>
+        </div>
+        <button type="button" class="btn btn-gold print-hide" onclick="window.print()">Imprimir / Guardar PDF</button>
+      </div>
+
+      <!-- 00 -->
+      <section class="guide-section">
+        <div class="sec-kicker">00 &middot; Preparaci&oacute;n R&aacute;pida (60 s)</div>
+        <h2 class="sec-title">Qu&eacute; proyectar, alcance y estado de audios</h2>
+        <div class="grid-2">
+          <div class="box">
+            <strong>Proyecci&oacute;n y foco &uacute;nico:</strong> Abre <code>Pre-A1/u03/phone-numbers-and-contact-exchange/index.html</code>. El outcome evaluable es <strong>&uacute;nicamente</strong> pedir un tel&eacute;fono ficticio (<code>Phone number, please?</code>), decir/escribir 6 d&iacute;gitos (<code>3 + 3</code> con pausa y <code>zero</code>), confirmar por eco (<code>Yes.</code>) y corregir (<code>No, + d&iacute;gitos</code> / <code>Again, please.</code>). <code>NAME</code> y <code>DAY</code> son contexto <code>[P]</code> dado y <strong>NO se eval&uacute;an</strong>.
+          </div>
+          <div class="box gold">
+            <strong>Audios (Etapa B &mdash; 28 MP3 en <code>audio/</code>) y controles de M06:</strong> Todos los botones reproducen los 28 MP3 finales (voces de Clara y Diego, pausa <code>3 + 3</code> y <code>zero</code>); el guion de la secci&oacute;n <code>05</code> sirve como respaldo de lectura en vivo. En M06 la vista del alumno usa solo &iacute;conos limpios de l&iacute;nea: <code>1 / 2 / 3</code> (tarjeta), ojo (ocultar/ver n&uacute;mero), <code>&#10003;</code> (comprobar contra la fuente solo despu&eacute;s del eco oral) y <code>A / B / C</code> (registro de apoyo, no evidencia). Tiempo flexible seg&uacute;n respuesta del grupo.
+          </div>
+        </div>
+      </section>
+
+      <!-- 01 -->
+      <section class="guide-section">
+        <div class="sec-kicker">01 &middot; Plan de Clase Paso a Paso</div>
+        <h2 class="sec-title">Secuencia operativa (1-a-1 y Grupo)</h2>
+
+        <div class="step-block">
+          <h3>M01 &middot; Warm-Up ([P] Puro con Contexto Visual)</h3>
+          <p><strong>Haz / Di:</strong> <strong>Antes del &iacute;tem 1</strong>, se&ntilde;ala la tarjeta 1 y presenta a Clara en espa&ntilde;ol (<em>&ldquo;Ella es Clara&rdquo;</em>) y en ingl&eacute;s dentro del repertorio: <em>&ldquo;Look. Hello, Clara.&rdquo;</em> Luego reproduce <code>pa05-wu-1..3</code> sin leer las opciones en voz alta; el alumno deriva cada respuesta de la imagen (Clara, calendario con <code>Monday</code> marcado, puerta <code>4</code>).</p>
+          <p><strong>1-a-1 / Grupo:</strong> En 1-a-1, turno directo y eco breve. En grupo, votaci&oacute;n con dedos (1 o 2) antes de tocar la opci&oacute;n. No evaluar <code>NAME</code> ni <code>DAY</code>.</p>
+        </div>
+
+        <div class="step-block">
+          <h3>M02 &middot; Contact &amp; Digits (Campo PHONE NUMBER + Teclado 0&ndash;9)</h3>
+          <p><strong>Haz / Di:</strong> Se&ntilde;ala el &iacute;cono de tel&eacute;fono y <code>PHONE NUMBER</code> en la tarjeta oscura (<code>pa05-m02-field</code>). Di: <em>&ldquo;Look. Phone number. Listen.&rdquo;</em> Explica en espa&ntilde;ol que <code>0</code> se dice <code>zero</code> (nunca <code>oh</code>) y que tocar&aacute;n los 6 d&iacute;gitos en bloques <code>3 + 3</code> con pausa (<code>pa05-m02-1..3</code>).</p>
+          <p><strong>Errores L1 y diferenciaci&oacute;n A/B/C:</strong> Separa <em>no o&iacute;r</em> (modelar <code>Again, please.</code>) de <em>marcar otro s&iacute;mbolo</em>. Apoyo <code>A</code>: sin pausa extra; <code>B</code>: repetir bloque por bloque; <code>C</code>: se&ntilde;alar el bloque que fall&oacute;.</p>
+        </div>
+
+        <div class="step-block">
+          <h3>M03 &middot; Listening (Clara y Diego &middot; Transcripci&oacute;n Bloqueada)</h3>
+          <p><strong>Haz / Di:</strong> Reproduce <code>pa05-m03-1..3</code> con la transcripci&oacute;n bloqueada (se desbloquea al responder los 3 reactivos, permitiendo reintentos, o con PIN docente). Di: <em>&ldquo;Listen.&rdquo;</em> Explica en espa&ntilde;ol que en el &iacute;tem 3 (n&uacute;mero nuevo <code>6-2-0 &middot; 4-7-9</code>) deben poner atenci&oacute;n a la correcci&oacute;n de Clara con <code>No, + d&iacute;gitos</code>. Permite <code>Again, please.</code> antes de responder.</p>
+          <p><strong>CCQ (en espa&ntilde;ol):</strong> &ldquo;&iquest;Cu&aacute;l es el n&uacute;mero de Clara al final: 4-7-5 o 4-7-9?&rdquo; &rarr; <code>4-7-9</code>.</p>
+        </div>
+
+        <div class="step-block">
+          <h3>M04 &middot; Key Formulas (4 Bloques &Iacute;ntegros + No, + d&iacute;gitos)</h3>
+          <p><strong>Haz / Di:</strong> Modela en bloque sin desarmar gram&aacute;tica: <em>&ldquo;Listen. Repeat.&rdquo;</em> &rarr; <code>Phone number, please?</code> &rarr; <code>5-0-3 [pausa] 8-1-4.</code> &rarr; <code>5-0-3 [pausa] 8-1-4? Yes.</code> &rarr; <code>5-0-3 [pausa] 8-1-9? No, 5-0-3 [pausa] 8-1-4.</code> + <code>Again, please.</code></p>
+          <p><strong>Turno:</strong> Modelado &rarr; eco coral &rarr; turno individual &rarr; inversi&oacute;n donde el docente comete un error deliberado para que el alumno responda <code>No, 5-0-3 [pausa] 8-1-4.</code></p>
+        </div>
+
+        <div class="step-block">
+          <h3>M05 &middot; Check &amp; Fix (Eco en Pregunta + Producci&oacute;n Oral)</h3>
+          <p><strong>Haz / Di:</strong> El audio contiene <strong>solo el eco en pregunta</strong> (sin <code>Yes/No</code> ni n&uacute;mero corregido) y no hay opciones del n&uacute;mero corregido en pantalla. Di: <em>&ldquo;Look. Listen. Yes? No?&rdquo;</em> Explica en espa&ntilde;ol que comparen lo o&iacute;do contra la ficha en pantalla, toquen <code>Yes.</code> o <code>No.</code> y <strong>digan en voz alta</strong> <code>Yes.</code> (&iacute;tem 2, borrador correcto) o <code>No, [3+3].</code> (&iacute;tem 1 error en pos. 2; &iacute;tem 3 error en pos. 5).</p>
+          <p><strong>1-a-1 / Grupo:</strong> En grupo, tras votar <code>Yes/No</code>, un alumno distinto corrige en voz alta leyendo la ficha fuente.</p>
+        </div>
+
+        <div class="step-block">
+          <h3>M06 &middot; Pair Practice (Info-Gap Privado + Cambio de Roles + Verificaci&oacute;n)</h3>
+          <p><strong>Secuencia operativa estricta (la ficha fuente arranca oculta en cada ronda y al cambiar de tarjeta):</strong></p>
+          <p>1) Explica en espa&ntilde;ol los &iacute;conos: <code>1 / 2 / 3</code> (tarjeta), ojo (mostrar/ocultar), <code>&#10003;</code> (verificar al final).<br>
+          2) <strong>A mira/lee y oculta:</strong> Student A toca el ojo para ver su ficha fuente, lee/retiene el n&uacute;mero y <strong>vuelve a ocultarlo</strong> antes de que B vea la pantalla.<br>
+          3) <strong>B pregunta, escribe y confirma por eco:</strong> Di a B en ingl&eacute;s solo el repertorio (<em>&ldquo;Phone number, please? Write.&rdquo;</em>). B pregunta, escribe en <code>[ ___ ] - [ ___ ]</code> y repite en voz alta <code>3 + 3</code> con pausa para confirmar; A responde <code>Yes.</code> o <code>No, [3+3].</code><br>
+          4) <strong>Mostrar y verificar contra la fuente:</strong> <strong>Solo despu&eacute;s de la confirmaci&oacute;n oral</strong>, A toca el ojo para mostrar la ficha fuente y comparan d&iacute;gito a d&iacute;gito. <strong>Regla bloqueante:</strong> el bot&oacute;n <code>&#10003;</code> <strong>NO</strong> se usa antes de la confirmaci&oacute;n oral ni para probar bloques hasta acertar.<br>
+          5) <strong>Intercambio de roles:</strong> En espa&ntilde;ol indica el cambio de rol; B elige tarjeta <code>2</code> o <code>3</code> (arranca oculta autom&aacute;ticamente) y repiten los pasos 2 a 4.</p>
+          <p><strong>Registro A/B/C:</strong> Los botones <code>A / B / C</code> registran &uacute;nicamente el <strong>apoyo utilizado</strong> (<code>A</code> = independiente, <code>B</code> = repetici&oacute;n lenta / <code>Again, please</code>, <code>C</code> = consulta del modelo). <strong>No equivalen a evidencia ni calificaci&oacute;n.</strong></p>
+        </div>
+
+        <div class="step-block">
+          <h3>M07 &middot; Exit Ticket (Solo PHONE NUMBER en Blanco)</h3>
+          <p><strong>Haz / Di:</strong> Con <code>NAME: Elena</code> y <code>DAY: Thursday</code> preimpresos como contexto (no evaluados), dicta lento un n&uacute;mero distinto a M06: <code>9-0-5 [pausa] 3-7-1</code>. Luego haz un eco con error en pos. 3 (<em>&ldquo;9-0-8 [pausa] 3-7-1?&rdquo;</em>) para observar correcci&oacute;n oral (<code>No, 9-0-5 [pausa] 3-7-1.</code>).</p>
+        </div>
+      </section>
+
+      <!-- 02 -->
+      <section class="guide-section">
+        <div class="sec-kicker">02 &middot; Board Plan (Pizarr&oacute;n)</div>
+        <h2 class="sec-title">Qu&eacute; S&Iacute; escribir y Stop List [F] (Qu&eacute; NUNCA escribir)</h2>
+        <div class="grid-2">
+          <div class="box">
+            <strong>S&Iacute; escribir en pizarr&oacute;n:</strong><br>
+            <code>PHONE NUMBER</code><br>
+            <code>Phone number, please?</code><br>
+            <code>5 - 0 - 3 &middot; 8 - 1 - 4</code> (<code>0 = zero</code>)<br>
+            <code>5 - 0 - 3 &middot; 8 - 1 - 4? &rarr; Yes.</code><br>
+            <code>5 - 0 - 3 &middot; 8 - 1 - 9? &rarr; No, 5 - 0 - 3 &middot; 8 - 1 - 4.</code><br>
+            <code>Again, please.</code>
+          </div>
+          <div class="box danger">
+            <strong>STOP LIST [F] &mdash; NUNCA escribir, modelar ni exigir:</strong><br>
+            &bull; <code>Thank you</code> / <code>Thanks</code><br>
+            &bull; <code>My phone number is&hellip;</code> / <code>What's your phone number?</code> (an&aacute;lisis)<br>
+            &bull; <code>Is that correct?</code><br>
+            &bull; <code>oh</code> / <code>double</code> para <code>0</code> o d&iacute;gitos repetidos<br>
+            &bull; <code>How old are you?</code>, <code>I'm ... years old</code>, fechas de nacimiento<br>
+            &bull; Deletreo (<code>How do you spell&hellip;?</code>), <code>do/does</code>, <code>his/her/their</code><br>
+            &bull; N&uacute;meros telef&oacute;nicos reales o datos personales sensibles
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 -->
+      <section class="guide-section">
+        <div class="sec-kicker">03 &middot; Control P / P? / N / L / F y Protocolo de Espa&ntilde;ol</div>
+        <h2 class="sec-title">Fronteras del nodo PA-05</h2>
+        <div class="box">
+          <strong>[P / P?] verificado:</strong> <code>Hello</code>, <code>Goodbye</code>, <code>What's your name?</code>, <code>My name is&hellip;</code>, <code>What day?</code>, <code>Monday&ndash;Sunday</code>, <code>Where?</code>, <code>Room 1&ndash;5</code>, d&iacute;gitos <code>0&ndash;9</code> (<code>zero</code>&ndash;<code>nine</code>), <code>Yes</code>, <code>No</code>, <code>Again, please</code>, <code>Write</code>.<br>
+          <strong>[N] &uacute;nico de esta lecci&oacute;n:</strong> <code>Phone number, please?</code>, respuesta <code>3 + 3</code> con pausa y <code>zero</code>, encabezado <code>PHONE NUMBER</code>, confirmaci&oacute;n por eco (<code>[3+3]? &rarr; Yes.</code>), correcci&oacute;n <code>No, + d&iacute;gitos</code>.<br>
+          <strong>Protocolo de espa&ntilde;ol permitido:</strong> &uacute;nicamente micro-aclaraciones log&iacute;sticas de 1 frase (presentar a Clara en M01, explicar &iacute;conos en M06, confirmar privacidad con datos ficticios). Cero explicaciones gramaticales.
+        </div>
+      </section>
+
+      <!-- 04 -->
+      <section class="guide-section">
+        <div class="sec-kicker">04 &middot; Claves Completas y Pauta de Revisi&oacute;n</div>
+        <h2 class="sec-title">Experience + Explore Lab</h2>
+        <div class="grid-2">
+          <div class="box">
+            <strong>Experience:</strong><br>
+            M01: 1) <code>My name is Clara.</code>, 2) <code>Monday.</code>, 3) <code>Room 4.</code><br>
+            M02 Keypad: 1) <code>408-219</code>, 2) <code>730-562</code>, 3) <code>914-085</code>.<br>
+            M03 Listening: 1) <code>3-0-7 &middot; 6-4-1</code>, 2) <code>8-5-0 &middot; 2-9-3</code>, 3) <code>6-2-0 &middot; 4-7-9</code>.<br>
+            M05 Check &amp; Fix: 1) <code>No.</code> (oral: <code>No, 6-1-2 &middot; 4-0-5.</code>), 2) <code>Yes.</code>, 3) <code>No.</code> (oral: <code>No, 5-4-0 &middot; 1-2-6.</code>).<br>
+            M06 Cards: 1) <code>470-923</code>, 2) <code>106-582</code>, 3) <code>729-046</code>.<br>
+            M07 Exit Ticket: dictado nuevo <code>905-371</code>; eco err&oacute;neo <code>908-371?</code> &rarr; <code>No, 9-0-5 &middot; 3-7-1.</code>
+          </div>
+          <div class="box">
+            <strong>Explore Lab (solo tel&eacute;fono + confirmaci&oacute;n):</strong><br>
+            Part 01: 1) <code>2-5-0 &middot; 6-1-8</code>, 2) <code>8-0-4 &middot; 3-9-7</code>, 3) <code>1-9-3 &middot; 0-5-2</code>.<br>
+            Part 02 Keypad: 1) <code>701-486</code>, 2) <code>369-024</code>.<br>
+            Part 03 Echo Check (<strong>producci&oacute;n oral = auto-chequeo, NO evidencia oral</strong>): 1) <code>Yes.</code>, 2) <code>No.</code> (pos. 3), 3) <code>No.</code> (pos. 6).<br>
+            Part 04 Write <code>3 + 3</code>: 1) <code>940-263</code>, 2) <code>108-537</code>.
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 -->
+      <section class="guide-section">
+        <div class="sec-kicker">05 &middot; Guion Maestro de Audios (Etapa A &mdash; 28 Archivos 1-a-1)</div>
+        <h2 class="sec-title">Lectura en vivo y paridad exacta para producci&oacute;n MP3 (Etapa B)</h2>
+        <table>
+          <thead><tr><th>Archivo</th><th>M&oacute;dulo</th><th>Voz</th><th>Guion literal (lento, con pausa 3 + 3)</th></tr></thead>
+          <tbody>
+            <tr><td><code>pa05-wu-1.mp3</code></td><td>M01</td><td>Diego</td><td>Hello. What's your name?</td></tr>
+            <tr><td><code>pa05-wu-2.mp3</code></td><td>M01</td><td>Clara</td><td>What day?</td></tr>
+            <tr><td><code>pa05-wu-3.mp3</code></td><td>M01</td><td>Diego</td><td>Where?</td></tr>
+            <tr><td><code>pa05-m02-field.mp3</code></td><td>M02</td><td>Clara</td><td>Phone number.</td></tr>
+            <tr><td><code>pa05-m02-1.mp3</code></td><td>M02</td><td>Clara</td><td>Four, zero, eight. [pausa] Two, one, nine.</td></tr>
+            <tr><td><code>pa05-m02-2.mp3</code></td><td>M02</td><td>Diego</td><td>Seven, three, zero. [pausa] Five, six, two.</td></tr>
+            <tr><td><code>pa05-m02-3.mp3</code></td><td>M02</td><td>Clara</td><td>Nine, one, four. [pausa] Zero, eight, five.</td></tr>
+            <tr><td><code>pa05-m03-1.mp3</code></td><td>M03 Listening</td><td>Diego / Clara</td><td>Phone number, please? &mdash; Three, zero, seven. [pausa] Six, four, one.</td></tr>
+            <tr><td><code>pa05-m03-2.mp3</code></td><td>M03 Listening</td><td>Clara / Diego</td><td>Phone number, please? &mdash; Eight, five, zero. [pausa] Two, nine, three.</td></tr>
+            <tr><td><code>pa05-m03-3.mp3</code></td><td>M03 Listening</td><td>Diego / Clara</td><td>Six, two, zero. [pausa] Four, seven, five? &mdash; No, six, two, zero. [pausa] Four, seven, nine.</td></tr>
+            <tr><td><code>pa05-m04-1.mp3</code></td><td>M04 Key Formulas</td><td>Diego</td><td>Phone number, please?</td></tr>
+            <tr><td><code>pa05-m04-2.mp3</code></td><td>M04 Key Formulas</td><td>Clara</td><td>Five, zero, three. [pausa] Eight, one, four.</td></tr>
+            <tr><td><code>pa05-m04-3.mp3</code></td><td>M04 Key Formulas</td><td>Diego / Clara</td><td>Five, zero, three. [pausa] Eight, one, four? &mdash; Yes.</td></tr>
+            <tr><td><code>pa05-m04-4.mp3</code></td><td>M04 Key Formulas</td><td>Diego / Clara</td><td>Five, zero, three. [pausa] Eight, one, nine? &mdash; No, five, zero, three. [pausa] Eight, one, four.</td></tr>
+            <tr><td><code>pa05-m04-5.mp3</code></td><td>M04 Key Formulas</td><td>Diego</td><td>Again, please.</td></tr>
+            <tr><td><code>pa05-m05-1.mp3</code></td><td>M05 Check &amp; Fix</td><td>Diego</td><td>Six, nine, two. [pausa] Four, zero, five?</td></tr>
+            <tr><td><code>pa05-m05-2.mp3</code></td><td>M05 Check &amp; Fix</td><td>Clara</td><td>Two, zero, eight. [pausa] Seven, three, four?</td></tr>
+            <tr><td><code>pa05-m05-3.mp3</code></td><td>M05 Check &amp; Fix</td><td>Diego</td><td>Five, four, zero. [pausa] One, eight, six?</td></tr>
+            <tr><td><code>pa05-exp-1.mp3</code></td><td>Explore Part 01</td><td>Clara</td><td>Two, five, zero. [pausa] Six, one, eight.</td></tr>
+            <tr><td><code>pa05-exp-2.mp3</code></td><td>Explore Part 01</td><td>Diego</td><td>Eight, zero, four. [pausa] Three, nine, seven.</td></tr>
+            <tr><td><code>pa05-exp-3.mp3</code></td><td>Explore Part 01</td><td>Clara</td><td>One, nine, three. [pausa] Zero, five, two.</td></tr>
+            <tr><td><code>pa05-exp-4.mp3</code></td><td>Explore Part 02</td><td>Diego</td><td>Seven, zero, one. [pausa] Four, eight, six.</td></tr>
+            <tr><td><code>pa05-exp-5.mp3</code></td><td>Explore Part 02</td><td>Clara</td><td>Three, six, nine. [pausa] Zero, two, four.</td></tr>
+            <tr><td><code>pa05-exp-6.mp3</code></td><td>Explore Part 03</td><td>Diego</td><td>Four, two, zero. [pausa] Seven, one, five?</td></tr>
+            <tr><td><code>pa05-exp-7.mp3</code></td><td>Explore Part 03</td><td>Clara</td><td>Six, eight, one. [pausa] Three, zero, nine?</td></tr>
+            <tr><td><code>pa05-exp-8.mp3</code></td><td>Explore Part 03</td><td>Diego</td><td>Five, zero, seven. [pausa] Eight, four, two?</td></tr>
+            <tr><td><code>pa05-exp-9.mp3</code></td><td>Explore Part 04</td><td>Diego / Clara</td><td>Phone number, please? &mdash; Nine, four, zero. [pausa] Two, six, three.</td></tr>
+            <tr><td><code>pa05-exp-10.mp3</code></td><td>Explore Part 04</td><td>Clara / Diego</td><td>Phone number, please? &mdash; One, zero, eight. [pausa] Five, three, seven.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- 06 -->
+      <section class="guide-section">
+        <div class="sec-kicker">06 &middot; Hoja Imprimible de Observaci&oacute;n (D1&ndash;D6)</div>
+        <h2 class="sec-title">Evaluaci&oacute;n cualitativa separada (solo tel&eacute;fono + confirmaci&oacute;n)</h2>
+        <p style="font-size:0.86rem; color:var(--slate-600); margin-bottom:10px;">
+          Escala: <code>E0</code> &middot; <code>E1</code> &middot; <code>E2</code> &middot; <code>E3</code> &middot; <code>NO</code> (<em>No observado &ne; E0</em>). <strong>No promediar dimensiones.</strong> Registrar <code>A / B / C</code> aparte como <strong>apoyo usado, nunca como evidencia</strong>. <code>NAME</code> y <code>DAY</code> no se eval&uacute;an. En <code>D5</code>, observar por separado <strong>copiar desde tarjeta</strong> vs. <strong>registrar desde audio</strong>.
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>Dimensi&oacute;n (Outcome: tel&eacute;fono + confirmaci&oacute;n)</th>
+              <th>E0</th><th>E1</th><th>E2</th><th>E3</th><th>NO</th><th>Apoyo (A / B / C) y nota</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>D1 &middot; Reconocimiento oral:</strong> identifica d&iacute;gitos <code>0&ndash;9</code> (<code>zero</code>) en <code>3 + 3</code> con pausa y detecta si un eco coincide o cambia un d&iacute;gito.</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>A &#9744; B &#9744; C &#9744;</td></tr>
+            <tr><td><strong>D2 &middot; Respuesta e interacci&oacute;n:</strong> responde a <code>Phone number, please?</code> con <code>3 + 3</code> y responde <code>Yes.</code> o <code>No, [3+3].</code> ante un eco.</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>A &#9744; B &#9744; C &#9744;</td></tr>
+            <tr><td><strong>D3 &middot; Solicitar tel&eacute;fono:</strong> usa <code>Phone number, please?</code> para obtener el n&uacute;mero privado y usa <code>Again, please.</code> si requiere repetici&oacute;n.</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>A &#9744; B &#9744; C &#9744;</td></tr>
+            <tr><td><strong>D4 &middot; Producci&oacute;n oral preparada / eco:</strong> dice una secuencia ficticia <code>3 + 3</code> (<code>zero</code>) con inteligibilidad y confirma repitiendo <code>[3+3]?</code>.</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>A &#9744; B &#9744; C &#9744;</td></tr>
+            <tr><td><strong>D5 &middot; Registro escrito funcional:</strong> escribe los 6 d&iacute;gitos en <code>PHONE NUMBER</code> en blanco. Marcar modalidad: Copia &#9744; / Desde audio &#9744;.</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>A &#9744; B &#9744; C &#9744;</td></tr>
+            <tr><td><strong>D6 &middot; Verificaci&oacute;n local contra fuente (formativa):</strong> contrasta el registro contra la ficha fuente y corrige con <code>No, [3+3].</code> (no certifica mediaci&oacute;n MCER).</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>A &#9744; B &#9744; C &#9744;</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+
+    <footer class="studio-site-footer">
+      <div class="footer-inner">
+        <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+          <span class="footer-logo-wrap"><img src="../../../assets/logo-white-lockup.webp" onerror="this.onerror=null;this.src='https://learning-development-studio.github.io/english-hub/assets/logo-white-lockup.webp';" alt="Learning &amp; Development Studio" class="footer-logo-white"></span>
+          <span><strong>Learning &amp; Development Studio</strong> &middot; Educate &bull; Design &bull; Grow</span>
+        </div>
+        <div>Teacher's Hub &middot; PA-U03 &middot; PA-05</div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const TEACHER_PIN_HASHES = ['d21f960d', '745058e0'];
+      function isValidTeacherPin(pin) {
+        let h = 2166136261;
+        for (let i = 0; i < pin.length; i++) { h ^= pin.charCodeAt(i); h = Math.imul(h, 16777619); }
+        return TEACHER_PIN_HASHES.includes((h >>> 0).toString(16));
+      }
+      function syncAuth() {
+        let unlocked = false; try { unlocked = sessionStorage.getItem('ld-coordinator-auth') === 'granted'; } catch (_) {}
+        document.body.classList.toggle('auth-unlocked', unlocked);
+      }
+      window.submitGatePin = function (e) {
+        e.preventDefault();
+        const input = document.getElementById('gatePinInput');
+        if (isValidTeacherPin((input.value || '').trim())) {
+          try { sessionStorage.setItem('ld-coordinator-auth', 'granted'); } catch (_) {}
+          document.getElementById('gatePinError').textContent = '';
+          syncAuth();
+        } else {
+          document.getElementById('gatePinError').textContent = 'PIN incorrecto.';
+        }
+      };
+      window.lockTeacherGuide = function () {
+        try { sessionStorage.removeItem('ld-coordinator-auth'); } catch (_) {}
+        syncAuth();
+      };
+      window.addEventListener('DOMContentLoaded', syncAuth);
+    })();
+  </script>
+</body>
+</html>
