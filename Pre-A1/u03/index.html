@@ -151,23 +151,23 @@
 
       <article class="lesson-card">
         <div class="card-visual">
-          <img class="card-photo" src="../../assets/pre-a1/unit-05-capstone.jpg" alt="First Visit to the Studio Capstone" style="opacity:0.88;">
+          <img class="card-photo" src="../../assets/pre-a1/unit-05-capstone.jpg" alt="First Visit to the Studio Capstone">
           <div class="card-visual-gradient"></div>
           <div class="card-badges">
             <span class="lesson-code">PA-06</span>
-            <span class="status-badge is-soon">Soon</span>
+            <span class="status-badge">Ready</span>
           </div>
         </div>
         <div class="card-body">
           <div>
             <h2 class="lesson-title">First Visit to the Studio (Capstone)</h2>
-            <p class="lesson-desc">Connect greetings, names, classroom objects, signs, prices, and phone numbers in one guided Studio visit.</p>
+            <p class="lesson-desc" id="desc-pa-06">First Visit &middot; Hello. &middot; Room 3 &middot; At 6:00 &middot; Phone number, please?</p>
             <div class="lesson-pills">
               <span class="pill">Capstone Integration</span>
               <span class="pill">Closed Inventory</span>
             </div>
           </div>
-          <button type="button" class="btn-soon" disabled>Soon</button>
+          <a href="./first-visit-to-the-studio/index.html" class="btn-open" id="link-pa-06">Open Lesson &rarr;</a>
         </div>
       </article>
     </section>
@@ -183,6 +183,7 @@
       </div>
       <div class="footer-teacher-actions">
         <button type="button" class="footer-teacher-link" onclick="openTeacherPortal('pa05')">PA-05 Teacher's Guide &rarr;</button>
+        <button type="button" class="footer-teacher-link" onclick="openTeacherPortal('pa06')">PA-06 Teacher's Guide &rarr;</button>
       </div>
     </div>
   </footer>
@@ -225,7 +226,11 @@
         for (let i = 0; i < pin.length; i++) { h ^= pin.charCodeAt(i); h = Math.imul(h, 16777619); }
         return TEACHER_PIN_HASHES.includes((h >>> 0).toString(16));
       }
-      const TEACHER_GUIDE_URL = '../../teacher-hub/Pre-A1/phone-numbers-and-contact-exchange/index.html';
+      const TEACHER_GUIDE_URLS = {
+        pa05: '../../teacher-hub/Pre-A1/phone-numbers-and-contact-exchange/index.html',
+        pa06: '../../teacher-hub/Pre-A1/first-visit-to-the-studio/index.html'
+      };
+      let pendingGuideKey = 'pa05';
       const params = new URLSearchParams(window.location.search);
       let currentMode = params.get('mode') === 'explore' ? 'explore' : 'experience';
 
@@ -258,17 +263,23 @@
         document.getElementById('desc-pa-05').textContent = isExplore
           ? 'Studio Desk · Phone number, please? · 0–9 (zero) · Yes. / No. · Write 3 + 3.'
           : 'Phone number, please? · 3 + 3 (0–9, zero) · Yes. / No, 5-0-3 · 8-1-4.';
+        document.getElementById('desc-pa-06').textContent = isExplore
+          ? 'First Visit · ROOM · DAY · TIME · PRICE · PHONE NUMBER.'
+          : 'First Visit · Hello. · Room 3 · At 6:00 · Phone number, please?';
         const bq = buildQuery(isExplore ? { mode: 'explore' } : {});
         document.getElementById('brandHomeLink').href = '../../pre-a1_workspace.html' + bq;
         document.getElementById('backPreA1Link').href = '../../pre-a1_workspace.html' + bq;
-        const l5 = document.getElementById('link-pa-05');
+        const l5 = document.getElementById('link-pa-05'), l6 = document.getElementById('link-pa-06');
         l5.href = (isExplore ? './phone-numbers-and-contact-exchange/explore.html' : './phone-numbers-and-contact-exchange/index.html') + buildQuery({});
+        l6.href = (isExplore ? './first-visit-to-the-studio/explore.html' : './first-visit-to-the-studio/index.html') + buildQuery({});
         l5.innerHTML = isExplore ? 'Open Explore &rarr;' : 'Open Lesson &rarr;';
+        l6.innerHTML = isExplore ? 'Open Explore &rarr;' : 'Open Lesson &rarr;';
       }
-      window.openTeacherPortal = function () {
+      window.openTeacherPortal = function (key) {
+        pendingGuideKey = key === 'pa06' ? 'pa06' : 'pa05';
         let hasSession = false; try { hasSession = sessionStorage.getItem('ld-coordinator-auth') === 'granted'; } catch (_) {}
-        if (hasSession) { window.location.href = TEACHER_GUIDE_URL; return; }
-        document.getElementById('pinModalDesc').textContent = 'Enter your authorized faculty PIN to open the PA-05 Complete Printable Lesson Plan.';
+        if (hasSession) { window.location.href = TEACHER_GUIDE_URLS[pendingGuideKey]; return; }
+        document.getElementById('pinModalDesc').textContent = 'Enter your authorized faculty PIN to open the ' + (pendingGuideKey === 'pa06' ? 'PA-06' : 'PA-05') + ' Complete Printable Lesson Plan.';
         document.getElementById('teacherPinError').textContent = ''; document.getElementById('teacherPinInput').value = '';
         document.getElementById('pinModal').classList.add('is-open');
       };
@@ -277,7 +288,7 @@
         e.preventDefault();
         if (isValidTeacherPin((document.getElementById('teacherPinInput').value || '').trim())) {
           try { sessionStorage.setItem('ld-coordinator-auth', 'granted'); } catch (_) {}
-          window.closePinModal(); window.location.href = TEACHER_GUIDE_URL;
+          window.closePinModal(); window.location.href = TEACHER_GUIDE_URLS[pendingGuideKey];
         } else { document.getElementById('teacherPinError').textContent = 'Incorrect PIN.'; }
       };
       document.getElementById('uSwitchExp').addEventListener('click', function () { applyMode('experience'); });
