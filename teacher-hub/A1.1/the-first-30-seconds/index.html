@@ -3,217 +3,209 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Teacher's Hub &middot; A1.1-U01-L04 The First 30 Seconds | L&amp;D Studio</title>
+  <title>Teacher Guide &middot; A11-U01-L04 The First 30 Seconds | L&amp;D Studio</title>
   <link rel="icon" type="image/png" sizes="64x64" href="../../../assets/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --navy-950: #071527; --navy-900: #001F54; --navy-700: #133E68;
-      --teal-800: #0F766E; --teal-700: #007A87; --teal-50: #F0FDFA;
-      --gold-600: #B57C00; --gold-500: #D4A843; --gold-400: #E5A922;
-      --white: #FFFFFF; --slate-50: #F8FAFC; --slate-200: #E2E8F0; --slate-600: #475569; --slate-800: #1E293B; --slate-900: #0A192F;
-      --danger-600: #DC2626; --danger-50: #FEF2F2;
-      --radius-sm: 8px; --radius-md: 12px; --radius-lg: 18px; --shadow-sm: 0 2px 6px rgba(10, 25, 47, 0.05);
-    }
+    :root { --navy-950: #071527; --navy-900: #001F54; --teal-700: #007A87; --teal-50: #F0FDFA; --gold-600: #B57C00; --gold-500: #D4A843; --gold-border: rgba(212, 168, 67, 0.35); --white: #FFFFFF; --slate-50: #F8FAFC; --slate-200: #E2E8F0; --slate-300: #CBD5E1; --slate-600: #475569; --slate-900: #0A192F; --danger-600: #DC2626; --danger-50: #FEF2F2; --radius-sm: 8px; --radius-lg: 16px; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; background: var(--slate-50); color: var(--slate-900); line-height: 1.62; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: var(--slate-50); color: var(--slate-900); line-height: 1.55; }
     .font-mono { font-family: 'IBM Plex Mono', monospace; }
-
-    .site-header { background: var(--navy-950); border-bottom: 1px solid rgba(212, 168, 67, 0.25); color: var(--white); position: sticky; top: 0; z-index: 100; }
-    .header-inner { max-width: 1120px; margin: 0 auto; padding: 0 24px; height: 68px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
-    .brand-lockup { display: inline-flex; align-items: center; gap: 14px; text-decoration: none; color: inherit; }
-    .brand-logo-wrap { display: inline-flex; align-items: center; height: 46px; overflow: hidden; }
-    .brand-logo-white { height: 84px; width: auto; object-fit: contain; margin: -19px 0; display: block; }
-    .brand-divider { width: 1px; height: 20px; background: rgba(255, 255, 255, 0.18); }
-    .brand-course-label { font-size: 13px; font-weight: 600; color: var(--slate-200); }
-    .header-actions { display: flex; align-items: center; gap: 18px; }
-    .header-link { color: var(--gold-500); text-decoration: none; font-size: 13px; font-weight: 700; }
-    .header-back-link { color: var(--slate-200); text-decoration: none; font-size: 13px; font-weight: 600; }
-
-    .page-container { max-width: 1040px; margin: 0 auto; padding: 30px 24px 64px; }
-    .hub-hero { background: linear-gradient(135deg, #071527 0%, #001F54 65%, #133E68 100%); color: var(--white); border-radius: var(--radius-lg); padding: 32px 36px; margin-bottom: 22px; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 20px; border: 1px solid rgba(212, 168, 67, 0.25); }
-    .hub-hero h1 { font-size: 1.85rem; font-weight: 800; line-height: 1.2; margin-bottom: 6px; }
-    .hub-hero h1 span { color: var(--gold-500); }
-    .hub-hero p { color: var(--slate-200); font-size: 0.94rem; }
-    .btn-print { background: var(--gold-500); color: var(--navy-950); border: none; border-radius: var(--radius-sm); padding: 10px 18px; font-family: inherit; font-size: 0.86rem; font-weight: 700; cursor: pointer; }
-
-    .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 22px; }
-    .meta-item { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 14px 16px; }
-    .meta-label { font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; color: var(--teal-700); margin-bottom: 4px; }
-    .meta-val { font-size: 0.88rem; font-weight: 600; color: var(--navy-900); }
-
-    .hub-card { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-lg); padding: 26px 30px; margin-bottom: 20px; box-shadow: var(--shadow-sm); }
-    .hub-kicker { font-family: 'IBM Plex Mono', monospace; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; color: var(--teal-700); margin-bottom: 4px; }
-    .hub-title { font-size: 1.25rem; font-weight: 800; color: var(--navy-900); margin-bottom: 14px; }
-
-    .stage-block { border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 18px 20px; margin-bottom: 14px; background: var(--slate-50); }
-    .stage-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--slate-200); }
-    .stage-head h3 { font-size: 1rem; font-weight: 800; color: var(--navy-900); }
-    .stage-tag { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; font-weight: 700; color: var(--teal-800); background: var(--teal-50); border: 1px solid rgba(15, 118, 110, 0.22); padding: 2px 10px; border-radius: 999px; }
-    .stage-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; font-size: 0.86rem; }
-    .stage-col { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-sm); padding: 12px; }
-    .stage-col strong { display: block; font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; text-transform: uppercase; color: var(--gold-600); margin-bottom: 4px; }
-
-    .pnf-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
-    .pnf-box { border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 16px; background: var(--slate-50); }
-    .pnf-box.is-f { background: var(--danger-50); border-color: rgba(220, 38, 38, 0.25); }
-    .pnf-box h3 { font-size: 0.92rem; font-weight: 800; color: var(--navy-900); margin-bottom: 6px; }
-    .pnf-box.is-f h3 { color: var(--danger-600); }
-    .pnf-box p { font-size: 0.87rem; color: var(--slate-800); }
-
-    table { width: 100%; border-collapse: collapse; font-size: 0.87rem; margin-top: 8px; }
-    th { background: var(--navy-900); color: var(--white); text-align: left; padding: 10px 14px; font-size: 0.78rem; text-transform: uppercase; }
-    td { padding: 10px 14px; border-bottom: 1px solid var(--slate-200); vertical-align: top; }
-    tr:nth-child(even) td { background: var(--slate-50); }
-
-    .studio-site-footer { background: var(--navy-950); border-top: 1px solid rgba(212, 168, 67, 0.25); color: var(--slate-200); padding: 22px 24px; }
-    .footer-inner { max-width: 1040px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 0.82rem; }
-
+    .teacher-gate { position: fixed; inset: 0; background: var(--navy-950); display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 1000; }
+    body.auth-unlocked .teacher-gate { display: none; }
+    .gate-card { background: var(--white); border-radius: var(--radius-lg); padding: 32px; width: 100%; max-width: 400px; border: 1px solid var(--gold-border); }
+    .gate-title { font-size: 1.25rem; font-weight: 800; color: var(--navy-900); margin-bottom: 6px; }
+    .gate-sub { font-size: 0.85rem; color: var(--slate-600); margin-bottom: 16px; }
+    .gate-input { width: 100%; padding: 11px 12px; border: 1px solid var(--slate-300); border-radius: var(--radius-sm); font-size: 0.95rem; margin-bottom: 10px; }
+    .gate-err { color: var(--danger-600); font-size: 0.8rem; font-weight: 700; min-height: 18px; margin-bottom: 8px; }
+    .gate-btn { width: 100%; background: var(--navy-900); color: var(--white); border: none; border-radius: var(--radius-sm); padding: 11px; font-weight: 700; cursor: pointer; font-family: inherit; }
+    .portal-shell { display: none; }
+    body.auth-unlocked .portal-shell { display: block; }
+    .portal-header { background: var(--navy-950); color: var(--white); border-bottom: 1px solid var(--gold-border); padding: 14px 24px; }
+    .header-inner { max-width: 1060px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .brand-lockup { display: inline-flex; align-items: center; gap: 12px; }
+    .brand-logo-wrap { height: 42px; overflow: hidden; display: inline-flex; align-items: center; }
+    .brand-logo-white { height: 78px; margin: -18px 0; }
+    .btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: var(--radius-sm); font-family: inherit; font-size: 0.82rem; font-weight: 700; cursor: pointer; border: 1px solid transparent; text-decoration: none; }
+    .btn-gold { background: var(--gold-500); color: var(--navy-950); }
+    .btn-outline-light { background: transparent; color: var(--white); border-color: rgba(255,255,255,0.28); }
+    .container { max-width: 1060px; margin: 0 auto; padding: 28px 24px 60px; }
+    .doc-hero, .section { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-lg); padding: 22px 26px; margin-bottom: 18px; break-inside: avoid; }
+    .doc-kicker { font-family: 'IBM Plex Mono', monospace; font-size: 0.74rem; font-weight: 700; color: var(--teal-700); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
+    .doc-title { font-size: 1.55rem; font-weight: 800; color: var(--navy-900); margin-bottom: 6px; }
+    .doc-meta { font-size: 0.86rem; color: var(--slate-600); }
+    .sec-title { font-size: 1.1rem; font-weight: 800; color: var(--navy-900); margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--slate-200); }
+    .sec-num { font-family: 'IBM Plex Mono', monospace; color: var(--gold-600); margin-right: 6px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .box { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-sm); padding: 14px 16px; font-size: 0.86rem; }
+    .box-warn { background: var(--danger-50); border: 1px solid rgba(220, 38, 38, 0.25); }
+    .box-teal { background: var(--teal-50); border: 1px solid rgba(15, 118, 110, 0.25); }
+    .box h4 { font-size: 0.8rem; font-family: 'IBM Plex Mono', monospace; text-transform: uppercase; color: var(--navy-900); margin-bottom: 6px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.83rem; margin-top: 8px; }
+    th, td { border: 1px solid var(--slate-200); padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: var(--navy-950); color: var(--white); font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; text-transform: uppercase; }
+    code { font-family: 'IBM Plex Mono', monospace; font-size: 0.76rem; background: #F1F5F9; padding: 1px 5px; border-radius: 4px; color: var(--navy-900); }
+    ul { padding-left: 18px; }
+    li { margin-bottom: 4px; font-size: 0.86rem; }
+    .obs-check { font-family: 'IBM Plex Mono', monospace; font-size: 0.74rem; white-space: nowrap; }
     @media print {
-      .site-header, .btn-print, .studio-site-footer { display: none !important; }
-      body { background: #fff; font-size: 11pt; }
-      .page-container { padding: 0; max-width: 100%; }
-      .hub-hero { background: #001F54 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 18px 22px; }
-      .hub-card, .stage-block { box-shadow: none; break-inside: avoid; }
+      @page { margin: 10mm; }
+      body:not(.auth-unlocked) * { display: none !important; }
+      body { background: #fff !important; }
+      .portal-header, .no-print { display: none !important; }
+      .container { padding: 0; max-width: 100%; }
+      .section, .doc-hero { box-shadow: none; border: 1px solid #CBD5E1; margin-bottom: 12px; padding: 14px 16px; }
+      th { background: #071527 !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     }
   </style>
 </head>
 <body>
-  <header class="site-header">
-    <div class="header-inner">
-      <a href="../../../A1.1/u01/index.html" class="brand-lockup">
-        <span class="brand-logo-wrap">
-          <img src="../../../assets/logo-white-lockup.webp" onerror="this.onerror=null;this.src='https://learning-development-studio.github.io/english-hub/assets/logo-white-lockup.webp';" alt="Learning &amp; Development Studio" class="brand-logo-white">
-        </span>
-        <span class="brand-divider" aria-hidden="true"></span>
-        <span class="brand-course-label">Teacher's Hub &middot; A1.1</span>
-      </a>
-      <div class="header-actions">
-        <a href="../../../A1.1/u01/the-first-30-seconds/index.html?role=teacher" class="header-link">Open Live Lesson (Teacher Mode) &#8599;</a>
-        <a href="../../../A1.1/u01/index.html" class="header-back-link">&larr; Back to Unit 01</a>
-      </div>
+  <div class="teacher-gate" id="teacherGate">
+    <div class="gate-card">
+      <h1 class="gate-title">Teacher's Portal</h1>
+      <p class="gate-sub">A11-U01-L04 &middot; The First 30 Seconds &middot; Faculty PIN required.</p>
+      <form onsubmit="unlockGuide(event)">
+        <input type="password" id="gatePin" class="gate-input" placeholder="Faculty PIN" required>
+        <div class="gate-err" id="gateErr"></div>
+        <button type="submit" class="gate-btn">Unlock Lesson Plan</button>
+      </form>
     </div>
-  </header>
+  </div>
 
-  <main class="page-container">
-    <header class="hub-hero">
-      <div>
-        <h1>Complete Lesson Plan: <span>The First 30 Seconds</span></h1>
-        <p>A1.1-U01-L04 &middot; Cierre de Macro-Unit 01: preguntas Wh- + To Be, guion de audios y r&uacute;brica E0&ndash;E3.</p>
+  <div class="portal-shell">
+    <header class="portal-header no-print">
+      <div class="header-inner">
+        <div class="brand-lockup">
+          <span class="brand-logo-wrap"><img src="../../../assets/logo-white-lockup.webp" alt="Learning &amp; Development Studio" class="brand-logo-white"></span>
+          <span class="font-mono" style="font-size:0.78rem; color:var(--gold-500);">Teacher's Portal &middot; A1.1</span>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <a href="../../../A1.1/u01/the-first-30-seconds/index.html" class="btn btn-outline-light">&larr; Experience</a>
+          <button type="button" class="btn btn-gold" onclick="window.print()">Print Lesson Plan</button>
+        </div>
       </div>
-      <button type="button" class="btn-print" onclick="window.print()">Print Teacher Guide</button>
     </header>
 
-    <div class="meta-grid">
-      <div class="meta-item"><div class="meta-label">C&oacute;digo &amp; Curso</div><div class="meta-val">A1.1-U01-L04 &middot; Cierre Macro-Unit 01</div></div>
-      <div class="meta-item"><div class="meta-label">Resultado Comunicativo</div><div class="meta-val">Formular y responder preguntas Wh- + To Be (Who, What, Where, How old) en un primer encuentro.</div></div>
-      <div class="meta-item"><div class="meta-label">Principio de Tiempo</div><div class="meta-val">Flexible (Understanding Comes Before Advancement).</div></div>
-      <div class="meta-item"><div class="meta-label">Evidencia de Avance</div><div class="meta-val">Entrevista Speed Networking (3+ preguntas Wh-) + Exit Ticket con 4 preguntas y respuestas.</div></div>
-    </div>
+    <main class="container">
+      <section class="doc-hero">
+        <div class="doc-kicker">Paquete C &middot; Documento Rector Docente (Etapa B)</div>
+        <h1 class="doc-title">A11-U01-L04 &mdash; The First 30 Seconds</h1>
+        <p class="doc-meta"><strong>Cierre de unidad A11-U01:</strong> <code>Who</code> y <code>How old</code> (D2) con <code>I/you + be</code> + adjetivos <code>friendly / calm / shy</code>. Tarea de cierre: presentación de perfil sencillo integrando solo <code>L01–L04</code>. Unidad en <code>Soon</code>.</p>
+      </section>
 
-    <section class="hub-card">
-      <div class="hub-kicker">Secci&oacute;n 01 &middot; Did&aacute;ctica Paso a Paso</div>
-      <h2 class="hub-title">Complete Lesson Plan (Secuencia Did&aacute;ctica por Actividad)</h2>
-
-      <div class="stage-block">
-        <div class="stage-head"><h3>01 &middot; Warm-Up: 3 Seconds to Decide (1A y 1B)</h3><span class="stage-tag">Engage &middot; Strict [P]</span></div>
-        <div class="stage-cols">
-          <div class="stage-col"><strong>Teacher Script</strong>Muestra las 3 fotos de perfil y modela con adjetivos [P]: <em>"Photo 1: friendly and warm!"</em> En 1B abre el debate binario: <em>"Are first impressions always right? Yes or No?"</em></div>
+      <section class="section">
+        <h2 class="sec-title"><span class="sec-num">00</span>Board Plan y Stop List</h2>
+        <div class="grid-2">
+          <div class="box box-teal">
+            <h4>SÍ escribir</h4>
+            <ul>
+              <li><code>Who are you? &rarr; I'm…</code></li>
+              <li><code>What is your nickname? &rarr; My nickname is…</code></li>
+              <li><code>Where are you from? &rarr; I'm from…</code></li>
+              <li><code>How old are you? &rarr; I'm [age] years old.</code></li>
+              <li><code>I'm friendly / calm / shy. / Are you friendly?</code></li>
+              <li><code>Good to meet you.</code> &middot; <code>Your turn.</code> &middot; <code>Can you repeat that?</code></li>
+            </ul>
+          </div>
+          <div class="box box-warn">
+            <h4>NUNCA escribir ([F] en L04)</h4>
+            <ul>
+              <li><code>What do you do?</code>, <code>I work…</code>, rutinas, <code>because</code>, pasado</li>
+              <li><code>he/she/it/we/they + be</code>, <code>his/her/their/our</code>, <code>Yes, it is.</code></li>
+              <li><code>Welcome</code> (U04), <code>Where do you live?</code>, <code>I live…</code></li>
+            </ul>
+          </div>
         </div>
-      </div>
+      </section>
 
-      <div class="stage-block">
-        <div class="stage-head"><h3>02 &middot; Vocabulary: 9 Flip Cards, Intonation &amp; Pairs (2A–2C)</h3><span class="stage-tag">Build &middot; MFP + Prosody</span></div>
-        <div class="stage-cols">
-          <div class="stage-col"><strong>Pronunciaci&oacute;n y Prosodia</strong>Evitar vocal epent&eacute;tica en <em>smile</em> (/smaɪl/, no "es-mail"). En 2B contrastar entonaci&oacute;n descendente (&searr;) en <em>Wh-</em> frente a ascendente (&nearr;) en <em>Yes/No</em>.</div>
-          <div class="stage-col"><strong>Answer Keys (2C)</strong>1. confident &middot; 2. smile &middot; 3. polite &middot; 4. profile photo &middot; 5. handshake &middot; 6. fair.</div>
+      <section class="section">
+        <h2 class="sec-title"><span class="sec-num">01</span>Claves completas (Experience + Explore)</h2>
+        <div class="grid-2">
+          <div class="box">
+            <h4>Experience</h4>
+            <ul>
+              <li><strong>M01:</strong> 1. <code>Yes.</code> &middot; 2. <code>No.</code> &middot; 3. <code>No.</code></li>
+              <li><strong>M02:</strong> 1. <code>A</code> (years old) &middot; 2. <code>B</code> (friendly) &middot; 3. <code>C</code> (calm) &middot; 4. <code>D</code> (shy) &middot; 5. <code>E</code> (smile) &middot; 6. <code>F</code> (handshake)</li>
+              <li><strong>M03:</strong> 01 &rarr; <code>A</code> &middot; 02 &rarr; <code>B</code> &middot; 03 &rarr; <code>C</code></li>
+              <li><strong>M04:</strong> 1. <code>27</code> &middot; 2. <code>an artist</code> &middot; 3. <code>35</code> &middot; 4. <code>No.</code></li>
+              <li><strong>M05:</strong> 1. <code>Who are you?</code> &middot; 2. <code>How old are you?</code> &middot; 3. <code>Where are you from?</code> &middot; 4. <code>What is your nickname?</code> &middot; 5. <code>Are you friendly?</code></li>
+              <li><strong>M06:</strong> 01 <code>31 / cook</code> &middot; 02 <code>27 / artist</code> &middot; 03 <code>35 / driver</code> &middot; 04 <code>24 / nurse</code></li>
+            </ul>
+          </div>
+          <div class="box">
+            <h4>Explore (sin audio por diseño)</h4>
+            <ul>
+              <li><strong>Part 01:</strong> 1. <code>Who</code> &middot; 2. <code>What</code> &middot; 3. <code>Where</code> &middot; 4. <code>How old</code></li>
+              <li><strong>Part 02:</strong> 1. <code>I</code> &middot; 2. <code>in</code> &middot; 3. <code>an</code> &middot; 4. <code>old</code> &middot; 5. <code>your</code> &middot; 6. <code>I'm</code></li>
+              <li><strong>Part 03:</strong> 1. <code>a</code> &middot; 2. <code>b</code> &middot; 3. <code>c</code> (<code>Hello! I'm Daniel. Good to meet you. &rarr; Good to meet you, Daniel!</code>) &middot; 4. <code>d</code></li>
+              <li><strong>Part 04 (modelo):</strong> <code>I'm Camila Rojas. I'm from Bogotá. My home is in Celaya. I'm an artist. I'm 27 years old.</code></li>
+            </ul>
+          </div>
         </div>
-      </div>
+      </section>
 
-      <div class="stage-block">
-        <div class="stage-head"><h3>03 &middot; Everyday Expressions (3A) &amp; 04 &middot; Reading (4A–4B)</h3><span class="stage-tag">Notice in Context</span></div>
-        <div class="stage-cols">
-          <div class="stage-col"><strong>3A Bloques Fijos</strong>Ense&ntilde;ar <em>First impressions matter / Don't judge too fast / Age is just a number / Tell me more!</em> sin desglose gramatical.</div>
-          <div class="stage-col"><strong>4A–4B Lectura y Keys</strong>Lectura silenciosa primero + audio post-lectura. Keys: 1. No (29) &middot; 2. Yes &middot; 3. Yes &middot; 4. No (architect).</div>
-        </div>
-      </div>
+      <section class="section">
+        <h2 class="sec-title"><span class="sec-num">02</span>Guion maestro de audios (26 MP3s &mdash; Etapa B)</h2>
+        <p style="font-size:0.82rem; color:var(--slate-600); margin-bottom:6px;">Voces consistentes de <code>A11-U01</code>: <strong>Sofía</strong> (Sarah), <strong>Daniel</strong> (Will), <strong>Camila</strong> (Matilda), <strong>Mateo</strong> (Roger).</p>
+        <table>
+          <thead><tr><th>#</th><th>Archivo MP3</th><th>Voz</th><th>Guion literal exacto</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td><code>a11-u01-l04-wu-1.mp3</code></td><td>Daniel</td><td>I'm a cook. I'm from Guadalajara.</td></tr>
+            <tr><td>2</td><td><code>a11-u01-l04-wu-2.mp3</code></td><td>Sofía</td><td>Are you a nurse?</td></tr>
+            <tr><td>3</td><td><code>a11-u01-l04-wu-3.mp3</code></td><td>Sofía</td><td>Is your home in Celaya?</td></tr>
+            <tr><td>4</td><td><code>a11-u01-l04-v01.mp3</code></td><td>Sofía</td><td>years old</td></tr>
+            <tr><td>5</td><td><code>a11-u01-l04-v02.mp3</code></td><td>Sofía</td><td>friendly</td></tr>
+            <tr><td>6</td><td><code>a11-u01-l04-v03.mp3</code></td><td>Sofía</td><td>calm</td></tr>
+            <tr><td>7</td><td><code>a11-u01-l04-v04.mp3</code></td><td>Sofía</td><td>shy</td></tr>
+            <tr><td>8</td><td><code>a11-u01-l04-v05.mp3</code></td><td>Sofía</td><td>smile</td></tr>
+            <tr><td>9</td><td><code>a11-u01-l04-v06.mp3</code></td><td>Sofía</td><td>handshake</td></tr>
+            <tr><td>10</td><td><code>a11-u01-l04-d01.mp3</code></td><td>Sofía + Daniel</td><td>Sofía: Hi! Good to meet you. / Daniel: Good to meet you! I'm Daniel. / Sofía: Can you repeat that? / Daniel: Daniel. Your turn. / Sofía: I'm Sofía.</td></tr>
+            <tr><td>11</td><td><code>a11-u01-l04-c01.mp3</code></td><td>Sofía</td><td>Good to meet you.</td></tr>
+            <tr><td>12</td><td><code>a11-u01-l04-c02.mp3</code></td><td>Daniel</td><td>Your turn.</td></tr>
+            <tr><td>13</td><td><code>a11-u01-l04-c03.mp3</code></td><td>Sofía</td><td>Can you repeat that?</td></tr>
+            <tr><td>14</td><td><code>a11-u01-l04-l01.mp3</code></td><td>Sofía + Camila + Mateo</td><td>Sofía: Who are you? / Camila: I'm Camila. I'm from Bogotá. My home is in Celaya. I'm an artist. I'm 27 years old. / Sofía: Good to meet you, Camila! Your turn, Mateo. / Mateo: I'm Mateo. I'm from Celaya. My home is in Querétaro. I'm a driver. I'm 35 years old.</td></tr>
+            <tr><td>15</td><td><code>a11-u01-l04-g01.mp3</code></td><td>Sofía + Camila</td><td>Sofía: Who are you? / Camila: I'm Camila.</td></tr>
+            <tr><td>16</td><td><code>a11-u01-l04-g02.mp3</code></td><td>Sofía + Daniel</td><td>Sofía: What is your nickname? / Daniel: My nickname is Dani.</td></tr>
+            <tr><td>17</td><td><code>a11-u01-l04-g03.mp3</code></td><td>Sofía + Camila</td><td>Sofía: Where are you from? / Camila: I'm from Bogotá.</td></tr>
+            <tr><td>18</td><td><code>a11-u01-l04-g04.mp3</code></td><td>Sofía + Mateo</td><td>Sofía: How old are you? / Mateo: I'm 35 years old.</td></tr>
+            <tr><td>19</td><td><code>a11-u01-l04-e01.mp3</code></td><td>Sofía (echo solo pregunta)</td><td>How old are you?</td></tr>
+            <tr><td>20</td><td><code>a11-u01-l04-e02.mp3</code></td><td>Sofía (echo solo pregunta)</td><td>How old are you?</td></tr>
+            <tr><td>21</td><td><code>a11-u01-l04-e03.mp3</code></td><td>Sofía (echo solo pregunta)</td><td>Who are you?</td></tr>
+            <tr><td>22</td><td><code>a11-u01-l04-e04.mp3</code></td><td>Sofía (echo solo pregunta)</td><td>Are you a nurse?</td></tr>
+            <tr><td>23</td><td><code>a11-u01-l04-sf01.mp3</code></td><td>Sof&iacute;a (Sound Focus)</td><td>Who are you?</td></tr>
+            <tr><td>24</td><td><code>a11-u01-l04-sf02.mp3</code></td><td>Sof&iacute;a (Sound Focus)</td><td>Are you friendly?</td></tr>
+            <tr><td>25</td><td><code>a11-u01-l04-sf03.mp3</code></td><td>Daniel (Sound Focus)</td><td>How old are you?</td></tr>
+            <tr><td>26</td><td><code>a11-u01-l04-sf04.mp3</code></td><td>Camila (Sound Focus)</td><td>Are you a nurse?</td></tr>
+          </tbody>
+        </table>
+      </section>
 
-      <div class="stage-block">
-        <div class="stage-head"><h3>05 &middot; Grammar: Wh- Questions + To Be (5A–5C)</h3><span class="stage-tag">Understand &amp; Practice &middot; Strict [N]</span></div>
-        <div class="stage-cols">
-          <div class="stage-col"><strong>Interferencia L1 Cr&iacute;tica</strong>Edad con <em>To Be</em> (<em>I'm 29</em>, nunca <em>I have 29</em>). Prohibido <em>What does he do?</em></div>
-          <div class="stage-col"><strong>Answer Keys (5B y 5C)</strong>5B: 1. How old is she? &middot; 2. Where are they from? &middot; 3. Who is he? &middot; 4. What's your job? &middot; 5. How old are you? 5C: 1. Who is she? &middot; 2. How old is he? &middot; 3. Where are you from? &middot; 4. What is/What's your name?</div>
-        </div>
-      </div>
+      <section class="section">
+        <h2 class="sec-title"><span class="sec-num">03</span>Hoja imprimible de observación (E0&ndash;E3 + NO &middot; A/B/C aparte)</h2>
+        <table>
+          <thead><tr><th>Dimensión</th><th>Evidencia observable (L04 + cierre A11-U01)</th><th>Nivel</th><th>Apoyo</th></tr></thead>
+          <tbody>
+            <tr><td><strong>D1</strong> Vocabulario</td><td><code>years old</code>, <code>friendly</code>, <code>calm</code>, <code>shy</code>, <code>smile</code>, <code>handshake</code>.</td><td class="obs-check">&#9744; E0 &#9744; E1 &#9744; E2 &#9744; E3 &#9744; NO</td><td class="obs-check">&#9744; A &#9744; B &#9744; C</td></tr>
+            <tr><td><strong>D2</strong> <code>Wh- + be</code></td><td><code>Who</code>, <code>What</code>, <code>Where</code>, <code>How old</code> y <code>I'm/Are you + adjetivo</code>.</td><td class="obs-check">&#9744; E0 &#9744; E1 &#9744; E2 &#9744; E3 &#9744; NO</td><td class="obs-check">&#9744; A &#9744; B &#9744; C</td></tr>
+            <tr><td><strong>D3</strong> Comprensión (04)</td><td>Extrae edad, profesión y error en <code>l01</code>.</td><td class="obs-check">&#9744; E0 &#9744; E1 &#9744; E2 &#9744; E3 &#9744; NO</td><td class="obs-check">&#9744; A &#9744; B &#9744; C</td></tr>
+            <tr><td><strong>D4</strong> Perfil final (06–07)</td><td>Comunica nombre, procedencia/hogar, profesión y edad sin rutinas ni <code>What do you do?</code></td><td class="obs-check">&#9744; E0 &#9744; E1 &#9744; E2 &#9744; E3 &#9744; NO</td><td class="obs-check">&#9744; A &#9744; B &#9744; C</td></tr>
+            <tr><td><strong>D5</strong> Chunks [L]</td><td><code>Good to meet you.</code>, <code>Your turn.</code>, <code>Can you repeat that?</code></td><td class="obs-check">&#9744; E0 &#9744; E1 &#9744; E2 &#9744; E3 &#9744; NO</td><td class="obs-check">&#9744; A &#9744; B &#9744; C</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </div>
 
-      <div class="stage-block">
-        <div class="stage-head"><h3>06 &middot; Speaking: 30-Second Speed Networking &amp; 07 &middot; Exit Ticket</h3><span class="stage-tag">Communicate &amp; Unit 01 Wrap-Up</span></div>
-        <div class="stage-cols">
-          <div class="stage-col"><strong>6A Mazo de Preguntas</strong>Sacar 3–4 cartas del mazo y entrevistar usando las 6 tarjetas de perfil; invertir roles.</div>
-          <div class="stage-col"><strong>7A Cierre Macro-Unit 01</strong>Con E2/E3 en preguntas <em>Wh-</em> + <em>To Be</em>, el alumno est&aacute; listo para <strong>Macro-Unit 02</strong> (<em>Blood vs. Bond</em>).</div>
-        </div>
-      </div>
-    </section>
-
-    <section class="hub-card">
-      <div class="hub-kicker">Secci&oacute;n 02 &middot; Control Ling&uuml;&iacute;stico</div>
-      <h2 class="hub-title">Delimitaci&oacute;n Curricular (P / P? / N / F)</h2>
-      <div class="pnf-grid">
-        <div class="pnf-box"><h3>[P] Previamente Demostrado</h3><p><em>To Be</em> completo (L01–L02), <em>from/in</em>, <em>a/an</em> + profesiones (L03), adjetivos b&aacute;sicos.</p></div>
-        <div class="pnf-box"><h3>[N] Recurso Nuevo</h3><p>Preguntas <em>Wh- + To Be</em> (<em>Who, What, Where, How old</em>); edad con <em>To Be</em>; 9 palabras de impresi&oacute;n; 4 Everyday Expressions.</p></div>
-        <div class="pnf-box is-f"><h3>[F] L&iacute;mite Frontera (Prohibido)</h3><p>Preguntas con <em>do/does</em> (<em>What does he do?</em>), <em>have</em> para edad, posesivos <em>his/her/our/their</em> (U02-L01), genitivo <em>'s</em> (U02-L02).</p></div>
-      </div>
-    </section>
-
-    <section class="hub-card">
-      <div class="hub-kicker">Secci&oacute;n 03 &middot; Producci&oacute;n de Estudio</div>
-      <h2 class="hub-title">Guion de Producci&oacute;n de Audios (Sin TTS)</h2>
-      <table>
-        <thead><tr><th>Archivo MP3 (<span class="font-mono">./audio/</span>)</th><th>Texto exacto para grabaci&oacute;n</th></tr></thead>
-        <tbody>
-          <tr><td class="font-mono">vocab-smile.mp3 / -ex.mp3</td><td>"Smile." / "A warm smile is nice."</td></tr>
-          <tr><td class="font-mono">vocab-handshake.mp3 / -ex.mp3</td><td>"Handshake." / "A good handshake is polite."</td></tr>
-          <tr><td class="font-mono">vocab-profile-photo.mp3 / -ex.mp3</td><td>"Profile photo." / "My profile photo is new."</td></tr>
-          <tr><td class="font-mono">vocab-serious.mp3 / -ex.mp3</td><td>"Serious." / "He is serious at first."</td></tr>
-          <tr><td class="font-mono">vocab-polite.mp3 / -ex.mp3</td><td>"Polite." / "She is very polite."</td></tr>
-          <tr><td class="font-mono">vocab-confident.mp3 / -ex.mp3</td><td>"Confident." / "I'm confident today!"</td></tr>
-          <tr><td class="font-mono">vocab-shy.mp3 / -ex.mp3</td><td>"Shy." / "He is shy with new people."</td></tr>
-          <tr><td class="font-mono">vocab-fair.mp3 / -ex.mp3</td><td>"Fair." / "First impressions are not always fair."</td></tr>
-          <tr><td class="font-mono">vocab-age.mp3 / -ex.mp3</td><td>"Age." / "Age is just a number!"</td></tr>
-          <tr><td class="font-mono">pron-wh-falling.mp3</td><td>"Where are you from? [pausa 1s] How old is she?"</td></tr>
-          <tr><td class="font-mono">pron-yn-rising.mp3</td><td>"Are you shy? [pausa 1s] Is he polite?"</td></tr>
-          <tr><td class="font-mono">chunk-first-impressions.mp3</td><td>"A warm smile is good&mdash;first impressions matter!"</td></tr>
-          <tr><td class="font-mono">chunk-dont-judge.mp3</td><td>"He's shy at first. Don't judge too fast!"</td></tr>
-          <tr><td class="font-mono">chunk-age-number.mp3</td><td>"She's 58 and a new artist! Age is just a number."</td></tr>
-          <tr><td class="font-mono">chunk-tell-me-more.mp3</td><td>"You're from M&eacute;rida? Tell me more!"</td></tr>
-          <tr><td class="font-mono">read-sebastian.mp3</td><td>"Who is he? He's Sebasti&aacute;n. Where is he from? He's from Le&oacute;n. How old is he? He's 29. Is he an engineer? No, he's a chef! He's shy in photos, and very friendly in person. Don't judge too fast!"</td></tr>
-          <tr><td class="font-mono">read-adriana.mp3</td><td>"Who is she? She's Adriana. Where is she from? She's from Medell&iacute;n, Colombia. How old is she? She's 54. Age is just a number! What is she? She's a new architect&mdash;confident, polite, and creative. First impressions matter!"</td></tr>
-        </tbody>
-      </table>
-    </section>
-
-    <section class="hub-card">
-      <div class="hub-kicker">Secci&oacute;n 04 &middot; Evaluaci&oacute;n y Avance</div>
-      <h2 class="hub-title">R&uacute;brica Cualitativa (E0&ndash;E3)</h2>
-      <table>
-        <thead><tr><th>Nivel</th><th>Descriptor de Evidencia Observable</th><th>Decisi&oacute;n Pedag&oacute;gica</th></tr></thead>
-        <tbody>
-          <tr><td><strong>E0</strong></td><td>Confunde <em>Who/What/Where/How old</em> o usa <em>have</em> para edad aun con tabla visible.</td><td>Practicar pares cortos <em>Wh- &rarr; dato</em> antes de repetir la entrevista.</td></tr>
-          <tr><td><strong>E1</strong></td><td>Formula preguntas sin inversi&oacute;n (<em>"Where he is from?"</em>) o inserta <em>do/does</em>.</td><td>Reforzar con <em>Explore</em> Part 02 y modelo visual <em>Wh- + is/are + sujeto</em>.</td></tr>
-          <tr><td><strong>E2</strong></td><td>Formula y responde con precisi&oacute;n <em>Who, What, Where, How old + To Be</em> en intercambio oral y escrito.</td><td>Macro-Unit 01 consolidada; listo para avanzar a <strong>A1.1-U02-L01</strong>.</td></tr>
-          <tr><td><strong>E3</strong></td><td>Integra con soltura toda la Macro-Unit 01 (nombres, origen, <em>a/an</em>, <em>Wh-</em> + expresiones) en 30 segundos reales.</td><td>Dominio observable pleno de Macro-Unit 01.</td></tr>
-        </tbody>
-      </table>
-    </section>
-  </main>
-
-  <footer class="studio-site-footer">
-    <div class="footer-inner">
-      <div>Educate &bull; Design &bull; Grow &middot; Teacher's Hub &middot; A1.1-U01-L04</div>
-      <div>Complete Lesson Plan</div>
-    </div>
-  </footer>
+  <script>
+    (function () {
+      const TEACHER_PIN_HASHES = ['d21f960d', '745058e0'];
+      function isValidTeacherPin(pin) { let h = 2166136261; for (let i = 0; i < pin.length; i++) { h ^= pin.charCodeAt(i); h = Math.imul(h, 16777619); } return TEACHER_PIN_HASHES.includes((h >>> 0).toString(16)); }
+      function unlock() { document.body.classList.add('auth-unlocked'); }
+      window.unlockGuide = function (e) { e.preventDefault(); if (isValidTeacherPin((document.getElementById('gatePin').value || '').trim())) { try { sessionStorage.setItem('ld-coordinator-auth', 'granted'); } catch (_) {} unlock(); } else { document.getElementById('gateErr').textContent = 'PIN incorrecto.'; } };
+      try { if (sessionStorage.getItem('ld-coordinator-auth') === 'granted') unlock(); } catch (_) {}
+    })();
+  </script>
 </body>
 </html>
