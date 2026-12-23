@@ -3,327 +3,242 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>A11-U01-L02 &middot; Explore | English Hub &middot; L&amp;D Studio</title>
+  <title>Explore &middot; A1.1-U01-L02 Where Are You Really From? | English Hub · L&amp;D Studio</title>
   <link rel="icon" type="image/png" sizes="64x64" href="../../../assets/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --navy-950: #071527; --navy-900: #001F54; --navy-800: #0B2545; --navy-700: #133E68;
-      --teal-800: #0F766E; --teal-700: #007A87; --teal-500: #14B8A6; --teal-300: #4DD0E1; --teal-50: #F0FDFA;
-      --gold-600: #B57C00; --gold-500: #D4A843; --gold-400: #E5A922; --gold-100: #FEF8EB; --gold-border: rgba(212, 168, 67, 0.35);
-      --white: #FFFFFF; --slate-50: #F8FAFC; --slate-100: #F1F5F9; --slate-200: #E2E8F0; --slate-300: #CBD5E1; --slate-500: #64748B; --slate-600: #475569; --slate-700: #334155; --slate-800: #1E293B; --slate-900: #0A192F;
-      --danger-600: #DC2626; --danger-50: #FEF2F2;
-      --radius-sm: 8px; --radius-md: 12px; --radius-lg: 18px; --radius-full: 9999px;
-      --shadow-sm: 0 2px 6px rgba(10, 25, 47, 0.05); --shadow-md: 0 10px 26px -6px rgba(10, 25, 47, 0.09);
+      --navy-950: #071527;
+      --navy-900: #001F54;
+      --teal-800: #0F766E;
+      --teal-700: #007A87;
+      --teal-50: #F0FDFA;
+      --gold-500: #D4A843;
+      --gold-400: #E5A922;
+      --gold-100: #FEF8EB;
+      --gold-border: rgba(212, 168, 67, 0.35);
+      --white: #FFFFFF;
+      --slate-50: #F8FAFC;
+      --slate-200: #E2E8F0;
+      --slate-300: #CBD5E1;
+      --slate-600: #475569;
+      --slate-800: #1E293B;
+      --slate-900: #0A192F;
+      --danger-600: #DC2626;
+      --danger-50: #FEF2F2;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-full: 9999px;
+      --shadow-sm: 0 2px 6px rgba(10, 25, 47, 0.05);
+      --shadow-md: 0 10px 26px -6px rgba(10, 25, 47, 0.09);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: var(--slate-50); color: var(--slate-900); line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; background: var(--slate-50); color: var(--slate-900); line-height: 1.6; }
     .font-mono { font-family: 'IBM Plex Mono', monospace; }
-    .svg-ico { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; display: inline-block; vertical-align: middle; }
-    .svg-ico-sm { width: 15px; height: 15px; }
 
     .site-header { background: var(--navy-950); border-bottom: 1px solid rgba(212, 168, 67, 0.25); color: var(--white); position: sticky; top: 0; z-index: 100; }
     .header-inner { max-width: 1120px; margin: 0 auto; padding: 0 24px; height: 68px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
     .brand-lockup { display: inline-flex; align-items: center; gap: 14px; text-decoration: none; color: inherit; }
-    .brand-logo-wrap { display: inline-flex; align-items: center; height: 46px; overflow: hidden; flex-shrink: 0; }
+    .brand-logo-wrap { display: inline-flex; align-items: center; height: 46px; overflow: hidden; }
     .brand-logo-white { height: 84px; width: auto; object-fit: contain; margin: -19px 0; display: block; }
     .brand-divider { width: 1px; height: 20px; background: rgba(255, 255, 255, 0.18); }
-    .brand-course-label { font-size: 13px; font-weight: 600; color: var(--slate-200); white-space: nowrap; }
-    .header-actions { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
-    .header-student-btn, .header-teacher-link { background: none; border: none; font-family: inherit; font-size: 13px; cursor: pointer; padding: 4px 0; }
-    .header-student-btn { color: var(--slate-200); font-weight: 500; }
-    .header-teacher-link { color: var(--gold-500); font-weight: 700; }
-    .header-teacher-link.is-active { color: var(--teal-300); }
-    .header-back-link { color: var(--slate-200); text-decoration: none; font-size: 13px; font-weight: 600; white-space: nowrap; }
+    .brand-course-label { font-size: 13px; font-weight: 600; color: var(--slate-200); }
+    .header-actions { display: flex; align-items: center; gap: 20px; }
+    .header-student-btn { background: none; border: none; color: var(--slate-200); font-family: inherit; font-size: 13px; }
+    .header-teacher-link { color: var(--gold-500); font-size: 13px; font-weight: 700; text-decoration: none; }
+    .header-back-link { color: var(--slate-200); text-decoration: none; font-size: 13px; font-weight: 600; }
 
-    .page-container { max-width: 980px; width: 100%; margin: 0 auto; padding: 28px 24px 64px; flex: 1; }
-    .explore-hero {
-      border-radius: var(--radius-lg); padding: 34px 36px; margin-bottom: 22px; color: var(--white);
-      background:
-        radial-gradient(circle at 86% 24%, rgba(20, 184, 166, 0.22) 0%, transparent 45%),
-        linear-gradient(125deg, #071527 0%, #001F54 60%, #133E68 100%);
-      border: 1px solid rgba(212, 168, 67, 0.24); box-shadow: var(--shadow-md);
-      display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px;
+    .page-container { max-width: 980px; margin: 0 auto; padding: 28px 24px 64px; }
+    .workspace-hero-banner {
+      border-radius: var(--radius-lg); overflow: hidden; min-height: 190px; display: flex; align-items: flex-end;
+      justify-content: space-between; gap: 20px; flex-wrap: wrap; padding: 32px 36px; margin-bottom: 26px;
+      background-color: var(--navy-900);
+      background-image:
+        linear-gradient(120deg, rgba(7, 21, 39, 0.94) 0%, rgba(0, 31, 84, 0.84) 60%, rgba(15, 118, 110, 0.72) 100%),
+        url('https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1400&q=80');
+      background-size: cover; background-position: center; border: 1px solid rgba(212, 168, 67, 0.24); color: var(--white); box-shadow: var(--shadow-md);
     }
-    .hero-title { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; line-height: 1.15; margin-bottom: 6px; }
+    .hero-title { font-size: clamp(1.55rem, 2.8vw, 2.15rem); font-weight: 800; line-height: 1.15; margin-bottom: 8px; }
     .hero-title span { color: var(--gold-500); }
-    .hero-subtitle { font-size: 0.96rem; color: var(--slate-200); }
-    .print-header-meta { display: none; border-bottom: 2px solid var(--navy-900); padding-bottom: 10px; margin-bottom: 18px; justify-content: space-between; font-size: 0.85rem; }
+    .hero-subtitle { font-size: 0.94rem; color: var(--slate-200); max-width: 54ch; }
 
-    .part-card { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-lg); padding: 26px 28px; box-shadow: var(--shadow-sm); margin-bottom: 18px; break-inside: avoid; }
-    .part-kicker { font-family: 'IBM Plex Mono', monospace; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal-700); margin-bottom: 4px; }
-    .part-title { font-size: 1.2rem; font-weight: 800; color: var(--navy-900); margin-bottom: 16px; }
-    .badge-specimen { background: var(--navy-950); color: var(--white); border: 1px solid rgba(212, 168, 67, 0.35); border-radius: var(--radius-md); padding: 16px 20px; display: inline-flex; flex-direction: column; gap: 3px; margin-bottom: 16px; min-width: 240px; }
-    .badge-specimen strong { font-size: 1.05rem; color: var(--gold-500); }
-    .badge-specimen span { font-family: 'IBM Plex Mono', monospace; font-size: 0.82rem; color: var(--slate-200); }
-    .item-row { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-sm); padding: 12px 14px; margin-bottom: 9px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
-    .item-label { font-size: 0.92rem; font-weight: 600; color: var(--navy-900); display: inline-flex; align-items: center; gap: 8px; }
-    .row-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .sel-input, .text-input { padding: 8px 11px; border: 1px solid var(--slate-300); border-radius: var(--radius-sm); font-family: inherit; font-size: 0.86rem; background: var(--white); color: var(--slate-900); }
-    .text-input { width: 100%; }
-    .choice-btn { background: var(--white); border: 1px solid var(--slate-300); border-radius: var(--radius-sm); padding: 6px 13px; font-family: inherit; font-size: 0.84rem; font-weight: 600; color: var(--slate-800); cursor: pointer; }
-    .choice-btn.selected { background: var(--navy-900); color: var(--white); border-color: var(--navy-900); }
-    .status-pill { display: inline-flex; align-items: center; justify-content: center; width: 25px; height: 25px; border-radius: var(--radius-full); flex-shrink: 0; }
-    .status-ok { background: var(--teal-50); color: var(--teal-800); border: 1px solid rgba(15, 118, 110, 0.28); }
-    .status-err { background: var(--danger-50); color: var(--danger-600); border: 1px solid rgba(220, 38, 38, 0.28); }
-    .options-box { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-sm); padding: 12px 14px; margin-bottom: 12px; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; font-size: 0.86rem; font-weight: 600; color: var(--slate-800); }
-    .write-lines { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
-    .write-line-input { width: 100%; border: none; border-bottom: 1.5px solid var(--slate-300); background: transparent; padding: 8px 4px; font-family: inherit; font-size: 0.94rem; color: var(--slate-900); }
-
-    .teacher-key-box { display: none; margin-top: 14px; background: var(--gold-100); border: 1px solid var(--gold-border); border-radius: var(--radius-sm); padding: 11px 14px; font-size: 0.82rem; color: var(--navy-900); }
-    body.teacher-mode .teacher-key-box { display: block; }
-    .teacher-key-box strong { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; text-transform: uppercase; color: var(--gold-600); margin-right: 6px; }
-
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; font-family: inherit; font-size: 0.85rem; font-weight: 700; padding: 9px 16px; border-radius: var(--radius-sm); border: 1px solid transparent; cursor: pointer; text-decoration: none; }
-    .btn-primary { background: var(--navy-900); color: var(--white); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-family: inherit; font-size: 0.85rem; font-weight: 700; padding: 10px 18px; border-radius: var(--radius-sm); border: 1px solid transparent; cursor: pointer; text-decoration: none; }
     .btn-gold { background: var(--gold-500); color: var(--navy-950); }
-    .btn-outline { background: var(--white); color: var(--navy-900); border-color: var(--slate-300); }
-    .bottom-nav { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
-    .site-footer { background: var(--navy-950); color: var(--slate-200); padding: 24px; border-top: 1px solid rgba(212, 168, 67, 0.25); font-size: 0.82rem; }
-    .footer-inner { max-width: 980px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
-    .footer-portal-btn { background: none; border: 1px solid rgba(212, 168, 67, 0.45); color: var(--gold-500); border-radius: var(--radius-sm); padding: 7px 14px; font-family: inherit; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+    .btn-teal { background: var(--teal-700); color: var(--white); }
+    .btn-sm { padding: 6px 12px; font-size: 0.78rem; }
 
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(7, 21, 39, 0.65); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 500; }
-    .modal-backdrop.is-open { display: flex; }
-    .modal-box { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-lg); padding: 26px; width: 100%; max-width: 400px; box-shadow: var(--shadow-md); }
-    .modal-title { font-size: 1.1rem; font-weight: 800; color: var(--navy-900); margin-bottom: 6px; }
-    .modal-error { color: var(--danger-600); font-size: 0.8rem; font-weight: 600; min-height: 18px; margin-top: 6px; }
+    .worksheet-card { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-lg); padding: 28px; margin-bottom: 20px; box-shadow: var(--shadow-sm); }
+    .part-kicker { font-family: 'IBM Plex Mono', monospace; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; color: var(--teal-700); margin-bottom: 4px; }
+    .part-title { font-size: 1.22rem; font-weight: 800; color: var(--navy-900); margin-bottom: 6px; }
+    .part-desc { font-size: 0.9rem; color: var(--slate-600); margin-bottom: 18px; }
+
+    .drill-list { display: grid; gap: 12px; }
+    .drill-row {
+      background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-sm);
+      padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    }
+    .drill-prompt { font-weight: 600; color: var(--navy-900); font-size: 0.94rem; }
+    .select-input { border: 1px solid var(--slate-300); border-radius: var(--radius-sm); padding: 7px 11px; font-family: inherit; font-size: 0.88rem; color: var(--navy-900); background: var(--white); }
+    .status-pill { font-size: 0.76rem; font-weight: 700; padding: 3px 10px; border-radius: var(--radius-full); }
+    .status-ok { background: var(--teal-50); color: var(--teal-800); }
+    .status-err { background: var(--danger-50); color: var(--danger-600); }
+
+    .dialogue-box { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 18px; display: grid; gap: 12px; }
+    .write-lines { display: grid; gap: 12px; }
+    .write-line-input { width: 100%; border: none; border-bottom: 1px solid var(--slate-300); padding: 8px 4px; font-family: inherit; font-size: 0.94rem; color: var(--navy-900); background: transparent; }
+
+    .studio-site-footer { background: var(--navy-950); border-top: 1px solid rgba(212, 168, 67, 0.25); color: var(--slate-200); padding: 24px; }
+    .footer-inner { max-width: 980px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; font-size: 0.82rem; }
+    .footer-brand-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .footer-logo-wrap { display: inline-flex; align-items: center; height: 34px; overflow: hidden; }
+    .footer-logo-white { height: 64px; width: auto; object-fit: contain; margin: -15px 0; display: block; }
+    .footer-teacher-portal { color: var(--gold-400); font-weight: 700; text-decoration: none; padding: 6px 12px; border-radius: var(--radius-full); border: 1px solid rgba(212, 168, 67, 0.4); }
 
     @media print {
-      @page { margin: 12mm; }
-      body { background: #fff !important; color: #000 !important; }
-      .site-header, .site-footer, .explore-hero, .bottom-nav, .no-print, .status-pill, .teacher-key-box { display: none !important; }
-      body.teacher-mode .teacher-key-box { display: none !important; }
-      .print-header-meta { display: flex !important; }
+      .site-header, .print-hide, .studio-site-footer { display: none !important; }
+      body { background: #fff; }
       .page-container { padding: 0; max-width: 100%; }
-      .part-card { box-shadow: none; border: 1px solid #CBD5E1; margin-bottom: 14px; padding: 16px 18px; }
-    }
-    @media (max-width: 640px) {
-      .page-container { padding: 18px 14px 48px; }
-      .explore-hero { padding: 24px 20px; }
-      .part-card { padding: 20px 16px; }
-      .header-inner { padding: 0 14px; height: auto; min-height: 64px; flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px; }
+      .workspace-hero-banner { background: #001F54 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; min-height: auto; padding: 18px 22px; }
+      .worksheet-card { box-shadow: none; break-inside: avoid; }
     }
   </style>
 </head>
 <body>
   <header class="site-header">
     <div class="header-inner">
-      <a href="../index.html?mode=explore" class="brand-lockup" id="brandMenuLink">
-        <span class="brand-logo-wrap"><img src="../../../assets/logo-white-lockup.webp" alt="Learning &amp; Development Studio" class="brand-logo-white"></span>
-        <span class="brand-divider"></span>
-        <span class="brand-course-label">A1.1 &middot; Explore</span>
+      <a href="../index.html?mode=explore" class="brand-lockup">
+        <span class="brand-logo-wrap">
+          <img src="../../../assets/logo-white-lockup.webp" onerror="this.onerror=null;this.src='https://learning-development-studio.github.io/english-hub/assets/logo-white-lockup.webp';" alt="Learning &amp; Development Studio" class="brand-logo-white">
+        </span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-course-label">English Hub &middot; A1.1 Explore</span>
       </a>
       <div class="header-actions">
-        <button type="button" class="header-student-btn" id="studentNameBtn" onclick="openStudentModal()">Student &middot; Guest</button>
-        <button type="button" class="header-teacher-link" id="teacherToggleBtn" onclick="openTeacherModal()">Teacher's Version &#8599;</button>
-        <a href="../index.html?mode=explore" class="header-back-link" id="backMenuLink">&larr; Back to Menu</a>
+        <span class="header-student-btn" id="studentNameBtn">Student &middot; Guest</span>
+        <a href="./index.html" class="header-teacher-link">Experience Lesson &#8599;</a>
+        <a href="../index.html?mode=explore" class="header-back-link">&larr; Back to Menu</a>
       </div>
     </div>
   </header>
 
   <main class="page-container">
-    <div class="print-header-meta">
-      <div><strong>Learning &amp; Development Studio</strong> &middot; A1.1 &middot; Explore &middot; Where Are You Really From?</div>
-      <div>Name: _______________________</div>
-    </div>
-
-    <section class="explore-hero">
+    <header class="workspace-hero-banner">
       <div>
-        <h1 class="hero-title">Where Are You <span>Really From?</span></h1>
-        <p class="hero-subtitle">Where are you from? &middot; My home is in&hellip;</p>
+        <h1 class="hero-title">Explore: <span>Where Are You Really From?</span></h1>
+        <p class="hero-subtitle">Independent practice for roots, places, <strong>he/she/we/they + To Be</strong>, and Yes/No questions.</p>
       </div>
-      <button type="button" class="btn btn-gold no-print" onclick="window.print()">
-        <svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-        Print Worksheet
-      </button>
-    </section>
+      <button type="button" class="btn btn-gold print-hide" onclick="window.print()">Print Worksheet</button>
+    </header>
 
-    <!-- PART 01 -->
-    <section class="part-card">
-      <div class="part-kicker">Part 01</div>
-      <h2 class="part-title">country / city</h2>
-      <div class="item-row"><span class="item-label">1. Mexico</span><div class="row-actions"><select class="sel-input" onchange="checkSel('p1-0', this.value, 'country')"><option value="">&mdash;</option><option value="country">country</option><option value="city">city</option></select><span class="status-pill" id="p1-0"></span></div></div>
-      <div class="item-row"><span class="item-label">2. Celaya</span><div class="row-actions"><select class="sel-input" onchange="checkSel('p1-1', this.value, 'city')"><option value="">&mdash;</option><option value="country">country</option><option value="city">city</option></select><span class="status-pill" id="p1-1"></span></div></div>
-      <div class="item-row"><span class="item-label">3. Colombia</span><div class="row-actions"><select class="sel-input" onchange="checkSel('p1-2', this.value, 'country')"><option value="">&mdash;</option><option value="country">country</option><option value="city">city</option></select><span class="status-pill" id="p1-2"></span></div></div>
-      <div class="item-row"><span class="item-label">4. Bogot&aacute;</span><div class="row-actions"><select class="sel-input" onchange="checkSel('p1-3', this.value, 'city')"><option value="">&mdash;</option><option value="country">country</option><option value="city">city</option></select><span class="status-pill" id="p1-3"></span></div></div>
-      <div class="item-row"><span class="item-label">5. Canada</span><div class="row-actions"><select class="sel-input" onchange="checkSel('p1-4', this.value, 'country')"><option value="">&mdash;</option><option value="country">country</option><option value="city">city</option></select><span class="status-pill" id="p1-4"></span></div></div>
-      <div class="item-row"><span class="item-label">6. Toronto</span><div class="row-actions"><select class="sel-input" onchange="checkSel('p1-5', this.value, 'city')"><option value="">&mdash;</option><option value="country">country</option><option value="city">city</option></select><span class="status-pill" id="p1-5"></span></div></div>
-      <div class="teacher-key-box"><strong>Key (screen only):</strong> 1. country &middot; 2. city &middot; 3. country &middot; 4. city &middot; 5. country &middot; 6. city. <em>Explore is audio-free by design.</em></div>
-    </section>
-
-    <!-- PART 02 -->
-    <section class="part-card">
-      <div class="part-kicker">Part 02</div>
-      <h2 class="part-title">from / home</h2>
-      <div class="item-row"><span class="item-label">1. ___ are you from?</span><div class="row-actions"><button type="button" class="choice-btn" onclick="checkBtn('p2-0', 'Where', 'Where', this)">Where</button><button type="button" class="choice-btn" onclick="checkBtn('p2-0', 'What', 'Where', this)">What</button><span class="status-pill" id="p2-0"></span></div></div>
-      <div class="item-row"><span class="item-label">2. I'm ___ Guadalajara.</span><div class="row-actions"><button type="button" class="choice-btn" onclick="checkBtn('p2-1', 'in', 'from', this)">in</button><button type="button" class="choice-btn" onclick="checkBtn('p2-1', 'from', 'from', this)">from</button><span class="status-pill" id="p2-1"></span></div></div>
-      <div class="item-row"><span class="item-label">3. My home is ___ Celaya.</span><div class="row-actions"><button type="button" class="choice-btn" onclick="checkBtn('p2-2', 'in', 'in', this)">in</button><button type="button" class="choice-btn" onclick="checkBtn('p2-2', 'from', 'in', this)">from</button><span class="status-pill" id="p2-2"></span></div></div>
-      <div class="item-row"><span class="item-label">4. ___ you Canadian?</span><div class="row-actions"><button type="button" class="choice-btn" onclick="checkBtn('p2-3', 'Am', 'Are', this)">Am</button><button type="button" class="choice-btn" onclick="checkBtn('p2-3', 'Are', 'Are', this)">Are</button><span class="status-pill" id="p2-3"></span></div></div>
-      <div class="item-row"><span class="item-label">5. Is ___ home in Quer&eacute;taro?</span><div class="row-actions"><button type="button" class="choice-btn" onclick="checkBtn('p2-4', 'my', 'your', this)">my</button><button type="button" class="choice-btn" onclick="checkBtn('p2-4', 'your', 'your', this)">your</button><span class="status-pill" id="p2-4"></span></div></div>
-      <div class="item-row"><span class="item-label">6. Are you from Toronto? (From: Celaya) &mdash; No, ___ not.</span><div class="row-actions"><button type="button" class="choice-btn" onclick="checkBtn('p2-5', 'Im', 'Im', this)">I'm</button><button type="button" class="choice-btn" onclick="checkBtn('p2-5', 'youre', 'Im', this)">you're</button><span class="status-pill" id="p2-5"></span></div></div>
-      <div class="teacher-key-box"><strong>Key (screen only):</strong> 1. Where &middot; 2. from &middot; 3. in &middot; 4. Are &middot; 5. your &middot; 6. I'm.</div>
-    </section>
-
-    <!-- PART 03 -->
-    <section class="part-card">
-      <div class="part-kicker">Part 03</div>
-      <h2 class="part-title">a / b / c / d</h2>
-      <div class="options-box">
-        <div><strong>(a)</strong> I'm from Bogot&aacute;.</div>
-        <div><strong>(b)</strong> No, I'm not. I'm Mexican.</div>
-        <div><strong>(c)</strong> Yes. My home is in Celaya.</div>
-        <div><strong>(d)</strong> Yes. Born and raised in Celaya.</div>
+    <section class="worksheet-card">
+      <div class="part-kicker">Part 01 &middot; Vocabulary</div>
+      <h2 class="part-title">Roots &amp; Places</h2>
+      <p class="part-desc">Choose the best word for each sentence.</p>
+      <div class="drill-list" id="vocabDrillList"></div>
+      <div class="print-hide" style="margin-top: 16px;">
+        <button type="button" class="btn btn-teal btn-sm" onclick="checkPart1()">Check Part 01</button>
       </div>
-      <div class="item-row"><span class="item-label">1. Where are you from?</span><div class="row-actions"><select class="sel-input" onchange="checkSel('p3-0', this.value, 'a')"><option value="">&mdash;</option><option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option></select><span class="status-pill" id="p3-0"></span></div></div>
-      <div class="item-row"><span class="item-label">2. Are you Colombian?</span><div class="row-actions"><select class="sel-input" onchange="checkSel('p3-1', this.value, 'b')"><option value="">&mdash;</option><option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option></select><span class="status-pill" id="p3-1"></span></div></div>
-      <div class="item-row"><span class="item-label">3. Is your home in Celaya?</span><div class="row-actions"><select class="sel-input" onchange="checkSel('p3-2', this.value, 'c')"><option value="">&mdash;</option><option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option></select><span class="status-pill" id="p3-2"></span></div></div>
-      <div class="item-row"><span class="item-label">4. Is your hometown Celaya?</span><div class="row-actions"><select class="sel-input" onchange="checkSel('p3-3', this.value, 'd')"><option value="">&mdash;</option><option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option></select><span class="status-pill" id="p3-3"></span></div></div>
-      <div class="teacher-key-box"><strong>Key (screen only):</strong> 1. a &middot; 2. b &middot; 3. c &middot; 4. d.</div>
     </section>
 
-    <!-- PART 04 -->
-    <section class="part-card">
-      <div class="part-kicker">Part 04</div>
-      <h2 class="part-title">I'm from&hellip; / My home is in&hellip;</h2>
-      <div class="badge-specimen">
-        <strong>From: Toronto</strong>
-        <span>Home: Monterrey</span>
+    <section class="worksheet-card">
+      <div class="part-kicker">Part 02 &middot; Grammar Mechanics</div>
+      <h2 class="part-title">He, She, We, They + To Be</h2>
+      <p class="part-desc">Complete each sentence with the right form of <strong>To Be</strong>.</p>
+      <div class="drill-list" id="grammarDrillList"></div>
+      <div class="print-hide" style="margin-top: 16px;">
+        <button type="button" class="btn btn-teal btn-sm" onclick="checkPart2()">Check Part 02</button>
       </div>
+    </section>
+
+    <section class="worksheet-card">
+      <div class="part-kicker">Part 03 &middot; Everyday Expressions</div>
+      <h2 class="part-title">Complete the Conversation</h2>
+      <p class="part-desc">Choose the natural phrase for each line.</p>
+      <div class="dialogue-box" id="chunkDialogueList"></div>
+      <div class="print-hide" style="margin-top: 16px;">
+        <button type="button" class="btn btn-teal btn-sm" onclick="checkPart3()">Check Part 03</button>
+      </div>
+    </section>
+
+    <section class="worksheet-card">
+      <div class="part-kicker">Part 04 &middot; Your Turn</div>
+      <h2 class="part-title">Write About Your Roots &amp; One Friend</h2>
+      <p class="part-desc">Write 4 short sentences using <strong>I'm from...</strong>, <strong>My home is in...</strong>, and <strong>He's / She's from...</strong>.</p>
       <div class="write-lines">
-        <input type="text" class="write-line-input" aria-label="1">
-        <input type="text" class="write-line-input" aria-label="2">
+        <input type="text" class="write-line-input" placeholder="1.">
+        <input type="text" class="write-line-input" placeholder="2.">
+        <input type="text" class="write-line-input" placeholder="3.">
+        <input type="text" class="write-line-input" placeholder="4.">
       </div>
-      <div class="teacher-key-box"><strong>Model (screen only):</strong> <em>I'm from Toronto. My home is in Monterrey.</em> (Accept own or fictional cities.)</div>
     </section>
-
-    <div class="bottom-nav no-print">
-      <a href="./index.html" class="btn btn-outline" id="backExpLink">&larr; Experience</a>
-      <button type="button" class="btn btn-primary" onclick="window.print()">Print Worksheet</button>
-    </div>
   </main>
 
-  <footer class="site-footer">
+  <footer class="studio-site-footer">
     <div class="footer-inner">
-      <div><strong>Learning &amp; Development Studio</strong> &middot; Educate &bull; Design &bull; Grow &middot; English Hub &middot; Where Are You Really From? (A1.1)</div>
-      <button type="button" class="footer-portal-btn" onclick="openTeacherPortal()">Teacher's Portal &amp; Printable Version</button>
+      <div class="footer-brand-row">
+        <span class="footer-logo-wrap">
+          <img src="../../../assets/logo-white-lockup.webp" onerror="this.onerror=null;this.src='https://learning-development-studio.github.io/english-hub/assets/logo-white-lockup.webp';" alt="Learning &amp; Development Studio" class="footer-logo-white">
+        </span>
+        <div>Educate &bull; Design &bull; Grow &middot; English Hub &middot; Where Are You Really From? (A1.1 Explore)</div>
+      </div>
+      <a href="../../../teacher-hub/A1.1/where-are-you-really-from/index.html" class="footer-teacher-portal">Teacher's Portal &amp; Printable Version &rarr;</a>
     </div>
   </footer>
 
-  <div class="modal-backdrop" id="studentModal" role="dialog" aria-modal="true" onclick="if(event.target===this)closeStudentModal()">
-    <div class="modal-box">
-      <div class="modal-title">Student</div>
-      <form onsubmit="saveStudentModal(event)">
-        <input type="text" id="studentNameField" class="text-input" placeholder="First name" style="margin-top:8px;">
-        <div class="row-actions" style="margin-top:14px; justify-content:flex-end;">
-          <button type="button" class="btn btn-outline" onclick="closeStudentModal()">&times;</button>
-          <button type="submit" class="btn btn-primary">&#10003;</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <div class="modal-backdrop" id="pinModal" role="dialog" aria-modal="true" onclick="if(event.target===this)closePinModal()">
-    <div class="modal-box">
-      <div class="modal-title">Teacher's Version</div>
-      <form onsubmit="submitPin(event)">
-        <input type="password" id="pinInput" class="text-input" placeholder="Faculty PIN" required style="margin-top:8px;">
-        <div class="modal-error" id="pinError"></div>
-        <div class="row-actions" style="margin-top:12px; justify-content:flex-end;">
-          <button type="button" class="btn btn-outline" onclick="closePinModal()">&times;</button>
-          <button type="submit" class="btn btn-primary">&#8599;</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
   <script>
-    (function () {
-      const TEACHER_PIN_HASHES = ['d21f960d', '745058e0'];
-      const TEACHER_GUIDE_URL = '../../../teacher-hub/A1.1/where-are-you-really-from/index.html';
-      let pendingPortalRedirect = false;
+    const vocabItems = [
+      { prompt: '1. Colombia is my ___.', ans: 'country' },
+      { prompt: '2. Celaya is my ___. I am from Celaya.', ans: 'hometown' },
+      { prompt: '3. Mexico City is a very big ___.', ans: 'city' },
+      { prompt: '4. My ___ is calm and nice.', ans: 'neighborhood' },
+      { prompt: '5. No loud cars! My town is ___.', ans: 'quiet' },
+      { prompt: '6. Friendly and kind! My hometown is ___.', ans: 'warm' }
+    ];
+    const vocabOpts = ['hometown', 'city', 'country', 'neighborhood', 'quiet', 'warm'];
 
-      function isValidTeacherPin(pin) {
-        let h = 2166136261;
-        for (let i = 0; i < pin.length; i++) { h ^= pin.charCodeAt(i); h = Math.imul(h, 16777619); }
-        return TEACHER_PIN_HASHES.includes((h >>> 0).toString(16));
-      }
-      function setTeacherMode(active) {
-        document.body.classList.toggle('teacher-mode', active);
-        const btn = document.getElementById('teacherToggleBtn');
-        if (btn) { btn.classList.toggle('is-active', active); btn.innerHTML = active ? "Teacher's Version (On) &times;" : "Teacher's Version &#8599;"; }
-      }
-      window.openTeacherModal = function () {
-        pendingPortalRedirect = false;
-        if (document.body.classList.contains('teacher-mode')) { try { sessionStorage.removeItem('ld-coordinator-auth'); } catch (_) {} setTeacherMode(false); return; }
-        document.getElementById('pinError').textContent = ''; document.getElementById('pinInput').value = '';
-        document.getElementById('pinModal').classList.add('is-open');
-      };
-      window.openTeacherPortal = function () {
-        let hasAuth = false; try { hasAuth = sessionStorage.getItem('ld-coordinator-auth') === 'granted'; } catch (_) {}
-        if (hasAuth) { window.location.href = TEACHER_GUIDE_URL; return; }
-        pendingPortalRedirect = true; document.getElementById('pinError').textContent = ''; document.getElementById('pinInput').value = '';
-        document.getElementById('pinModal').classList.add('is-open');
-      };
-      window.closePinModal = function () { pendingPortalRedirect = false; document.getElementById('pinModal').classList.remove('is-open'); };
-      window.submitPin = function (e) {
-        e.preventDefault();
-        if (isValidTeacherPin((document.getElementById('pinInput').value || '').trim())) {
-          const go = pendingPortalRedirect; pendingPortalRedirect = false;
-          try { sessionStorage.setItem('ld-coordinator-auth', 'granted'); } catch (_) {}
-          setTeacherMode(true); window.closePinModal();
-          if (go) window.location.href = TEACHER_GUIDE_URL;
-        } else { document.getElementById('pinError').textContent = 'Incorrect PIN.'; }
-      };
+    const grammarItems = [
+      { prompt: "1. Diego ___ from Celaya.", ans: "is", options: ["is", "are", "am"] },
+      { prompt: "2. ___ you from Puebla? — Yes, I am.", ans: "Are", options: ["Is", "Are", "Am"] },
+      { prompt: "3. Lucas and Elena ___ Mexican. They're Canadian.", ans: "aren't", options: ["isn't", "aren't", "am not"] },
+      { prompt: "4. ___ she Colombian? — Yes, she is.", ans: "Is", options: ["Is", "Are", "Am"] },
+      { prompt: "5. We ___ in Mérida now.", ans: "are", options: ["is", "are", "am"] }
+    ];
 
-      function getStudentName() {
-        const pn = (new URLSearchParams(window.location.search).get('name') || '').trim();
-        if (pn) { try { localStorage.setItem('ld_student_name', pn); } catch (_) {} return pn; }
-        try { return (localStorage.getItem('ld_student_name') || '').trim() || 'Guest'; } catch (_) { return 'Guest'; }
-      }
-      function renderStudentName() {
-        const name = getStudentName();
-        const b = document.getElementById('studentNameBtn');
-        if (b) b.textContent = 'Student · ' + name;
-        const q = ['mode=explore'];
-        if (name && name !== 'Guest') q.push('name=' + encodeURIComponent(name));
-        const qs = '?' + q.join('&');
-        document.getElementById('brandMenuLink').href = '../index.html' + qs;
-        document.getElementById('backMenuLink').href = '../index.html' + qs;
-        document.getElementById('backExpLink').href = './index.html' + (name && name !== 'Guest' ? '?name=' + encodeURIComponent(name) : '');
-      }
-      window.openStudentModal = function () { document.getElementById('studentNameField').value = getStudentName() === 'Guest' ? '' : getStudentName(); document.getElementById('studentModal').classList.add('is-open'); };
-      window.closeStudentModal = function () { document.getElementById('studentModal').classList.remove('is-open'); };
-      window.saveStudentModal = function (e) {
-        e.preventDefault();
-        const c = (document.getElementById('studentNameField').value || '').trim();
-        try { if (c) localStorage.setItem('ld_student_name', c); else localStorage.removeItem('ld_student_name'); } catch (_) {}
-        renderStudentName(); window.closeStudentModal();
-      };
+    const chunkItems = [
+      { speaker: 'A:', before: '', after: ' León!', ans: 'Born and raised in', options: ['Born and raised in', 'Small world!', 'No way!'] },
+      { speaker: 'B:', before: "León?! I'm from León too! ", after: '', ans: 'Small world!', options: ['Small world!', 'What about you?', 'born and raised in'] },
+      { speaker: 'A:', before: '', after: ' Are you from León?', ans: 'No way!', options: ['No way!', 'What about you?', 'born and raised in'] },
+      { speaker: 'B:', before: "Yes! Now my home is in Puebla. ", after: '', ans: 'What about you?', options: ['What about you?', 'No way!', 'Small world!'] }
+    ];
 
-      function setStatusIcon(el, ok) {
-        el.className = 'status-pill ' + (ok ? 'status-ok' : 'status-err');
-        el.setAttribute('aria-label', ok ? 'Correct' : 'Incorrect');
-        el.innerHTML = ok
-          ? '<svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>'
-          : '<svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
-      }
-      window.checkSel = function (id, val, ans) {
-        const el = document.getElementById(id);
-        if (!val) { el.className = 'status-pill'; el.innerHTML = ''; return; }
-        setStatusIcon(el, val === ans);
-      };
-      window.checkBtn = function (id, val, ans, btn) {
-        btn.parentElement.querySelectorAll('.choice-btn').forEach(function (b) { b.classList.remove('selected'); });
-        btn.classList.add('selected');
-        setStatusIcon(document.getElementById(id), val === ans);
-      };
+    function renderAll() {
+      const v = document.getElementById('vocabDrillList');
+      const vO = vocabOpts.map(o => `<option value="${o}">${o}</option>`).join('');
+      vocabItems.forEach((it, i) => {
+        v.innerHTML += `<div class="drill-row"><div class="drill-prompt">${it.prompt}</div><div style="display:flex;align-items:center;gap:8px;"><select class="select-input" id="v-${i}"><option value="">Choose...</option>${vO}</select><span id="vs-${i}"></span></div></div>`;
+      });
+      const g = document.getElementById('grammarDrillList');
+      grammarItems.forEach((it, i) => {
+        const gO = it.options.map(o => `<option value="${o}">${o}</option>`).join('');
+        g.innerHTML += `<div class="drill-row"><div class="drill-prompt">${it.prompt}</div><div style="display:flex;align-items:center;gap:8px;"><select class="select-input" id="g-${i}"><option value="">Choose...</option>${gO}</select><span id="gs-${i}"></span></div></div>`;
+      });
+      const c = document.getElementById('chunkDialogueList');
+      chunkItems.forEach((it, i) => {
+        const cO = it.options.map(o => `<option value="${o}">${o}</option>`).join('');
+        c.innerHTML += `<div><strong>${it.speaker}</strong> ${it.before}<select class="select-input" id="c-${i}"><option value="">Choose...</option>${cO}</select>${it.after} <span id="cs-${i}"></span></div>`;
+      });
+    }
+    function checkPart1() { vocabItems.forEach((it, i) => { const ok = document.getElementById('v-'+i).value === it.ans; const s = document.getElementById('vs-'+i); s.className = 'status-pill ' + (ok ? 'status-ok' : 'status-err'); s.textContent = ok ? 'OK' : 'Check'; }); }
+    function checkPart2() { grammarItems.forEach((it, i) => { const ok = document.getElementById('g-'+i).value === it.ans; const s = document.getElementById('gs-'+i); s.className = 'status-pill ' + (ok ? 'status-ok' : 'status-err'); s.textContent = ok ? 'OK' : 'Check'; }); }
+    function checkPart3() { chunkItems.forEach((it, i) => { const ok = document.getElementById('c-'+i).value === it.ans; const s = document.getElementById('cs-'+i); s.className = 'status-pill ' + (ok ? 'status-ok' : 'status-err'); s.textContent = ok ? 'OK' : 'Check'; }); }
 
-      renderStudentName();
-      try { if (sessionStorage.getItem('ld-coordinator-auth') === 'granted') setTeacherMode(true); } catch (_) {}
-    })();
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAll();
+      try { const n = localStorage.getItem('ld_student_name'); if (n) document.getElementById('studentNameBtn').textContent = 'Student · ' + n; } catch (_) {}
+    });
   </script>
 </body>
 </html>
