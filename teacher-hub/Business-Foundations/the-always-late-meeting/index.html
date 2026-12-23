@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher's Hub &middot; BF-U03-L03 The Always-Late Meeting | L&amp;D Studio</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="../../../assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-950: #071527; --navy-900: #001F54; --navy-700: #133E68;
+      --teal-800: #0F766E; --teal-700: #007A87; --teal-50: #F0FDFA;
+      --gold-600: #B57C00; --gold-500: #D4A843; --gold-400: #E5A922; --gold-100: #FEF8EB; --gold-border: rgba(212, 168, 67, 0.35);
+      --white: #FFFFFF; --slate-50: #F8FAFC; --slate-100: #F1F5F9; --slate-200: #E2E8F0; --slate-300: #CBD5E1; --slate-600: #475569; --slate-800: #1E293B; --slate-900: #0A192F;
+      --danger-600: #DC2626; --danger-50: #FEF2F2;
+      --radius-sm: 8px; --radius-md: 12px; --radius-lg: 18px; --shadow-sm: 0 2px 6px rgba(10, 25, 47, 0.05);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: var(--slate-50); color: var(--slate-900); line-height: 1.6; }
+    .site-header { background: var(--navy-950); border-bottom: 1px solid rgba(212, 168, 67, 0.25); color: var(--white); position: sticky; top: 0; z-index: 100; }
+    .header-inner { max-width: 1120px; margin: 0 auto; padding: 0 24px; height: 68px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .brand-lockup { display: inline-flex; align-items: center; gap: 14px; text-decoration: none; color: inherit; }
+    .brand-logo-wrap { display: inline-flex; align-items: center; height: 46px; overflow: hidden; }
+    .brand-logo-white { height: 84px; width: auto; object-fit: contain; margin: -19px 0; display: block; }
+    .brand-divider { width: 1px; height: 20px; background: rgba(255, 255, 255, 0.18); }
+    .brand-course-label { font-size: 13px; font-weight: 600; color: var(--slate-200); }
+    .header-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .header-link { color: var(--gold-500); text-decoration: none; font-size: 13px; font-weight: 700; }
+    .header-lock-btn { background: transparent; color: var(--gold-400); border: 1px solid rgba(212, 168, 67, 0.4); border-radius: 999px; padding: 4px 12px; font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+
+    .teacher-gate { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; background: var(--navy-950); }
+    body.auth-unlocked .teacher-gate { display: none; }
+    .teacher-protected-content { display: none; }
+    body.auth-unlocked .teacher-protected-content { display: block; }
+    .gate-card { background: var(--white); border-radius: var(--radius-lg); padding: 32px; width: 100%; max-width: 440px; }
+    .gate-kicker { font-family: 'IBM Plex Mono', monospace; font-size: 0.74rem; font-weight: 700; color: var(--teal-700); text-transform: uppercase; margin-bottom: 6px; }
+    .gate-input { width: 100%; padding: 11px 13px; border: 1px solid var(--slate-300); border-radius: var(--radius-sm); font-family: inherit; margin: 12px 0; }
+    .gate-error { color: var(--danger-600); font-size: 0.82rem; font-weight: 600; min-height: 18px; }
+
+    .page-container { max-width: 1040px; margin: 0 auto; padding: 28px 24px 64px; }
+    .hero-panel { background: var(--navy-900); color: var(--white); border-radius: var(--radius-lg); padding: 28px 32px; margin-bottom: 22px; border: 1px solid var(--gold-border); display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px; }
+    .hero-title { font-size: 1.75rem; font-weight: 800; line-height: 1.2; }
+    .hero-title span { color: var(--gold-400); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; font-family: inherit; font-size: 0.85rem; font-weight: 700; padding: 9px 16px; border-radius: var(--radius-sm); border: 1px solid transparent; cursor: pointer; text-decoration: none; }
+    .btn-primary { background: var(--navy-900); color: var(--white); }
+    .btn-gold { background: var(--gold-500); color: var(--navy-950); }
+    .btn-outline { background: var(--white); color: var(--navy-900); border-color: var(--slate-300); }
+
+    .guide-section { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-lg); padding: 24px 28px; margin-bottom: 20px; box-shadow: var(--shadow-sm); }
+    .sec-kicker { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; font-weight: 700; color: var(--teal-700); text-transform: uppercase; margin-bottom: 4px; }
+    .sec-title { font-size: 1.25rem; font-weight: 800; color: var(--navy-900); margin-bottom: 12px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .box { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 14px 16px; font-size: 0.88rem; }
+    .box.gold { background: var(--gold-100); border-color: var(--gold-border); }
+    .step-block { border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 16px; margin-bottom: 14px; break-inside: avoid; }
+    .step-block h3 { font-size: 1.02rem; color: var(--navy-900); margin-bottom: 8px; }
+    .step-block p { font-size: 0.88rem; margin-bottom: 6px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.83rem; margin-top: 8px; }
+    th, td { border: 1px solid var(--slate-200); padding: 7px 9px; text-align: left; vertical-align: top; }
+    th { background: var(--slate-100); font-weight: 700; color: var(--navy-900); }
+    code { font-family: 'IBM Plex Mono', monospace; font-size: 0.8em; background: var(--slate-100); padding: 1px 5px; border-radius: 4px; }
+
+    .studio-site-footer { background: var(--navy-950); border-top: 1px solid rgba(212, 168, 67, 0.28); color: var(--slate-200); padding: 24px; }
+    .footer-inner { max-width: 1040px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; font-size: 0.84rem; }
+
+    @page { size: letter; margin: 14mm; }
+    @media print {
+      body:not(.auth-unlocked) .teacher-protected-content, body:not(.auth-unlocked) .teacher-gate { display: none !important; }
+      .site-header, .print-hide, .studio-site-footer { display: none !important; }
+      body { background: #fff; }
+      .guide-section { box-shadow: none; border-color: #cbd5e1; page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="teacher-gate">
+    <div class="gate-card">
+      <div class="gate-kicker">Faculty Access &middot; BF-U03-L03</div>
+      <h2 style="color:var(--navy-900); margin-bottom:6px;">Gu&iacute;a docente &middot; The Always-Late Meeting</h2>
+      <p style="font-size:0.88rem; color:var(--slate-600);">Ingresa el PIN docente para abrir el plan de clase, claves y guion en vivo de BF-U03-L03.</p>
+      <form onsubmit="submitGatePin(event)">
+        <input type="password" id="gatePinInput" class="gate-input" placeholder="PIN Docente" required>
+        <div class="gate-error" id="gatePinError"></div>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:8px;">
+          <a href="../../../Business-Foundations/u03/the-always-late-meeting/index.html" class="btn btn-outline">&larr; Volver</a>
+          <button type="submit" class="btn btn-primary">Desbloquear</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="teacher-protected-content">
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="../../../Business-Foundations/u03/the-always-late-meeting/index.html" class="brand-lockup">
+          <span class="brand-logo-wrap"><img src="../../../assets/logo-white-lockup.webp" alt="L&amp;D Studio" class="brand-logo-white"></span>
+          <span class="brand-divider"></span>
+          <span class="brand-course-label">Teacher's Hub &middot; BF-U03-L03</span>
+        </a>
+        <div class="header-actions">
+          <a href="../../../Business-Foundations/u03/the-always-late-meeting/index.html" class="header-link">Experience</a>
+          <a href="../../../Business-Foundations/u03/the-always-late-meeting/explore.html" class="header-link">Explore</a>
+          <button type="button" class="header-lock-btn" onclick="lockGate()">Bloquear</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-container">
+      <section class="hero-panel">
+        <div>
+          <div class="sec-kicker" style="color:var(--gold-400);">BF-U03-L03 &middot; Etapa B completa (4 fotos editoriales + 31 MP3 reales)</div>
+          <h1 class="hero-title">The <span>Always-Late</span> Meeting</h1>
+          <p style="font-size:0.9rem; color:var(--slate-200);">Celaya Office &amp; CDMX Office &middot; NorteBaj&iacute;o Log&iacute;stica &middot; Unidad completa en <code>Soon</code></p>
+        </div>
+        <button type="button" class="btn btn-gold print-hide" onclick="window.print()">Imprimir gu&iacute;a</button>
+      </section>
+
+      <section class="guide-section">
+        <div class="sec-kicker">01 &middot; Alcance</div>
+        <h2 class="sec-title">Outcome, complemento C-06 y guardias</h2>
+        <div class="grid-2">
+          <div class="box">
+            <strong>Outcome principal</strong>
+            <p>Expresar frecuencia con <code>always, usually, often, sometimes, rarely, never</code> antes del verbo principal y despu&eacute;s de <code>be</code>, <code>never</code> con verbo afirmativo y preguntas <code>How often do/does&hellip;?</code> desde registros fuente.</p>
+            <p style="margin-top:6px;"><strong>C-06 (secundario):</strong> <code>quickly, carefully, quietly, clearly</code> despu&eacute;s del verbo/objeto. F&oacute;rmula de apoyo declarada: <code>How do you check the reports?</code></p>
+          </div>
+          <div class="box gold">
+            <strong>Guardias estrictas</strong>
+            <p>Sin porcentajes inventados, sin opiniones sobre personas reales, sin pasado, comparativos, <code>-ing</code>, <code>can</code>, <code>but</code>, <code>these/those</code>, <code>ours</code>, <code>Let's&hellip;</code> ni edad.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="guide-section">
+        <div class="sec-kicker">02 &middot; Secuencia paso a paso</div>
+        <h2 class="sec-title">M&oacute;dulos 01&ndash;07 (Experience)</h2>
+        <div class="step-block"><h3>M01 &middot; Warm-up (solo [P])</h3><p>Calendario <code>Mon&ndash;Fri</code> sin adverbios ni <code>visit</code>. Pregunta 3: <em>When does Diego go to CDMX Office?</em></p></div>
+        <div class="step-block"><h3>M02 &middot; Vocabulary (&ldquo;Words for schedules&rdquo;)</h3><p>12 Flip Cards + escala visual de 5 cuadros sin porcentajes + mapa C-06. Claves <em>Read the Log</em>: 1) <code>always</code>, 2) <code>never</code>, 3) <code>rarely</code>, 4) <code>usually</code>, 5) <code>often</code>, 6) <code>sometimes</code>.</p></div>
+        <div class="step-block"><h3>M03 &middot; Listening</h3><p>Lee <code>03A/03B/03C</code> en vivo. Claves: Q1 <code>always</code> &middot; Q2 <code>never</code> &middot; Q3 <code>usually</code> &middot; Q4 <code>No, they never work on Sundays.</code> &middot; Q5 <code>carefully</code> &middot; Q6 <code>on Mondays</code>.</p></div>
+        <div class="step-block"><h3>M04 &middot; Key Formulas</h3><p><strong>Spot in Use (prompts solo orales):</strong> 1) <code>We always start at half past eight.</code> &middot; 2) <code>She is never late.</code> &middot; 3) <code>How often do you check the deliveries?</code> &middot; 4) <code>We usually meet on Mondays.</code></p><p><strong>Echo Check:</strong> 1) <code>No, we always start at half past eight.</code> &middot; 2) <code>No, she is never late.</code> &middot; 3) <code>No, they never work on Sundays.</code> &middot; 4) <code>No, we usually meet on Mondays.</code></p></div>
+        <div class="step-block"><h3>M05 &middot; Grammar + Sound Focus</h3><p>Claves: 1) <code>We usually meet on Mondays.</code> &middot; 2) <code>She is never late.</code> &middot; 3) <code>We never work on Sundays.</code> &middot; 4) <code>He is always early.</code> &middot; 5) <code>Jorge checks the reports carefully.</code> &middot; 6) <code>How often do you visit clients?</code></p><p><strong>Sound Focus (cierre M05):</strong> acento en <code>ALWAYS</code> y <code>NEVER</code>.</p></div>
+        <div class="step-block"><h3>M06 &middot; Speaking (Info-gap real)</h3><p>Card A (Celaya): <code>always</code>, <code>sometimes</code>, <code>rarely</code>, <code>never</code>, <code>carefully</code>. Card B (CDMX): <code>usually</code>, <code>never</code>, <code>often</code>, <code>never</code>, <code>quickly</code>. Apoyo <code>A/B/C</code> aparte.</p></div>
+        <div class="step-block"><h3>M07 &middot; Exit Ticket + Can-Do</h3><p>Evaluaci&oacute;n docente con r&uacute;brica E0&ndash;E3 + NO.</p></div>
+      </section>
+
+      <section class="guide-section">
+        <div class="sec-kicker">03 &middot; Claves Explore</div>
+        <table>
+          <thead><tr><th>Parte</th><th>Claves exactas 1 a 1</th></tr></thead>
+          <tbody>
+            <tr><td>Part 01</td><td>1. <code>always</code> &middot; 2. <code>never</code> &middot; 3. <code>usually</code> &middot; 4. <code>rarely</code> &middot; 5. <code>often</code> &middot; 6. <code>sometimes</code></td></tr>
+            <tr><td>Part 02</td><td>1. <code>We usually meet on Mondays.</code> &middot; 2. <code>Paola is always on time.</code> &middot; 3. <code>The Friday report is rarely late.</code> &middot; 4. <code>Diego often calls our clients.</code> &middot; 5. <code>They never work on Sundays.</code> &middot; 6. <code>The Celaya Office is sometimes busy.</code></td></tr>
+            <tr><td>Part 03</td><td>1. <code>How often</code> &middot; 2. <code>does</code> &middot; 3. <code>never</code> &middot; 4. <code>is never</code> &middot; 5. <code>do</code> &middot; 6. <code>rarely</code></td></tr>
+            <tr><td>Part 04</td><td>1. <code>adverb</code> &middot; 2. <code>adverb</code> &middot; 3. <code>adjective</code> &middot; 4. <code>verb</code> &middot; 5. <code>adverb</code> &middot; 6. <code>noun</code> &middot; 7. <code>adverb</code> &middot; 8. <code>adjective</code></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="guide-section">
+        <div class="sec-kicker">04 &middot; Guion de lectura en vivo (31 MP3 preparados para Etapa B)</div>
+        <div class="box" style="margin-bottom:12px;">
+          <strong>IDs de voz consistentes con L01&ndash;L02:</strong>
+          Mariana: <code>hpp4J3VqNfWAUOO0d1Us</code> &middot; Paola: <code>EXAVITQu4vr4xnSDxMaL</code> &middot; Diego: <code>cjVigY5qzO86Huf0OWal</code> &middot; Jorge: <code>nPczCjzI2devNBz1zQrb</code> &middot; Estudio: <code>XrExE9yKIg1WjnnlVkGX</code>
+        </div>
+        <table>
+          <thead><tr><th>Archivo MP3</th><th>Voz / Personaje</th><th>L&iacute;nea literal exacta</th></tr></thead>
+          <tbody>
+            <tr><td><code>bf_u03_l03_aud03a_1.mp3</code></td><td>Paola N&uacute;&ntilde;ez (f)</td><td>Mariana, how often do you check the deliveries?</td></tr>
+            <tr><td><code>bf_u03_l03_aud03a_2.mp3</code></td><td>Mariana Torres (f)</td><td>We always start at half past eight. We usually check the deliveries.</td></tr>
+            <tr><td><code>bf_u03_l03_aud03a_3.mp3</code></td><td>Paola N&uacute;&ntilde;ez (f)</td><td>Good. Does your Monday meeting start on time?</td></tr>
+            <tr><td><code>bf_u03_l03_aud03b_1.mp3</code></td><td>Diego Ram&iacute;rez (m)</td><td>Jorge, is Paola often late?</td></tr>
+            <tr><td><code>bf_u03_l03_aud03b_2.mp3</code></td><td>Jorge Salinas (m)</td><td>No, she is never late. She is always on time.</td></tr>
+            <tr><td><code>bf_u03_l03_aud03b_3.mp3</code></td><td>Diego Ram&iacute;rez (m)</td><td>And how do you check the reports?</td></tr>
+            <tr><td><code>bf_u03_l03_aud03b_4.mp3</code></td><td>Jorge Salinas (m)</td><td>I check the reports carefully.</td></tr>
+            <tr><td><code>bf_u03_l03_aud03c_1.mp3</code></td><td>Mariana Torres (f)</td><td>Do you work on Sundays in CDMX Office?</td></tr>
+            <tr><td><code>bf_u03_l03_aud03c_2.mp3</code></td><td>Diego Ram&iacute;rez (m)</td><td>No, we never work on Sundays. We usually meet on Mondays.</td></tr>
+            <tr><td><code>bf_u03_l03_echo_01.mp3</code></td><td>Paola N&uacute;&ntilde;ez (f)</td><td>You sometimes start at half past eight?</td></tr>
+            <tr><td><code>bf_u03_l03_echo_02.mp3</code></td><td>Diego Ram&iacute;rez (m)</td><td>She is often late?</td></tr>
+            <tr><td><code>bf_u03_l03_echo_03.mp3</code></td><td>Mariana Torres (f)</td><td>They rarely work on Sundays?</td></tr>
+            <tr><td><code>bf_u03_l03_echo_04.mp3</code></td><td>Jorge Salinas (m)</td><td>You usually meet on Tuesdays?</td></tr>
+            <tr><td><code>bf_u03_l03_sf_01.mp3</code></td><td>Voz neutra estudio (f)</td><td>We ALWAYS meet on Mondays.</td></tr>
+            <tr><td><code>bf_u03_l03_sf_02.mp3</code></td><td>Voz neutra estudio (f)</td><td>She is NEVER late.</td></tr>
+            <tr><td><code>bf_u03_l03_vocab_01.mp3</code> &ndash; <code>12.mp3</code></td><td>Voz neutra estudio (f)</td><td><code>always, usually, often, sometimes, rarely, never, late, early, on time, visit, carefully, quickly</code></td></tr>
+            <tr><td><code>bf_u03_l03_map_ly_01.mp3</code> &ndash; <code>04.mp3</code></td><td>Voz neutra estudio (f)</td><td><code>quick, quickly</code> &middot; <code>careful, carefully</code> &middot; <code>quiet, quietly</code> &middot; <code>clear, clearly</code></td></tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+
+    <footer class="studio-site-footer">
+      <div class="footer-inner">
+        <span>Learning &amp; Development Studio &middot; Teacher's Hub</span>
+        <span class="font-mono" style="font-size:0.78rem;">BF-U03-L03 &middot; Stage A</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const TEACHER_PIN_HASHES = ['d21f960d', '745058e0'];
+      function isValidPin(pin) {
+        let h = 2166136261;
+        for (let i = 0; i < pin.length; i++) { h ^= pin.charCodeAt(i); h = Math.imul(h, 16777619); }
+        return TEACHER_PIN_HASHES.includes((h >>> 0).toString(16));
+      }
+      window.submitGatePin = function (e) {
+        e.preventDefault();
+        if (isValidPin((document.getElementById('gatePinInput').value || '').trim())) {
+          document.body.classList.add('auth-unlocked');
+          document.getElementById('gatePinError').textContent = '';
+        } else { document.getElementById('gatePinError').textContent = 'PIN incorrecto.'; }
+      };
+      window.lockGate = function () {
+        document.body.classList.remove('auth-unlocked');
+        document.getElementById('gatePinInput').value = '';
+      };
+    })();
+  </script>
+</body>
+</html>

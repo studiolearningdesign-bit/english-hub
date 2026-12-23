@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher's Hub &middot; BF-U03-L02 What Does Operations Actually Do? | L&amp;D Studio</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="../../../assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-950: #071527; --navy-900: #001F54; --navy-700: #133E68;
+      --teal-800: #0F766E; --teal-700: #007A87; --teal-50: #F0FDFA;
+      --gold-600: #B57C00; --gold-500: #D4A843; --gold-400: #E5A922; --gold-100: #FEF8EB; --gold-border: rgba(212, 168, 67, 0.35);
+      --white: #FFFFFF; --slate-50: #F8FAFC; --slate-100: #F1F5F9; --slate-200: #E2E8F0; --slate-300: #CBD5E1; --slate-600: #475569; --slate-800: #1E293B; --slate-900: #0A192F;
+      --danger-600: #DC2626; --danger-50: #FEF2F2;
+      --radius-sm: 8px; --radius-md: 12px; --radius-lg: 18px; --shadow-sm: 0 2px 6px rgba(10, 25, 47, 0.05);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: var(--slate-50); color: var(--slate-900); line-height: 1.6; }
+    .site-header { background: var(--navy-950); border-bottom: 1px solid rgba(212, 168, 67, 0.25); color: var(--white); position: sticky; top: 0; z-index: 100; }
+    .header-inner { max-width: 1120px; margin: 0 auto; padding: 0 24px; height: 68px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .brand-lockup { display: inline-flex; align-items: center; gap: 14px; text-decoration: none; color: inherit; }
+    .brand-logo-wrap { display: inline-flex; align-items: center; height: 46px; overflow: hidden; }
+    .brand-logo-white { height: 84px; width: auto; object-fit: contain; margin: -19px 0; display: block; }
+    .brand-divider { width: 1px; height: 20px; background: rgba(255, 255, 255, 0.18); }
+    .brand-course-label { font-size: 13px; font-weight: 600; color: var(--slate-200); }
+    .header-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .header-link { color: var(--gold-500); text-decoration: none; font-size: 13px; font-weight: 700; }
+    .header-lock-btn { background: transparent; color: var(--gold-400); border: 1px solid rgba(212, 168, 67, 0.4); border-radius: 999px; padding: 4px 12px; font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+
+    .teacher-gate { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; background: var(--navy-950); }
+    body.auth-unlocked .teacher-gate { display: none; }
+    .teacher-protected-content { display: none; }
+    body.auth-unlocked .teacher-protected-content { display: block; }
+    .gate-card { background: var(--white); border-radius: var(--radius-lg); padding: 32px; width: 100%; max-width: 440px; }
+    .gate-kicker { font-family: 'IBM Plex Mono', monospace; font-size: 0.74rem; font-weight: 700; color: var(--teal-700); text-transform: uppercase; margin-bottom: 6px; }
+    .gate-input { width: 100%; padding: 11px 13px; border: 1px solid var(--slate-300); border-radius: var(--radius-sm); font-family: inherit; margin: 12px 0; }
+    .gate-error { color: var(--danger-600); font-size: 0.82rem; font-weight: 600; min-height: 18px; }
+
+    .page-container { max-width: 1040px; margin: 0 auto; padding: 28px 24px 64px; }
+    .hero-panel { background: var(--navy-900); color: var(--white); border-radius: var(--radius-lg); padding: 28px 32px; margin-bottom: 22px; border: 1px solid var(--gold-border); display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px; }
+    .hero-title { font-size: 1.7rem; font-weight: 800; line-height: 1.2; }
+    .hero-title span { color: var(--gold-400); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; font-family: inherit; font-size: 0.85rem; font-weight: 700; padding: 9px 16px; border-radius: var(--radius-sm); border: 1px solid transparent; cursor: pointer; text-decoration: none; }
+    .btn-primary { background: var(--navy-900); color: var(--white); }
+    .btn-gold { background: var(--gold-500); color: var(--navy-950); }
+    .btn-outline { background: var(--white); color: var(--navy-900); border-color: var(--slate-300); }
+
+    .guide-section { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-lg); padding: 24px 28px; margin-bottom: 20px; box-shadow: var(--shadow-sm); }
+    .sec-kicker { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; font-weight: 700; color: var(--teal-700); text-transform: uppercase; margin-bottom: 4px; }
+    .sec-title { font-size: 1.25rem; font-weight: 800; color: var(--navy-900); margin-bottom: 12px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .box { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 14px 16px; font-size: 0.88rem; }
+    .box.gold { background: var(--gold-100); border-color: var(--gold-border); }
+    .step-block { border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 16px; margin-bottom: 14px; break-inside: avoid; }
+    .step-block h3 { font-size: 1.02rem; color: var(--navy-900); margin-bottom: 8px; }
+    .step-block p { font-size: 0.88rem; margin-bottom: 6px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.83rem; margin-top: 8px; }
+    th, td { border: 1px solid var(--slate-200); padding: 7px 9px; text-align: left; vertical-align: top; }
+    th { background: var(--slate-100); font-weight: 700; color: var(--navy-900); }
+    code { font-family: 'IBM Plex Mono', monospace; font-size: 0.8em; background: var(--slate-100); padding: 1px 5px; border-radius: 4px; }
+
+    .studio-site-footer { background: var(--navy-950); border-top: 1px solid rgba(212, 168, 67, 0.28); color: var(--slate-200); padding: 24px; }
+    .footer-inner { max-width: 1040px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; font-size: 0.84rem; }
+
+    @page { size: letter; margin: 14mm; }
+    @media print {
+      body:not(.auth-unlocked) .teacher-protected-content, body:not(.auth-unlocked) .teacher-gate { display: none !important; }
+      .site-header, .print-hide, .studio-site-footer { display: none !important; }
+      body { background: #fff; }
+      .guide-section { box-shadow: none; border-color: #cbd5e1; page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="teacher-gate">
+    <div class="gate-card">
+      <div class="gate-kicker">Faculty Access &middot; BF-U03-L02</div>
+      <h2 style="color:var(--navy-900); margin-bottom:6px;">Gu&iacute;a docente &middot; What Does Operations Actually Do?</h2>
+      <p style="font-size:0.88rem; color:var(--slate-600);">Ingresa el PIN docente para abrir el plan de clase, claves y guion en vivo de BF-U03-L02.</p>
+      <form onsubmit="submitGatePin(event)">
+        <input type="password" id="gatePinInput" class="gate-input" placeholder="PIN Docente" required>
+        <div class="gate-error" id="gatePinError"></div>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:8px;">
+          <a href="../../../Business-Foundations/u03/what-does-operations-actually-do/index.html" class="btn btn-outline">&larr; Volver</a>
+          <button type="submit" class="btn btn-primary">Desbloquear</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="teacher-protected-content">
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="../../../Business-Foundations/u03/what-does-operations-actually-do/index.html" class="brand-lockup">
+          <span class="brand-logo-wrap"><img src="../../../assets/logo-white-lockup.webp" alt="L&amp;D Studio" class="brand-logo-white"></span>
+          <span class="brand-divider"></span>
+          <span class="brand-course-label">Teacher's Hub &middot; BF-U03-L02</span>
+        </a>
+        <div class="header-actions">
+          <a href="../../../Business-Foundations/u03/what-does-operations-actually-do/index.html" class="header-link">Experience</a>
+          <a href="../../../Business-Foundations/u03/what-does-operations-actually-do/explore.html" class="header-link">Explore</a>
+          <button type="button" class="header-lock-btn" onclick="lockGate()">Bloquear</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-container">
+      <section class="hero-panel">
+        <div>
+          <div class="sec-kicker" style="color:var(--gold-400);">BF-U03-L02 &middot; Etapa B completa (9 fotos editoriales + 42 MP3 reales)</div>
+          <h1 class="hero-title">What Does <span>Operations</span> Actually Do?</h1>
+          <p style="font-size:0.9rem; color:var(--slate-200);">Celaya Office &amp; CDMX Office &middot; NorteBaj&iacute;o Log&iacute;stica &middot; Unidad en <code>Soon</code></p>
+        </div>
+        <button type="button" class="btn btn-gold print-hide" onclick="window.print()">Imprimir gu&iacute;a</button>
+      </section>
+
+      <section class="guide-section">
+        <div class="sec-kicker">01 &middot; Alcance</div>
+        <h2 class="sec-title">Outcome y guardias P/N/F</h2>
+        <div class="grid-2">
+          <div class="box">
+            <strong>Outcome principal</strong>
+            <p>Describir qu&eacute; hace otra persona o &aacute;rea (<code>he/she/it + -s/-es/-ies</code>), qu&eacute; no hace y qu&eacute; no tiene (<code>doesn't + base</code>, incluido <code>doesn't have</code>), y preguntar con <code>Does&hellip;?</code> y <code>What/When/Where does&hellip;?</code> desde una fuente sin inventar datos.</p>
+          </div>
+          <div class="box gold">
+            <strong>Guardias estrictas</strong>
+            <p><strong>NO</strong> introducir adverbios de frecuencia (L03), <code>-ing</code>, <code>can</code>, pasado, <code>but</code>, <code>these/those</code>, pronombres posesivos (U08), <code>Let's&hellip;</code>, <code>need</code>, <code>new</code> ni edad. No obligar a describir al jefe real ni a evaluar compa&ntilde;eros reales.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="guide-section">
+        <div class="sec-kicker">02 &middot; Secuencia paso a paso</div>
+        <h2 class="sec-title">M&oacute;dulos 01&ndash;07 (Experience)</h2>
+        <div class="step-block"><h3>M01 &middot; Warm-up (solo [P])</h3><p>Nombres de &aacute;rea impresos solo como apoyo visual guiado; no exigirlos antes de M02. Haz las 3 preguntas orales de pantalla.</p></div>
+        <div class="step-block"><h3>M02 &middot; Vocabulary</h3><p>12 Flip Cards n&uacute;cleo limpias + mapa ortogr&aacute;fico <code>+ -s</code>, <code>+ -es</code>, <code>y &rarr; -ies</code>. Claves <em>Sort the Ending</em>: 1) <code>works</code>, 2) <code>finishes</code>, 3) <code>copies</code>, 4) <code>goes</code>, 5) <code>checks</code>, 6) <code>does</code>.</p></div>
+        <div class="step-block"><h3>M03 &middot; Listening</h3><p>Lee <code>03A/03B/03C</code> en vivo. Transcripci&oacute;n bloqueada hasta pulsar <strong>Submit</strong> o PIN docente. Claves: Q1 <code>in Operations</code> &middot; Q2 <code>the reports</code> &middot; Q3 <code>every day</code> &middot; Q4 <code>to the warehouse</code> &middot; Q5 <code>No, she doesn't.</code> &middot; Q6 <code>No, he doesn't.</code></p></div>
+        <div class="step-block">
+          <h3>M04 &middot; Key Formulas</h3>
+          <p><strong>Spot in Use (prompts solo orales):</strong> 1) <em>&ldquo;Say Mariana's area.&rdquo;</em> &rarr; <code>She works in Operations.</code> &middot; 2) <em>&ldquo;Say Jorge's daily task.&rdquo;</em> &rarr; <code>He checks the schedules every day.</code> &middot; 3) <em>&ldquo;Say what Operations sends.&rdquo;</em> &rarr; <code>Operations sends the reports.</code> &middot; 4) <em>&ldquo;Say what Paola does not have.&rdquo;</em> &rarr; <code>She doesn't have a printer.</code></p>
+          <p><strong>Echo Check (oral):</strong> 1) <code>No, she doesn't. She works in Operations.</code> &middot; 2) <code>Yes, he does. He works in Finance.</code> &middot; 3) <code>No, she doesn't. She doesn't have a printer.</code> &middot; 4) <code>No, he doesn't. He goes to the warehouse on Tuesdays.</code></p>
+        </div>
+        <div class="step-block">
+          <h3>M05 &middot; Grammar + Sound Focus</h3>
+          <p>Claves <em>Fix the Line</em>: 1) <code>She works in Operations.</code> &middot; 2) <code>Does she work on Mondays?</code> &middot; 3) <code>He doesn't have a laptop.</code> &middot; 4) <code>When</code> &middot; 5) <code>Where</code> &middot; 6) <code>What does Operations do?</code></p>
+          <p><strong>Sound Focus (cierre M05):</strong> terminaciones <code>/s/ /z/ /&#x026A;z/</code> (<code>works, sends, finishes</code>) y <code>doesn't /&#x02C8;d&#x028C;z&#x0259;nt/</code>.</p>
+        </div>
+        <div class="step-block">
+          <h3>M06 &middot; Speaking (Info-gap real)</h3>
+          <p>Tarjeta fuente oculta al inicio y al cambiar de rol. Secuencia: mirar &rarr; ocultar &rarr; preguntar &rarr; eco oral &rarr; verificar con <code>&#x2713;</code> &rarr; cambiar rol. Apoyo <code>A/B/C</code> aparte.</p>
+          <table>
+            <thead><tr><th>Campo</th><th>Card A (Mariana Torres)</th><th>Card B (Jorge Salinas)</th></tr></thead>
+            <tbody>
+              <tr><td>1. Area</td><td><code>Operations</code></td><td><code>Finance</code></td></tr>
+              <tr><td>2. Start</td><td><code>at half past eight</code></td><td><code>at quarter past nine</code></td></tr>
+              <tr><td>3. Daily task</td><td><code>She sends the reports.</code></td><td><code>He checks the schedules.</code></td></tr>
+              <tr><td>4. Missing item</td><td><code>No, she doesn't.</code> (no laptop)</td><td><code>No, he doesn't.</code> (no printer)</td></tr>
+              <tr><td>5. Saturday</td><td><code>No, she doesn't.</code></td><td><code>No, he doesn't.</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="step-block"><h3>M07 &middot; Exit Ticket + Can-Do</h3><p>Sin clave autom&aacute;tica. Eval&uacute;a con la r&uacute;brica E0&ndash;E3 + NO.</p></div>
+      </section>
+
+      <section class="guide-section">
+        <div class="sec-kicker">03 &middot; Claves Explore &amp; R&uacute;brica</div>
+        <h2 class="sec-title">Explore (Part 01&ndash;04) y evaluaci&oacute;n E0&ndash;E3</h2>
+        <table>
+          <thead><tr><th>Parte</th><th>Claves exactas 1 a 1</th></tr></thead>
+          <tbody>
+            <tr><td>Part 01</td><td>1. <code>opens</code> &middot; 2. <code>finishes</code> &middot; 3. <code>copies</code> &middot; 4. <code>pays</code> &middot; 5. <code>goes</code> &middot; 6. <code>helps</code></td></tr>
+            <tr><td>Part 02</td><td>1. <code>Does</code> &middot; 2. <code>does</code> &middot; 3. <code>Do</code> &middot; 4. <code>don't</code> &middot; 5. <code>doesn't</code> &middot; 6. <code>does</code></td></tr>
+            <tr><td>Part 03</td><td>1. <code>She works in Sales.</code> &middot; 2. <code>Does he check the reports?</code> &middot; 3. <code>Paola doesn't have a phone.</code> &middot; 4. <code>Operations sends the schedule.</code> &middot; 5. <code>He goes to CDMX Office.</code> &middot; 6. <code>Yes, he does.</code></td></tr>
+            <tr><td>Part 04</td><td>1&rarr;<code>D</code> &middot; 2&rarr;<code>B</code> &middot; 3&rarr;<code>F</code> &middot; 4&rarr;<code>C</code> &middot; 5&rarr;<code>A</code> &middot; 6&rarr;<code>E</code></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="guide-section">
+        <div class="sec-kicker">04 &middot; Guion de lectura en vivo (42 archivos preparados para Etapa B)</div>
+        <h2 class="sec-title">Inventario literal exacto de audios y voces</h2>
+        <div class="box" style="margin-bottom:12px;">
+          <strong>IDs de voz consistentes con L01:</strong>
+          Mariana: <code>hpp4J3VqNfWAUOO0d1Us</code> &middot; Paola: <code>EXAVITQu4vr4xnSDxMaL</code> &middot; Diego: <code>cjVigY5qzO86Huf0OWal</code> &middot; Jorge: <code>nPczCjzI2devNBz1zQrb</code> &middot; Estudio: <code>XrExE9yKIg1WjnnlVkGX</code>
+        </div>
+        <table>
+          <thead><tr><th>Archivo MP3</th><th>Voz / Personaje</th><th>L&iacute;nea literal exacta</th></tr></thead>
+          <tbody>
+            <tr><td><code>bf_u03_l02_aud03a_1.mp3</code></td><td>Jorge Salinas (m)</td><td>Diego, where does Mariana work?</td></tr>
+            <tr><td><code>bf_u03_l02_aud03a_2.mp3</code></td><td>Diego Ram&iacute;rez (m)</td><td>She works in Operations.</td></tr>
+            <tr><td><code>bf_u03_l02_aud03a_3.mp3</code></td><td>Paola N&uacute;&ntilde;ez (f)</td><td>Operations sends the reports at quarter to six.</td></tr>
+            <tr><td><code>bf_u03_l02_aud03b_1.mp3</code></td><td>Paola N&uacute;&ntilde;ez (f)</td><td>What does Jorge do every day?</td></tr>
+            <tr><td><code>bf_u03_l02_aud03b_2.mp3</code></td><td>Mariana Torres (f)</td><td>He checks the schedules every day. He works in Finance.</td></tr>
+            <tr><td><code>bf_u03_l02_aud03b_3.mp3</code></td><td>Jorge Salinas (m)</td><td>And Diego goes to the warehouse on Tuesdays.</td></tr>
+            <tr><td><code>bf_u03_l02_aud03c_1.mp3</code></td><td>Diego Ram&iacute;rez (m)</td><td>Does Paola have a printer at CDMX Office?</td></tr>
+            <tr><td><code>bf_u03_l02_aud03c_2.mp3</code></td><td>Jorge Salinas (m)</td><td>No, she doesn't. She doesn't have a printer.</td></tr>
+            <tr><td><code>bf_u03_l02_aud03c_3.mp3</code></td><td>Mariana Torres (f)</td><td>Does Jorge work on Saturdays?</td></tr>
+            <tr><td><code>bf_u03_l02_aud03c_4.mp3</code></td><td>Diego Ram&iacute;rez (m)</td><td>No, he doesn't.</td></tr>
+            <tr><td><code>bf_u03_l02_echo_01.mp3</code></td><td>Diego Ram&iacute;rez (m)</td><td>She works in Finance?</td></tr>
+            <tr><td><code>bf_u03_l02_echo_02.mp3</code></td><td>Mariana Torres (f)</td><td>He works in Finance?</td></tr>
+            <tr><td><code>bf_u03_l02_echo_03.mp3</code></td><td>Jorge Salinas (m)</td><td>She has a printer?</td></tr>
+            <tr><td><code>bf_u03_l02_echo_04.mp3</code></td><td>Paola N&uacute;&ntilde;ez (f)</td><td>He goes to the warehouse on Fridays?</td></tr>
+            <tr><td><code>bf_u03_l02_sf_01.mp3</code></td><td>Voz neutra estudio (f)</td><td>works. sends. finishes.</td></tr>
+            <tr><td><code>bf_u03_l02_sf_02.mp3</code></td><td>Voz neutra estudio (f)</td><td>She doesn't have a printer.</td></tr>
+            <tr><td><code>bf_u03_l02_vocab_01.mp3</code> &ndash; <code>12.mp3</code></td><td>Voz neutra estudio (f)</td><td><code>Operations, Sales, Finance, Human Resources, warehouse, printer, laptop, phone, pay, copy, go, do</code></td></tr>
+            <tr><td><code>bf_u03_l02_map_s_01.mp3</code> &ndash; <code>10.mp3</code></td><td>Voz neutra estudio (f)</td><td><code>works, starts, checks, sends, calls, opens, closes, helps, meets, pays</code></td></tr>
+            <tr><td><code>bf_u03_l02_map_es_01.mp3</code> &ndash; <code>03.mp3</code></td><td>Voz neutra estudio (f)</td><td><code>finishes, goes, does</code></td></tr>
+            <tr><td><code>bf_u03_l02_map_ies_01.mp3</code></td><td>Voz neutra estudio (f)</td><td><code>copies</code></td></tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+
+    <footer class="studio-site-footer">
+      <div class="footer-inner">
+        <span>Learning &amp; Development Studio &middot; Teacher's Hub</span>
+        <span class="font-mono" style="font-size:0.78rem;">BF-U03-L02 &middot; Stage A</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const TEACHER_PIN_HASHES = ['d21f960d', '745058e0'];
+      function isValidPin(pin) {
+        let h = 2166136261;
+        for (let i = 0; i < pin.length; i++) { h ^= pin.charCodeAt(i); h = Math.imul(h, 16777619); }
+        return TEACHER_PIN_HASHES.includes((h >>> 0).toString(16));
+      }
+      window.submitGatePin = function (e) {
+        e.preventDefault();
+        if (isValidPin((document.getElementById('gatePinInput').value || '').trim())) {
+          document.body.classList.add('auth-unlocked');
+          document.getElementById('gatePinError').textContent = '';
+        } else { document.getElementById('gatePinError').textContent = 'PIN incorrecto.'; }
+      };
+      window.lockGate = function () {
+        document.body.classList.remove('auth-unlocked');
+        document.getElementById('gatePinInput').value = '';
+      };
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BF-U03-CASE &middot; The Weekly Operations Schedule | English Hub &middot; L&amp;D Studio</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="../../../assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-950: #071527; --navy-900: #001F54; --navy-800: #0B2545; --navy-700: #133E68;
+      --teal-800: #0F766E; --teal-700: #007A87; --teal-500: #14B8A6; --teal-300: #4DD0E1; --teal-50: #F0FDFA;
+      --gold-600: #B57C00; --gold-500: #D4A843; --gold-400: #E5A922; --gold-100: #FEF8EB; --gold-border: rgba(212, 168, 67, 0.35);
+      --white: #FFFFFF; --slate-50: #F8FAFC; --slate-100: #F1F5F9; --slate-200: #E2E8F0; --slate-300: #CBD5E1; --slate-500: #64748B; --slate-600: #475569; --slate-700: #334155; --slate-800: #1E293B; --slate-900: #0A192F;
+      --danger-600: #DC2626; --danger-50: #FEF2F2;
+      --radius-sm: 8px; --radius-md: 12px; --radius-lg: 18px; --radius-full: 9999px;
+      --shadow-sm: 0 2px 6px rgba(10, 25, 47, 0.05); --shadow-md: 0 10px 26px -6px rgba(10, 25, 47, 0.09);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: var(--slate-50); color: var(--slate-900); line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+    .font-mono { font-family: 'IBM Plex Mono', monospace; }
+    .svg-ico { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; display: inline-block; vertical-align: middle; }
+    .svg-ico-sm { width: 15px; height: 15px; }
+
+    .site-header { background: var(--navy-950); border-bottom: 1px solid rgba(212, 168, 67, 0.25); color: var(--white); position: sticky; top: 0; z-index: 100; }
+    .header-inner { max-width: 1120px; margin: 0 auto; padding: 0 24px; height: 68px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .brand-lockup { display: inline-flex; align-items: center; gap: 14px; text-decoration: none; color: inherit; }
+    .brand-logo-wrap { display: inline-flex; align-items: center; height: 46px; overflow: hidden; flex-shrink: 0; }
+    .brand-logo-white { height: 84px; width: auto; object-fit: contain; margin: -19px 0; display: block; }
+    .brand-divider { width: 1px; height: 20px; background: rgba(255, 255, 255, 0.18); }
+    .brand-course-label { font-size: 13px; font-weight: 600; color: var(--slate-200); white-space: nowrap; }
+    .header-actions { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .header-link, .header-mode-btn { background: none; border: none; font-family: inherit; font-size: 13px; cursor: pointer; padding: 4px 0; color: var(--slate-200); font-weight: 600; text-decoration: none; white-space: nowrap; }
+    .header-mode-btn { color: var(--gold-500); font-weight: 700; }
+    .header-mode-btn.is-active { color: var(--teal-300); }
+
+    .page-container { max-width: 1120px; width: 100%; margin: 0 auto; padding: 28px 24px 64px; flex: 1; }
+    .hero-banner {
+      border-radius: var(--radius-lg); padding: 36px 40px; margin-bottom: 22px; color: var(--white);
+      background:
+        linear-gradient(115deg, rgba(7, 21, 39, 0.92) 0%, rgba(0, 31, 84, 0.80) 58%, rgba(19, 62, 104, 0.62) 100%),
+        url('img/scene-late-meeting.jpg') center/cover no-repeat;
+      border: 1px solid rgba(212, 168, 67, 0.28); box-shadow: var(--shadow-md);
+      display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap;
+    }
+    .hero-kicker { font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal-300); margin-bottom: 8px; }
+    .hero-title { font-size: clamp(1.7rem, 3.1vw, 2.3rem); font-weight: 800; line-height: 1.15; margin-bottom: 8px; }
+    .hero-title span { color: var(--gold-500); }
+    .hero-subtitle { font-size: 0.96rem; color: var(--slate-200); }
+    .hero-pill { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; font-weight: 700; color: var(--gold-400); border: 1px solid var(--gold-border); border-radius: var(--radius-full); padding: 5px 12px; }
+
+    .module-nav { display: flex; gap: 4px; background: var(--slate-100); border: 1px solid var(--slate-200); padding: 5px; border-radius: var(--radius-md); margin-bottom: 12px; overflow-x: auto; }
+    .module-tab { flex: 1 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 7px; background: transparent; border: 1px solid transparent; border-radius: var(--radius-sm); padding: 10px 12px; font-family: inherit; font-size: 0.84rem; font-weight: 600; color: var(--slate-600); cursor: pointer; white-space: nowrap; }
+    .module-tab .tab-num { font-family: 'IBM Plex Mono', monospace; font-size: 0.74rem; font-weight: 700; color: var(--slate-500); }
+    .module-tab.active { background: var(--white); color: var(--navy-900); box-shadow: var(--shadow-sm); border-color: var(--slate-200); font-weight: 700; }
+    .module-tab.active .tab-num { color: var(--teal-700); }
+    .audio-status-bar { font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; color: var(--gold-600); font-weight: 600; min-height: 20px; margin-bottom: 14px; padding: 0 4px; }
+
+    .module-panel { display: none; }
+    .module-panel.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .section-card { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-lg); padding: 30px; box-shadow: var(--shadow-sm); margin-bottom: 20px; }
+    .section-header { margin-bottom: 20px; }
+    .section-kicker { font-family: 'IBM Plex Mono', monospace; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal-700); margin-bottom: 5px; }
+    .section-title { font-size: 1.42rem; font-weight: 800; color: var(--navy-900); line-height: 1.25; margin-bottom: 4px; }
+    .section-lead { font-size: 0.94rem; color: var(--slate-600); }
+
+    .teacher-only { display: none; }
+    body.teacher-mode .teacher-only { display: block; }
+    .teacher-note { background: var(--gold-100); border: 1px solid var(--gold-border); border-radius: var(--radius-md); padding: 14px 16px; margin-bottom: 18px; font-size: 0.85rem; color: var(--slate-800); }
+    .teacher-note-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+    .teacher-badge { font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; color: var(--gold-600); background: var(--white); border: 1px solid var(--gold-border); padding: 2px 8px; border-radius: var(--radius-full); }
+    .teacher-hub-bar { display: none; background: var(--navy-950); color: var(--white); border: 1px solid var(--gold-border); border-radius: var(--radius-md); padding: 12px 16px; margin-bottom: 16px; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 0.85rem; }
+    body.teacher-mode .teacher-hub-bar { display: flex; }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; font-family: inherit; font-size: 0.85rem; font-weight: 700; padding: 9px 16px; border-radius: var(--radius-sm); border: 1px solid transparent; cursor: pointer; text-decoration: none; }
+    .btn-primary { background: var(--navy-900); color: var(--white); }
+    .btn-teal { background: var(--teal-700); color: var(--white); }
+    .btn-outline { background: var(--white); color: var(--navy-900); border-color: var(--slate-300); }
+    .btn-gold { background: var(--gold-500); color: var(--navy-950); }
+    .btn-sm { padding: 7px 12px; font-size: 0.8rem; }
+    .audio-btn { display: inline-flex; align-items: center; gap: 6px; background: var(--teal-50); color: var(--teal-800); border: 1px solid rgba(15, 118, 110, 0.25); border-radius: var(--radius-full); padding: 5px 12px; font-family: inherit; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+    .audio-btn:hover { background: var(--teal-700); color: var(--white); }
+    .choice-btn { background: var(--white); border: 1px solid var(--slate-300); border-radius: var(--radius-full); padding: 7px 14px; font-family: inherit; font-size: 0.85rem; font-weight: 600; color: var(--slate-800); cursor: pointer; }
+    .choice-btn.selected { background: var(--navy-900); color: var(--white); border-color: var(--navy-900); }
+    .fb-icon { font-weight: 800; font-size: 1rem; margin-left: 8px; }
+    .fb-ok { color: var(--teal-800); }
+    .fb-err { color: var(--danger-600); }
+
+    .log-wrap { overflow-x: auto; }
+    .log-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; min-width: 680px; }
+    .log-table th, .log-table td { border: 1px solid var(--slate-200); padding: 11px 12px; text-align: left; vertical-align: middle; }
+    .log-table th { background: var(--navy-950); color: var(--white); font-family: 'IBM Plex Mono', monospace; font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .scale-bars { display: inline-flex; gap: 3px; vertical-align: middle; margin: 0 4px; }
+    .sq { width: 11px; height: 11px; border-radius: 2px; background: var(--slate-200); display: inline-block; }
+    .sq.on { background: var(--teal-700); }
+
+    .toolkit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+    .tk-card { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 16px; display: flex; flex-direction: column; gap: 8px; font-family: 'IBM Plex Mono', monospace; font-size: 0.83rem; font-weight: 600; color: var(--navy-900); }
+
+    .audio-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+    .transcript-box { display: none; background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 16px; margin-top: 16px; font-size: 0.88rem; }
+    .transcript-box.is-open { display: block; }
+    .transcript-line { margin-bottom: 6px; }
+    .transcript-line strong { color: var(--navy-900); }
+    .q-block { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 14px 16px; margin-bottom: 12px; }
+    .q-stem { font-size: 0.94rem; font-weight: 700; color: var(--navy-900); margin-bottom: 8px; }
+    .choices-wrap { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+    .fix-wrap { display: none; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--slate-300); }
+    .fix-wrap.is-open { display: block; }
+
+    .mode-tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+    .builder-row { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-sm); padding: 12px 14px; margin-bottom: 10px; }
+    .builder-lbl { font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem; font-weight: 700; color: var(--teal-700); margin-bottom: 6px; }
+    .text-input { width: 100%; border: 1px solid var(--slate-300); border-radius: var(--radius-sm); padding: 8px 10px; font-family: inherit; font-size: 0.86rem; background: var(--white); color: var(--navy-900); }
+
+    .checklist-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin-top: 14px; }
+    .check-item { display: flex; align-items: center; gap: 9px; background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-sm); padding: 10px 12px; font-size: 0.84rem; font-weight: 600; color: var(--navy-900); cursor: pointer; }
+    .exit-row { display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: center; background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-sm); padding: 12px 14px; margin-bottom: 10px; }
+    .exit-frame { font-family: 'IBM Plex Mono', monospace; font-size: 0.84rem; color: var(--navy-900); margin-bottom: 6px; font-weight: 600; }
+
+    .step-footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 20px; flex-wrap: wrap; }
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(7, 21, 39, 0.7); z-index: 200; align-items: center; justify-content: center; padding: 20px; }
+    .modal-backdrop.is-open { display: flex; }
+    .modal-card { background: var(--white); border-radius: var(--radius-lg); padding: 28px; width: 100%; max-width: 400px; border: 1px solid var(--slate-200); }
+    .studio-footer { background: var(--navy-950); border-top: 1px solid rgba(212, 168, 67, 0.28); color: var(--slate-200); padding: 22px 24px; font-size: 0.82rem; }
+    .footer-inner { max-width: 1120px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+    @media print {
+      body:not(.teacher-mode) .teacher-only, body:not(.teacher-mode) .teacher-hub-bar { display: none !important; }
+      .site-header, .studio-footer { display: none !important; }
+      .module-panel { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../../../index.html" class="brand-lockup">
+        <span class="brand-logo-wrap"><img src="../../../assets/logo-white-lockup.webp" alt="L&amp;D Studio" class="brand-logo-white"></span>
+        <span class="brand-divider"></span>
+        <span class="brand-course-label">Business Foundations &middot; U03 Case</span>
+      </a>
+      <div class="header-actions">
+        <a href="explore.html" class="header-link">Explore</a>
+        <button type="button" class="header-mode-btn" id="teacherModeBtn" onclick="toggleTeacherAuth()">Faculty</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <div class="teacher-hub-bar">
+      <span><strong>Teacher Mode activo</strong> &mdash; Notas y claves visibles solo en esta vista.</span>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a href="../../../teacher-hub/Business-Foundations/case-studio-the-weekly-operations-schedule/index.html" class="btn btn-gold btn-sm">Abrir Teacher Hub</a>
+        <button type="button" class="btn btn-outline btn-sm" onclick="lockTeacherMode()">Bloquear</button>
+      </div>
+    </div>
+
+    <section class="hero-banner">
+      <div>
+        <div class="hero-kicker">BF-U03-CASE &middot; Case Studio</div>
+        <h1 class="hero-title">The Weekly <span>Operations</span> Schedule</h1>
+        <p class="hero-subtitle">Celaya Office &amp; CDMX Office &middot; NorteBaj&iacute;o Log&iacute;stica</p>
+      </div>
+      <div class="hero-pill">A1.2 &middot; Ready</div>
+    </section>
+
+    <nav class="module-nav" aria-label="Case Studio stations">
+      <button type="button" class="module-tab active" data-mod="m01" onclick="showMod('m01')"><span class="tab-num">01</span> Triage</button>
+      <button type="button" class="module-tab" data-mod="m02" onclick="showMod('m02')"><span class="tab-num">02</span> Toolkit</button>
+      <button type="button" class="module-tab" data-mod="m03" onclick="showMod('m03')"><span class="tab-num">03</span> Model</button>
+      <button type="button" class="module-tab" data-mod="m04" onclick="showMod('m04')"><span class="tab-num">04</span> Calibration Lab</button>
+      <button type="button" class="module-tab" data-mod="m05" onclick="showMod('m05')"><span class="tab-num">05</span> Case Builder</button>
+      <button type="button" class="module-tab" data-mod="m06" onclick="showMod('m06')"><span class="tab-num">06</span> Live</button>
+      <button type="button" class="module-tab" data-mod="m07" onclick="showMod('m07')"><span class="tab-num">07</span> Memo / Card</button>
+    </nav>
+    <div class="audio-status-bar" id="audioStatusBar"></div>
+
+    <!-- 01 Triage -->
+    <section class="module-panel active" id="m01">
+      <div class="section-card">
+        <div class="teacher-note teacher-only">
+          <div class="teacher-note-head"><strong>Gu&iacute;a r&aacute;pida 01 Triage</strong><span class="teacher-badge">Teacher Only</span></div>
+          <p>Los 3 hallazgos del registro son: reuni&oacute;n del lunes <code>usually</code> tarde, revisi&oacute;n de reporte de Jorge <code>rarely</code> a tiempo y carencia de equipo con <code>doesn't have</code> (Mariana: laptop; Jorge y Paola: printer). No hay columna <code>Notes</code>.</p>
+        </div>
+        <div class="section-header">
+          <div class="section-kicker">01 &middot; Triage</div>
+          <h2 class="section-title">Weekly Log</h2>
+          <p class="section-lead">Read the weekly log.</p>
+        </div>
+        <div class="log-wrap">
+          <table class="log-table">
+            <thead><tr><th>Area / Person</th><th>Office</th><th>Start</th><th>Schedule / Task</th><th>5-Week Log</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg> <strong>Operations &middot; Mariana Torres</strong></td>
+                <td>Celaya Office</td>
+                <td><code>half past eight</code> (8:30)</td>
+                <td><code>Fridays &middot; quarter to six</code> &middot; <code>laptop: &mdash;</code></td>
+                <td>On-time start: <span class="scale-bars"><span class="sq on"></span><span class="sq on"></span><span class="sq on"></span><span class="sq on"></span><span class="sq on"></span></span> <code>always</code></td>
+              </tr>
+              <tr>
+                <td><svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg> <strong>Sales &middot; Diego Ram&iacute;rez</strong></td>
+                <td>Celaya Office</td>
+                <td><code>half past eight</code> (8:30)</td>
+                <td><code>Tuesdays &middot; warehouse</code> &middot; <code>Saturdays:</code> <span class="scale-bars"><span class="sq"></span><span class="sq"></span><span class="sq"></span><span class="sq"></span><span class="sq"></span></span></td>
+                <td>Client visits: <span class="scale-bars"><span class="sq on"></span><span class="sq on"></span><span class="sq on"></span><span class="sq"></span><span class="sq"></span></span> <code>often</code></td>
+              </tr>
+              <tr>
+                <td><svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg> <strong>Finance &middot; Jorge Salinas</strong></td>
+                <td>Celaya Office</td>
+                <td><code>quarter past nine</code> (9:15)</td>
+                <td><code>reports &middot; carefully</code> &middot; <code>printer: &mdash;</code></td>
+                <td>On-time report check: <span class="scale-bars"><span class="sq on"></span><span class="sq"></span><span class="sq"></span><span class="sq"></span><span class="sq"></span></span> <code>rarely</code></td>
+              </tr>
+              <tr>
+                <td><svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg> <strong>Human Resources &middot; Paola N&uacute;&ntilde;ez</strong></td>
+                <td>CDMX Office</td>
+                <td><code>quarter past ten</code> (10:15)</td>
+                <td><code>free &middot; Thursday</code> &middot; <code>printer: &mdash;</code></td>
+                <td>On-time start: <span class="scale-bars"><span class="sq on"></span><span class="sq on"></span><span class="sq on"></span><span class="sq on"></span><span class="sq on"></span></span> <code>always</code></td>
+              </tr>
+              <tr>
+                <td><svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg> <strong>Joint Meeting (Celaya + CDMX)</strong></td>
+                <td>Both offices</td>
+                <td><code>quarter past nine</code> (9:15)</td>
+                <td><code>Mondays</code></td>
+                <td>On time: <span class="scale-bars"><span class="sq on"></span><span class="sq"></span><span class="sq"></span><span class="sq"></span><span class="sq"></span></span> <code>rarely</code> &middot; Late: <span class="scale-bars"><span class="sq on"></span><span class="sq on"></span><span class="sq on"></span><span class="sq on"></span><span class="sq"></span></span> <code>usually</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="step-footer"><span></span><button type="button" class="btn btn-primary" onclick="showMod('m02')">Next &rarr;</button></div>
+      </div>
+    </section>
+
+    <!-- 02 Toolkit -->
+    <section class="module-panel" id="m02">
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-kicker">02 &middot; Toolkit</div>
+          <h2 class="section-title">Phrases from U03</h2>
+          <p class="section-lead">Review the key patterns.</p>
+        </div>
+        <div class="toolkit-grid">
+          <div class="tk-card"><svg class="svg-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>We start at&hellip; &middot; She starts at&hellip; &middot; on Mondays &middot; at quarter past&hellip;</span></div>
+          <div class="tk-card"><svg class="svg-ico" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg><span>She works in&hellip; &middot; He checks&hellip; &middot; Operations sends&hellip;</span></div>
+          <div class="tk-card"><svg class="svg-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6"/></svg><span>We don't&hellip; &middot; She doesn't have&hellip; &middot; We never work on Sundays.</span></div>
+          <div class="tk-card"><svg class="svg-ico" viewBox="0 0 24 24"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/></svg><span>always / usually / often / sometimes / rarely / never &middot; How often do / does&hellip;? &middot; carefully / quickly</span></div>
+        </div>
+        <div class="step-footer">
+          <button type="button" class="btn btn-outline" onclick="showMod('m01')">&larr; Back</button>
+          <button type="button" class="btn btn-primary" onclick="showMod('m03')">Next &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 Model -->
+    <section class="module-panel" id="m03">
+      <div class="section-card">
+        <div class="teacher-note teacher-only">
+          <div class="teacher-note-head"><strong>Gu&iacute;a r&aacute;pida 03 Model (Etapa A: lectura en vivo)</strong><span class="teacher-badge">Teacher Only</span></div>
+          <p>Transcripci&oacute;n bloqueada hasta pulsar <strong>Submit</strong> o PIN docente. Claves: Q1 <code>usually</code> &middot; Q2 <code>always</code> &middot; Q3 <code>Jorge and Paola</code> &middot; Q4 <code>carefully</code>.</p>
+        </div>
+        <div class="section-header">
+          <div class="section-kicker">03 &middot; Model</div>
+          <h2 class="section-title">Team Briefing</h2>
+          <p class="section-lead">Listen to the team briefing.</p>
+        </div>
+        <div class="audio-row">
+          <button type="button" class="audio-btn" onclick="playSequence(['audio/bf_u03_case_01.mp3','audio/bf_u03_case_02.mp3','audio/bf_u03_case_03.mp3','audio/bf_u03_case_04.mp3'])"><svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg> Play Briefing</button>
+          <button type="button" class="btn btn-outline btn-sm" id="transcriptBtn" onclick="toggleTranscript()" disabled>Transcript</button>
+        </div>
+        <div id="modelQs"></div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
+          <button type="button" class="btn btn-teal" onclick="checkModel()">Submit</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="resetModel()">Retry</button>
+        </div>
+        <div class="transcript-box" id="transcriptBox">
+          <div class="transcript-line"><strong>Mariana:</strong> Hi team. Our Monday meeting usually starts late. We start at half past eight in Celaya.</div>
+          <div class="transcript-line"><strong>Paola:</strong> In CDMX Office, I always start on time at quarter past ten. I don't have a printer.</div>
+          <div class="transcript-line"><strong>Jorge:</strong> In Finance, I check the reports carefully. I don't have a printer. Our report check is rarely on time.</div>
+          <div class="transcript-line"><strong>Diego:</strong> In Sales, I often visit clients. I go to the warehouse on Tuesdays. We never work on Sundays.</div>
+        </div>
+        <div class="step-footer">
+          <button type="button" class="btn btn-outline" onclick="showMod('m02')">&larr; Back</button>
+          <button type="button" class="btn btn-primary" onclick="showMod('m04')">Next &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 Calibration Lab -->
+    <section class="module-panel" id="m04">
+      <div class="section-card">
+        <div class="teacher-note teacher-only">
+          <div class="teacher-note-head"><strong>Gu&iacute;a r&aacute;pida 04 Calibration Lab</strong><span class="teacher-badge">Teacher Only</span></div>
+          <p><code>Match</code> y <code>Fix</code> se declaran por demostraci&oacute;n docente. Feedback solo <code>&#x2713; / &#x2715;</code>. Claves: 1) <code>Fix</code> &rarr; <code>The Monday meeting is usually late.</code> &middot; 2) <code>Match</code> &middot; 3) <code>Match</code> &middot; 4) <code>Fix</code> &rarr; <code>Jorge checks the reports carefully.</code> &middot; 5) <code>Fix</code> &rarr; <code>Diego often visits clients.</code> &middot; 6) <code>Match</code>.</p>
+        </div>
+        <div class="section-header">
+          <div class="section-kicker">04 &middot; Calibration Lab</div>
+          <h2 class="section-title">Match or Fix</h2>
+          <p class="section-lead">Check each line against the weekly log.</p>
+        </div>
+        <div id="calibList"></div>
+        <div class="step-footer">
+          <button type="button" class="btn btn-outline" onclick="showMod('m03')">&larr; Back</button>
+          <button type="button" class="btn btn-primary" onclick="showMod('m05')">Next &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 Case Builder -->
+    <section class="module-panel" id="m05">
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-kicker">05 &middot; Case Builder</div>
+          <h2 class="section-title">Weekly Schedule</h2>
+          <p class="section-lead">Build the weekly schedule.</p>
+        </div>
+        <div class="mode-tabs">
+          <button type="button" class="choice-btn selected" id="modeBtnA" onclick="setMode('A')">Mode A &middot; NorteBaj&iacute;o Log&iacute;stica</button>
+          <button type="button" class="choice-btn" id="modeBtnB" onclick="setMode('B')">Mode B &middot; My Real Office</button>
+        </div>
+        <div id="builderFields"></div>
+        <div class="step-footer">
+          <button type="button" class="btn btn-outline" onclick="showMod('m04')">&larr; Back</button>
+          <button type="button" class="btn btn-primary" onclick="showMod('m06')">Next &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 Live -->
+    <section class="module-panel" id="m06">
+      <div class="section-card">
+        <div class="teacher-note teacher-only">
+          <div class="teacher-note-head"><strong>Gu&iacute;a r&aacute;pida 06 Live</strong><span class="teacher-badge">Teacher Only</span></div>
+          <p>Sin temporizador ni l&iacute;mite fijo. El alumno presenta el horario de <strong>Case Builder</strong> y responde 2 preguntas (<code>How often&hellip;?</code>, <code>Does she / he have&hellip;?</code>). Registra apoyo <code>A / B / C</code> aparte.</p>
+        </div>
+        <div class="section-header">
+          <div class="section-kicker">06 &middot; Live</div>
+          <h2 class="section-title">Present the Schedule</h2>
+          <p class="section-lead">Present the schedule and the problems.</p>
+        </div>
+        <div class="checklist-grid">
+          <label class="check-item"><input type="checkbox"><svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>We start at&hellip; / She starts at&hellip;</span></label>
+          <label class="check-item"><input type="checkbox"><svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/></svg><span>She works in&hellip; / He checks&hellip; / Operations sends&hellip;</span></label>
+          <label class="check-item"><input type="checkbox"><svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><path d="M17 1l4 4-4 4"/></svg><span>always / usually / often / sometimes / rarely / never</span></label>
+          <label class="check-item"><input type="checkbox"><svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6"/></svg><span>She doesn't have&hellip; / He doesn't have&hellip;</span></label>
+          <label class="check-item"><input type="checkbox"><svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>carefully / quickly</span></label>
+        </div>
+        <div class="step-footer">
+          <button type="button" class="btn btn-outline" onclick="showMod('m05')">&larr; Back</button>
+          <button type="button" class="btn btn-primary" onclick="showMod('m07')">Next &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 Memo / Card -->
+    <section class="module-panel" id="m07">
+      <div class="section-card">
+        <div class="teacher-note teacher-only">
+          <div class="teacher-note-head"><strong>Gu&iacute;a r&aacute;pida 07 Memo / Card</strong><span class="teacher-badge">Teacher Only</span></div>
+          <p>Sin clave autom&aacute;tica fingida. Eval&uacute;a con la r&uacute;brica E0&ndash;E3 + NO en el Teacher Hub.</p>
+        </div>
+        <div class="section-header">
+          <div class="section-kicker">07 &middot; Memo / Card</div>
+          <h2 class="section-title">Weekly Memo</h2>
+          <p class="section-lead">Write the weekly memo.</p>
+        </div>
+        <div class="exit-row">
+          <svg class="svg-ico" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/></svg>
+          <div><div class="exit-frame">Our office is ___. ___ works in ___.</div><input type="text" class="text-input" placeholder="..."></div>
+        </div>
+        <div class="exit-row">
+          <svg class="svg-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <div><div class="exit-frame">We start at ___. We usually meet on ___ at ___.</div><input type="text" class="text-input" placeholder="..."></div>
+        </div>
+        <div class="exit-row">
+          <svg class="svg-ico" viewBox="0 0 24 24"><path d="M17 1l4 4-4 4"/></svg>
+          <div><div class="exit-frame">The meeting is ___ late. ___ is always on time.</div><input type="text" class="text-input" placeholder="..."></div>
+        </div>
+        <div class="exit-row">
+          <svg class="svg-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6"/></svg>
+          <div><div class="exit-frame">___ doesn't have a ___. We never ___.</div><input type="text" class="text-input" placeholder="..."></div>
+        </div>
+        <div class="exit-row">
+          <svg class="svg-ico" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          <div><div class="exit-frame">___ checks the reports ___.</div><input type="text" class="text-input" placeholder="..."></div>
+        </div>
+        <div class="step-footer">
+          <button type="button" class="btn btn-outline" onclick="showMod('m06')">&larr; Back</button>
+          <a href="explore.html" class="btn btn-teal">Open Explore &rarr;</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="studio-footer">
+    <div class="footer-inner">
+      <span>Learning &amp; Development Studio &middot; English Hub</span>
+      <span class="font-mono">BF-U03-CASE &middot; Stage B</span>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="pinModal" role="dialog" aria-modal="true" onclick="if(event.target===this)closePinModal()">
+    <div class="modal-card">
+      <div class="font-mono" style="font-size:0.74rem; color:var(--teal-700); font-weight:700; text-transform:uppercase;">Faculty Access</div>
+      <h3 style="color:var(--navy-900); margin:4px 0 10px;">Enter PIN</h3>
+      <form onsubmit="submitPin(event)">
+        <input type="password" id="pinInput" class="text-input" placeholder="PIN" required>
+        <div id="pinError" style="color:var(--danger-600); font-size:0.82rem; font-weight:600; min-height:18px; margin:6px 0;"></div>
+        <div style="display:flex; justify-content:flex-end; gap:8px;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="closePinModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Unlock</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const TEACHER_PIN_HASHES = ['d21f960d', '745058e0'];
+      let pendingUnlockFn = null;
+      let transcriptUnlocked = false;
+
+      function isValidPin(pin) {
+        let h = 2166136261;
+        for (let i = 0; i < pin.length; i++) { h ^= pin.charCodeAt(i); h = Math.imul(h, 16777619); }
+        return TEACHER_PIN_HASHES.includes((h >>> 0).toString(16));
+      }
+
+      window.showMod = function (id) {
+        document.querySelectorAll('.module-panel').forEach(p => p.classList.toggle('active', p.id === id));
+        document.querySelectorAll('.module-tab').forEach(t => t.classList.toggle('active', t.dataset.mod === id));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+
+      let activeAudio = null;
+      let seqToken = 0;
+      window.playSequence = function (paths) {
+        if (!paths || !paths.length) return;
+        const myToken = ++seqToken;
+        if (activeAudio) { activeAudio.pause(); activeAudio = null; }
+        const bar = document.getElementById('audioStatusBar');
+        let idx = 0;
+        function next() {
+          if (myToken !== seqToken) return;
+          if (idx >= paths.length) {
+            activeAudio = null;
+            bar.textContent = '';
+            return;
+          }
+          const src = paths[idx++];
+          const a = new Audio(src);
+          activeAudio = a;
+          bar.textContent = 'Playing ' + idx + '/' + paths.length + ': ' + src;
+          a.onended = next;
+          a.onerror = function () {
+            if (myToken !== seqToken) return;
+            bar.textContent = 'Audio error: ' + src;
+            activeAudio = null;
+          };
+          a.play().catch(function () {
+            if (myToken !== seqToken) return;
+            bar.textContent = 'Audio error: ' + src;
+            activeAudio = null;
+          });
+        }
+        next();
+      };
+
+      window.toggleTeacherAuth = function () {
+        if (document.body.classList.contains('teacher-mode')) { lockTeacherMode(); return; }
+        pendingUnlockFn = function () {
+          document.body.classList.add('teacher-mode');
+          document.getElementById('teacherModeBtn').classList.add('is-active');
+          document.getElementById('teacherModeBtn').textContent = 'Faculty ON';
+          document.getElementById('transcriptBtn').disabled = false;
+        };
+        document.getElementById('pinError').textContent = '';
+        document.getElementById('pinInput').value = '';
+        document.getElementById('pinModal').classList.add('is-open');
+      };
+      window.lockTeacherMode = function () {
+        document.body.classList.remove('teacher-mode');
+        document.getElementById('teacherModeBtn').classList.remove('is-active');
+        document.getElementById('teacherModeBtn').textContent = 'Faculty';
+        if (!transcriptUnlocked) {
+          document.getElementById('transcriptBtn').disabled = true;
+          document.getElementById('transcriptBox').classList.remove('is-open');
+        }
+      };
+      window.closePinModal = function () { document.getElementById('pinModal').classList.remove('is-open'); };
+      window.submitPin = function (e) {
+        e.preventDefault();
+        if (isValidPin((document.getElementById('pinInput').value || '').trim())) {
+          closePinModal();
+          if (pendingUnlockFn) pendingUnlockFn();
+        } else { document.getElementById('pinError').textContent = '✕'; }
+      };
+
+      // 03 Model
+      const MODEL_QS = [
+        { q: '1. How often does the Monday meeting start late?', opts: ['usually', 'rarely', 'never'], key: 'usually' },
+        { q: '2. How often does Paola start on time?', opts: ['always', 'sometimes', 'never'], key: 'always' },
+        { q: "3. Who doesn't have a printer?", opts: ['Mariana', 'Jorge and Paola', 'Diego'], key: 'Jorge and Paola' },
+        { q: '4. How does Jorge check the reports?', opts: ['quickly', 'carefully', 'quietly'], key: 'carefully' }
+      ];
+      const mState = {};
+      document.getElementById('modelQs').innerHTML = MODEL_QS.map((it, i) =>
+        '<div class="q-block"><div class="q-stem">' + it.q + '<span class="fb-icon" id="mqFb' + i + '"></span></div><div class="choices-wrap">' +
+        it.opts.map(o => '<button type="button" class="choice-btn" onclick="pickM(' + i + ', this, ' + JSON.stringify(o).replace(/"/g, '&quot;') + ')">' + o + '</button>').join('') +
+        '</div></div>'
+      ).join('');
+      window.pickM = function (i, btn, val) {
+        mState[i] = val;
+        btn.parentElement.querySelectorAll('.choice-btn').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+      };
+      window.checkModel = function () {
+        if (Object.keys(mState).length < MODEL_QS.length) {
+          document.getElementById('audioStatusBar').textContent = 'Select an option for all 4 items.';
+          return;
+        }
+        MODEL_QS.forEach((it, i) => {
+          const ok = mState[i] === it.key;
+          const fb = document.getElementById('mqFb' + i);
+          fb.textContent = ok ? '✓' : '✕';
+          fb.className = 'fb-icon ' + (ok ? 'fb-ok' : 'fb-err');
+        });
+        transcriptUnlocked = true;
+        document.getElementById('transcriptBtn').disabled = false;
+      };
+      window.resetModel = function () {
+        Object.keys(mState).forEach(k => delete mState[k]);
+        document.querySelectorAll('#modelQs .choice-btn').forEach(b => b.classList.remove('selected'));
+        MODEL_QS.forEach((_, i) => { document.getElementById('mqFb' + i).textContent = ''; });
+      };
+      window.toggleTranscript = function () { document.getElementById('transcriptBox').classList.toggle('is-open'); };
+
+      // 04 Calibration Lab
+      const CALIB = [
+        { s: '1. The Monday meeting is rarely late.', key: 'Fix', fixOpts: ['The Monday meeting is usually late.', 'The Monday meeting is never late.'], fixKey: 'The Monday meeting is usually late.' },
+        { s: '2. Mariana always starts at half past eight.', key: 'Match' },
+        { s: "3. Paola doesn't have a printer.", key: 'Match' },
+        { s: '4. Jorge checks the reports quickly.', key: 'Fix', fixOpts: ['Jorge checks the reports carefully.', 'Jorge checks the reports quietly.'], fixKey: 'Jorge checks the reports carefully.' },
+        { s: '5. Diego never visits clients.', key: 'Fix', fixOpts: ['Diego often visits clients.', 'Diego rarely visits clients.'], fixKey: 'Diego often visits clients.' },
+        { s: '6. Sales goes to the warehouse on Tuesdays.', key: 'Match' }
+      ];
+      document.getElementById('calibList').innerHTML = CALIB.map((c, i) =>
+        '<div class="q-block"><div class="q-stem">' + c.s + '<span class="fb-icon" id="clFb' + i + '"></span></div>' +
+        '<div class="choices-wrap">' +
+        '<button type="button" class="choice-btn" onclick="pickCal(' + i + ', this, \'Match\')">Match</button>' +
+        '<button type="button" class="choice-btn" onclick="pickCal(' + i + ', this, \'Fix\')">Fix</button>' +
+        '</div>' +
+        (c.fixOpts ? '<div class="fix-wrap" id="clFix' + i + '"><div class="choices-wrap">' +
+        c.fixOpts.map(o => '<button type="button" class="choice-btn" onclick="pickFix(' + i + ', this, ' + JSON.stringify(o).replace(/"/g, '&quot;') + ')">' + o + '</button>').join('') +
+        '<span class="fb-icon" id="clFixFb' + i + '"></span></div></div>' : '') +
+        '</div>'
+      ).join('');
+      window.pickCal = function (i, btn, val) {
+        btn.parentElement.querySelectorAll('.choice-btn').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        const ok = val === CALIB[i].key;
+        const fb = document.getElementById('clFb' + i);
+        fb.textContent = ok ? '✓' : '✕';
+        fb.className = 'fb-icon ' + (ok ? 'fb-ok' : 'fb-err');
+        const fw = document.getElementById('clFix' + i);
+        if (fw) fw.classList.toggle('is-open', val === 'Fix');
+      };
+      window.pickFix = function (i, btn, val) {
+        btn.parentElement.querySelectorAll('.choice-btn').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        const ok = val === CALIB[i].fixKey;
+        const fb = document.getElementById('clFixFb' + i);
+        fb.textContent = ok ? '✓' : '✕';
+        fb.className = 'fb-icon ' + (ok ? 'fb-ok' : 'fb-err');
+      };
+
+      // 05 Case Builder
+      const MODES = {
+        A: [
+          ['1. Team / Office', 'Celaya Office & CDMX Office · NorteBajío Logística'],
+          ['2. Start times', 'Mariana and Diego: ... / Jorge: ... / Paola: ...'],
+          ['3. Weekly meeting', 'We usually meet on ... at ...'],
+          ['4. Daily / Weekly tasks', 'Operations sends ... / Jorge checks ...'],
+          ['5. Problems found', "The meeting is ... / ___ doesn't have a ..."]
+        ],
+        B: [
+          ['1. Team / Office', 'My office / My team'],
+          ['2. Start times', 'I start at ... / She/He starts at ...'],
+          ['3. Weekly meeting', 'We usually meet on ... at ...'],
+          ['4. Daily / Weekly tasks', 'We check ... / He/She sends ...'],
+          ['5. Problems found', "___ is usually late. / ___ doesn't have a ..."]
+        ]
+      };
+      window.setMode = function (m) {
+        document.getElementById('modeBtnA').classList.toggle('selected', m === 'A');
+        document.getElementById('modeBtnB').classList.toggle('selected', m === 'B');
+        document.getElementById('builderFields').innerHTML = MODES[m].map(([lbl, ph]) =>
+          '<div class="builder-row"><div class="builder-lbl">' + lbl + '</div><input type="text" class="text-input" placeholder="' + ph + '"></div>'
+        ).join('');
+      };
+      setMode('A');
+    })();
+  </script>
+</body>
+</html>

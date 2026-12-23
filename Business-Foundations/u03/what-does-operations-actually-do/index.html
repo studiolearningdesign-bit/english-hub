@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BF-U03-L02 &middot; What Does Operations Actually Do? | English Hub &middot; L&amp;D Studio</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="../../../assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-950: #071527; --navy-900: #001F54; --navy-800: #0B2545; --navy-700: #133E68;
+      --teal-800: #0F766E; --teal-700: #007A87; --teal-500: #14B8A6; --teal-300: #4DD0E1; --teal-50: #F0FDFA;
+      --gold-600: #B57C00; --gold-500: #D4A843; --gold-400: #E5A922; --gold-100: #FEF8EB; --gold-border: rgba(212, 168, 67, 0.35);
+      --white: #FFFFFF; --slate-50: #F8FAFC; --slate-100: #F1F5F9; --slate-200: #E2E8F0; --slate-300: #CBD5E1; --slate-500: #64748B; --slate-600: #475569; --slate-700: #334155; --slate-800: #1E293B; --slate-900: #0A192F;
+      --danger-600: #DC2626; --danger-50: #FEF2F2;
+      --radius-sm: 8px; --radius-md: 12px; --radius-lg: 18px; --radius-full: 9999px;
+      --shadow-sm: 0 2px 6px rgba(10, 25, 47, 0.05); --shadow-md: 0 10px 26px -6px rgba(10, 25, 47, 0.09);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: var(--slate-50); color: var(--slate-900); line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+    .font-mono { font-family: 'IBM Plex Mono', monospace; }
+    .svg-ico { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; display: inline-block; vertical-align: middle; }
+    .svg-ico-sm { width: 15px; height: 15px; }
+    .svg-ico-lg { width: 24px; height: 24px; }
+
+    .site-header { background: var(--navy-950); border-bottom: 1px solid rgba(212, 168, 67, 0.25); color: var(--white); position: sticky; top: 0; z-index: 100; }
+    .header-inner { max-width: 1120px; margin: 0 auto; padding: 0 24px; height: 68px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .brand-lockup { display: inline-flex; align-items: center; gap: 14px; text-decoration: none; color: inherit; }
+    .brand-logo-wrap { display: inline-flex; align-items: center; height: 46px; overflow: hidden; flex-shrink: 0; }
+    .brand-logo-white { height: 84px; width: auto; object-fit: contain; margin: -19px 0; display: block; }
+    .brand-divider { width: 1px; height: 20px; background: rgba(255, 255, 255, 0.18); }
+    .brand-course-label { font-size: 13px; font-weight: 600; color: var(--slate-200); white-space: nowrap; }
+    .header-actions { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .header-link, .header-mode-btn { background: none; border: none; font-family: inherit; font-size: 13px; cursor: pointer; padding: 4px 0; color: var(--slate-200); font-weight: 600; text-decoration: none; white-space: nowrap; }
+    .header-mode-btn { color: var(--gold-500); font-weight: 700; }
+    .header-mode-btn.is-active { color: var(--teal-300); }
+
+    .page-container { max-width: 1120px; width: 100%; margin: 0 auto; padding: 28px 24px 64px; flex: 1; }
+    .hero-banner {
+      border-radius: var(--radius-lg); padding: 36px 40px; margin-bottom: 22px; color: var(--white);
+      background: linear-gradient(125deg, var(--navy-950) 0%, var(--navy-900) 62%, var(--navy-700) 100%);
+      border: 1px solid rgba(212, 168, 67, 0.28); box-shadow: var(--shadow-md);
+      display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap;
+    }
+    .hero-kicker { font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal-300); margin-bottom: 8px; }
+    .hero-title { font-size: clamp(1.7rem, 3.1vw, 2.3rem); font-weight: 800; line-height: 1.15; margin-bottom: 8px; }
+    .hero-title span { color: var(--gold-500); }
+    .hero-subtitle { font-size: 0.96rem; color: var(--slate-200); }
+    .hero-pill { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; font-weight: 700; color: var(--gold-400); border: 1px solid var(--gold-border); border-radius: var(--radius-full); padding: 5px 12px; }
+
+    .module-nav { display: flex; gap: 4px; background: var(--slate-100); border: 1px solid var(--slate-200); padding: 5px; border-radius: var(--radius-md); margin-bottom: 12px; overflow-x: auto; }
+    .module-tab { flex: 1 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 7px; background: transparent; border: 1px solid transparent; border-radius: var(--radius-sm); padding: 10px 12px; font-family: inherit; font-size: 0.84rem; font-weight: 600; color: var(--slate-600); cursor: pointer; white-space: nowrap; }
+    .module-tab .tab-num { font-family: 'IBM Plex Mono', monospace; font-size: 0.74rem; font-weight: 700; color: var(--slate-500); }
+    .module-tab.active { background: var(--white); color: var(--navy-900); box-shadow: var(--shadow-sm); border-color: var(--slate-200); font-weight: 700; }
+    .module-tab.active .tab-num { color: var(--teal-700); }
+    .audio-status-bar { font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; color: var(--gold-600); font-weight: 600; min-height: 20px; margin-bottom: 14px; padding: 0 4px; }
+
+    .module-panel { display: none; }
+    .module-panel.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .section-card { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-lg); padding: 30px; box-shadow: var(--shadow-sm); margin-bottom: 20px; }
+    .section-header { margin-bottom: 20px; }
+    .section-kicker { font-family: 'IBM Plex Mono', monospace; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal-700); margin-bottom: 5px; }
+    .section-title { font-size: 1.42rem; font-weight: 800; color: var(--navy-900); line-height: 1.25; margin-bottom: 4px; }
+    .section-lead { font-size: 0.94rem; color: var(--slate-600); }
+
+    .teacher-only { display: none; }
+    body.teacher-mode .teacher-only { display: block; }
+    .teacher-note { background: var(--gold-100); border: 1px solid var(--gold-border); border-radius: var(--radius-md); padding: 14px 16px; margin-bottom: 18px; font-size: 0.85rem; color: var(--slate-800); }
+    .teacher-note-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+    .teacher-badge { font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; color: var(--gold-600); background: var(--white); border: 1px solid var(--gold-border); padding: 2px 8px; border-radius: var(--radius-full); }
+    .teacher-hub-bar { display: none; background: var(--navy-950); color: var(--white); border: 1px solid var(--gold-border); border-radius: var(--radius-md); padding: 12px 16px; margin-bottom: 16px; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 0.85rem; }
+    body.teacher-mode .teacher-hub-bar { display: flex; }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; font-family: inherit; font-size: 0.85rem; font-weight: 700; padding: 9px 16px; border-radius: var(--radius-sm); border: 1px solid transparent; cursor: pointer; text-decoration: none; }
+    .btn-primary { background: var(--navy-900); color: var(--white); }
+    .btn-teal { background: var(--teal-700); color: var(--white); }
+    .btn-outline { background: var(--white); color: var(--navy-900); border-color: var(--slate-300); }
+    .btn-gold { background: var(--gold-500); color: var(--navy-950); }
+    .btn-sm { padding: 7px 12px; font-size: 0.8rem; }
+    .audio-btn { display: inline-flex; align-items: center; gap: 6px; background: var(--teal-50); color: var(--teal-800); border: 1px solid rgba(15, 118, 110, 0.25); border-radius: var(--radius-full); padding: 5px 12px; font-family: inherit; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+    .audio-btn:hover { background: var(--teal-700); color: var(--white); }
+    .choice-btn { background: var(--white); border: 1px solid var(--slate-300); border-radius: var(--radius-full); padding: 7px 14px; font-family: inherit; font-size: 0.85rem; font-weight: 600; color: var(--slate-800); cursor: pointer; }
+    .choice-btn.selected { background: var(--navy-900); color: var(--white); border-color: var(--navy-900); }
+    .fb-icon { font-weight: 800; font-size: 1rem; margin-left: 8px; }
+    .fb-ok { color: var(--teal-800); }
+    .fb-err { color: var(--danger-600); }
+
+    /* M01 */
+    .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .team-card { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); overflow: hidden; display: flex; flex-direction: column; }
+    .team-visual { height: 120px; background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-700) 100%); background-size: cover; background-position: center; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: var(--gold-400); padding: 12px; position: relative; }
+    .team-visual::before { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7,21,39,0.3) 0%, rgba(7,21,39,0.72) 100%); }
+    .team-visual > * { position: relative; z-index: 1; }
+    .clue-photo { width: 148px; height: 102px; object-fit: cover; border-radius: var(--radius-sm); border: 1px solid var(--slate-200); flex-shrink: 0; display: block; }
+    .clue-row { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+    .team-body { padding: 14px; }
+    .team-kicker { font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; font-weight: 700; color: var(--teal-700); text-transform: uppercase; }
+    .team-person { font-size: 0.98rem; font-weight: 800; color: var(--navy-900); margin-top: 2px; }
+    .team-office { font-size: 0.83rem; color: var(--slate-600); }
+    .prompt-list { margin-top: 18px; display: grid; gap: 10px; }
+    .prompt-item { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-sm); padding: 12px 15px; font-size: 0.94rem; font-weight: 600; color: var(--navy-900); display: flex; align-items: center; gap: 10px; }
+
+    /* M02 */
+    .flip-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; margin-bottom: 22px; }
+    .flip-card { perspective: 800px; height: 158px; cursor: pointer; }
+    .flip-inner { position: relative; width: 100%; height: 100%; transition: transform 0.35s ease; transform-style: preserve-3d; }
+    .flip-card.is-flipped .flip-inner { transform: rotateY(180deg); }
+    .flip-face { position: absolute; inset: 0; backface-visibility: hidden; border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; background: var(--slate-50); text-align: center; overflow: hidden; }
+    .flip-photo { width: 100%; height: 92px; object-fit: cover; border-radius: var(--radius-sm); display: block; border: 1px solid var(--slate-200); }
+    .flip-back { transform: rotateY(180deg); background: var(--white); border-color: var(--teal-700); }
+    .flip-word { font-size: 1.02rem; font-weight: 800; color: var(--navy-900); }
+    .sub-heading { font-size: 0.95rem; font-weight: 800; color: var(--navy-900); margin: 18px 0 10px; display: flex; align-items: center; gap: 8px; }
+    .map-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .map-chip { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-sm); padding: 9px 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.88rem; font-weight: 600; color: var(--navy-900); }
+
+    /* M03 */
+    .audio-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+    .transcript-box { display: none; background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 16px; margin-top: 16px; font-size: 0.88rem; }
+    .transcript-box.is-open { display: block; }
+    .transcript-line { margin-bottom: 6px; }
+    .transcript-line strong { color: var(--navy-900); }
+    .q-block { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 14px 16px; margin-bottom: 12px; }
+    .q-stem { font-size: 0.94rem; font-weight: 700; color: var(--navy-900); margin-bottom: 8px; }
+    .choices-wrap { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+
+    /* M04 */
+    .chunk-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-bottom: 18px; }
+    .echo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+    .echo-card { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+    .echo-note { font-family: 'IBM Plex Mono', monospace; font-size: 0.82rem; font-weight: 700; color: var(--navy-900); background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-sm); padding: 8px 10px; }
+
+    /* M05 */
+    .notice-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px; margin-bottom: 18px; }
+    .notice-item { background: var(--teal-50); border: 1px solid rgba(15, 118, 110, 0.25); border-radius: var(--radius-sm); padding: 12px 14px; font-size: 0.92rem; font-weight: 700; color: var(--navy-900); }
+    .grammar-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin-bottom: 18px; }
+    .grammar-table th, .grammar-table td { border: 1px solid var(--slate-200); padding: 10px 12px; text-align: left; vertical-align: top; }
+    .grammar-table th { background: var(--navy-950); color: var(--white); font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .tile-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
+    .tile-btn { background: var(--white); border: 1px solid var(--slate-300); border-radius: var(--radius-sm); padding: 6px 12px; font-family: 'IBM Plex Mono', monospace; font-size: 0.84rem; font-weight: 600; color: var(--navy-900); cursor: pointer; }
+    .tile-btn.used { opacity: 0.35; cursor: default; }
+    .tile-answer { min-height: 36px; background: var(--white); border: 1px dashed var(--slate-300); border-radius: var(--radius-sm); padding: 6px 10px; font-family: 'IBM Plex Mono', monospace; font-size: 0.86rem; color: var(--navy-900); }
+    .sound-focus-box { background: var(--navy-950); color: var(--white); border: 1px solid var(--gold-border); border-radius: var(--radius-md); padding: 18px 20px; margin-top: 20px; }
+    .sound-focus-box h4 { font-family: 'IBM Plex Mono', monospace; font-size: 0.76rem; color: var(--gold-400); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 10px; }
+    .sf-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 8px 0; border-top: 1px solid rgba(255,255,255,0.12); }
+    .sf-row:first-of-type { border-top: none; }
+
+    /* M06 */
+    .role-tabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+    .infogap-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+    .source-card { background: var(--navy-950); color: var(--white); border: 1px solid var(--gold-border); border-radius: var(--radius-md); padding: 18px; }
+    .source-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .source-hidden { background: rgba(255,255,255,0.06); border: 1px dashed rgba(212,168,67,0.45); border-radius: var(--radius-sm); padding: 28px 16px; text-align: center; color: var(--slate-200); }
+    .source-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    .source-table td { border-top: 1px solid rgba(255,255,255,0.12); padding: 8px 4px; }
+    .source-table td:first-child { color: var(--gold-400); font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem; }
+    .ask-card { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 18px; }
+    .ask-row { margin-bottom: 12px; }
+    .ask-q { font-size: 0.86rem; font-weight: 700; color: var(--navy-900); margin-bottom: 4px; }
+    .text-input { width: 100%; border: 1px solid var(--slate-300); border-radius: var(--radius-sm); padding: 8px 10px; font-family: inherit; font-size: 0.86rem; background: var(--white); color: var(--navy-900); }
+    .checklist-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin-top: 16px; }
+    .check-item { display: flex; align-items: center; gap: 9px; background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-sm); padding: 10px 12px; font-size: 0.84rem; font-weight: 600; color: var(--navy-900); cursor: pointer; }
+
+    /* M07 */
+    .exit-row { display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: center; background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-sm); padding: 12px 14px; margin-bottom: 10px; }
+    .exit-frame { font-family: 'IBM Plex Mono', monospace; font-size: 0.84rem; color: var(--navy-900); margin-bottom: 6px; font-weight: 600; }
+
+    .step-footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 20px; flex-wrap: wrap; }
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(7, 21, 39, 0.7); z-index: 200; align-items: center; justify-content: center; padding: 20px; }
+    .modal-backdrop.is-open { display: flex; }
+    .modal-card { background: var(--white); border-radius: var(--radius-lg); padding: 28px; width: 100%; max-width: 400px; border: 1px solid var(--slate-200); }
+    .studio-footer { background: var(--navy-950); border-top: 1px solid rgba(212, 168, 67, 0.28); color: var(--slate-200); padding: 22px 24px; font-size: 0.82rem; }
+    .footer-inner { max-width: 1120px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+    @media print {
+      body:not(.teacher-mode) .teacher-only, body:not(.teacher-mode) .teacher-hub-bar { display: none !important; }
+      .site-header, .studio-footer { display: none !important; }
+      .module-panel { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../../../index.html" class="brand-lockup">
+        <span class="brand-logo-wrap"><img src="../../../assets/logo-white-lockup.webp" alt="L&amp;D Studio" class="brand-logo-white"></span>
+        <span class="brand-divider"></span>
+        <span class="brand-course-label">Business Foundations &middot; U03</span>
+      </a>
+      <div class="header-actions">
+        <a href="explore.html" class="header-link">Explore</a>
+        <button type="button" class="header-mode-btn" id="teacherModeBtn" onclick="toggleTeacherAuth()">Faculty</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <div class="teacher-hub-bar">
+      <span><strong>Teacher Mode activo</strong> &mdash; Notas y claves visibles solo en esta vista.</span>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a href="../../../teacher-hub/Business-Foundations/what-does-operations-actually-do/index.html" class="btn btn-gold btn-sm">Abrir Teacher Hub</a>
+        <button type="button" class="btn btn-outline btn-sm" onclick="lockTeacherMode()">Bloquear</button>
+      </div>
+    </div>
+
+    <section class="hero-banner">
+      <div>
+        <div class="hero-kicker">BF-U03-L02 &middot; Experience</div>
+        <h1 class="hero-title">What Does <span>Operations</span> Actually Do?</h1>
+        <p class="hero-subtitle">Celaya Office &amp; CDMX Office &middot; NorteBaj&iacute;o Log&iacute;stica</p>
+      </div>
+      <div class="hero-pill">A1.2 &middot; Ready</div>
+    </section>
+
+    <nav class="module-nav" aria-label="Lesson modules">
+      <button type="button" class="module-tab active" data-mod="m01" onclick="showMod('m01')"><span class="tab-num">01</span> Warm-up</button>
+      <button type="button" class="module-tab" data-mod="m02" onclick="showMod('m02')"><span class="tab-num">02</span> Vocabulary</button>
+      <button type="button" class="module-tab" data-mod="m03" onclick="showMod('m03')"><span class="tab-num">03</span> Listening</button>
+      <button type="button" class="module-tab" data-mod="m04" onclick="showMod('m04')"><span class="tab-num">04</span> Key Formulas</button>
+      <button type="button" class="module-tab" data-mod="m05" onclick="showMod('m05')"><span class="tab-num">05</span> Grammar</button>
+      <button type="button" class="module-tab" data-mod="m06" onclick="showMod('m06')"><span class="tab-num">06</span> Speaking</button>
+      <button type="button" class="module-tab" data-mod="m07" onclick="showMod('m07')"><span class="tab-num">07</span> Exit Ticket</button>
+    </nav>
+    <div class="audio-status-bar" id="audioStatusBar"></div>
+
+    <!-- M01 -->
+    <section class="module-panel active" id="m01">
+      <div class="section-card">
+        <div class="teacher-note teacher-only">
+          <div class="teacher-note-head"><strong>Gu&iacute;a r&aacute;pida M01 (solo [P])</strong><span class="teacher-badge">Teacher Only</span></div>
+          <p>Los nombres de &aacute;rea (<code>Operations, Sales, Finance, Human Resources</code>) van impresos solo como apoyo visual con gu&iacute;a docente; no exijas producirlos antes del M&oacute;dulo 02. Cero 3.&ordf; persona singular en este m&oacute;dulo.</p>
+        </div>
+        <div class="section-header">
+          <div class="section-kicker">Module 01 &middot; Four Teams</div>
+          <h2 class="section-title">Office Map</h2>
+          <p class="section-lead">Look at the office map.</p>
+        </div>
+        <div class="team-grid">
+          <article class="team-card">
+            <div class="team-visual" style="background-image:url('img/office-celaya.jpg');"><svg class="svg-ico svg-ico-lg" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg><span class="font-mono" style="font-size:0.74rem; color:#fff;">Card 1</span></div>
+            <div class="team-body"><div class="team-kicker">Operations</div><div class="team-person">Mariana Torres</div><div class="team-office">Celaya Office</div></div>
+          </article>
+          <article class="team-card">
+            <div class="team-visual" style="background-image:url('img/clue-send-email.jpg');"><svg class="svg-ico svg-ico-lg" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg><span class="font-mono" style="font-size:0.74rem; color:#fff;">Card 2</span></div>
+            <div class="team-body"><div class="team-kicker">Sales</div><div class="team-person">Diego Ram&iacute;rez</div><div class="team-office">Celaya Office</div></div>
+          </article>
+          <article class="team-card">
+            <div class="team-visual" style="background-image:url('img/scene-meeting-room.jpg');"><svg class="svg-ico svg-ico-lg" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg><span class="font-mono" style="font-size:0.74rem; color:#fff;">Card 3</span></div>
+            <div class="team-body"><div class="team-kicker">Finance</div><div class="team-person">Jorge Salinas</div><div class="team-office">Celaya Office</div></div>
+          </article>
+          <article class="team-card">
+            <div class="team-visual" style="background-image:url('img/office-cdmx.jpg');"><svg class="svg-ico svg-ico-lg" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg><span class="font-mono" style="font-size:0.74rem; color:#fff;">Card 4</span></div>
+            <div class="team-body"><div class="team-kicker">Human Resources</div><div class="team-person">Paola N&uacute;&ntilde;ez</div><div class="team-office">CDMX Office</div></div>
+          </article>
+        </div>
+        <div class="prompt-list">
+          <div class="prompt-item"><svg class="svg-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg><span>Look at the four cards. Are they in the same office?</span></div>
+          <div class="prompt-item"><svg class="svg-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg><span>Point to CDMX Office. Who is on Card 4?</span></div>
+          <div class="prompt-item"><svg class="svg-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg><span>Do you work on Mondays in your office?</span></div>
+        </div>
+        <div class="step-footer"><span></span><button type="button" class="btn btn-primary" onclick="showMod('m02')">Next &rarr;</button></div>
+      </div>
+    </section>
+
+    <!-- M02 -->
+    <section class="module-panel" id="m02">
+      <div class="section-card">
+        <div class="teacher-note teacher-only">
+          <div class="teacher-note-head"><strong>Gu&iacute;a r&aacute;pida M02</strong><span class="teacher-badge">Teacher Only</span></div>
+          <p>12 Flip Cards n&uacute;cleo limpias (sin colocaciones en reverso). En el mapa, contrasta las tres reglas ortogr&aacute;ficas: <code>+ -s</code>, <code>+ -es</code> (<code>finishes, goes, does</code>) y <code>y &rarr; -ies</code> (<code>copies</code>). Claves <em>Sort the Ending</em>: 1) <code>works</code>, 2) <code>finishes</code>, 3) <code>copies</code>, 4) <code>goes</code>, 5) <code>checks</code>, 6) <code>does</code>.</p>
+        </div>
+        <div class="section-header">
+          <div class="section-kicker">Module 02 &middot; Areas &amp; Actions</div>
+          <h2 class="section-title">Vocabulary</h2>
+          <p class="section-lead">Words for teams and offices</p>
+        </div>
+
+        <div class="flip-grid" id="flipGrid"></div>
+
+        <h3 class="sub-heading"><svg class="svg-ico" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg> + -s</h3>
+        <div class="map-grid" id="mapS"></div>
+        <h3 class="sub-heading"><svg class="svg-ico" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg> + -es</h3>
+        <div class="map-grid" id="mapEs"></div>
+        <h3 class="sub-heading"><svg class="svg-ico" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg> y &rarr; -ies</h3>
+        <div class="map-grid" id="mapIes"></div>
+
+        <h3 class="sub-heading"><svg class="svg-ico" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg> Sort the Ending</h3>
+        <div id="sortEnding"></div>
+
+        <div class="step-footer">
+          <button type="button" class="btn btn-outline" onclick="showMod('m01')">&larr; Back</button>
+          <button type="button" class="btn btn-primary" onclick="showMod('m03')">Next &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- M03 -->
+    <section class="module-panel" id="m03">
+      <div class="section-card">
+        <div class="teacher-note teacher-only">
+          <div class="teacher-note-head"><strong>Gu&iacute;a r&aacute;pida M03 (Etapa A: lectura en vivo)</strong><span class="teacher-badge">Teacher Only</span></div>
+          <p>Lee los 3 di&aacute;logos con voces distintas. La transcripci&oacute;n se desbloquea al pulsar <strong>Submit</strong> (reintento permitido o PIN docente). Claves: Q1 <code>in Operations</code> &middot; Q2 <code>the reports</code> &middot; Q3 <code>every day</code> &middot; Q4 <code>to the warehouse</code> &middot; Q5 <code>No, she doesn't.</code> &middot; Q6 <code>No, he doesn't.</code></p>
+        </div>
+        <div class="section-header">
+          <div class="section-kicker">Module 03 &middot; Who Runs the Day?</div>
+          <h2 class="section-title">Listening</h2>
+          <p class="section-lead">Listen to four teams.</p>
+        </div>
+        <div class="audio-row">
+          <button type="button" class="audio-btn" onclick="playSequence(['audio/bf_u03_l02_aud03a_1.mp3','audio/bf_u03_l02_aud03a_2.mp3','audio/bf_u03_l02_aud03a_3.mp3'])"><svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg> Audio 03A</button>
+          <button type="button" class="audio-btn" onclick="playSequence(['audio/bf_u03_l02_aud03b_1.mp3','audio/bf_u03_l02_aud03b_2.mp3','audio/bf_u03_l02_aud03b_3.mp3'])"><svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg> Audio 03B</button>
+          <button type="button" class="audio-btn" onclick="playSequence(['audio/bf_u03_l02_aud03c_1.mp3','audio/bf_u03_l02_aud03c_2.mp3','audio/bf_u03_l02_aud03c_3.mp3','audio/bf_u03_l02_aud03c_4.mp3'])"><svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg> Audio 03C</button>
+          <button type="button" class="btn btn-outline btn-sm" id="transcriptBtn" onclick="toggleTranscript()" disabled><svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg> Transcript</button>
+        </div>
+
+        <div id="listeningQuestions"></div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
+          <button type="button" class="btn btn-teal" onclick="checkListening()"><svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg> Submit</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="resetListening()">Retry</button>
+        </div>
+
+        <div class="transcript-box" id="transcriptBox">
+          <div class="transcript-line"><strong>03A &middot; Jorge:</strong> Diego, where does Mariana work?</div>
+          <div class="transcript-line"><strong>03A &middot; Diego:</strong> She works in Operations.</div>
+          <div class="transcript-line"><strong>03A &middot; Paola:</strong> Operations sends the reports at quarter to six.</div>
+          <hr style="border:none; border-top:1px solid var(--slate-200); margin:10px 0;">
+          <div class="transcript-line"><strong>03B &middot; Paola:</strong> What does Jorge do every day?</div>
+          <div class="transcript-line"><strong>03B &middot; Mariana:</strong> He checks the schedules every day. He works in Finance.</div>
+          <div class="transcript-line"><strong>03B &middot; Jorge:</strong> And Diego goes to the warehouse on Tuesdays.</div>
+          <hr style="border:none; border-top:1px solid var(--slate-200); margin:10px 0;">
+          <div class="transcript-line"><strong>03C &middot; Diego:</strong> Does Paola have a printer at CDMX Office?</div>
+          <div class="transcript-line"><strong>03C &middot; Jorge:</strong> No, she doesn't. She doesn't have a printer.</div>
+          <div class="transcript-line"><strong>03C &middot; Mariana:</strong> Does Jorge work on Saturdays?</div>
+          <div class="transcript-line"><strong>03C &middot; Diego:</strong> No, he doesn't.</div>
+        </div>
+
+        <div class="step-footer">
+          <button type="button" class="btn btn-outline" onclick="showMod('m02')">&larr; Back</button>
+          <button type="button" class="btn btn-primary" onclick="showMod('m04')">Next &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- M04 -->
+    <section class="module-panel" id="m04">
+      <div class="section-card">
+        <div class="teacher-note teacher-only">
+          <div class="teacher-note-head"><strong>Prompts orales Spot in Use (solo docente)</strong><span class="teacher-badge">Teacher Only</span></div>
+          <p>En pantalla del alumno solo aparecen los 4 chunks como opciones. Lee cada prompt en voz alta:<br>
+          1) <em>&ldquo;Say Mariana's area.&rdquo;</em> &rarr; <code>She works in Operations.</code><br>
+          2) <em>&ldquo;Say Jorge's daily task.&rdquo;</em> &rarr; <code>He checks the schedules every day.</code><br>
+          3) <em>&ldquo;Say what Operations sends.&rdquo;</em> &rarr; <code>Operations sends the reports.</code><br>
+          4) <em>&ldquo;Say what Paola does not have.&rdquo;</em> &rarr; <code>She doesn't have a printer.</code><br>
+          <strong>Echo Check (oral, sin correcci&oacute;n en pantalla):</strong> 1) <code>No, she doesn't. She works in Operations.</code> &middot; 2) <code>Yes, he does. He works in Finance.</code> &middot; 3) <code>No, she doesn't. She doesn't have a printer.</code> &middot; 4) <code>No, he doesn't. He goes to the warehouse on Tuesdays.</code></p>
+        </div>
+        <div class="section-header">
+          <div class="section-kicker">Module 04 &middot; Say What They Do</div>
+          <h2 class="section-title">Key Formulas</h2>
+          <p class="section-lead">She works in&hellip; &middot; He checks&hellip; every day. &middot; Operations sends&hellip; &middot; She doesn't have&hellip;</p>
+        </div>
+
+        <h3 class="sub-heading"><svg class="svg-ico" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Spot in Use</h3>
+        <div class="chunk-strip" id="spotChunks">
+          <button type="button" class="choice-btn" style="border-radius:var(--radius-sm); padding:12px 14px; text-align:center;" onclick="selectSpot(this)">She works in Operations.</button>
+          <button type="button" class="choice-btn" style="border-radius:var(--radius-sm); padding:12px 14px; text-align:center;" onclick="selectSpot(this)">He checks the schedules every day.</button>
+          <button type="button" class="choice-btn" style="border-radius:var(--radius-sm); padding:12px 14px; text-align:center;" onclick="selectSpot(this)">Operations sends the reports.</button>
+          <button type="button" class="choice-btn" style="border-radius:var(--radius-sm); padding:12px 14px; text-align:center;" onclick="selectSpot(this)">She doesn't have a printer.</button>
+        </div>
+
+        <h3 class="sub-heading"><svg class="svg-ico" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg> Echo Check</h3>
+        <div class="echo-grid">
+          <div class="echo-card">
+            <div class="echo-note">Mariana: Operations</div>
+            <button type="button" class="audio-btn" onclick="playAudio('audio/bf_u03_l02_echo_01.mp3')"><svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg> Echo 1</button>
+          </div>
+          <div class="echo-card">
+            <div class="echo-note">Jorge: Finance</div>
+            <button type="button" class="audio-btn" onclick="playAudio('audio/bf_u03_l02_echo_02.mp3')"><svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg> Echo 2</button>
+          </div>
+          <div class="echo-card">
+            <div class="echo-note">Paola: no printer</div>
+            <button type="button" class="audio-btn" onclick="playAudio('audio/bf_u03_l02_echo_03.mp3')"><svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg> Echo 3</button>
+          </div>
+          <div class="echo-card">
+            <div class="echo-note">Diego: warehouse / Tuesdays</div>
+            <button type="button" class="audio-btn" onclick="playAudio('audio/bf_u03_l02_echo_04.mp3')"><svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg> Echo 4</button>
+          </div>
+        </div>
+
+        <div class="step-footer">
+          <button type="button" class="btn btn-outline" onclick="showMod('m03')">&larr; Back</button>
+          <button type="button" class="btn btn-primary" onclick="showMod('m05')">Next &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- M05 -->
+    <section class="module-panel" id="m05">
+      <div class="section-card">
+        <div class="teacher-note teacher-only">
+          <div class="teacher-note-head"><strong>Gu&iacute;a r&aacute;pida M05 + Sound Focus</strong><span class="teacher-badge">Teacher Only</span></div>
+          <p>Enfatiza la forma base tras <code>does / doesn't</code> (sin <code>-s</code> y sin <code>has</code>). Claves: 1) <code>She works in Operations.</code> &middot; 2) <code>Does she work on Mondays?</code> &middot; 3) <code>He doesn't have a laptop.</code> &middot; 4) <code>When</code> &middot; 5) <code>Where</code> &middot; 6) <code>What does Operations do?</code> Al final va <strong>Sound Focus</strong>.</p>
+        </div>
+        <div class="section-header">
+          <div class="section-kicker">Module 05 &middot; Notice &rarr; Understand</div>
+          <h2 class="section-title">Grammar</h2>
+          <p class="section-lead">he / she / it &middot; doesn't &middot; Does&hellip;? &middot; What / When / Where does&hellip;?</p>
+        </div>
+
+        <h3 class="sub-heading"><svg class="svg-ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg> Notice</h3>
+        <div class="notice-list">
+          <div class="notice-item">She <strong>works</strong> in Operations.</div>
+          <div class="notice-item">He <strong>checks</strong> the schedules every day.</div>
+          <div class="notice-item"><strong>Does</strong> she <strong>have</strong> a printer?</div>
+          <div class="notice-item">She <strong>doesn't have</strong> a printer.</div>
+        </div>
+
+        <h3 class="sub-heading"><svg class="svg-ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg> Understand</h3>
+        <table class="grammar-table">
+          <thead><tr><th>Form</th><th>Pattern</th></tr></thead>
+          <tbody>
+            <tr><td><strong>+</strong></td><td><code>he / she / it</code> + <code>+ -s</code> (<code>works, starts, checks, sends, calls, opens, closes, helps, meets, pays</code>) &middot; <code>+ -es</code> (<code>finishes, goes, does</code>) &middot; <code>y &rarr; -ies</code> (<code>copies</code>)</td></tr>
+            <tr><td><strong>&minus;</strong></td><td><code>he / she / it</code> + <code>doesn't</code> + base verb (<code>doesn't have</code>)</td></tr>
+            <tr><td><strong>?</strong></td><td><code>Does</code> + <code>he / she / it</code> + base verb? &rarr; <code>Yes, he / she / it does.</code> &middot; <code>No, he / she / it doesn't.</code></td></tr>
+            <tr><td><strong>Wh-</strong></td><td><code>What does Operations / she / he do?</code> &middot; <code>When does she / he send&hellip;?</code> &middot; <code>Where does he / she work?</code></td></tr>
+          </tbody>
+        </table>
+
+        <h3 class="sub-heading"><svg class="svg-ico" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg> Fix the Line</h3>
+        <div id="grammarContext"></div>
+
+        <div class="sound-focus-box">
+          <h4>Sound Focus</h4>
+          <div class="sf-row">
+            <div><strong class="font-mono">/s/ &middot; /z/ &middot; /&#x026A;z/</strong> <span style="color:var(--slate-300); font-size:0.88rem;">&mdash; work<u>s</u> &middot; send<u>s</u> &middot; finish<u>es</u></span></div>
+            <button type="button" class="audio-btn" onclick="playAudio('audio/bf_u03_l02_sf_01.mp3')"><svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg> Play</button>
+          </div>
+          <div class="sf-row">
+            <div><strong class="font-mono">doesn't</strong> <span style="color:var(--slate-300); font-size:0.88rem;">/&#x02C8;d&#x028C;z&#x0259;nt/ &mdash; She <u>doesn't</u> have a printer.</span></div>
+            <button type="button" class="audio-btn" onclick="playAudio('audio/bf_u03_l02_sf_02.mp3')"><svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg> Play</button>
+          </div>
+        </div>
+
+        <div class="step-footer">
+          <button type="button" class="btn btn-outline" onclick="showMod('m04')">&larr; Back</button>
+          <button type="button" class="btn btn-primary" onclick="showMod('m06')">Next &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- M06 -->
+    <section class="module-panel" id="m06">
+      <div class="section-card">
+        <div class="teacher-note teacher-only">
+          <div class="teacher-note-head"><strong>Gu&iacute;a r&aacute;pida M06 (Info-gap real)</strong><span class="teacher-badge">Teacher Only</span></div>
+          <p>La tarjeta fuente arranca <strong>oculta</strong> en cada ronda y al cambiar de tarjeta. Secuencia: mirar con &iacute;cono de ojo &rarr; ocultar &rarr; preguntar, registrar y confirmar oralmente por eco &rarr; verificar con <code>&#x2713;</code> &rarr; intercambio de roles.</p>
+          <div style="margin-top:8px; display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="font-mono" style="font-size:0.75rem; font-weight:700;">Apoyo observado:</span>
+            <button type="button" class="choice-btn" style="padding:3px 10px; font-size:0.76rem;" onclick="markSupport(this,'A')">A</button>
+            <button type="button" class="choice-btn" style="padding:3px 10px; font-size:0.76rem;" onclick="markSupport(this,'B')">B</button>
+            <button type="button" class="choice-btn" style="padding:3px 10px; font-size:0.76rem;" onclick="markSupport(this,'C')">C</button>
+            <span id="supportLog" class="font-mono" style="font-size:0.75rem; color:var(--gold-600);"></span>
+          </div>
+        </div>
+        <div class="section-header">
+          <div class="section-kicker">Module 06 &middot; Who Does What?</div>
+          <h2 class="section-title">Speaking</h2>
+          <p class="section-lead">Ask your partner. Hide the card.</p>
+        </div>
+
+        <div class="role-tabs">
+          <button type="button" class="choice-btn selected" id="roleBtnA" onclick="setRole('A')">Profile: Mariana Torres</button>
+          <button type="button" class="choice-btn" id="roleBtnB" onclick="setRole('B')">Profile: Jorge Salinas</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="switchRole()" aria-label="Switch role">
+            <svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+          </button>
+        </div>
+
+        <div class="infogap-grid">
+          <div class="source-card">
+            <div class="source-head">
+              <div>
+                <div class="font-mono" style="font-size:0.72rem; color:var(--teal-300);" id="srcLabel">CARD A</div>
+                <strong id="srcTitle">Profile: Mariana Torres</strong>
+              </div>
+              <button type="button" class="btn btn-gold btn-sm" onclick="toggleSourceCard()" aria-label="Show or hide card">
+                <svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+            <div id="sourceHidden" class="source-hidden">
+              <svg class="svg-ico svg-ico-lg" viewBox="0 0 24 24"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a21.77 21.77 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a21.85 21.85 0 0 1-2.16 3.19M1 1l22 22"/></svg>
+              <div class="font-mono" style="font-size:0.78rem; margin-top:6px;">&bull; &bull; &bull;</div>
+            </div>
+            <table class="source-table" id="sourceTable" style="display:none;"></table>
+          </div>
+
+          <div class="ask-card">
+            <div class="font-mono" style="font-size:0.72rem; font-weight:700; color:var(--teal-700); margin-bottom:10px;" id="askHeader">ASK ABOUT JORGE SALINAS</div>
+            <div id="askFields"></div>
+            <div style="display:flex; align-items:center; gap:10px; margin-top:10px;">
+              <button type="button" class="btn btn-teal btn-sm" onclick="verifyInfoGap()" aria-label="Verify">
+                <svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              </button>
+              <span class="fb-icon" id="infoGapFb"></span>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="sub-heading"><svg class="svg-ico" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg> Speaking Checklist</h3>
+        <div class="checklist-grid">
+          <label class="check-item"><input type="checkbox"><svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg><span>She works in&hellip; / He works in&hellip;</span></label>
+          <label class="check-item"><input type="checkbox"><svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>She sends&hellip; / He checks&hellip;</span></label>
+          <label class="check-item"><input type="checkbox"><svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6"/></svg><span>She doesn't have&hellip; / He doesn't work on&hellip;</span></label>
+          <label class="check-item"><input type="checkbox"><svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg><span>Does she&hellip;? &middot; What does he do? &middot; Where does she work?</span></label>
+        </div>
+
+        <div class="step-footer">
+          <button type="button" class="btn btn-outline" onclick="showMod('m05')">&larr; Back</button>
+          <button type="button" class="btn btn-primary" onclick="showMod('m07')">Next &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- M07 -->
+    <section class="module-panel" id="m07">
+      <div class="section-card">
+        <div class="teacher-note teacher-only">
+          <div class="teacher-note-head"><strong>Gu&iacute;a r&aacute;pida M07 (Exit Ticket)</strong><span class="teacher-badge">Teacher Only</span></div>
+          <p>Sin clave autom&aacute;tica. Eval&uacute;a con la r&uacute;brica E0&ndash;E3 + NO en el Teacher Hub (<code>A/B/C</code> aparte).</p>
+        </div>
+        <div class="section-header">
+          <div class="section-kicker">Module 07 &middot; Team Profile Card</div>
+          <h2 class="section-title">Exit Ticket</h2>
+          <p class="section-lead">Write one profile.</p>
+        </div>
+
+        <div class="exit-row">
+          <svg class="svg-ico" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+          <div><div class="exit-frame">She / He works in ___.</div><input type="text" class="text-input" placeholder="She / He works in ..."></div>
+        </div>
+        <div class="exit-row">
+          <svg class="svg-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <div><div class="exit-frame">She / He starts at ___.</div><input type="text" class="text-input" placeholder="She / He starts at ..."></div>
+        </div>
+        <div class="exit-row">
+          <svg class="svg-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6"/></svg>
+          <div><div class="exit-frame">She / He doesn't have ___.</div><input type="text" class="text-input" placeholder="She / He doesn't have ..."></div>
+        </div>
+        <div class="exit-row">
+          <svg class="svg-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg>
+          <div><div class="exit-frame">Does she / he ___?</div><input type="text" class="text-input" placeholder="Does she / he ...?"></div>
+        </div>
+
+        <h3 class="sub-heading"><svg class="svg-ico" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Can-Do</h3>
+        <div class="checklist-grid">
+          <label class="check-item"><input type="checkbox"><svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/></svg><span>She works in&hellip; / He works in&hellip;</span></label>
+          <label class="check-item"><input type="checkbox"><svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>He checks&hellip; / She finishes&hellip; / He copies&hellip;</span></label>
+          <label class="check-item"><input type="checkbox"><svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6"/></svg><span>She doesn't have&hellip; / He doesn't work on&hellip;</span></label>
+          <label class="check-item"><input type="checkbox"><svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg><span>Does she&hellip;? &middot; What does Operations do? &middot; Where does he work?</span></label>
+        </div>
+
+        <div class="step-footer">
+          <button type="button" class="btn btn-outline" onclick="showMod('m06')">&larr; Back</button>
+          <a href="explore.html" class="btn btn-teal">Open Explore &rarr;</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="studio-footer">
+    <div class="footer-inner">
+      <span>Learning &amp; Development Studio &middot; English Hub</span>
+      <span class="font-mono">BF-U03-L02 &middot; Stage B</span>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="pinModal" role="dialog" aria-modal="true" onclick="if(event.target===this)closePinModal()">
+    <div class="modal-card">
+      <div class="font-mono" style="font-size:0.74rem; color:var(--teal-700); font-weight:700; text-transform:uppercase;">Faculty Access</div>
+      <h3 style="color:var(--navy-900); margin:4px 0 10px;">Enter PIN</h3>
+      <form onsubmit="submitPin(event)">
+        <input type="password" id="pinInput" class="text-input" placeholder="PIN" required>
+        <div id="pinError" style="color:var(--danger-600); font-size:0.82rem; font-weight:600; min-height:18px; margin:6px 0;"></div>
+        <div style="display:flex; justify-content:flex-end; gap:8px;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="closePinModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Unlock</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const TEACHER_PIN_HASHES = ['d21f960d', '745058e0'];
+      let pendingUnlockFn = null;
+      let transcriptUnlocked = false;
+      let currentRole = 'A';
+      let sourceVisible = false;
+
+      function isValidPin(pin) {
+        let h = 2166136261;
+        for (let i = 0; i < pin.length; i++) { h ^= pin.charCodeAt(i); h = Math.imul(h, 16777619); }
+        return TEACHER_PIN_HASHES.includes((h >>> 0).toString(16));
+      }
+
+      window.showMod = function (id) {
+        document.querySelectorAll('.module-panel').forEach(p => p.classList.toggle('active', p.id === id));
+        document.querySelectorAll('.module-tab').forEach(t => t.classList.toggle('active', t.dataset.mod === id));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+
+      let currentAudio = null;
+      let seqToken = 0;
+
+      function stopAudio() {
+        seqToken++;
+        if (currentAudio) {
+          currentAudio.pause();
+          currentAudio.currentTime = 0;
+          currentAudio = null;
+        }
+      }
+
+      window.playAudio = function (path) {
+        stopAudio();
+        const bar = document.getElementById('audioStatusBar');
+        const audio = new Audio(path);
+        currentAudio = audio;
+        bar.textContent = 'Playing...';
+        audio.addEventListener('ended', function () {
+          if (currentAudio === audio) { currentAudio = null; bar.textContent = ''; }
+        });
+        audio.addEventListener('error', function () {
+          if (currentAudio === audio) { currentAudio = null; bar.textContent = 'Audio unavailable (' + path + ')'; }
+        });
+        audio.play().catch(function () {
+          bar.textContent = 'Click again to play (' + path + ')';
+        });
+      };
+
+      window.playSequence = function (paths) {
+        stopAudio();
+        const token = seqToken;
+        const bar = document.getElementById('audioStatusBar');
+        let idx = 0;
+        function next() {
+          if (token !== seqToken) return;
+          if (idx >= paths.length) { currentAudio = null; bar.textContent = ''; return; }
+          const path = paths[idx++];
+          const audio = new Audio(path);
+          currentAudio = audio;
+          bar.textContent = 'Playing (' + idx + '/' + paths.length + ')';
+          audio.addEventListener('ended', next);
+          audio.addEventListener('error', function () {
+            if (token === seqToken) bar.textContent = 'Audio unavailable (' + path + ')';
+          });
+          audio.play().catch(function () {
+            if (token === seqToken) bar.textContent = 'Click again to play (' + path + ')';
+          });
+        }
+        next();
+      };
+
+      window.toggleTeacherAuth = function () {
+        if (document.body.classList.contains('teacher-mode')) { lockTeacherMode(); return; }
+        pendingUnlockFn = function () {
+          document.body.classList.add('teacher-mode');
+          document.getElementById('teacherModeBtn').classList.add('is-active');
+          document.getElementById('teacherModeBtn').textContent = 'Faculty ON';
+          document.getElementById('transcriptBtn').disabled = false;
+        };
+        document.getElementById('pinError').textContent = '';
+        document.getElementById('pinInput').value = '';
+        document.getElementById('pinModal').classList.add('is-open');
+      };
+      window.lockTeacherMode = function () {
+        document.body.classList.remove('teacher-mode');
+        document.getElementById('teacherModeBtn').classList.remove('is-active');
+        document.getElementById('teacherModeBtn').textContent = 'Faculty';
+        if (!transcriptUnlocked) {
+          document.getElementById('transcriptBtn').disabled = true;
+          document.getElementById('transcriptBox').classList.remove('is-open');
+        }
+      };
+      window.closePinModal = function () { document.getElementById('pinModal').classList.remove('is-open'); };
+      window.submitPin = function (e) {
+        e.preventDefault();
+        if (isValidPin((document.getElementById('pinInput').value || '').trim())) {
+          closePinModal();
+          if (pendingUnlockFn) pendingUnlockFn();
+        } else { document.getElementById('pinError').textContent = '✕'; }
+      };
+
+      const CORE_VOCAB = [
+        ['Operations', 'audio/bf_u03_l02_vocab_01.mp3', '', 'img/office-celaya.jpg'],
+        ['Sales', 'audio/bf_u03_l02_vocab_02.mp3', '', 'img/clue-send-email.jpg'],
+        ['Finance', 'audio/bf_u03_l02_vocab_03.mp3', '', 'img/scene-meeting-room.jpg'],
+        ['Human Resources', 'audio/bf_u03_l02_vocab_04.mp3', '', 'img/office-cdmx.jpg'],
+        ['warehouse', 'audio/bf_u03_l02_vocab_05.mp3', '', 'img/obj-warehouse.jpg'],
+        ['printer', 'audio/bf_u03_l02_vocab_06.mp3', '', 'img/obj-printer.jpg'],
+        ['laptop', 'audio/bf_u03_l02_vocab_07.mp3', '', 'img/obj-laptop.jpg'],
+        ['phone', 'audio/bf_u03_l02_vocab_08.mp3', '', 'img/obj-phone.jpg'],
+        ['pay', 'audio/bf_u03_l02_vocab_09.mp3', '<line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>', ''],
+        ['copy', 'audio/bf_u03_l02_vocab_10.mp3', '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>', ''],
+        ['go', 'audio/bf_u03_l02_vocab_11.mp3', '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>', ''],
+        ['do', 'audio/bf_u03_l02_vocab_12.mp3', '<polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>', '']
+      ];
+      document.getElementById('flipGrid').innerHTML = CORE_VOCAB.map(([w, aud, path, img]) =>
+        '<div class="flip-card" onclick="this.classList.toggle(\'is-flipped\')">' +
+        '<div class="flip-inner">' +
+        '<div class="flip-face">' +
+        (img ? '<img src="' + img + '" class="flip-photo" alt="">' : '<svg class="svg-ico svg-ico-lg" viewBox="0 0 24 24">' + path + '</svg>') +
+        '<span class="flip-word">' + w + '</span></div>' +
+        '<div class="flip-face flip-back"><span class="flip-word">' + w + '</span>' +
+        '<button type="button" class="audio-btn" onclick="event.stopPropagation();playAudio(\'' + aud + '\')">Audio</button></div>' +
+        '</div></div>'
+      ).join('');
+
+      function renderMap(id, prefix, words) {
+        document.getElementById(id).innerHTML = words.map((w, i) => {
+          const num = String(i + 1).padStart(2, '0');
+          return '<div class="map-chip"><span>' + w + '</span><button type="button" class="audio-btn" onclick="playAudio(\'audio/bf_u03_l02_' + prefix + '_' + num + '.mp3\')">Play</button></div>';
+        }).join('');
+      }
+      renderMap('mapS', 'map_s', ['works', 'starts', 'checks', 'sends', 'calls', 'opens', 'closes', 'helps', 'meets', 'pays']);
+      renderMap('mapEs', 'map_es', ['finishes', 'goes', 'does']);
+      renderMap('mapIes', 'map_ies', ['copies']);
+
+      window.checkSingle = function (btn, val, key, fbId) {
+        btn.parentElement.querySelectorAll('.choice-btn').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        const ok = val === key;
+        const fb = document.getElementById(fbId);
+        fb.textContent = ok ? '✓' : '✕';
+        fb.className = 'fb-icon ' + (ok ? 'fb-ok' : 'fb-err');
+      };
+
+      const SORT_ITEMS = [
+        ['1. work', ['works', 'workes', 'workies'], 'works'],
+        ['2. finish', ['finishs', 'finishes', 'finishies'], 'finishes'],
+        ['3. copy', ['copys', 'copyes', 'copies'], 'copies'],
+        ['4. go', ['gos', 'goes', 'goies'], 'goes'],
+        ['5. check', ['checks', 'checkes', 'checkies'], 'checks'],
+        ['6. do', ['dos', 'does', 'doies'], 'does']
+      ];
+      document.getElementById('sortEnding').innerHTML = SORT_ITEMS.map(([stem, opts, key], i) =>
+        '<div class="q-block"><div class="q-stem">' + stem + '<span class="fb-icon" id="seFb' + i + '"></span></div><div class="choices-wrap">' +
+        opts.map(o => '<button type="button" class="choice-btn" onclick="checkSingle(this, \'' + o + '\', \'' + key + '\', \'seFb' + i + '\')">' + o + '</button>').join('') +
+        '</div></div>'
+      ).join('');
+
+      const LIST_QS = [
+        { q: '1. Where does Mariana work?', opts: ['in Sales', 'in Operations', 'in Finance'], key: 'in Operations' },
+        { q: '2. What does Operations send at quarter to six?', opts: ['the schedules', 'the deliveries', 'the reports'], key: 'the reports' },
+        { q: '3. When does Jorge check the schedules?', opts: ['at half past eight', 'every day', 'on Saturdays'], key: 'every day' },
+        { q: '4. Where does Diego go on Tuesdays?', opts: ['to the warehouse', 'to Human Resources', 'to CDMX Office'], key: 'to the warehouse' },
+        { q: '5. Does Paola have a printer at CDMX Office?', opts: ['Yes, she does.', "No, she doesn't."], key: "No, she doesn't." },
+        { q: '6. Does Jorge work on Saturdays?', opts: ['Yes, he does.', "No, he doesn't."], key: "No, he doesn't." }
+      ];
+      const listState = {};
+      document.getElementById('listeningQuestions').innerHTML = LIST_QS.map((item, i) =>
+        '<div class="q-block"><div class="q-stem">' + item.q + '<span class="fb-icon" id="lqFb' + i + '"></span></div><div class="choices-wrap">' +
+        item.opts.map(o => '<button type="button" class="choice-btn" onclick="pickList(' + i + ', this, ' + JSON.stringify(o).replace(/"/g, '&quot;') + ')">' + o + '</button>').join('') +
+        '</div></div>'
+      ).join('');
+      window.pickList = function (i, btn, val) {
+        listState[i] = val;
+        btn.parentElement.querySelectorAll('.choice-btn').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+      };
+      window.checkListening = function () {
+        if (Object.keys(listState).length < LIST_QS.length) {
+          document.getElementById('audioStatusBar').textContent = 'Select an option for all 6 items.';
+          return;
+        }
+        LIST_QS.forEach((item, i) => {
+          const ok = listState[i] === item.key;
+          const fb = document.getElementById('lqFb' + i);
+          fb.textContent = ok ? '✓' : '✕';
+          fb.className = 'fb-icon ' + (ok ? 'fb-ok' : 'fb-err');
+        });
+        transcriptUnlocked = true;
+        document.getElementById('transcriptBtn').disabled = false;
+      };
+      window.resetListening = function () {
+        Object.keys(listState).forEach(k => delete listState[k]);
+        document.querySelectorAll('#listeningQuestions .choice-btn').forEach(b => b.classList.remove('selected'));
+        LIST_QS.forEach((_, i) => { document.getElementById('lqFb' + i).textContent = ''; });
+      };
+      window.toggleTranscript = function () { document.getElementById('transcriptBox').classList.toggle('is-open'); };
+      window.selectSpot = function (btn) {
+        document.querySelectorAll('#spotChunks .choice-btn').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+      };
+
+      const GRAM_ITEMS = [
+        { type: 'mc', clue: '', stem: '1. She work in Operations.', opts: ['She works in Operations.', 'She workes in Operations.', 'She do work in Operations.'], key: 'She works in Operations.' },
+        { type: 'mc', clue: '', stem: '2. Does she works on Mondays?', opts: ['Does she work on Mondays?', 'Do she work on Mondays?', 'Does she works on Mondays?'], key: 'Does she work on Mondays?' },
+        { type: 'mc', clue: '', stem: "3. He doesn't has a laptop.", opts: ["He doesn't have a laptop.", "He don't has a laptop.", "He doesn't haves a laptop."], key: "He doesn't have a laptop." },
+        { type: 'mc', clue: 'Jorge · Finance · on Mondays', img: 'img/clue-paola-jorge.jpg', stem: '4. ___ does Jorge send the reports?', opts: ['When', 'Where', 'What time'], key: 'When' },
+        { type: 'mc', clue: 'Paola · CDMX Office', img: 'img/office-cdmx.jpg', stem: '5. ___ does Paola work?', opts: ['Where', 'When', 'What'], key: 'Where' },
+        { type: 'order', stem: '6. Order the blocks:', tiles: ['Operations', 'does', 'what', 'do', '?'], key: 'What does Operations do?' }
+      ];
+      const orderState = { 5: [] };
+      document.getElementById('grammarContext').innerHTML = GRAM_ITEMS.map((g, i) => {
+        if (g.type === 'mc') {
+          const inner = '<div style="flex:1; min-width:220px;">' + (g.clue ? '<div class="font-mono" style="font-size:0.74rem; color:var(--teal-700); margin-bottom:4px;">' + g.clue + '</div>' : '') +
+            '<div class="q-stem">' + g.stem + '<span class="fb-icon" id="gcFb' + i + '"></span></div><div class="choices-wrap">' +
+            g.opts.map(o => '<button type="button" class="choice-btn" onclick="checkSingle(this, ' + JSON.stringify(o).replace(/"/g, '&quot;') + ', ' + JSON.stringify(g.key).replace(/"/g, '&quot;') + ', \'gcFb' + i + '\')">' + o + '</button>').join('') +
+            '</div></div>';
+          return '<div class="q-block">' + (g.img ? '<div class="clue-row"><img src="' + g.img + '" class="clue-photo" alt="">' + inner + '</div>' : inner) + '</div>';
+        }
+        return '<div class="q-block"><div class="q-stem">' + g.stem + '<span class="fb-icon" id="gcFb' + i + '"></span></div>' +
+          '<div class="tile-answer" id="ordAns' + i + '"></div><div class="tile-row" id="ordTiles' + i + '">' +
+          g.tiles.map(t => '<button type="button" class="tile-btn" onclick="pickTile(' + i + ', this)">' + t + '</button>').join('') +
+          '</div><div style="display:flex; gap:8px; margin-top:6px;">' +
+          '<button type="button" class="btn btn-teal btn-sm" onclick="checkOrder(' + i + ')">Check</button>' +
+          '<button type="button" class="btn btn-outline btn-sm" onclick="resetOrder(' + i + ')">Clear</button></div></div>';
+      }).join('');
+      function fmt(arr) {
+        if (!arr.length) return '';
+        const s = arr.join(' ').replace(/\s+([?.!])/g, '$1');
+        return s.charAt(0).toUpperCase() + s.slice(1);
+      }
+      window.pickTile = function (i, btn) {
+        if (btn.classList.contains('used')) return;
+        btn.classList.add('used');
+        orderState[i].push(btn.textContent);
+        document.getElementById('ordAns' + i).textContent = fmt(orderState[i]);
+      };
+      window.checkOrder = function (i) {
+        const ok = fmt(orderState[i]) === GRAM_ITEMS[i].key;
+        const fb = document.getElementById('gcFb' + i);
+        fb.textContent = ok ? '✓' : '✕';
+        fb.className = 'fb-icon ' + (ok ? 'fb-ok' : 'fb-err');
+      };
+      window.resetOrder = function (i) {
+        orderState[i] = [];
+        document.getElementById('ordAns' + i).textContent = '';
+        document.getElementById('gcFb' + i).textContent = '';
+        document.querySelectorAll('#ordTiles' + i + ' .tile-btn').forEach(b => b.classList.remove('used'));
+      };
+
+      const ROLES = {
+        A: {
+          label: 'CARD A', title: 'Profile: Mariana Torres',
+          rows: [['Area', 'Operations'], ['Start', 'at half past eight (8:30)'], ['Daily task', 'She sends the reports.'], ['Laptop?', "No, she doesn't."], ['Saturday', "No, she doesn't."]],
+          askHeader: 'ASK ABOUT JORGE SALINAS',
+          askQs: [
+            ['1. Where does Jorge work?', 'finance'],
+            ['2. When does he start?', 'quarter past nine'],
+            ['3. What does he do every day?', 'schedules'],
+            ['4. Does he have a printer?', 'no'],
+            ['5. Does he work on Saturdays?', 'no']
+          ]
+        },
+        B: {
+          label: 'CARD B', title: 'Profile: Jorge Salinas',
+          rows: [['Area', 'Finance'], ['Start', 'at quarter past nine (9:15)'], ['Daily task', 'He checks the schedules.'], ['Printer?', "No, he doesn't."], ['Saturday', "No, he doesn't."]],
+          askHeader: 'ASK ABOUT MARIANA TORRES',
+          askQs: [
+            ['1. Where does Mariana work?', 'operations'],
+            ['2. When does she start?', 'half past eight'],
+            ['3. What does she do every day?', 'reports'],
+            ['4. Does she have a laptop?', 'no'],
+            ['5. Does she work on Saturdays?', 'no']
+          ]
+        }
+      };
+      function renderRole() {
+        const r = ROLES[currentRole];
+        document.getElementById('roleBtnA').classList.toggle('selected', currentRole === 'A');
+        document.getElementById('roleBtnB').classList.toggle('selected', currentRole === 'B');
+        document.getElementById('srcLabel').textContent = r.label;
+        document.getElementById('srcTitle').textContent = r.title;
+        sourceVisible = false;
+        document.getElementById('sourceHidden').style.display = 'block';
+        document.getElementById('sourceTable').style.display = 'none';
+        document.getElementById('sourceTable').innerHTML = r.rows.map(([k, v]) => '<tr><td>' + k + '</td><td>' + v + '</td></tr>').join('');
+        document.getElementById('askHeader').textContent = r.askHeader;
+        document.getElementById('askFields').innerHTML = r.askQs.map(([q], i) => '<div class="ask-row"><div class="ask-q">' + q + '</div><input type="text" class="text-input" id="igIn' + i + '" placeholder="..."></div>').join('');
+        document.getElementById('infoGapFb').textContent = '';
+      }
+      window.setRole = function (role) { currentRole = role; renderRole(); };
+      window.switchRole = function () { currentRole = currentRole === 'A' ? 'B' : 'A'; renderRole(); };
+      window.toggleSourceCard = function () {
+        sourceVisible = !sourceVisible;
+        document.getElementById('sourceHidden').style.display = sourceVisible ? 'none' : 'block';
+        document.getElementById('sourceTable').style.display = sourceVisible ? 'table' : 'none';
+      };
+      window.verifyInfoGap = function () {
+        const qs = ROLES[currentRole].askQs;
+        const ok = qs.every(([, kw], i) => (document.getElementById('igIn' + i).value || '').toLowerCase().includes(kw));
+        const fb = document.getElementById('infoGapFb');
+        fb.textContent = ok ? '✓' : '✕';
+        fb.className = 'fb-icon ' + (ok ? 'fb-ok' : 'fb-err');
+      };
+      window.markSupport = function (btn, level) {
+        btn.parentElement.querySelectorAll('.choice-btn').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        document.getElementById('supportLog').textContent = 'Support: ' + level;
+      };
+      renderRole();
+    })();
+  </script>
+</body>
+</html>

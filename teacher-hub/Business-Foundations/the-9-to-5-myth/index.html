@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher's Hub &middot; BF-U03-L01 The 9-to-5 Myth | L&amp;D Studio</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="../../../assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-950: #071527; --navy-900: #001F54; --navy-700: #133E68;
+      --teal-800: #0F766E; --teal-700: #007A87; --teal-50: #F0FDFA;
+      --gold-600: #B57C00; --gold-500: #D4A843; --gold-400: #E5A922; --gold-100: #FEF8EB; --gold-border: rgba(212, 168, 67, 0.35);
+      --white: #FFFFFF; --slate-50: #F8FAFC; --slate-100: #F1F5F9; --slate-200: #E2E8F0; --slate-300: #CBD5E1; --slate-600: #475569; --slate-800: #1E293B; --slate-900: #0A192F;
+      --danger-600: #DC2626; --danger-50: #FEF2F2;
+      --radius-sm: 8px; --radius-md: 12px; --radius-lg: 18px; --shadow-sm: 0 2px 6px rgba(10, 25, 47, 0.05);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: var(--slate-50); color: var(--slate-900); line-height: 1.6; }
+    .site-header { background: var(--navy-950); border-bottom: 1px solid rgba(212, 168, 67, 0.25); color: var(--white); position: sticky; top: 0; z-index: 100; }
+    .header-inner { max-width: 1120px; margin: 0 auto; padding: 0 24px; height: 68px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .brand-lockup { display: inline-flex; align-items: center; gap: 14px; text-decoration: none; color: inherit; }
+    .brand-logo-wrap { display: inline-flex; align-items: center; height: 46px; overflow: hidden; }
+    .brand-logo-white { height: 84px; width: auto; object-fit: contain; margin: -19px 0; display: block; }
+    .brand-divider { width: 1px; height: 20px; background: rgba(255, 255, 255, 0.18); }
+    .brand-course-label { font-size: 13px; font-weight: 600; color: var(--slate-200); }
+    .header-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .header-link { color: var(--gold-500); text-decoration: none; font-size: 13px; font-weight: 700; }
+    .header-lock-btn { background: transparent; color: var(--gold-400); border: 1px solid rgba(212, 168, 67, 0.4); border-radius: 999px; padding: 4px 12px; font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+
+    .teacher-gate { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; background: var(--navy-950); }
+    body.auth-unlocked .teacher-gate { display: none; }
+    .teacher-protected-content { display: none; }
+    body.auth-unlocked .teacher-protected-content { display: block; }
+    .gate-card { background: var(--white); border-radius: var(--radius-lg); padding: 32px; width: 100%; max-width: 440px; }
+    .gate-kicker { font-family: 'IBM Plex Mono', monospace; font-size: 0.74rem; font-weight: 700; color: var(--teal-700); text-transform: uppercase; margin-bottom: 6px; }
+    .gate-input { width: 100%; padding: 11px 13px; border: 1px solid var(--slate-300); border-radius: var(--radius-sm); font-family: inherit; margin: 12px 0; }
+    .gate-error { color: var(--danger-600); font-size: 0.82rem; font-weight: 600; min-height: 18px; }
+
+    .page-container { max-width: 1040px; margin: 0 auto; padding: 28px 24px 64px; }
+    .hero-panel { background: var(--navy-900); color: var(--white); border-radius: var(--radius-lg); padding: 28px 32px; margin-bottom: 22px; border: 1px solid var(--gold-border); display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px; }
+    .hero-title { font-size: 1.75rem; font-weight: 800; line-height: 1.2; }
+    .hero-title span { color: var(--gold-400); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; font-family: inherit; font-size: 0.85rem; font-weight: 700; padding: 9px 16px; border-radius: var(--radius-sm); border: 1px solid transparent; cursor: pointer; text-decoration: none; }
+    .btn-primary { background: var(--navy-900); color: var(--white); }
+    .btn-gold { background: var(--gold-500); color: var(--navy-950); }
+    .btn-outline { background: var(--white); color: var(--navy-900); border-color: var(--slate-300); }
+
+    .guide-section { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-lg); padding: 24px 28px; margin-bottom: 20px; box-shadow: var(--shadow-sm); }
+    .sec-kicker { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; font-weight: 700; color: var(--teal-700); text-transform: uppercase; margin-bottom: 4px; }
+    .sec-title { font-size: 1.25rem; font-weight: 800; color: var(--navy-900); margin-bottom: 12px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .box { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 14px 16px; font-size: 0.88rem; }
+    .box.gold { background: var(--gold-100); border-color: var(--gold-border); }
+    .step-block { border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 16px; margin-bottom: 14px; break-inside: avoid; }
+    .step-block h3 { font-size: 1.02rem; color: var(--navy-900); margin-bottom: 8px; }
+    .step-block p { font-size: 0.88rem; margin-bottom: 6px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.83rem; margin-top: 8px; }
+    th, td { border: 1px solid var(--slate-200); padding: 7px 9px; text-align: left; vertical-align: top; }
+    th { background: var(--slate-100); font-weight: 700; color: var(--navy-900); }
+    code { font-family: 'IBM Plex Mono', monospace; font-size: 0.8em; background: var(--slate-100); padding: 1px 5px; border-radius: 4px; }
+
+    .studio-site-footer { background: var(--navy-950); border-top: 1px solid rgba(212, 168, 67, 0.28); color: var(--slate-200); padding: 24px; }
+    .footer-inner { max-width: 1040px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; font-size: 0.84rem; }
+
+    @page { size: letter; margin: 14mm; }
+    @media print {
+      body:not(.auth-unlocked) .teacher-protected-content, body:not(.auth-unlocked) .teacher-gate { display: none !important; }
+      .site-header, .print-hide, .studio-site-footer { display: none !important; }
+      body { background: #fff; }
+      .guide-section { box-shadow: none; border-color: #cbd5e1; page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="teacher-gate" id="teacherGate">
+    <div class="gate-card">
+      <div class="gate-kicker">Faculty Access &middot; BF-U03-L01</div>
+      <h2 style="color:var(--navy-900); margin-bottom:6px;">Gu&iacute;a docente &middot; The 9-to-5 Myth</h2>
+      <p style="font-size:0.88rem; color:var(--slate-600);">Ingresa el PIN docente para abrir el plan de clase, claves y guion en vivo de BF-U03-L01.</p>
+      <form onsubmit="submitGatePin(event)">
+        <input type="password" id="gatePinInput" class="gate-input" placeholder="PIN Docente" required>
+        <div class="gate-error" id="gatePinError"></div>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:8px;">
+          <a href="../../../Business-Foundations/u03/the-9-to-5-myth/index.html" class="btn btn-outline">&larr; Volver</a>
+          <button type="submit" class="btn btn-primary">Desbloquear</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="teacher-protected-content">
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="../../../Business-Foundations/u03/the-9-to-5-myth/index.html" class="brand-lockup">
+          <span class="brand-logo-wrap"><img src="../../../assets/logo-white-lockup.webp" alt="L&amp;D Studio" class="brand-logo-white"></span>
+          <span class="brand-divider"></span>
+          <span class="brand-course-label">Teacher's Hub &middot; BF-U03-L01</span>
+        </a>
+        <div class="header-actions">
+          <a href="../../../Business-Foundations/u03/the-9-to-5-myth/index.html" class="header-link">Experience</a>
+          <a href="../../../Business-Foundations/u03/the-9-to-5-myth/explore.html" class="header-link">Explore</a>
+          <button type="button" class="header-lock-btn" onclick="lockGate()">Bloquear</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-container">
+      <section class="hero-panel">
+        <div>
+          <div class="sec-kicker" style="color:var(--gold-400);">BF-U03-L01 &middot; Etapa B completa (9 fotos editoriales + 46 MP3 reales)</div>
+          <h1 class="hero-title">The <span>9-to-5</span> Myth</h1>
+          <p style="font-size:0.9rem; color:var(--slate-200);">Celaya Office &amp; CDMX Office &middot; NorteBaj&iacute;o Log&iacute;stica &middot; Unidad en <code>Soon</code></p>
+        </div>
+        <button type="button" class="btn btn-gold print-hide" onclick="window.print()">Imprimir gu&iacute;a</button>
+      </section>
+
+      <section class="guide-section">
+        <div class="sec-kicker">01 &middot; Alcance</div>
+        <h2 class="sec-title">Outcome, guardias P/N/F y regla de plural vs. 3.&ordf; persona</h2>
+        <div class="grid-2">
+          <div class="box">
+            <strong>Outcome principal</strong>
+            <p>El alumno dice su rutina laboral y la de su equipo (<code>I / you / we / they</code>), niega lo que no hace (<code>don't + base</code>) y pregunta por la rutina de otro (<code>Do you&hellip;?</code>, <code>What time do you&hellip;?</code>, <code>When do you&hellip;?</code>) con <code>at / on / every</code> y <code>half past / quarter past / quarter to</code>.</p>
+            <p style="margin-top:6px;"><strong>Secundaria declarada:</strong> pronombres objeto (<code>me/him/her/us/them/you/it</code>) con los 5 verbos transitivos y <code>our</code> de equipo (excepci&oacute;n BF D-1).</p>
+          </div>
+          <div class="box gold">
+            <strong>Guardias estrictas</strong>
+            <p><strong>NO</strong> introducir 3.&ordf; persona singular (<code>-s/-es/-ies</code>, <code>doesn't</code>, <code>Does&hellip;?</code> &rarr; L02). La <code>-s</code> en <code>schedules, meetings, reports, deliveries</code> es <strong>plural de sustantivo</strong>. Tampoco <code>but</code>, <code>these/those</code>, <code>ours</code>, <code>Let's&hellip;</code>, adverbios de frecuencia (L03), <code>adverb</code>, <code>need</code>, <code>new</code>, <code>driver</code>, <code>Dispatch</code> ni edad.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="guide-section">
+        <div class="sec-kicker">02 &middot; Secuencia paso a paso</div>
+        <h2 class="sec-title">M&oacute;dulos 01&ndash;07 (Experience)</h2>
+
+        <div class="step-block">
+          <h3>M01 &middot; Warm-up (solo [P])</h3>
+          <p>Proyecta Card A (<code>Celaya Office</code>, 8:00) y Card B (<code>CDMX Office</code>, 10:00). Haz las 3 preguntas orales de pantalla usando solo <code>be</code> y horas en punto. El bot&oacute;n de ampliar solo agranda la tarjeta.</p>
+        </div>
+
+        <div class="step-block">
+          <h3>M02 &middot; Vocabulary (&ldquo;Words for schedules&rdquo;)</h3>
+          <p>12 Flip Cards n&uacute;cleo limpias (solo expresi&oacute;n + audio en reverso, sin colocaci&oacute;n). Despu&eacute;s presenta el mapa de verbos (<code>work, open, close, help</code>), pares de plurales (<code>schedule, schedules</code>&hellip;) y tira de 6 relojes. Modela &iacute;tem 1 de <em>Clock &amp; Status</em>; claves:</p>
+          <p>1) <code>half past eight</code> &middot; 2) <code>quarter past nine</code> &middot; 3) <code>quarter to twelve</code> + <code>busy</code> &middot; 4) <code>half past two</code> + <code>free</code>.</p>
+        </div>
+
+        <div class="step-block">
+          <h3>M03 &middot; Listening (lectura en vivo Etapa A)</h3>
+          <p>Lee los guiones <code>03A</code>, <code>03B</code> y <code>03C</code> de la secci&oacute;n 04 con voces diferenciadas. La transcripci&oacute;n se desbloquea al pulsar <strong>Submit</strong> (no exige acertar todo) o con PIN docente. Claves:</p>
+          <p>Q1 <code>at half past eight</code> &middot; Q2 <code>on Mondays</code> &middot; Q3 <code>Mariana and Diego</code> &middot; Q4 <code>on Thursday</code> &middot; Q5 <code>the deliveries</code> &middot; Q6 <code>No, they don't.</code></p>
+        </div>
+
+        <div class="step-block">
+          <h3>M04 &middot; Key Formulas</h3>
+          <p><strong>Spot in Use (prompts SOLO orales del docente; en pantalla del alumno solo est&aacute;n los 4 chunks):</strong></p>
+          <p>1) <em>&ldquo;Tell your team start time.&rdquo;</em> &rarr; <code>We start at half past eight.</code><br>
+          2) <em>&ldquo;Say the team meeting day.&rdquo;</em> &rarr; <code>We meet on Mondays.</code><br>
+          3) <em>&ldquo;Say your open day.&rdquo;</em> &rarr; <code>I'm free on Thursday.</code><br>
+          4) <em>&ldquo;Say the day off.&rdquo;</em> &rarr; <code>I don't work on Saturdays.</code></p>
+          <p style="margin-top:8px;"><strong>Echo Check (solo pregunta en audio, alumno responde oralmente sin correcci&oacute;n escrita en pantalla):</strong></p>
+          <p>1) <code>You start at nine?</code> &rarr; <code>No, we don't. We start at half past eight.</code><br>
+          2) <code>You meet on Fridays?</code> &rarr; <code>No, we don't. We meet on Mondays.</code><br>
+          3) <code>You are free on Thursday?</code> &rarr; <code>Yes. I'm free on Thursday.</code><br>
+          4) <code>You work on Saturdays?</code> &rarr; <code>No, I don't. I don't work on Saturdays.</code></p>
+        </div>
+
+        <div class="step-block">
+          <h3>M05 &middot; Grammar + Sound Focus</h3>
+          <p>Usa las 4 l&iacute;neas reales del audio en <em>Notice</em>. Sistematiza solo <code>I/you/we/they</code> (incluye <code>finish</code>) y las 3 cajas de apoyo (<code>object pronouns</code>, <code>a/an/the/&mdash;</code>, <code>our</code>). Claves de <em>Fix the Schedule Note</em>:</p>
+          <p>1) <code>send</code> &middot; 2) <code>don't work</code> &middot; 3) <code>them</code> &middot; 4) <code>Our</code> &middot; 5) <code>What time do you finish?</code> &middot; 6) <code>We check the reports every day.</code></p>
+          <p style="margin-top:6px;"><strong>Sound Focus (cierre de M05, aprobado):</strong> practica <code>don't</code> <code>/do&#x028A;nt/</code> y el contraste de entonaci&oacute;n <code>Do you work on Saturdays? &#x2197;</code> vs. <code>What time do you start? &#x2198;</code> antes de pasar a Speaking.</p>
+        </div>
+
+        <div class="step-block">
+          <h3>M06 &middot; Speaking (Info-gap real)</h3>
+          <p>Roles con nombre: <code>You are Mariana</code> (Celaya Office) y <code>You are Paola</code> (CDMX Office). La tarjeta fuente arranca <strong>oculta</strong> en cada ronda y al cambiar de rol. Secuencia obligatoria: mirar con &iacute;cono de ojo &rarr; ocultar &rarr; preguntar &rarr; registrar &rarr; <strong>confirmar oralmente por eco</strong> &rarr; verificar con <code>&#x2713;</code> &rarr; cambiar rol. Registra apoyo <code>A / B / C</code> aparte de la evidencia.</p>
+          <table>
+            <thead><tr><th>Campo</th><th>Card A (Mariana)</th><th>Card B (Paola)</th></tr></thead>
+            <tbody>
+              <tr><td>1. Start</td><td><code>at half past eight</code> (8:30)</td><td><code>at quarter past ten</code> (10:15)</td></tr>
+              <tr><td>2. Joint meeting</td><td><code>on Mondays at quarter past nine</code> (9:15)</td><td><code>on Mondays at quarter past nine</code> (9:15)</td></tr>
+              <tr><td>3. Daily task</td><td><code>We call them at half past two.</code> (2:30)</td><td><code>We check the deliveries at quarter to twelve.</code> (11:45)</td></tr>
+              <tr><td>4. Saturday</td><td><code>No, we don't.</code></td><td><code>No, we don't.</code></td></tr>
+              <tr><td>5. Free day</td><td><code>on Thursday</code></td><td><code>on Wednesday</code></td></tr>
+            </tbody>
+          </table>
+          <p style="margin-top:6px;"><strong>Pregunta campo 3 por rol:</strong> a Mariana &rarr; <code>What time do you call them every day?</code> &middot; a Paola &rarr; <code>What time do you check the deliveries every day?</code></p>
+        </div>
+
+        <div class="step-block">
+          <h3>M07 &middot; Exit Ticket + Can-Do</h3>
+          <p>Sin clave autom&aacute;tica. Eval&uacute;a los 4 marcos completados por el alumno con la r&uacute;brica de la secci&oacute;n 03.</p>
+        </div>
+      </section>
+
+      <section class="guide-section">
+        <div class="sec-kicker">03 &middot; Claves Explore &amp; R&uacute;brica</div>
+        <h2 class="sec-title">Explore (Part 01&ndash;04) y evaluaci&oacute;n E0&ndash;E3</h2>
+        <table>
+          <thead><tr><th>Parte</th><th>Claves exactas 1 a 1</th></tr></thead>
+          <tbody>
+            <tr><td>Part 01</td><td>1. <code>Do</code> &middot; 2. <code>don't</code> &middot; 3. <code>do</code> &middot; 4. <code>don't</code> &middot; 5. <code>do</code> &middot; 6. <code>don't</code></td></tr>
+            <tr><td>Part 02</td><td>1. <code>him</code> &middot; 2. <code>us</code> &middot; 3. <code>them</code> &middot; 4. <code>it</code> &middot; 5. <code>her</code> &middot; 6. <code>our</code></td></tr>
+            <tr><td>Part 03</td><td>1. <code>a</code> &middot; 2. <code>the</code> &middot; 3. <code>&mdash;</code> &middot; 4. <code>reports</code> &middot; 5. <code>deliveries</code> &middot; 6. <code>offices</code></td></tr>
+            <tr><td>Part 04</td><td>1. <code>noun</code> &middot; 2. <code>verb</code> &middot; 3. <code>adjective</code> &middot; 4. <code>noun</code> &middot; 5. <code>verb</code> &middot; 6. <code>adjective</code> &middot; 7. <code>verb</code> &middot; 8. <code>noun</code></td></tr>
+          </tbody>
+        </table>
+        <table style="margin-top:14px;">
+          <thead><tr><th>Dimensi&oacute;n</th><th>E0</th><th>E1</th><th>E2</th><th>E3</th><th>NO</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Present Simple I</strong></td><td>No produce ni reconoce forma base/auxiliar tras apoyo.</td><td>Produce con imitaci&oacute;n o mezcla <code>do/don't</code>.</td><td>Afirmativo, negativo y preguntas con apoyo previsto y transferencia.</td><td>Pregunta, niega y aclara con fluidez en <code>I/you/we/they</code>.</td><td>Sin oportunidad.</td></tr>
+            <tr><td><strong>Marcadores de horario</strong></td><td>Confunde o no usa horas/d&iacute;as.</td><td>Horas en punto o repetici&oacute;n con ayuda.</td><td>Usa <code>at/on/every</code> y <code>half/quarter</code> con exactitud.</td><td>Combina varios marcadores con precisi&oacute;n.</td><td>Sin oportunidad.</td></tr>
+            <tr><td><strong>Pronombres objeto &amp; <code>our</code></strong></td><td>No sustituye ni usa <code>our</code>.</td><td>Sustituye algunos con pista directa.</td><td>Usa correctamente en intercambios previstos.</td><td>Integra espont&aacute;neamente en info-gap y Exit.</td><td>Sin oportunidad.</td></tr>
+            <tr><td><strong>Info-gap y fuente</strong></td><td>Destapa tarjeta antes de tiempo o no extrae datos.</td><td>Datos aislados con repetici&oacute;n continua.</td><td>Completa ocultar &rarr; preguntar &rarr; eco &rarr; verificar.</td><td>Verifica discrepancias con repertorio L01.</td><td>Sin oportunidad.</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:0.82rem; color:var(--slate-600); margin-top:8px;">Apoyo aparte: <strong>A</strong> aut&oacute;nomo &middot; <strong>B</strong> apoyo visual/f&oacute;rmula breve &middot; <strong>C</strong> modelado directo/eco guiado. &laquo;No observado&raquo; &ne; E0. Sin promedios compensatorios.</p>
+      </section>
+
+      <section class="guide-section">
+        <div class="sec-kicker">04 &middot; 46 MP3 reales generados (ElevenLabs <code>eleven_multilingual_v2</code>)</div>
+        <h2 class="sec-title">Inventario literal exacto de audios y voces</h2>
+        <div class="box" style="margin-bottom:12px;">
+          <strong>IDs de voz cerrados (consistentes por personaje):</strong><br>
+          Mariana Torres (f): <code>hpp4J3VqNfWAUOO0d1Us</code> (Bella) &middot;
+          Paola N&uacute;&ntilde;ez (f): <code>EXAVITQu4vr4xnSDxMaL</code> (Sarah) &middot;
+          Diego Ram&iacute;rez (m): <code>cjVigY5qzO86Huf0OWal</code> (Eric) &middot;
+          Jorge Salinas (m): <code>nPczCjzI2devNBz1zQrb</code> (Brian) &middot;
+          Voz neutra estudio (f): <code>XrExE9yKIg1WjnnlVkGX</code> (Matilda)
+        </div>
+        <table>
+          <thead><tr><th>Archivo MP3</th><th>Voz / Personaje</th><th>L&iacute;nea literal exacta</th></tr></thead>
+          <tbody>
+            <tr><td><code>bf_u03_l01_aud03a_1.mp3</code></td><td>Mariana Torres (f)</td><td>Hi Paola. We start at half past eight in Celaya.</td></tr>
+            <tr><td><code>bf_u03_l01_aud03a_2.mp3</code></td><td>Paola N&uacute;&ntilde;ez (f)</td><td>We start at quarter past ten in CDMX.</td></tr>
+            <tr><td><code>bf_u03_l01_aud03a_3.mp3</code></td><td>Mariana Torres (f)</td><td>We meet on Mondays at quarter past nine. Do you call us on Mondays?</td></tr>
+            <tr><td><code>bf_u03_l01_aud03a_4.mp3</code></td><td>Paola N&uacute;&ntilde;ez (f)</td><td>Yes, we call you every day.</td></tr>
+            <tr><td><code>bf_u03_l01_aud03b_1.mp3</code></td><td>Diego Ram&iacute;rez (m)</td><td>Paola, what time do you check the deliveries?</td></tr>
+            <tr><td><code>bf_u03_l01_aud03b_2.mp3</code></td><td>Paola N&uacute;&ntilde;ez (f)</td><td>We check them at quarter to twelve. I'm free on Thursday for a meeting.</td></tr>
+            <tr><td><code>bf_u03_l01_aud03b_3.mp3</code></td><td>Diego Ram&iacute;rez (m)</td><td>I send the report at quarter to six.</td></tr>
+            <tr><td><code>bf_u03_l01_aud03c_1.mp3</code></td><td>Jorge Salinas (m)</td><td>Do you work on Saturdays, Diego?</td></tr>
+            <tr><td><code>bf_u03_l01_aud03c_2.mp3</code></td><td>Diego Ram&iacute;rez (m)</td><td>No, we don't. I don't work on Saturdays.</td></tr>
+            <tr><td><code>bf_u03_l01_aud03c_3.mp3</code></td><td>Jorge Salinas (m)</td><td>We don't work on Saturdays. We meet on Mondays.</td></tr>
+            <tr><td><code>bf_u03_l01_echo_01.mp3</code></td><td>Diego Ram&iacute;rez (m)</td><td>You start at nine?</td></tr>
+            <tr><td><code>bf_u03_l01_echo_02.mp3</code></td><td>Mariana Torres (f)</td><td>You meet on Fridays?</td></tr>
+            <tr><td><code>bf_u03_l01_echo_03.mp3</code></td><td>Paola N&uacute;&ntilde;ez (f)</td><td>You are free on Thursday?</td></tr>
+            <tr><td><code>bf_u03_l01_echo_04.mp3</code></td><td>Jorge Salinas (m)</td><td>You work on Saturdays?</td></tr>
+            <tr><td><code>bf_u03_l01_sf_01.mp3</code></td><td>Voz neutra estudio (f)</td><td>We don't work on Saturdays.</td></tr>
+            <tr><td><code>bf_u03_l01_sf_02.mp3</code></td><td>Voz neutra estudio (f)</td><td>Do you work on Saturdays? What time do you start?</td></tr>
+            <tr><td><code>bf_u03_l01_vocab_01.mp3</code> &ndash; <code>12.mp3</code></td><td>Voz neutra estudio (f)</td><td><code>start</code>, <code>finish</code>, <code>meet</code>, <code>check</code>, <code>send</code>, <code>call</code>, <code>schedule</code>, <code>meeting</code>, <code>report</code>, <code>delivery</code>, <code>free</code>, <code>busy</code></td></tr>
+            <tr><td><code>bf_u03_l01_map_v_01.mp3</code> &ndash; <code>04.mp3</code></td><td>Voz neutra estudio (f)</td><td><code>work</code>, <code>open</code>, <code>close</code>, <code>help</code></td></tr>
+            <tr><td><code>bf_u03_l01_map_n_01.mp3</code> &ndash; <code>08.mp3</code></td><td>Voz neutra estudio (f)</td><td><code>schedule, schedules</code> &middot; <code>shift, shifts</code> &middot; <code>meeting, meetings</code> &middot; <code>report, reports</code> &middot; <code>team, teams</code> &middot; <code>office, offices</code> &middot; <code>client, clients</code> &middot; <code>delivery, deliveries</code></td></tr>
+            <tr><td><code>bf_u03_l01_clock_01.mp3</code> &ndash; <code>06.mp3</code></td><td>Voz neutra estudio (f)</td><td><code>half past eight</code>, <code>quarter past nine</code>, <code>quarter to six</code>, <code>half past two</code>, <code>quarter past ten</code>, <code>quarter to twelve</code></td></tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+
+    <footer class="studio-site-footer">
+      <div class="footer-inner">
+        <span>Learning &amp; Development Studio &middot; Teacher's Hub</span>
+        <span class="font-mono" style="font-size:0.78rem;">BF-U03-L01 &middot; Stage A</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const TEACHER_PIN_HASHES = ['d21f960d', '745058e0'];
+      function isValidPin(pin) {
+        let h = 2166136261;
+        for (let i = 0; i < pin.length; i++) { h ^= pin.charCodeAt(i); h = Math.imul(h, 16777619); }
+        return TEACHER_PIN_HASHES.includes((h >>> 0).toString(16));
+      }
+      window.submitGatePin = function (e) {
+        e.preventDefault();
+        if (isValidPin((document.getElementById('gatePinInput').value || '').trim())) {
+          document.body.classList.add('auth-unlocked');
+          document.getElementById('gatePinError').textContent = '';
+        } else {
+          document.getElementById('gatePinError').textContent = 'PIN incorrecto.';
+        }
+      };
+      window.lockGate = function () {
+        document.body.classList.remove('auth-unlocked');
+        document.getElementById('gatePinInput').value = '';
+      };
+    })();
+  </script>
+</body>
+</html>

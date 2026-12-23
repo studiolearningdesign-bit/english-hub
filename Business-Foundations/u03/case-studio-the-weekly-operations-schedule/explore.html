@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BF-U03-CASE &middot; Explore | English Hub &middot; L&amp;D Studio</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="../../../assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-950: #071527; --navy-900: #001F54; --navy-700: #133E68;
+      --teal-800: #0F766E; --teal-700: #007A87; --teal-300: #4DD0E1; --teal-50: #F0FDFA;
+      --gold-600: #B57C00; --gold-500: #D4A843; --gold-400: #E5A922; --gold-100: #FEF8EB; --gold-border: rgba(212, 168, 67, 0.35);
+      --white: #FFFFFF; --slate-50: #F8FAFC; --slate-100: #F1F5F9; --slate-200: #E2E8F0; --slate-300: #CBD5E1; --slate-500: #64748B; --slate-600: #475569; --slate-800: #1E293B; --slate-900: #0A192F;
+      --danger-600: #DC2626;
+      --radius-sm: 8px; --radius-md: 12px; --radius-lg: 18px; --radius-full: 9999px;
+      --shadow-sm: 0 2px 6px rgba(10, 25, 47, 0.05); --shadow-md: 0 10px 26px -6px rgba(10, 25, 47, 0.09);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: var(--slate-50); color: var(--slate-900); line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; }
+    .font-mono { font-family: 'IBM Plex Mono', monospace; }
+    .site-header { background: var(--navy-950); border-bottom: 1px solid rgba(212, 168, 67, 0.25); color: var(--white); position: sticky; top: 0; z-index: 100; }
+    .header-inner { max-width: 1040px; margin: 0 auto; padding: 0 24px; height: 68px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .brand-lockup { display: inline-flex; align-items: center; gap: 14px; text-decoration: none; color: inherit; }
+    .brand-logo-wrap { display: inline-flex; align-items: center; height: 46px; overflow: hidden; }
+    .brand-logo-white { height: 84px; width: auto; object-fit: contain; margin: -19px 0; display: block; }
+    .brand-divider { width: 1px; height: 20px; background: rgba(255, 255, 255, 0.18); }
+    .brand-course-label { font-size: 13px; font-weight: 600; color: var(--slate-200); }
+    .header-actions { display: flex; align-items: center; gap: 18px; }
+    .header-link, .header-mode-btn { background: none; border: none; font-family: inherit; font-size: 13px; font-weight: 600; color: var(--slate-200); text-decoration: none; cursor: pointer; }
+    .header-mode-btn { color: var(--gold-500); font-weight: 700; }
+    .header-mode-btn.is-active { color: var(--teal-300); }
+
+    .page-container { max-width: 1040px; width: 100%; margin: 0 auto; padding: 28px 24px 64px; flex: 1; }
+    .hero-banner { border-radius: var(--radius-lg); padding: 32px 36px; margin-bottom: 22px; color: var(--white); background: linear-gradient(125deg, var(--navy-950) 0%, var(--navy-900) 65%, var(--navy-700) 100%); border: 1px solid rgba(212, 168, 67, 0.28); box-shadow: var(--shadow-md); }
+    .hero-kicker { font-family: 'IBM Plex Mono', monospace; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal-300); margin-bottom: 6px; }
+    .hero-title { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; line-height: 1.15; margin-bottom: 6px; }
+    .hero-title span { color: var(--gold-500); }
+    .hero-subtitle { font-size: 0.94rem; color: var(--slate-200); }
+
+    .part-card { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-lg); padding: 26px 28px; margin-bottom: 20px; box-shadow: var(--shadow-sm); }
+    .part-kicker { font-family: 'IBM Plex Mono', monospace; font-size: 0.73rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--teal-700); margin-bottom: 4px; }
+    .part-title { font-size: 1.25rem; font-weight: 800; color: var(--navy-900); margin-bottom: 14px; }
+    .item-row { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 13px 15px; margin-bottom: 10px; }
+    .item-stem { font-size: 0.93rem; font-weight: 600; color: var(--navy-900); margin-bottom: 8px; }
+    .choices-wrap { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .choice-btn { background: var(--white); border: 1px solid var(--slate-300); border-radius: var(--radius-full); padding: 6px 14px; font-family: inherit; font-size: 0.84rem; font-weight: 600; color: var(--slate-800); cursor: pointer; }
+    .choice-btn.selected { background: var(--navy-900); color: var(--white); border-color: var(--navy-900); }
+    .text-input { width: 100%; max-width: 340px; border: 1px solid var(--slate-300); border-radius: var(--radius-sm); padding: 7px 10px; font-family: inherit; font-size: 0.86rem; background: var(--white); color: var(--navy-900); }
+    .fb-icon { font-weight: 800; font-size: 1rem; margin-left: 8px; }
+    .fb-ok { color: var(--teal-800); }
+    .fb-err { color: var(--danger-600); }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; font-family: inherit; font-size: 0.85rem; font-weight: 700; padding: 9px 16px; border-radius: var(--radius-sm); border: 1px solid transparent; cursor: pointer; text-decoration: none; }
+    .btn-primary { background: var(--navy-900); color: var(--white); }
+    .btn-teal { background: var(--teal-700); color: var(--white); }
+    .btn-outline { background: var(--white); color: var(--navy-900); border-color: var(--slate-300); }
+    .btn-sm { padding: 7px 12px; font-size: 0.8rem; }
+
+    .key-panel { display: none; background: var(--gold-100); border: 1px solid var(--gold-border); border-radius: var(--radius-lg); padding: 22px 26px; margin-bottom: 20px; }
+    body.key-unlocked .key-panel { display: block; }
+    .key-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 10px; font-size: 0.85rem; }
+    .key-box { background: var(--white); border: 1px solid var(--gold-border); border-radius: var(--radius-sm); padding: 12px; }
+
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(7, 21, 39, 0.7); z-index: 200; align-items: center; justify-content: center; padding: 20px; }
+    .modal-backdrop.is-open { display: flex; }
+    .modal-card { background: var(--white); border-radius: var(--radius-lg); padding: 28px; width: 100%; max-width: 400px; border: 1px solid var(--slate-200); }
+    .studio-footer { background: var(--navy-950); border-top: 1px solid rgba(212, 168, 67, 0.28); color: var(--slate-200); padding: 22px 24px; font-size: 0.82rem; }
+    .footer-inner { max-width: 1040px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+    @media print {
+      body:not(.key-unlocked) .key-panel { display: none !important; }
+      .site-header, .studio-footer { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../../../index.html" class="brand-lockup">
+        <span class="brand-logo-wrap"><img src="../../../assets/logo-white-lockup.webp" alt="L&amp;D Studio" class="brand-logo-white"></span>
+        <span class="brand-divider"></span>
+        <span class="brand-course-label">Business Foundations &middot; U03 Case</span>
+      </a>
+      <div class="header-actions">
+        <a href="index.html" class="header-link">Experience</a>
+        <button type="button" class="header-mode-btn" id="pinBtn" onclick="toggleKeyPin()">Answer Key</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <section class="hero-banner">
+      <div class="hero-kicker">BF-U03-CASE &middot; Explore</div>
+      <h1 class="hero-title">The Weekly <span>Operations</span> Schedule</h1>
+      <p class="hero-subtitle">Part 01 &ndash; Part 04</p>
+    </section>
+
+    <section class="key-panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+        <h2 style="font-size:1.1rem; color:var(--navy-900);">Faculty Answer Key (PIN Unlocked)</h2>
+        <button type="button" class="btn btn-outline btn-sm" onclick="lockKey()">Lock</button>
+      </div>
+      <div class="key-grid">
+        <div class="key-box"><strong>Part 01</strong><br>1. Does &middot; 2. does &middot; 3. Do &middot; 4. doesn't &middot; 5. don't &middot; 6. does</div>
+        <div class="key-box"><strong>Part 02</strong><br>1. The Monday meeting is usually late. &middot; 2. Jorge checks the reports carefully. &middot; 3. Paola is always on time. &middot; 4. Diego often visits clients. &middot; 5. They never work on Sundays. &middot; 6. We finish the meeting quickly.</div>
+        <div class="key-box"><strong>Part 03</strong><br>1. works &middot; 2. have &middot; 3. never &middot; 4. is always &middot; 5. start &middot; 6. sends</div>
+        <div class="key-box"><strong>Part 04</strong><br>1. the &middot; 2. a &middot; 3. &mdash; &middot; 4. Our</div>
+      </div>
+    </section>
+
+    <section class="part-card">
+      <div class="part-kicker">Part 01</div>
+      <h2 class="part-title">do / does / don't / doesn't</h2>
+      <div id="part01"></div>
+    </section>
+
+    <section class="part-card">
+      <div class="part-kicker">Part 02</div>
+      <h2 class="part-title">Frequency &amp; -ly</h2>
+      <div id="part02"></div>
+    </section>
+
+    <section class="part-card">
+      <div class="part-kicker">Part 03</div>
+      <h2 class="part-title">Fix the Line</h2>
+      <div id="part03"></div>
+    </section>
+
+    <section class="part-card">
+      <div class="part-kicker">Part 04</div>
+      <h2 class="part-title">a / the / &mdash; &amp; Our</h2>
+      <div id="part04"></div>
+    </section>
+
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+      <a href="index.html" class="btn btn-outline">&larr; Back to Case Studio</a>
+      <button type="button" class="btn btn-teal" onclick="checkAll()">Check All</button>
+    </div>
+  </main>
+
+  <footer class="studio-footer">
+    <div class="footer-inner">
+      <span>Learning &amp; Development Studio &middot; English Hub</span>
+      <span class="font-mono">BF-U03-CASE &middot; Explore</span>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="pinModal" role="dialog" aria-modal="true" onclick="if(event.target===this)closePinModal()">
+    <div class="modal-card">
+      <div class="font-mono" style="font-size:0.74rem; color:var(--teal-700); font-weight:700; text-transform:uppercase;">Faculty Access</div>
+      <h3 style="color:var(--navy-900); margin:4px 0 10px;">Enter PIN</h3>
+      <form onsubmit="submitPin(event)">
+        <input type="password" id="pinInput" class="text-input" style="max-width:none;" placeholder="PIN" required>
+        <div id="pinError" style="color:var(--danger-600); font-size:0.82rem; font-weight:600; min-height:18px; margin:6px 0;"></div>
+        <div style="display:flex; justify-content:flex-end; gap:8px;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="closePinModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Unlock</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const TEACHER_PIN_HASHES = ['d21f960d', '745058e0'];
+      function isValidPin(pin) {
+        let h = 2166136261;
+        for (let i = 0; i < pin.length; i++) { h ^= pin.charCodeAt(i); h = Math.imul(h, 16777619); }
+        return TEACHER_PIN_HASHES.includes((h >>> 0).toString(16));
+      }
+      window.toggleKeyPin = function () {
+        if (document.body.classList.contains('key-unlocked')) { lockKey(); return; }
+        document.getElementById('pinError').textContent = '';
+        document.getElementById('pinInput').value = '';
+        document.getElementById('pinModal').classList.add('is-open');
+      };
+      window.lockKey = function () {
+        document.body.classList.remove('key-unlocked');
+        document.getElementById('pinBtn').classList.remove('is-active');
+        document.getElementById('pinBtn').textContent = 'Answer Key';
+      };
+      window.closePinModal = function () { document.getElementById('pinModal').classList.remove('is-open'); };
+      window.submitPin = function (e) {
+        e.preventDefault();
+        if (isValidPin((document.getElementById('pinInput').value || '').trim())) {
+          closePinModal();
+          document.body.classList.add('key-unlocked');
+          document.getElementById('pinBtn').classList.add('is-active');
+          document.getElementById('pinBtn').textContent = 'Key ON';
+        } else { document.getElementById('pinError').textContent = '✕'; }
+      };
+
+      function renderMC(id, prefix, items) {
+        document.getElementById(id).innerHTML = items.map((it, i) =>
+          '<div class="item-row"><div class="item-stem">' + it.q + '<span class="fb-icon" id="' + prefix + i + '"></span></div><div class="choices-wrap">' +
+          it.opts.map(o => '<button type="button" class="choice-btn" onclick="pick(\'' + prefix + i + '\', this, ' + JSON.stringify(o).replace(/"/g, '&quot;') + ', ' + JSON.stringify(it.key).replace(/"/g, '&quot;') + ')">' + o + '</button>').join('') +
+          '</div></div>'
+        ).join('');
+      }
+      window.pick = function (id, btn, val, key) {
+        btn.parentElement.querySelectorAll('.choice-btn').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        const ok = val === key;
+        const fb = document.getElementById(id);
+        fb.textContent = ok ? '✓' : '✕';
+        fb.className = 'fb-icon ' + (ok ? 'fb-ok' : 'fb-err');
+      };
+
+      renderMC('part01', 'p1_', [
+        { q: '1. ___ Mariana start at half past eight?', opts: ['Do', 'Does', "Don't"], key: 'Does' },
+        { q: '2. Yes, she ___.', opts: ['do', 'does', "doesn't"], key: 'does' },
+        { q: '3. ___ Celaya and CDMX meet on Mondays?', opts: ['Do', 'Does', "Doesn't"], key: 'Do' },
+        { q: '4. No, Jorge ___ have a printer.', opts: ["don't", "doesn't", 'does'], key: "doesn't" },
+        { q: '5. We ___ work on Sundays.', opts: ["don't", "doesn't", 'do'], key: "don't" },
+        { q: '6. What time ___ Paola start?', opts: ['do', 'does', "don't"], key: 'does' }
+      ]);
+
+      const P2 = [
+        ['1. The Monday meeting is (usually) late.', 'The Monday meeting is usually late.'],
+        ['2. Jorge checks the reports (carefully).', 'Jorge checks the reports carefully.'],
+        ['3. Paola is (always) on time.', 'Paola is always on time.'],
+        ['4. Diego (often) visits clients.', 'Diego often visits clients.'],
+        ['5. They (never) work on Sundays.', 'They never work on Sundays.'],
+        ['6. We finish the meeting (quickly).', 'We finish the meeting quickly.']
+      ];
+      document.getElementById('part02').innerHTML = P2.map(([q], i) =>
+        '<div class="item-row"><div class="item-stem">' + q + '<span class="fb-icon" id="p2Fb' + i + '"></span></div>' +
+        '<input type="text" class="text-input" id="p2In' + i + '" placeholder="..."></div>'
+      ).join('');
+
+      renderMC('part03', 'p3_', [
+        { q: '1.', opts: ['She work in Operations.', 'She works in Operations.'], key: 'She works in Operations.' },
+        { q: '2.', opts: ["He doesn't has a printer.", "He doesn't have a printer."], key: "He doesn't have a printer." },
+        { q: '3.', opts: ["We don't never work on Sundays.", 'We never work on Sundays.'], key: 'We never work on Sundays.' },
+        { q: '4.', opts: ['He always is on time.', 'He is always on time.'], key: 'He is always on time.' },
+        { q: '5.', opts: ['Does Paola starts at 10:15?', 'Does Paola start at 10:15?'], key: 'Does Paola start at 10:15?' },
+        { q: '6.', opts: ['Operations send the report.', 'Operations sends the report.'], key: 'Operations sends the report.' }
+      ]);
+
+      renderMC('part04', 'p4_', [
+        { q: '1. We check ___ Monday meeting schedule.', opts: ['a', 'the', '—'], key: 'the' },
+        { q: "2. Paola doesn't have ___ printer.", opts: ['a', 'the', '—'], key: 'a' },
+        { q: '3. We are at ___ work.', opts: ['a', 'the', '—'], key: '—' },
+        { q: '4. ___ office is in Celaya.', opts: ['Our', 'His', 'Her'], key: 'Our' }
+      ]);
+
+      window.checkAll = function () {
+        const norm = s => s.trim().toLowerCase().replace(/\.$/, '');
+        P2.forEach(([, key], i) => {
+          const val = document.getElementById('p2In' + i).value || '';
+          const ok = norm(val) === norm(key);
+          const fb = document.getElementById('p2Fb' + i);
+          fb.textContent = ok ? '✓' : '✕';
+          fb.className = 'fb-icon ' + (ok ? 'fb-ok' : 'fb-err');
+        });
+      };
+    })();
+  </script>
+</body>
+</html>
