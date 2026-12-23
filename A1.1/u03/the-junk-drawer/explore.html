@@ -22,18 +22,29 @@
     .ico { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
     .ico-xl { width: 38px; height: 38px; }
     .site-header { background: var(--navy-950); border-bottom: 1px solid rgba(212,168,67,0.25); color: var(--white); position: sticky; top: 0; z-index: 100; }
-    .header-inner { max-width: 1040px; margin: 0 auto; padding: 0 24px; height: 66px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
-    .brand-lockup { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; font-size: 13px; font-weight: 700; }
-    .brand-badge { width: 32px; height: 32px; border-radius: 8px; border: 1px solid rgba(212,168,67,0.5); display: inline-flex; align-items: center; justify-content: center; color: var(--gold-500); font-weight: 800; }
+    .header-inner { max-width: 1120px; margin: 0 auto; padding: 0 24px; height: 68px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .brand-lockup { display: inline-flex; align-items: center; gap: 14px; text-decoration: none; color: inherit; }
+    .brand-logo-wrap { display: inline-flex; align-items: center; height: 46px; overflow: hidden; flex-shrink: 0; }
+    .brand-logo-white { height: 84px; width: auto; object-fit: contain; margin: -19px 0; display: block; }
+    .brand-divider { width: 1px; height: 20px; background: rgba(255,255,255,0.18); }
+    .brand-course-label { font-size: 13px; font-weight: 600; color: #E2E8F0; white-space: nowrap; }
+    .header-actions { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .header-teacher-link { background: none; border: none; font-family: inherit; font-size: 13px; font-weight: 700; color: var(--gold-500); cursor: pointer; padding: 4px 0; }
+    .header-teacher-link.is-active { color: #4DD0E1; }
+    .header-back-link { color: #E2E8F0; text-decoration: none; font-size: 13px; font-weight: 600; white-space: nowrap; }
     .icon-btn { width: 36px; height: 36px; border-radius: var(--radius-full); border: 1px solid var(--slate-300); background: var(--white); color: var(--navy-800); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
     .icon-btn:hover { border-color: var(--teal-700); background: var(--teal-50); }
-    .icon-btn-dark { border-color: rgba(255,255,255,0.22); background: rgba(255,255,255,0.06); color: var(--white); }
-    .icon-btn-active { border-color: var(--teal-500); background: var(--teal-800); color: var(--white); }
-    .page-container { max-width: 1040px; width: 100%; margin: 0 auto; padding: 24px 24px 64px; flex: 1; display: flex; flex-direction: column; gap: 20px; }
-    .hero-banner { border-radius: var(--radius-lg); padding: 26px 32px; background: linear-gradient(125deg, #071527 0%, #0B2545 65%, #133E68 100%); color: var(--white); border: 1px solid rgba(212,168,67,0.25); }
-    .hero-code { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--gold-500); margin-bottom: 4px; }
-    .hero-title { font-size: 26px; font-weight: 800; }
-    .part-card { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-lg); padding: 22px; box-shadow: var(--shadow-sm); }
+    .page-container { max-width: 1120px; width: 100%; margin: 0 auto; padding: 28px 24px 64px; flex: 1; display: flex; flex-direction: column; gap: 20px; }
+    .hero-banner {
+      border-radius: var(--radius-lg); min-height: 225px; display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 36px 40px; color: var(--white); border: 1px solid rgba(212,168,67,0.24);
+      background:
+        linear-gradient(120deg, rgba(7,21,39,0.90) 0%, rgba(0,31,84,0.72) 55%, rgba(19,62,104,0.40) 100%),
+        url('./img/f10-clean.png') center 48%/cover no-repeat;
+    }
+    .hero-code { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--gold-500); margin-bottom: 6px; letter-spacing: 0.06em; }
+    .hero-title { font-size: clamp(1.75rem, 3vw, 2.35rem); font-weight: 800; line-height: 1.15; }
+    .part-card { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-lg); padding: 26px; box-shadow: var(--shadow-sm); }
     .part-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--slate-200); }
     .part-title { font-size: 16px; font-weight: 800; color: var(--navy-800); font-family: 'IBM Plex Mono', monospace; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
@@ -56,13 +67,13 @@
     .teacher-key-box { display: none; margin-top: 14px; background: var(--gold-100); border: 1px solid var(--gold-border); border-radius: var(--radius-md); padding: 12px 14px; font-size: 12.5px; color: var(--navy-800); }
     body.teacher-mode .teacher-key-box { display: block; }
     .photo-fill { width: 100%; height: 112px; object-fit: cover; border-radius: var(--radius-sm); border: 1px solid var(--slate-200); display: block; }
-    .site-footer { background: var(--navy-950); color: var(--slate-300); padding: 18px 24px; font-size: 12px; margin-top: auto; }
-    .footer-inner { max-width: 1040px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .site-footer { background: var(--navy-950); color: #E2E8F0; padding: 26px 24px; border-top: 1px solid rgba(212,168,67,0.25); font-size: 0.82rem; margin-top: auto; }
+    .footer-inner { max-width: 1120px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
     .modal-backdrop { position: fixed; inset: 0; background: rgba(7,21,39,0.62); display: none; align-items: center; justify-content: center; z-index: 300; }
     .modal-backdrop.is-open { display: flex; }
     .modal-card { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-lg); padding: 22px; width: 320px; text-align: center; }
     @media (max-width: 720px) { .grid-3 { grid-template-columns: 1fr 1fr; } }
-    @media (max-width: 480px) { .grid-3 { grid-template-columns: 1fr; } }
+    @media (max-width: 480px) { .grid-3 { grid-template-columns: 1fr; } .brand-course-label, .brand-divider { display: none; } }
     @media print {
       .teacher-key-box, body.teacher-mode .teacher-key-box, .site-header, .site-footer, .icon-btn { display: none !important; }
       body { background: #FFFFFF; }
@@ -72,21 +83,24 @@
 <body>
   <header class="site-header">
     <div class="header-inner">
-      <div class="brand-lockup">
-        <span class="brand-badge">LD</span>
-        <span>Learning &amp; Development Studio</span>
-      </div>
-      <div class="pill-row">
-        <a href="./index.html" class="icon-btn icon-btn-dark" aria-label="Back" title="Back"><svg class="ico" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></a>
-        <button id="teacherPinBtn" class="icon-btn icon-btn-dark" type="button" aria-label="Teacher"><svg class="ico" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>
+      <a href="../index.html?mode=explore" class="brand-lockup">
+        <span class="brand-logo-wrap">
+          <img src="../../../assets/logo-white-lockup.webp" alt="Learning &amp; Development Studio" class="brand-logo-white">
+        </span>
+        <span class="brand-divider"></span>
+        <span class="brand-course-label">A1.1 &middot; Explore</span>
+      </a>
+      <div class="header-actions">
+        <button id="teacherPinBtn" class="header-teacher-link" type="button">Teacher's Version &#8599;</button>
+        <a href="./index.html" class="header-back-link">&larr; Back to Lesson</a>
       </div>
     </div>
   </header>
 
   <main class="page-container">
     <section class="hero-banner">
-      <div class="hero-code">A1.1 &middot; U03 &middot; L01</div>
-      <h1 class="hero-title">Explore &middot; The Junk Drawer</h1>
+      <div class="hero-code">A1.1 &middot; U03 &middot; L01 &middot; EXPLORE</div>
+      <h1 class="hero-title">The <span style="color:var(--gold-500);">Junk Drawer</span></h1>
     </section>
 
     <!-- PART 01 -->
@@ -172,14 +186,14 @@
       }
       if (sessionStorage.getItem(AUTH_KEY) === 'granted') {
         document.body.classList.add('teacher-mode');
-        document.getElementById('teacherPinBtn').classList.add('icon-btn-active');
+        document.getElementById('teacherPinBtn').classList.add('is-active');
       }
       const pinModal = document.getElementById('pinModal');
       document.getElementById('teacherPinBtn').addEventListener('click', () => {
         if (document.body.classList.contains('teacher-mode')) {
           sessionStorage.removeItem(AUTH_KEY);
           document.body.classList.remove('teacher-mode');
-          document.getElementById('teacherPinBtn').classList.remove('icon-btn-active');
+          document.getElementById('teacherPinBtn').classList.remove('is-active');
           return;
         }
         pinModal.classList.add('is-open');
@@ -189,7 +203,7 @@
         if (isValidTeacherPin((document.getElementById('pinInput').value || '').trim())) {
           sessionStorage.setItem(AUTH_KEY, 'granted');
           document.body.classList.add('teacher-mode');
-          document.getElementById('teacherPinBtn').classList.add('icon-btn-active');
+          document.getElementById('teacherPinBtn').classList.add('is-active');
           pinModal.classList.remove('is-open');
         }
       });
