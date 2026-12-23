@@ -343,26 +343,6 @@
       font-size: 0.8rem;
       color: var(--slate-500);
     }
-    .btn-open {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      width: 100%;
-      padding: 10px 14px;
-      border-radius: var(--radius-md);
-      background: var(--navy-900);
-      border: 1px solid var(--navy-900);
-      color: var(--white);
-      font-size: 0.84rem;
-      font-weight: 700;
-      text-decoration: none;
-      transition: background 0.18s ease, border-color 0.18s ease;
-    }
-    .btn-open:hover {
-      background: var(--teal-700);
-      border-color: var(--teal-700);
-    }
   </style>
 </head>
 <body>
@@ -395,9 +375,9 @@
     </div>
 
     <section class="lessons-grid">
-      <article class="lesson-card">
+      <article class="lesson-card is-soon">
         <div class="card-visual">
-          <img class="card-photo" src="./the-junk-drawer/img/f10-clean.png" alt="The Junk Drawer">
+          <img class="card-photo" src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=800&q=80" alt="The Junk Drawer">
           <div class="card-visual-gradient"></div>
           <div class="card-badges">
             <span class="lesson-code font-mono">A1.1-U03-L01</span>
@@ -411,7 +391,7 @@
               <span class="pill">It's driving me crazy</span>
             </div>
           </div>
-          <a href="./the-junk-drawer/index.html" class="btn-open" id="link-u03-l01">Open Lesson &rarr;</a>
+          <span class="btn-soon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg> Soon</span>
         </div>
       </article>
 
@@ -483,11 +463,6 @@
           hint.textContent = isExplore
             ? 'Mode: Explore (Workbook &amp; Practice)'
             : 'Mode: Experience (Communicative Lesson)';
-        }
-        const l01 = document.getElementById('link-u03-l01');
-        if (l01) {
-          l01.href = isExplore ? './the-junk-drawer/explore.html' : './the-junk-drawer/index.html';
-          l01.innerHTML = isExplore ? 'Open Explore &rarr;' : 'Open Lesson &rarr;';
         }
         backLinks.forEach((a) => {
           a.href = isExplore ? '../../a1-1_workspace.html?mode=explore' : '../../a1-1_workspace.html';
