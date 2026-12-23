@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher Guide &middot; A11-U03-L01 The Junk Drawer | L&amp;D Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --navy-950: #071527; --navy-800: #0B2545; --teal-800: #0F766E; --gold-600: #B57C00; --gold-500: #D4A843; --gold-100: #FEF8EB; --slate-50: #F8FAFC; --slate-100: #F1F5F9; --slate-200: #E2E8F0; --slate-600: #475569; --slate-900: #0A192F; --err-50: #FEF2F2; --err-700: #B91C1C; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: var(--slate-50); color: var(--slate-900); line-height: 1.5; font-size: 13.5px; }
+    .font-mono { font-family: 'IBM Plex Mono', monospace; }
+    #teacherGate { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: var(--navy-950); padding: 20px; }
+    .gate-card { background: #FFFFFF; border-radius: 16px; padding: 28px; width: 100%; max-width: 360px; text-align: center; border: 1px solid rgba(212,168,67,0.4); }
+    .gate-card h1 { font-size: 18px; color: var(--navy-800); margin-bottom: 6px; }
+    .gate-card input { width: 160px; padding: 9px 12px; border: 1px solid #CBD5E1; border-radius: 8px; text-align: center; font-size: 15px; margin: 12px 0; }
+    .gate-card button { padding: 8px 18px; border-radius: 999px; border: none; background: var(--navy-800); color: #FFFFFF; font-weight: 700; cursor: pointer; }
+    #teacherContent { display: none; max-width: 980px; margin: 0 auto; padding: 24px 24px 56px; }
+    body.auth-unlocked #teacherGate { display: none; }
+    body.auth-unlocked #teacherContent { display: block; }
+    .doc-head { background: var(--navy-950); color: #FFFFFF; padding: 22px 26px; border-radius: 14px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .doc-head h1 { font-size: 20px; font-weight: 800; }
+    .print-btn { padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(212,168,67,0.6); background: transparent; color: var(--gold-500); font-weight: 700; cursor: pointer; font-family: inherit; }
+    h2 { font-size: 15px; color: var(--navy-800); margin: 20px 0 8px; padding-bottom: 5px; border-bottom: 1px solid var(--slate-200); }
+    .callout { background: var(--gold-100); border: 1px solid rgba(212,168,67,0.4); border-radius: 10px; padding: 11px 14px; margin: 8px 0; font-size: 12.5px; }
+    .stop-box { background: var(--err-50); border: 1px solid #FECACA; border-radius: 10px; padding: 11px 14px; margin: 8px 0; color: var(--err-700); font-size: 12.5px; }
+    table { width: 100%; border-collapse: collapse; margin: 8px 0 12px; font-size: 12px; background: #FFFFFF; }
+    th, td { border: 1px solid var(--slate-200); padding: 7px 9px; text-align: left; vertical-align: top; }
+    th { background: var(--navy-800); color: #FFFFFF; font-weight: 700; }
+    @media print {
+      body:not(.auth-unlocked) #teacherContent, #teacherGate, .print-btn { display: none !important; }
+      body.auth-unlocked #teacherContent { display: block !important; padding: 0; }
+      body { background: #FFFFFF; font-size: 11pt; }
+      .doc-head { background: #FFFFFF; color: var(--navy-800); border: 1px solid var(--slate-200); }
+    }
+  </style>
+</head>
+<body>
+  <div id="teacherGate">
+    <div class="gate-card">
+      <h1>Teacher&rsquo;s Portal</h1>
+      <p style="font-size:12px;color:#475569;">A11-U03-L01 &middot; The Junk Drawer (Etapa A)</p>
+      <input id="gatePin" type="password" inputmode="numeric" placeholder="PIN" autocomplete="off">
+      <div><button id="gateBtn" type="button">Entrar</button></div>
+      <p id="gateErr" style="display:none;color:#B91C1C;font-size:12px;margin-top:8px;">PIN incorrecto</p>
+    </div>
+  </div>
+
+  <main id="teacherContent">
+    <div class="doc-head">
+      <div>
+        <div class="font-mono" style="font-size:11px;color:var(--gold-500);">LEARNING &amp; DEVELOPMENT STUDIO &middot; EDUCATE &bull; DESIGN &bull; GROW</div>
+        <h1>A11-U03-L01 &middot; The Junk Drawer &mdash; Guía Docente (Etapa A)</h1>
+      </div>
+      <button class="print-btn" type="button" onclick="window.print()">Imprimir</button>
+    </div>
+
+    <div class="callout">
+      <strong>Siglas en esta guía:</strong> [P] = previo reciclado (incluye <strong>and</strong> y el numeral <strong>0</strong>, además de <em>Wait a second</em> de U02) &middot; [N] = nuevo hoy &middot; [F] = prohibido hoy &middot; A/B/C = niveles (A máximo apoyo visual, B apoyo medio, C extensión sin apoyo) &middot; L1 = interferencia típica del español &middot; D1&ndash;D6 = dimensiones &middot; E0&ndash;E3 = escala &middot; NO = no observado (NO &ne; E0) &middot; SVG = dibujo vectorial.
+    </div>
+
+    <h2>00 &middot; Preparación rápida y matriz cerrada</h2>
+    <p>Etapa A opera con <strong>marcadores SVG de línea y lectura en vivo</strong> (sin fotos ni MP3 finales; cero TTS del navegador; cero texto/guion en botones de play). Variante declarada en [N]: <em>Is there a [item]? / Are there [2&ndash;5] [items]?</em> (solo existencia) y <em>The [item] is/are in/on the [drawer/desk].</em> + <em>Is/Are the [item] in the drawer or on the desk?</em>.</p>
+
+    <h2>01 &middot; Plan de clase paso a paso (60 min reales)</h2>
+    <table>
+      <thead><tr><th>Módulo</th><th>Propósito, guion literal y clics</th><th>Apoyos A / B / C</th><th>Error L1 / Señal / No hacer</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>M01</strong><br>Old / New<br>(6 min)</td>
+          <td>Activar [P] sin adelantar M02. 1) Señala F01/F02/F03 y los botones [Old]/[New]. 2) Guion literal: &laquo;One, two, three. Old or new?&raquo;. 3) Tras elegir aparece &laquo;It is old.&raquo; o &laquo;It is new.&raquo;; pide color o tamaño en [P]. 4) Verifica el riel guardado (1/2/3).</td>
+          <td>A: señala botón y modela &laquo;It is old.&raquo; B: gesto de espera. C: extensión sin apoyo con 2 adjetivos (&laquo;It is old and black.&raquo;).</td>
+          <td>L1: &laquo;Is old&raquo; (omite It). Avance: 3 elecciones + adjetivo [P]. <strong>NO uses Look! ni Good or bad?.</strong></td>
+        </tr>
+        <tr>
+          <td><strong>M02</strong><br>Drawer / Desk<br>(11 min)</td>
+          <td>1) Flip Cards limpias (gira, lee SOLO la palabra; ejemplos en sección 04 solo docente). 2) Match fijo (6 ítems independientes). 3) Bin Sort S1&ndash;S6 (ícono neutro único; &laquo;It is messy!/clean!&raquo;) retomando el riel M01.</td>
+          <td>A: agrupa 1&ndash;4, 5&ndash;8 y luego 9&ndash;10. B: eco si duda. C: extensión sin apoyo justificando S1&ndash;S6 con old/new de M01.</td>
+          <td>L1: /kaɪ/ por key o /deks/ por desk. Avance: 5&ndash;6/6 en Match + S1&ndash;S6 sin ayuda.</td>
+        </tr>
+        <tr>
+          <td><strong>M03</strong><br>Mateo / Elena<br>(8 min)</td>
+          <td>1) Lee d01 SIN texto y con la llave oculta en escena. 2) Alumno elige [drawer] o [desk] (clave: desk; se revela la llave). 3) Clic ojo para revelar f01&ndash;f04. 4) Clic ojo otra vez para actuar guiado solo por los 4 SVG.</td>
+          <td>A: pausa por ícono + gesto. B: audio sin texto en 2ª vuelta. C: extensión sin apoyo con cambio de rol sin texto.</td>
+          <td>L1: &laquo;Wait one second&raquo;. Avance: usa Oh, no! / Look! / Here it is! al ver solo SVG.</td>
+        </tr>
+        <tr>
+          <td><strong>M04</strong><br>Drawer A / Drawer B<br>(9 min)</td>
+          <td>Encuentro comprensible (puente hacia M05). 1) Confirma NAME. 2) Recuerda texto bloqueado. 3) Lee l01 exacto: &laquo;Drawer A. It is messy! One black cable. Three coins. Drawer B. It is clean! One key. One charger. Look! Two blue pens and one card on the desk. The key is in Drawer B.&raquo; 4) Completa 1&ndash;5.</td>
+          <td>A: pausa tras Drawer A. B: re-escucha sin pausa. C: extensión sin apoyo resumiendo Drawer B antes de abrir texto.</td>
+          <td>L1: in/on. <strong>NO registres rúbrica ni exijas 4/5.</strong> Sin &laquo;Okay!&raquo;, &laquo;No key!&raquo; ni &laquo;Here it is!&raquo;.</td>
+        </tr>
+        <tr>
+          <td><strong>M05</strong><br>Messy / Clean<br>(11 min)</td>
+          <td>1) Recorre sistematización (&laquo;There is a key on the desk. &rarr; The key is on the desk.&raquo; + &laquo;Are the pens in the drawer or on the desk? &mdash; The pens are in the drawer.&raquo;). 2) <strong>6 rondas de eco (prompts exactos):</strong> R1 key &laquo;Is there a key on the desk?&raquo; (S1 Yes / S2 No, the key is in the drawer); R2 cables &laquo;Are there two cables in the drawer?&raquo; (S1 No / S2 Yes); R3 coins &laquo;Are there three coins on the desk?&raquo; (S1 Yes / S2 No, the coins are in the drawer); R4 card &laquo;Is there a card on the desk?&raquo; (S1 Yes / S2 No, the card is in the drawer); R5 charger &laquo;Is there a charger on the desk?&raquo; (S1 No / S2 Yes); R6 pens &laquo;Are the pens in the drawer or on the desk?&raquo; (S1 The pens are in the drawer / S2 One pen on the desk, one in the drawer). 3) Sound Focus: lee sf01a&ndash;sf04a solo hasta is/are; solo tras elegir [IS]/[ARE] suena sf01b&ndash;sf04b.</td>
+          <td>A: cuenta 1 vs 2&ndash;3 con dedo. B: oculta tabla en ronda 4. C: extensión sin apoyo cubriendo los 6 objetos sin mirar la tabla.</td>
+          <td>L1: &laquo;There is two pens&raquo;. Avance: distingue IS/ARE ciego en sf01a&ndash;sf04a. No expliques cópula be.</td>
+        </tr>
+        <tr>
+          <td><strong>M06</strong><br>Drawer A / B<br>(10 min)</td>
+          <td>Info-gap 1 alumno. Ronda 1 (arranca en Card B enmascarada; el ojo solo aparece en modo docente): alumno pregunta existencia (y ubicación solo si Yes) sobre Card B que sostienes tú, y registra 6 casillas neutras (in drawer / on desk / 0). Verifica con Check. Ronda 2 (Swap): reinicia registro, oculta Card A y bloquea Check; preguntas sobre Card A y el alumno responde oralmente las 6.</td>
+          <td>A: abre guía ocultable SVG. B: primer ícono si se traba. C: extensión sin apoyo añadiendo Oh, no!/Look!/Here it is!.</td>
+          <td>L1: &laquo;Where is the key?&raquo; (L02) &rarr; redirige a &laquo;Is the key in the drawer or on the desk?&raquo;. Señal: <strong>6 casillas verificadas en R1 + 6 respuestas orales en R2.</strong></td>
+        </tr>
+        <tr>
+          <td><strong>M07</strong><br>The Key<br>(5 min)</td>
+          <td>Escena = State 2 de M05. El alumno elige y mueve <strong>un solo objeto</strong> de su riel M01 (los otros dos se bloquean hasta devolver el primero). Di: &laquo;The key?&raquo;. Entrega la llave en voz alta SIN ver la línea escrita (&laquo;Here it is! The key is in the drawer.&raquo; o &laquo;&hellip;on the desk.&raquo;) y escribe 3 líneas en blanco reportando el estado final real.</td>
+          <td>A: señala objeto del SVG sin frase. B: recuerda key + drawer/desk. C: extensión sin apoyo añadiendo 1 pregunta Is there&hellip;?.</td>
+          <td>L1: omite the o -s plural. Avance: 3 oraciones propias fieles al estado final real (no copiadas de M05).</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>02 &middot; Board Plan y Stop List [F]</h2>
+    <div class="stop-box">
+      <strong>NUNCA escribir ni evaluar hoy [F]:</strong> under, next to, behind, in front of; Where is/are&hellip;?; It&rsquo;s / They&rsquo;re productivos; this / that; boxes; some / any; tablas de conjugación de be (am/is/are); Keep/Clear; Before/After; Switch Role; Which; How many; What is in&hellip;?.
+    </div>
+
+    <h2>03 &middot; Claves completas (Experience + Explore)</h2>
+    <p><strong>M02 Match:</strong> key, coin, cable, charger, card, drawer. &middot; <strong>M02 Bin Sort:</strong> S1 clean, S2 messy, S3 clean, S4 messy, S5 clean, S6 messy. &middot; <strong>M03:</strong> desk. &middot; <strong>M04 (encuentro, sin rúbrica):</strong> messy, 3 coins, 0 keys, 1 key &amp; 1 charger, on the desk. &middot; <strong>M05 SF:</strong> sf01 IS, sf02 ARE, sf03 ARE, sf04 IS. &middot; <strong>M06 Card B (R1):</strong> key 0, pens in drawer, coins 0, cables in drawer, charger in drawer, card on desk. <strong>Card A (R2):</strong> key 1 in drawer, pens 2 on desk, coins 3 in drawer, cables 0, charger 1 on desk, card 1 in drawer.</p>
+    <p><strong>Explore 01:</strong> drawer, desk, key, coin, charger, cable. &middot; <strong>Explore 02:</strong> e01 (1 key / on the desk), e02 (2 pens / in the drawer), e03 (3 coins / in the drawer), e04 (1 charger / on the desk). &middot; <strong>Explore 03:</strong> 1) is, 2) are, 3) The, 4) isn&rsquo;t. &middot; <strong>Explore 04:</strong> solo lectura de ejemplos (sin Check, con auto-revisión Hide/Show).</p>
+
+    <h2>04 &middot; Ejemplos Flip Cards (solo docente) y guion maestro de audios (28 archivos MP3)</h2>
+    <p><strong>Conteo exacto cerrado:</strong> 10 (v01&ndash;v10) + 1 (d01) + 4 (f01&ndash;f04) + 1 (l01) + 8 (sf01a/b&ndash;sf04a/b) + 4 (e01&ndash;e04) = <strong>28 archivos MP3</strong> en Etapa B.</p>
+    <p><strong>M02 v01&ndash;v10 (audio = SOLO la palabra, Laura D; ejemplo solo docente):</strong> drawer. (&laquo;A big drawer.&raquo;) &middot; desk. (&laquo;A small desk.&raquo;) &middot; key. (&laquo;One small key.&raquo;) &middot; coin. (&laquo;Three coins.&raquo;) &middot; pen. (&laquo;A blue pen.&raquo;) &middot; cable. (&laquo;Two black cables.&raquo;) &middot; charger. (&laquo;A new charger.&raquo;) &middot; card. (&laquo;A small card.&raquo;) &middot; messy. (&laquo;Two pens, three coins, one cable&hellip; messy!&raquo;) &middot; clean. (&laquo;One desk. One pen. Clean!&raquo;).</p>
+    <p><strong>M03 d01 (escucha inicial completa, Mateo + Elena):</strong> secuencia f01 &rarr; f02 &rarr; f03 &rarr; f04.<br>
+    <strong>M03 f01 (Mateo):</strong> &laquo;Oh, no! The drawer is messy!&raquo; &middot; <strong>f02 (Elena):</strong> &laquo;Look! Two cables and one card.&raquo; &middot; <strong>f03 (Mateo):</strong> &laquo;Wait a second. Is the key on the desk?&raquo; &middot; <strong>f04 (Elena):</strong> &laquo;Here it is! The key is on the desk!&raquo;</p>
+    <p><strong>M04 l01 (Mateo):</strong> &laquo;Drawer A. It is messy! One black cable. Three coins. Drawer B. It is clean! One key. One charger. Look! Two blue pens and one card on the desk. The key is in Drawer B.&raquo;</p>
+    <p><strong>M05 Sound Focus (8 clips separados, Laura D):</strong> sf01a &laquo;There is&hellip;&raquo; / sf01b &laquo;There is a key in the drawer.&raquo; &middot; sf02a &laquo;There are&hellip;&raquo; / sf02b &laquo;There are two pens in the drawer.&raquo; &middot; sf03a &laquo;There are&hellip;&raquo; / sf03b &laquo;There are three coins in the drawer.&raquo; &middot; sf04a &laquo;There is&hellip;&raquo; / sf04b &laquo;There is one charger on the desk.&raquo;</p>
+    <p><strong>Explore 02 (Laura D):</strong> e01 &laquo;There is one key on the desk.&raquo; &middot; e02 &laquo;There are two pens in the drawer.&raquo; &middot; e03 &laquo;There are three coins in the drawer.&raquo; &middot; e04 &laquo;There is one charger on the desk.&raquo;</p>
+
+    <h2>05 &middot; Hoja imprimible de observación (D1&ndash;D6 &middot; E0&ndash;E3 + NO &middot; apoyo A/B/C)</h2>
+    <table>
+      <thead><tr><th>Dimensión</th><th>E0</th><th>E1</th><th>E2</th><th>E3</th><th>NO</th><th>Apoyo A / B / C</th></tr></thead>
+      <tbody>
+        <tr><td>D1 Vocabulario (10)</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>A &#9744; &nbsp; B &#9744; &nbsp; C &#9744;</td></tr>
+        <tr><td>D2 There is / There are</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>A &#9744; &nbsp; B &#9744; &nbsp; C &#9744;</td></tr>
+        <tr><td>D3 Preposiciones in / on</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>A &#9744; &nbsp; B &#9744; &nbsp; C &#9744;</td></tr>
+        <tr><td>D4 the (segunda mención)</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>A &#9744; &nbsp; B &#9744; &nbsp; C &#9744;</td></tr>
+        <tr><td>D5 Is there / Are there&hellip;?</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>A &#9744; &nbsp; B &#9744; &nbsp; C &#9744;</td></tr>
+        <tr><td>D6 Sound Focus is vs are</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>A &#9744; &nbsp; B &#9744; &nbsp; C &#9744;</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:11.5px;color:#475569;"><em>Nota: M04 no se registra en esta rúbrica. NO = no observado (distinto de E0).</em></p>
+  </main>
+
+  <script>
+    (function () {
+      const TEACHER_PIN_HASHES = ['d21f960d', '745058e0'], KEY = 'ld-coordinator-auth';
+      function isValidTeacherPin(pin) {
+        let h = 2166136261;
+        for (let i = 0; i < pin.length; i++) { h ^= pin.charCodeAt(i); h = Math.imul(h, 16777619); }
+        return TEACHER_PIN_HASHES.includes((h >>> 0).toString(16));
+      }
+      if (sessionStorage.getItem(KEY) === 'granted') document.body.classList.add('auth-unlocked');
+      document.getElementById('gateBtn').addEventListener('click', () => {
+        if (isValidTeacherPin((document.getElementById('gatePin').value || '').trim())) {
+          sessionStorage.setItem(KEY, 'granted');
+          document.body.classList.add('auth-unlocked');
+        } else {
+          document.getElementById('gateErr').style.display = 'block';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

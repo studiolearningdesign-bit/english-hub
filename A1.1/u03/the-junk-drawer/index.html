@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A11-U03-L01 &middot; The Junk Drawer | English Hub &middot; L&amp;D Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-950: #071527; --navy-900: #001F54; --navy-800: #0B2545; --navy-700: #133E68;
+      --teal-800: #0F766E; --teal-700: #007A87; --teal-500: #14B8A6; --teal-300: #4DD0E1; --teal-50: #F0FDFA;
+      --gold-600: #B57C00; --gold-500: #D4A843; --gold-100: #FEF8EB; --gold-border: rgba(212, 168, 67, 0.35);
+      --white: #FFFFFF; --slate-50: #F8FAFC; --slate-100: #F1F5F9; --slate-200: #E2E8F0; --slate-300: #CBD5E1; --slate-500: #64748B; --slate-600: #475569; --slate-700: #334155; --slate-900: #0A192F;
+      --ok-700: #15803D; --ok-50: #F0FDF4; --err-700: #B91C1C; --err-50: #FEF2F2;
+      --radius-sm: 8px; --radius-md: 12px; --radius-lg: 18px; --radius-full: 9999px;
+      --shadow-sm: 0 2px 6px rgba(10, 25, 47, 0.05); --shadow-md: 0 10px 26px -6px rgba(10, 25, 47, 0.09);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: var(--slate-50); color: var(--slate-900); line-height: 1.55; min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+    .font-mono { font-family: 'IBM Plex Mono', monospace; }
+    .ico { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; display: inline-block; vertical-align: middle; }
+    .ico-lg { width: 26px; height: 26px; }
+    .ico-xl { width: 42px; height: 42px; }
+
+    /* HEADER */
+    .site-header { background: var(--navy-950); border-bottom: 1px solid rgba(212,168,67,0.25); color: var(--white); position: sticky; top: 0; z-index: 100; }
+    .header-inner { max-width: 1120px; margin: 0 auto; padding: 0 24px; height: 66px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .brand-lockup { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; }
+    .brand-badge { width: 32px; height: 32px; border-radius: 8px; border: 1px solid rgba(212,168,67,0.5); display: inline-flex; align-items: center; justify-content: center; color: var(--gold-500); font-weight: 800; font-size: 13px; }
+    .brand-name { font-size: 13px; font-weight: 700; letter-spacing: 0.02em; }
+    .brand-divider { width: 1px; height: 18px; background: rgba(255,255,255,0.2); }
+    .brand-sub { font-size: 12px; color: var(--slate-300); font-family: 'IBM Plex Mono', monospace; }
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+    .icon-btn { width: 36px; height: 36px; border-radius: var(--radius-full); border: 1px solid var(--slate-300); background: var(--white); color: var(--navy-800); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: all .15s ease; }
+    .icon-btn:hover { border-color: var(--teal-700); color: var(--teal-800); background: var(--teal-50); }
+    .icon-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .icon-btn.is-pulsing { border-color: var(--gold-500); background: var(--gold-100); color: var(--gold-600); box-shadow: 0 0 0 3px rgba(212,168,67,0.28); }
+    .icon-btn-dark { border-color: rgba(255,255,255,0.22); background: rgba(255,255,255,0.06); color: var(--white); }
+    .icon-btn-dark:hover { border-color: var(--gold-500); color: var(--gold-500); background: rgba(212,168,67,0.12); }
+    .icon-btn-active { border-color: var(--teal-500); background: var(--teal-800); color: var(--white); }
+
+    /* LAYOUT */
+    .page-container { max-width: 1120px; width: 100%; margin: 0 auto; padding: 24px 24px 64px; flex: 1; }
+    .hero-banner {
+      border-radius: var(--radius-lg); padding: 32px 36px; margin-bottom: 20px; color: var(--white);
+      background:
+        linear-gradient(125deg, rgba(7,21,39,0.88) 0%, rgba(11,37,69,0.72) 58%, rgba(19,62,104,0.38) 100%),
+        url('./img/f10-clean.png') center 52%/cover no-repeat;
+      border: 1px solid rgba(212,168,67,0.25); box-shadow: var(--shadow-md);
+      display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+    }
+    .photo-fill { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; display: block; }
+    .hero-code { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: var(--gold-500); margin-bottom: 6px; }
+    .hero-title { font-size: clamp(1.65rem, 3vw, 2.3rem); font-weight: 800; line-height: 1.15; }
+    .hero-title span { color: var(--gold-500); }
+    .m01-rail { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); border-radius: var(--radius-full); padding: 6px 14px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--white); }
+    .rail-dot { display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: var(--radius-full); background: rgba(255,255,255,0.1); }
+    .rail-dot.is-set { background: rgba(20,184,166,0.28); border: 1px solid rgba(77,208,225,0.5); }
+
+    /* NAV GRID */
+    .module-nav-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; margin-bottom: 22px; }
+    .mod-tab { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 10px 8px; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; color: var(--slate-600); transition: all .15s ease; }
+    .mod-tab:hover { border-color: var(--teal-500); color: var(--navy-800); }
+    .mod-tab.is-active { background: var(--navy-800); border-color: var(--navy-800); color: var(--white); box-shadow: var(--shadow-sm); }
+    .mod-tab .tab-num { font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 700; }
+    .mod-tab.is-active .tab-num { color: var(--gold-500); }
+
+    /* PANEL & CARDS */
+    .module-panel { display: none; background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-lg); padding: 26px; box-shadow: var(--shadow-sm); }
+    .module-panel.is-active { display: block; }
+    .mod-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--slate-200); flex-wrap: wrap; }
+    .mod-title-row { display: inline-flex; align-items: center; gap: 10px; color: var(--navy-800); font-size: 19px; font-weight: 800; }
+    .card-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .card-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .card-grid-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+    .card { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 16px; display: flex; flex-direction: column; gap: 12px; align-items: center; text-align: center; }
+    .svg-stage { width: 100%; height: 124px; background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; color: var(--navy-800); }
+    .pill-row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+    .choice-btn { padding: 7px 14px; border-radius: var(--radius-full); border: 1px solid var(--slate-300); background: var(--white); color: var(--navy-800); font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; transition: all .15s ease; }
+    .choice-btn:hover:not(:disabled) { border-color: var(--teal-700); background: var(--teal-50); }
+    .choice-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .choice-btn.is-selected { background: var(--navy-800); border-color: var(--navy-800); color: var(--white); }
+    .choice-btn.is-ok { background: var(--ok-50); border-color: var(--ok-700); color: var(--ok-700); }
+    .choice-btn.is-err { background: var(--err-50); border-color: var(--err-700); color: var(--err-700); }
+    .reaction-tag { min-height: 28px; font-size: 12px; font-weight: 600; padding: 4px 12px; border-radius: var(--radius-full); background: var(--slate-100); color: var(--slate-500); border: 1px solid var(--slate-200); display: inline-flex; align-items: center; }
+    .reaction-tag.is-filled { background: var(--gold-100); color: var(--gold-600); border-color: var(--gold-border); }
+
+    /* FLIP CARDS */
+    .flip-card { perspective: 900px; height: 158px; cursor: pointer; }
+    .flip-inner { position: relative; width: 100%; height: 100%; transition: transform .35s ease; transform-style: preserve-3d; }
+    .flip-card.is-flipped .flip-inner { transform: rotateY(180deg); }
+    .flip-face { position: absolute; inset: 0; backface-visibility: hidden; border: 1px solid var(--slate-200); border-radius: var(--radius-md); background: var(--white); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 12px; }
+    .flip-back { transform: rotateY(180deg); background: var(--teal-50); border-color: rgba(15,118,110,0.3); }
+    .flip-word { font-size: 16px; font-weight: 800; color: var(--navy-800); }
+    .sub-block { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--slate-200); }
+    .sub-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; gap: 10px; flex-wrap: wrap; }
+    .sub-label { font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 700; color: var(--teal-800); display: inline-flex; align-items: center; gap: 6px; }
+
+    /* SCENE & DIALOGUE */
+    .scene-box { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 18px; margin-bottom: 16px; }
+    .bubble-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+    .bubble { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--slate-200); border-radius: var(--radius-md); background: var(--white); }
+    .bubble-ico { width: 38px; height: 38px; border-radius: var(--radius-full); background: var(--navy-800); color: var(--gold-500); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .bubble-text { flex: 1; font-size: 14px; font-weight: 600; color: var(--navy-800); }
+    .bubble-text.is-hidden { color: transparent; background: var(--slate-200); border-radius: 6px; user-select: none; height: 22px; }
+    .name-row { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+    .text-input { padding: 8px 12px; border: 1px solid var(--slate-300); border-radius: var(--radius-sm); font-family: inherit; font-size: 14px; color: var(--navy-800); background: var(--white); width: 240px; max-width: 100%; }
+    .blank-line { width: 100%; padding: 10px 12px; border: 1px solid var(--slate-300); border-radius: var(--radius-sm); font-family: inherit; font-size: 14px; color: var(--navy-800); background: var(--white); }
+    .transcript-box { margin-top: 14px; padding: 14px; border: 1px solid var(--slate-200); border-radius: var(--radius-md); background: var(--slate-50); font-size: 13.5px; color: var(--slate-700); }
+    .transcript-box.is-locked { display: none; }
+
+    /* SYSTEMATIZATION & SVG */
+    .sys-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 13px; }
+    .sys-table th, .sys-table td { border: 1px solid var(--slate-200); padding: 9px 11px; text-align: left; }
+    .sys-table th { background: var(--navy-800); color: var(--white); font-weight: 700; font-size: 12px; }
+    .svg-scene-wrap { border: 1px solid var(--slate-200); border-radius: var(--radius-md); background: var(--white); padding: 12px; }
+    .sf-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border: 1px solid var(--slate-200); border-radius: var(--radius-md); background: var(--slate-50); flex-wrap: wrap; }
+
+    /* INFO-GAP */
+    .secret-panel { border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 16px; background: var(--slate-50); }
+    .secret-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+    .secret-cell { border: 1px solid var(--slate-200); border-radius: var(--radius-sm); background: var(--white); padding: 10px; text-align: center; font-size: 12.5px; font-weight: 600; color: var(--navy-800); }
+    .secret-masked { filter: blur(7px); user-select: none; pointer-events: none; }
+
+    /* TEACHER MODE ONLY */
+    .teacher-only { display: none !important; }
+    body.teacher-mode .teacher-only { display: block !important; }
+    body.teacher-mode button.teacher-only, body.teacher-mode span.teacher-only { display: inline-flex !important; }
+    .teacher-note-box { margin-top: 16px; background: var(--gold-100); border: 1px solid var(--gold-border); border-radius: var(--radius-md); padding: 14px 16px; font-size: 12.5px; color: var(--slate-900); }
+    .teacher-note-box strong { color: var(--navy-800); }
+    .teacher-meta-line { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--gold-600); margin-bottom: 6px; font-weight: 700; }
+
+    /* PIN MODAL */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(7,21,39,0.62); display: none; align-items: center; justify-content: center; z-index: 300; padding: 20px; }
+    .modal-backdrop.is-open { display: flex; }
+    .modal-card { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-lg); padding: 24px; width: 100%; max-width: 340px; text-align: center; box-shadow: var(--shadow-md); }
+    .modal-card h3 { font-size: 16px; color: var(--navy-800); margin-bottom: 12px; }
+
+    /* FOOTER */
+    .site-footer { background: var(--navy-950); color: var(--slate-300); padding: 18px 24px; border-top: 1px solid rgba(212,168,67,0.2); margin-top: auto; }
+    .footer-inner { max-width: 1120px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 12px; }
+
+    @media (max-width: 820px) {
+      .module-nav-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .card-grid-3, .card-grid-5, .card-grid-2, .secret-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 520px) {
+      .card-grid-3, .card-grid-5, .card-grid-2, .secret-grid { grid-template-columns: 1fr; }
+      .page-container { padding: 16px 14px 48px; }
+      .module-panel { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-lockup">
+        <span class="brand-badge">LD</span>
+        <span class="brand-name">Learning &amp; Development Studio</span>
+        <span class="brand-divider"></span>
+        <span class="brand-sub">A11-U03-L01</span>
+      </div>
+      <div class="header-actions">
+        <a href="./explore.html" class="icon-btn icon-btn-dark" aria-label="Explore" title="Explore">
+          <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        </a>
+        <button id="teacherPinBtn" class="icon-btn icon-btn-dark" type="button" aria-label="Teacher" title="Teacher">
+          <svg class="ico" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <section class="hero-banner">
+      <div>
+        <div class="hero-code">A1.1 &middot; U03 &middot; L01</div>
+        <h1 class="hero-title">The <span>Junk Drawer</span></h1>
+      </div>
+      <div class="m01-rail" id="globalM01Rail" aria-label="M01">
+        <span class="rail-dot" id="rail-1">1: &mdash;</span>
+        <span class="rail-dot" id="rail-2">2: &mdash;</span>
+        <span class="rail-dot" id="rail-3">3: &mdash;</span>
+      </div>
+    </section>
+
+    <nav class="module-nav-grid" aria-label="Modules">
+      <button class="mod-tab is-active" data-mod="m01" type="button"><span class="tab-num">01</span><svg class="ico" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></button>
+      <button class="mod-tab" data-mod="m02" type="button"><span class="tab-num">02</span><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></button>
+      <button class="mod-tab" data-mod="m03" type="button"><span class="tab-num">03</span><svg class="ico" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></button>
+      <button class="mod-tab" data-mod="m04" type="button"><span class="tab-num">04</span><svg class="ico" viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></svg></button>
+      <button class="mod-tab" data-mod="m05" type="button"><span class="tab-num">05</span><svg class="ico" viewBox="0 0 24 24"><path d="M12 2l9 5-9 5-9-5 9-5z"/><path d="M3 12l9 5 9-5"/><path d="M3 17l9 5 9-5"/></svg></button>
+      <button class="mod-tab" data-mod="m06" type="button"><span class="tab-num">06</span><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
+      <button class="mod-tab" data-mod="m07" type="button"><span class="tab-num">07</span><svg class="ico" viewBox="0 0 24 24"><path d="M14 21V3h-9v18"/><path d="M14 3l5 2v14l-5 2"/><circle cx="11" cy="12" r="1"/></svg></button>
+    </nav>
+
+    <!-- M01 · Old / New -->
+    <section class="module-panel is-active" id="panel-m01">
+      <div class="mod-head">
+        <div class="mod-title-row"><svg class="ico ico-lg" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>01 &middot; Old / New</div>
+      </div>
+      <div class="card-grid-3" id="m01Cards"></div>
+      <div class="teacher-only teacher-note-box">
+        <div class="teacher-meta-line">TEACHER &middot; M01 (6 min) &middot; [P] ONLY &middot; NO Look! / NO Good or bad?</div>
+        <p><strong>Haz:</strong> Señala las 3 imágenes (F01, F02, F03) y los botones [Old] / [New]. No nombres todavía cable, key ni pen.</p>
+        <p><strong>Di (guion literal):</strong> &laquo;One, two, three. Old or new?&raquo; Tras el clic aparece &laquo;It is old.&raquo; o &laquo;It is new.&raquo;; pide oralmente color o tamaño en [P] (black, blue, small, big).</p>
+        <p><strong>Apoyos:</strong> A: señala el botón y modela &laquo;It is old.&raquo; | B: espera señalando la imagen. | C: extensión sin apoyo con 2 adjetivos (&laquo;It is old and black.&raquo;). La elección queda en el riel superior (1/2/3) y se retoma en M02 y M07.</p>
+      </div>
+    </section>
+
+    <!-- M02 · Drawer / Desk -->
+    <section class="module-panel" id="panel-m02">
+      <div class="mod-head">
+        <div class="mod-title-row"><svg class="ico ico-lg" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>02 &middot; Drawer / Desk</div>
+      </div>
+      <div class="card-grid-5" id="m02FlipGrid"></div>
+
+      <div class="sub-block">
+        <div class="sub-head">
+          <div class="sub-label"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 12l2 2 4-4"/></svg> 1&ndash;6</div>
+          <button class="icon-btn" id="m02MatchRetry" type="button" aria-label="Retry"><svg class="ico" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
+        </div>
+        <div class="card-grid-3" id="m02MatchGrid"></div>
+      </div>
+
+      <div class="sub-block">
+        <div class="sub-head">
+          <div class="sub-label"><svg class="ico" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg> Messy / Clean (S1&ndash;S6)</div>
+          <button class="icon-btn" id="m02BinRetry" type="button" aria-label="Retry"><svg class="ico" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
+        </div>
+        <div class="card-grid-3" id="m02BinGrid"></div>
+      </div>
+
+      <div class="teacher-only teacher-note-box">
+        <div class="teacher-meta-line">TEACHER &middot; M02 (11 min) &middot; v01&ndash;v10 WORD ONLY &middot; EXAMPLES BELOW ONLY</div>
+        <p><strong>Ejemplos solo para docente (NO visibles en Flip Card):</strong> drawer: &laquo;A big drawer.&raquo; &middot; desk: &laquo;A small desk.&raquo; &middot; key: &laquo;One small key.&raquo; &middot; coin: &laquo;Three coins.&raquo; &middot; pen: &laquo;A blue pen.&raquo; &middot; cable: &laquo;Two black cables.&raquo; &middot; charger: &laquo;A new charger.&raquo; &middot; card: &laquo;A small card.&raquo; &middot; messy: &laquo;Two pens, three coins, one cable&hellip; messy!&raquo; &middot; clean: &laquo;One desk. One pen. Clean!&raquo;</p>
+        <p><strong>Bin Sort S1&ndash;S6 (ícono neutro único):</strong> S1 clean, S2 messy, S3 clean, S4 messy, S5 clean, S6 messy. El alumno decide por el contenido descrito, no por el ícono.</p>
+      </div>
+    </section>
+
+    <!-- M03 · Mateo / Elena -->
+    <section class="module-panel" id="panel-m03">
+      <div class="mod-head">
+        <div class="mod-title-row"><svg class="ico ico-lg" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>03 &middot; Mateo / Elena</div>
+        <div class="pill-row">
+          <button class="icon-btn" id="m03PlayAll" type="button" aria-label="Play"><svg class="ico" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg></button>
+          <button class="icon-btn teacher-only" id="m03ToggleText" type="button" aria-label="Hide or show"><svg class="ico" viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+        </div>
+      </div>
+      <div class="scene-box">
+        <div id="m03SceneSvg"></div>
+        <div class="pill-row" style="margin-top:12px;">
+          <button class="choice-btn" data-m03pick="drawer" type="button">drawer</button>
+          <button class="choice-btn" data-m03pick="desk" type="button">desk</button>
+        </div>
+      </div>
+      <div class="bubble-list" id="m03Bubbles"></div>
+      <div class="teacher-only teacher-note-box">
+        <div class="teacher-meta-line">TEACHER &middot; M03 (8 min) &middot; d01 FIRST (NO TEXT, NO KEY DRAWN) &middot; Wait a second = [P] U02</div>
+        <p><strong>Lectura en vivo d01 (sin mostrar texto ni llave):</strong> Mateo: &laquo;Oh, no! The drawer is messy!&raquo; | Elena: &laquo;Look! Two cables and one card.&raquo; | Mateo: &laquo;Wait a second. Is the key on the desk?&raquo; | Elena: &laquo;Here it is! The key is on the desk!&raquo;</p>
+        <p><strong>Paso:</strong> 1) Lee d01 en vivo. 2) Alumno elige [drawer] o [desk] (clave: desk; la llave aparece en el SVG tras responder). 3) Clic ojo para revelar f01&ndash;f04. 4) Oculta para actuar solo con los 4 SVG.</p>
+      </div>
+    </section>
+
+    <!-- M04 · Drawer A / Drawer B -->
+    <section class="module-panel" id="panel-m04">
+      <div class="mod-head">
+        <div class="mod-title-row"><svg class="ico ico-lg" viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></svg>04 &middot; Drawer A / Drawer B</div>
+        <div class="pill-row">
+          <button class="icon-btn" id="m04PlayAudio" type="button" aria-label="Play"><svg class="ico" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg></button>
+          <button class="icon-btn" id="m04LockBtn" type="button" disabled aria-label="Locked"><svg class="ico" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>
+        </div>
+      </div>
+      <div class="name-row">
+        <label class="font-mono" for="m04Name" style="font-size:12px;font-weight:700;">NAME</label>
+        <input id="m04Name" class="text-input" type="text" autocomplete="off">
+      </div>
+      <div class="card-grid-3" id="m04Grid"></div>
+      <div class="transcript-box is-locked" id="m04Transcript">
+        &laquo;Drawer A. It is messy! One black cable. Three coins. Drawer B. It is clean! One key. One charger. Look! Two blue pens and one card on the desk. The key is in Drawer B.&raquo;
+      </div>
+      <div class="teacher-only teacher-note-box">
+        <div class="teacher-meta-line">TEACHER &middot; M04 (9 min) &middot; ENCOUNTER ONLY (NO RUBRIC, NO 4/5 GATE)</div>
+        <p><strong>Guion exacto l01 (leer en vivo, cero texto en pantalla al pulsar play):</strong> &laquo;Drawer A. It is messy! One black cable. Three coins. Drawer B. It is clean! One key. One charger. Look! Two blue pens and one card on the desk. The key is in Drawer B.&raquo;</p>
+      </div>
+    </section>
+
+    <!-- M05 · Messy / Clean + Sound Focus -->
+    <section class="module-panel" id="panel-m05">
+      <div class="mod-head">
+        <div class="mod-title-row"><svg class="ico ico-lg" viewBox="0 0 24 24"><path d="M12 2l9 5-9 5-9-5 9-5z"/><path d="M3 12l9 5 9-5"/><path d="M3 17l9 5 9-5"/></svg>05 &middot; Messy / Clean</div>
+        <div class="pill-row">
+          <button class="choice-btn is-selected" id="m05State1Btn" type="button">1 &middot; Messy</button>
+          <button class="choice-btn" id="m05State2Btn" type="button">2 &middot; Clean</button>
+          <button class="icon-btn" id="m05ToggleSys" type="button" aria-label="Hide or show"><svg class="ico" viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+        </div>
+      </div>
+
+      <table class="sys-table" id="m05SysTable">
+        <thead><tr><th>1 / 2&ndash;5</th><th>in / on &middot; the &middot; ?</th></tr></thead>
+        <tbody>
+          <tr><td class="font-mono">1</td><td>There is a key on the desk. / There is one charger in the drawer.</td></tr>
+          <tr><td class="font-mono">2&ndash;5</td><td>There are two pens in the drawer. / There are three coins on the desk.</td></tr>
+          <tr><td class="font-mono">the</td><td>There is a key on the desk. &rarr; The key is on the desk.</td></tr>
+          <tr><td class="font-mono">?</td><td>Is there a key in the drawer? &mdash; Yes, there is. / No, there isn&rsquo;t.</td></tr>
+          <tr><td class="font-mono">?</td><td>Are there two pens in the drawer? &mdash; Yes, there are. / No, there aren&rsquo;t.</td></tr>
+          <tr><td class="font-mono">in / on</td><td>Is the key in the drawer or on the desk? &mdash; The key is in the drawer.</td></tr>
+          <tr><td class="font-mono">in / on</td><td>Are the pens in the drawer or on the desk? &mdash; The pens are in the drawer.</td></tr>
+        </tbody>
+      </table>
+
+      <div class="sub-block">
+        <div class="svg-scene-wrap" id="m05SvgScene"></div>
+      </div>
+
+      <div class="sub-block">
+        <div class="sub-label"><svg class="ico" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg> there is / there are</div>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;" id="m05SoundList"></div>
+      </div>
+
+      <div class="teacher-only teacher-note-box">
+        <div class="teacher-meta-line">TEACHER &middot; M05 (11 min) &middot; 6 ECO ROUNDS &middot; TWO-CLIP SOUND FOCUS (sf01a/b&ndash;sf04a/b)</div>
+        <p><strong>6 rondas de eco (State 1 &rarr; State 2):</strong> R1 key: &laquo;Is there a key on the desk?&raquo; (S1 Yes / S2 No, the key is in the drawer) &middot; R2 cables: &laquo;Are there two cables in the drawer?&raquo; (S1 No / S2 Yes) &middot; R3 coins: &laquo;Are there three coins on the desk?&raquo; (S1 Yes / S2 No, in the drawer) &middot; R4 card: &laquo;Is there a card on the desk?&raquo; (S1 Yes / S2 No, in the drawer) &middot; R5 charger: &laquo;Is there a charger on the desk?&raquo; (S1 No / S2 Yes) &middot; R6 pens: &laquo;Are the pens in the drawer or on the desk?&raquo; (S1 in the drawer / S2 one on the desk, one in the drawer).</p>
+        <p><strong>Sound Focus (cero texto en botón play):</strong> sf01a &laquo;There is&hellip;&raquo; / sf01b &laquo;There is a key in the drawer.&raquo; &middot; sf02a &laquo;There are&hellip;&raquo; / sf02b &laquo;There are two pens in the drawer.&raquo; &middot; sf03a &laquo;There are&hellip;&raquo; / sf03b &laquo;There are three coins in the drawer.&raquo; &middot; sf04a &laquo;There is&hellip;&raquo; / sf04b &laquo;There is one charger on the desk.&raquo;</p>
+      </div>
+    </section>
+
+    <!-- M06 · Drawer A / B -->
+    <section class="module-panel" id="panel-m06">
+      <div class="mod-head">
+        <div class="mod-title-row"><svg class="ico ico-lg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>06 &middot; Drawer A / B</div>
+        <div class="pill-row">
+          <button class="icon-btn teacher-only" id="m06PeekBtn" type="button" aria-label="Hide or show"><svg class="ico" viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          <button class="icon-btn" id="m06SwapBtn" type="button" aria-label="Swap"><svg class="ico" viewBox="0 0 24 24"><path d="M16 3l4 4-4 4"/><path d="M20 7H4"/><path d="M8 21l-4-4 4-4"/><path d="M4 17h16"/></svg></button>
+          <button class="icon-btn" id="m06GuideBtn" type="button" aria-label="Guide"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 1.5-2.5 2-2.5 3.5"/><circle cx="12" cy="17" r="0.6"/></svg></button>
+        </div>
+      </div>
+
+      <div id="m06GuideBox" class="scene-box" style="display:none;font-size:13px;font-weight:600;color:var(--navy-800);">
+        <span class="font-mono">1.</span> Is there a key? / Are there two pens? &nbsp;&middot;&nbsp;
+        <span class="font-mono">2.</span> Is the key in the drawer or on the desk? &nbsp;&middot;&nbsp;
+        <span class="font-mono">3.</span> Oh, no! / Look! / Here it is!
+      </div>
+
+      <div class="card-grid-2">
+        <div class="secret-panel">
+          <div class="sub-label" id="m06ActiveCardLabel">Card B</div>
+          <div class="secret-grid secret-masked" id="m06SourceCard"></div>
+        </div>
+        <div class="secret-panel">
+          <div class="sub-label" id="m06RoundLabel">R1 &middot; 1&ndash;6</div>
+          <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;" id="m06LogGrid"></div>
+          <div style="margin-top:10px;display:flex;justify-content:flex-end;">
+            <button class="icon-btn" id="m06VerifyBtn" type="button" aria-label="Check"><svg class="ico" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="teacher-only teacher-note-box">
+        <div class="teacher-meta-line">TEACHER &middot; M06 (10 min) &middot; R1 = Card B (6 logged) &middot; R2 = Card A (6 oral)</div>
+        <p><strong>Ronda 1 (arranca en Card B enmascarada):</strong> El docente ve Card B con el ojo (solo visible en modo docente). El alumno pregunta existencia (Paso 1) y ubicación solo si Yes (Paso 2), y registra las 6 casillas. Verifica con el botón Check.</p>
+        <p><strong>Ronda 2 (Swap):</strong> Reinicia el registro, oculta Card A y bloquea Check contra Card B. El docente pregunta sobre Card A y el alumno responde oralmente las 6.</p>
+        <p><strong>Card B:</strong> key 0, pens in drawer, coins 0, cables in drawer, charger in drawer, card on desk. <strong>Card A:</strong> key in drawer, pens on desk, coins in drawer, cables 0, charger on desk, card in drawer.</p>
+      </div>
+    </section>
+
+    <!-- M07 · The Key -->
+    <section class="module-panel" id="panel-m07">
+      <div class="mod-head">
+        <div class="mod-title-row"><svg class="ico ico-lg" viewBox="0 0 24 24"><path d="M14 21V3h-9v18"/><path d="M14 3l5 2v14l-5 2"/><circle cx="11" cy="12" r="1"/></svg>07 &middot; The Key</div>
+        <div class="pill-row">
+          <button class="icon-btn teacher-only" id="m07KeyRevealBtn" type="button" aria-label="Key line"><svg class="ico" viewBox="0 0 24 24"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2"/></svg></button>
+          <button class="icon-btn" id="m07CanDoToggle" type="button" aria-label="Can-Do"><svg class="ico" viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+        </div>
+      </div>
+
+      <div class="card-grid-2">
+        <div class="scene-box">
+          <div class="sub-label" style="margin-bottom:8px;">M01 (1 / 2 / 3)</div>
+          <div class="pill-row" id="m07MoveButtons"></div>
+          <div class="svg-scene-wrap" id="m07SvgScene" style="margin-top:12px;"></div>
+          <div class="reaction-tag is-filled" id="m07KeyLine" style="margin-top:10px;display:none;">Here it is! The key is in the drawer.</div>
+        </div>
+        <div class="scene-box">
+          <div class="name-row">
+            <label class="font-mono" for="m07Name" style="font-size:12px;font-weight:700;">NAME</label>
+            <input id="m07Name" class="text-input" type="text" autocomplete="off">
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <input class="blank-line" type="text" aria-label="1" autocomplete="off">
+            <input class="blank-line" type="text" aria-label="2" autocomplete="off">
+            <input class="blank-line" type="text" aria-label="3" autocomplete="off">
+          </div>
+          <div id="m07CanDoBox" style="display:none;margin-top:14px;padding:10px;border:1px solid var(--slate-200);border-radius:var(--radius-sm);background:var(--white);font-size:12.5px;color:var(--navy-800);">
+            <span class="font-mono">key &middot; drawer &middot; desk</span> &nbsp;|&nbsp;
+            <span class="font-mono">in / on</span> &nbsp;|&nbsp;
+            <span class="font-mono">Is there&hellip;?</span> &nbsp;|&nbsp;
+            <span class="font-mono">there is / there are</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="teacher-only teacher-note-box">
+        <div class="teacher-meta-line">TEACHER &middot; M07 (5 min) &middot; MOVE EXACTLY 1 OBJECT &middot; NO VISIBLE KEY LINE FOR STUDENT</div>
+        <p><strong>Escena:</strong> Arranca en State 2 de M05. El alumno elige y mueve <strong>un solo objeto</strong> de su riel M01 (los otros dos botones se bloquean hasta devolver el primero a State 2).</p>
+        <p><strong>Di:</strong> &laquo;The key?&raquo; El alumno entrega la llave en voz alta sin ver la línea escrita (&laquo;Here it is! The key is in the drawer.&raquo; o &laquo;&hellip;on the desk.&raquo;) y escribe 3 líneas en blanco reportando el estado final real.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Learning &amp; Development Studio &middot; Educate &bull; Design &bull; Grow</span>
+      <button class="icon-btn icon-btn-dark" id="footerTeacherBtn" type="button" aria-label="Teacher Portal" title="Teacher Portal">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M6 9V4h12v5"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M8 17h8v3H8z"/></svg>
+      </button>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="pinModal">
+    <div class="modal-card">
+      <h3>Teacher PIN</h3>
+      <input id="pinInput" class="text-input" type="password" inputmode="numeric" style="width:160px;text-align:center;margin-bottom:12px;" autocomplete="off">
+      <div class="pill-row">
+        <button class="choice-btn is-selected" id="pinSubmitBtn" type="button">OK</button>
+        <button class="choice-btn" id="pinCancelBtn" type="button">&times;</button>
+      </div>
+      <p id="pinError" style="color:var(--err-700);font-size:12px;margin-top:8px;display:none;">Incorrect PIN.</p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const TEACHER_PIN_HASHES = ['d21f960d', '745058e0'];
+      const AUTH_KEY = 'ld-coordinator-auth';
+      function isValidTeacherPin(pin) {
+        let h = 2166136261;
+        for (let i = 0; i < pin.length; i++) { h ^= pin.charCodeAt(i); h = Math.imul(h, 16777619); }
+        return TEACHER_PIN_HASHES.includes((h >>> 0).toString(16));
+      }
+
+      let currentAudio = null;
+      function pulseAudioBtn(btn, file) {
+        if (btn) {
+          btn.classList.add('is-pulsing');
+          setTimeout(() => btn.classList.remove('is-pulsing'), 650);
+        }
+        if (file) {
+          try {
+            if (currentAudio) { currentAudio.pause(); currentAudio = null; }
+            const a = new Audio('./audio/' + file);
+            currentAudio = a;
+            a.play().catch(() => {});
+          } catch (_) {}
+        }
+      }
+
+      const SVG_OBJ = {
+        cable: '<img class="photo-fill" src="./img/f01-cable.png" alt="">',
+        key: '<img class="photo-fill" src="./img/f02-key.png" alt="">',
+        pen: '<img class="photo-fill" src="./img/f03-pen.png" alt="">',
+        drawer: '<img class="photo-fill" src="./img/f04-drawer.png" alt="">',
+        desk: '<img class="photo-fill" src="./img/f05-desk.png" alt="">',
+        coin: '<img class="photo-fill" src="./img/f06-coin.png" alt="">',
+        charger: '<img class="photo-fill" src="./img/f07-charger.png" alt="">',
+        card: '<img class="photo-fill" src="./img/f08-card.png" alt="">',
+        messy: '<img class="photo-fill" src="./img/f09-messy.png" alt="">',
+        clean: '<img class="photo-fill" src="./img/f10-clean.png" alt="">',
+        neutral: '<svg class="ico ico-xl" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="2.2"/></svg>'
+      };
+
+      /* Navigation */
+      document.querySelectorAll('.mod-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.mod-tab').forEach(b => b.classList.remove('is-active'));
+          document.querySelectorAll('.module-panel').forEach(p => p.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          document.getElementById('panel-' + btn.dataset.mod).classList.add('is-active');
+        });
+      });
+
+      /* PIN modal */
+      function setTeacherMode(on) {
+        document.body.classList.toggle('teacher-mode', on);
+        document.getElementById('teacherPinBtn').classList.toggle('icon-btn-active', on);
+        if (on) {
+          document.getElementById('m04Transcript').classList.remove('is-locked');
+          document.getElementById('m04LockBtn').disabled = false;
+        } else {
+          document.getElementById('m06SourceCard').classList.add('secret-masked');
+        }
+      }
+      if (sessionStorage.getItem(AUTH_KEY) === 'granted') setTeacherMode(true);
+
+      const pinModal = document.getElementById('pinModal');
+      const pinInput = document.getElementById('pinInput');
+      const pinError = document.getElementById('pinError');
+      let pendingRedirect = false;
+
+      document.getElementById('teacherPinBtn').addEventListener('click', () => {
+        if (document.body.classList.contains('teacher-mode')) {
+          sessionStorage.removeItem(AUTH_KEY);
+          setTeacherMode(false);
+          return;
+        }
+        pendingRedirect = false;
+        pinError.style.display = 'none';
+        pinInput.value = '';
+        pinModal.classList.add('is-open');
+        pinInput.focus();
+      });
+      document.getElementById('footerTeacherBtn').addEventListener('click', () => {
+        if (sessionStorage.getItem(AUTH_KEY) === 'granted') {
+          window.location.href = '../../../teacher-hub/A1.1/the-junk-drawer/index.html';
+          return;
+        }
+        pendingRedirect = true;
+        pinError.style.display = 'none';
+        pinInput.value = '';
+        pinModal.classList.add('is-open');
+        pinInput.focus();
+      });
+      document.getElementById('pinCancelBtn').addEventListener('click', () => pinModal.classList.remove('is-open'));
+      document.getElementById('pinSubmitBtn').addEventListener('click', () => {
+        if (isValidTeacherPin((pinInput.value || '').trim())) {
+          sessionStorage.setItem(AUTH_KEY, 'granted');
+          setTeacherMode(true);
+          pinModal.classList.remove('is-open');
+          if (pendingRedirect) window.location.href = '../../../teacher-hub/A1.1/the-junk-drawer/index.html';
+        } else {
+          pinError.style.display = 'block';
+        }
+      });
+
+      /* M01 Old / New (blank reaction before choice, only "It is old/new." after) */
+      const m01Data = [
+        { id: 1, key: 'cable', svg: SVG_OBJ.cable },
+        { id: 2, key: 'key', svg: SVG_OBJ.key },
+        { id: 3, key: 'pen', svg: SVG_OBJ.pen }
+      ];
+      const m01State = { 1: null, 2: null, 3: null };
+      const m01Grid = document.getElementById('m01Cards');
+      m01Data.forEach(item => {
+        const el = document.createElement('div');
+        el.className = 'card';
+        el.innerHTML = `<div class="svg-stage">${item.svg}</div>
+          <div class="pill-row">
+            <button class="choice-btn" data-m01="${item.id}" data-val="old" type="button">Old</button>
+            <button class="choice-btn" data-m01="${item.id}" data-val="new" type="button">New</button>
+          </div>
+          <span class="reaction-tag" id="m01-react-${item.id}">&mdash;</span>`;
+        m01Grid.appendChild(el);
+      });
+      m01Grid.addEventListener('click', e => {
+        const b = e.target.closest('[data-m01]');
+        if (!b) return;
+        const id = b.dataset.m01, val = b.dataset.val;
+        m01State[id] = val;
+        m01Grid.querySelectorAll(`[data-m01="${id}"]`).forEach(x => x.classList.toggle('is-selected', x === b));
+        const tag = document.getElementById('m01-react-' + id);
+        tag.textContent = `It is ${val}.`;
+        tag.classList.add('is-filled');
+        const dot = document.getElementById('rail-' + id);
+        dot.textContent = `${id}: ${val}`;
+        dot.classList.add('is-set');
+        renderM07Buttons();
+      });
+
+      /* M02 Flip Cards (word + audio button ONLY on back) */
+      const vocab = [
+        ['drawer', 'v01'], ['desk', 'v02'], ['key', 'v03'], ['coin', 'v04'], ['pen', 'v05'],
+        ['cable', 'v06'], ['charger', 'v07'], ['card', 'v08'], ['messy', 'v09'], ['clean', 'v10']
+      ];
+      const flipGrid = document.getElementById('m02FlipGrid');
+      vocab.forEach(([word, code]) => {
+        const card = document.createElement('div');
+        card.className = 'flip-card';
+        card.innerHTML = `<div class="flip-inner">
+          <div class="flip-face">${SVG_OBJ[word]}</div>
+          <div class="flip-face flip-back">
+            <div class="flip-word">${word}</div>
+            <button class="icon-btn" type="button" data-vplay="${code}" aria-label="Play"><svg class="ico" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg></button>
+          </div></div>`;
+        card.addEventListener('click', e => {
+          const btn = e.target.closest('[data-vplay]');
+          if (btn) { e.stopPropagation(); pulseAudioBtn(btn, `a11-u03-l01-${btn.dataset.vplay}.mp3`); return; }
+          card.classList.toggle('is-flipped');
+        });
+        flipGrid.appendChild(card);
+      });
+
+      /* M02 Match (6 fixed items) */
+      const matchItems = [
+        { img: 'key', opts: ['key', 'coin', 'card'], ans: 'key' },
+        { img: 'coin', opts: ['card', 'coin', 'key'], ans: 'coin' },
+        { img: 'cable', opts: ['charger', 'cable', 'pen'], ans: 'cable' },
+        { img: 'charger', opts: ['cable', 'charger', 'card'], ans: 'charger' },
+        { img: 'card', opts: ['coin', 'pen', 'card'], ans: 'card' },
+        { img: 'drawer', opts: ['desk', 'drawer', 'card'], ans: 'drawer' }
+      ];
+      function renderMatch() {
+        const g = document.getElementById('m02MatchGrid');
+        g.innerHTML = '';
+        matchItems.forEach((it, idx) => {
+          const d = document.createElement('div');
+          d.className = 'card';
+          d.innerHTML = `<div class="svg-stage" style="height:88px;">${SVG_OBJ[it.img]}</div>
+            <div class="pill-row">${it.opts.map(o => `<button class="choice-btn" type="button" data-mi="${idx}" data-mo="${o}">${o}</button>`).join('')}</div>`;
+          g.appendChild(d);
+        });
+      }
+      renderMatch();
+      document.getElementById('m02MatchGrid').addEventListener('click', e => {
+        const b = e.target.closest('[data-mi]');
+        if (!b) return;
+        const ok = b.dataset.mo === matchItems[b.dataset.mi].ans;
+        b.classList.remove('is-ok', 'is-err');
+        b.classList.add(ok ? 'is-ok' : 'is-err');
+      });
+      document.getElementById('m02MatchRetry').addEventListener('click', renderMatch);
+
+      /* M02 Bin Sort (neutral icon on ALL 6 items so the icon never gives away the answer) */
+      const binItems = [
+        { id: 'S1', desc: '1 desk · 1 pen', ans: 'clean' },
+        { id: 'S2', desc: '1 drawer · 2 cables, 3 coins, 1 card', ans: 'messy' },
+        { id: 'S3', desc: '1 desk · 1 charger', ans: 'clean' },
+        { id: 'S4', desc: '1 desk · 3 pens, 2 cables, 3 coins', ans: 'messy' },
+        { id: 'S5', desc: '1 drawer · 1 key', ans: 'clean' },
+        { id: 'S6', desc: '1 drawer · 2 cables, 2 coins, 1 pen, 1 card', ans: 'messy' }
+      ];
+      function renderBin() {
+        const g = document.getElementById('m02BinGrid');
+        g.innerHTML = '';
+        binItems.forEach((it, idx) => {
+          const d = document.createElement('div');
+          d.className = 'card';
+          d.innerHTML = `<div class="svg-stage" style="height:82px;flex-direction:column;gap:4px;">
+            ${SVG_OBJ.neutral}
+            <span class="font-mono" style="font-size:11px;color:var(--slate-600);">${it.id} &middot; ${it.desc}</span></div>
+            <div class="pill-row">
+              <button class="choice-btn" type="button" data-bi="${idx}" data-bo="messy">messy</button>
+              <button class="choice-btn" type="button" data-bi="${idx}" data-bo="clean">clean</button>
+            </div>`;
+          g.appendChild(d);
+        });
+      }
+      renderBin();
+      document.getElementById('m02BinGrid').addEventListener('click', e => {
+        const b = e.target.closest('[data-bi]');
+        if (!b) return;
+        const ok = b.dataset.bo === binItems[b.dataset.bi].ans;
+        b.classList.remove('is-ok', 'is-err');
+        b.classList.add(ok ? 'is-ok' : 'is-err');
+      });
+      document.getElementById('m02BinRetry').addEventListener('click', renderBin);
+
+      /* M03 Scene: key HIDDEN and '?' centered between drawer and desk until student chooses correctly */
+      function renderM03Scene(showKey) {
+        const keyGraphic = showKey
+          ? `<circle cx="448" cy="88" r="14" fill="#FEF8EB" stroke="#B57C00" stroke-width="2.5"/><path d="M462 88h58M504 88v14M520 88v10" stroke="#B57C00" stroke-width="2.5" stroke-linecap="round"/>`
+          : `<text x="310" y="94" text-anchor="middle" font-family="IBM Plex Mono" font-size="24" font-weight="700" fill="#94A3B8">?</text>`;
+        document.getElementById('m03SceneSvg').innerHTML = `
+          <svg viewBox="0 0 640 160" style="width:100%;height:auto;max-height:175px;display:block;">
+            <rect x="20" y="34" width="260" height="106" rx="10" fill="#FFFFFF" stroke="#0B2545" stroke-width="2"/>
+            <text x="150" y="24" text-anchor="middle" font-family="IBM Plex Mono" font-size="12" fill="#475569">drawer</text>
+            <path d="M65 88c20-26 42 26 62 0M115 98c20-24 42 24 62 0" stroke="#0B2545" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <rect x="195" y="72" width="54" height="34" rx="4" fill="#F0FDFA" stroke="#0F766E" stroke-width="2"/>
+            <rect x="340" y="34" width="280" height="106" rx="10" fill="#FFFFFF" stroke="#0B2545" stroke-width="2"/>
+            <text x="480" y="24" text-anchor="middle" font-family="IBM Plex Mono" font-size="12" fill="#475569">desk</text>
+            ${keyGraphic}
+          </svg>`;
+      }
+      renderM03Scene(false);
+      const bubbles = [
+        { file: 'a11-u03-l01-f01.mp3', ico: '<path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>', text: 'Oh, no! The drawer is messy!' },
+        { file: 'a11-u03-l01-f02.mp3', ico: '<path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/>', text: 'Look! Two cables and one card.' },
+        { file: 'a11-u03-l01-f03.mp3', ico: '<path d="M9 5v14M15 5v14"/>', text: 'Wait a second. Is the key on the desk?' },
+        { file: 'a11-u03-l01-f04.mp3', ico: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>', text: 'Here it is! The key is on the desk!' }
+      ];
+      let m03Hidden = true;
+      function renderM03Bubbles() {
+        document.getElementById('m03Bubbles').innerHTML = bubbles.map(b => `<div class="bubble">
+          <span class="bubble-ico"><svg class="ico" viewBox="0 0 24 24">${b.ico}</svg></span>
+          <span class="bubble-text ${m03Hidden ? 'is-hidden' : ''}">${b.text}</span>
+          <button class="icon-btn" type="button" data-fplay="${b.file}" aria-label="Play"><svg class="ico" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg></button>
+        </div>`).join('');
+      }
+      renderM03Bubbles();
+      document.getElementById('m03ToggleText').addEventListener('click', () => {
+        if (!document.body.classList.contains('teacher-mode')) return;
+        m03Hidden = !m03Hidden;
+        renderM03Bubbles();
+      });
+      document.getElementById('m03PlayAll').addEventListener('click', function () { pulseAudioBtn(this, 'a11-u03-l01-d01.mp3'); });
+      document.getElementById('m03Bubbles').addEventListener('click', e => {
+        const b = e.target.closest('[data-fplay]');
+        if (b) pulseAudioBtn(b, b.dataset.fplay);
+      });
+      document.querySelectorAll('[data-m03pick]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          btn.classList.remove('is-ok', 'is-err');
+          const ok = btn.dataset.m03pick === 'desk';
+          btn.classList.add(ok ? 'is-ok' : 'is-err');
+          if (ok) renderM03Scene(true);
+        });
+      });
+
+      /* M04 Encounter */
+      const m04Items = [
+        { lbl: 'Drawer A', opts: ['messy', 'clean'] },
+        { lbl: 'Drawer A · coin', opts: ['1 coin', '2 coins', '3 coins'] },
+        { lbl: 'Drawer A · key', opts: ['0 keys', '1 key', '2 keys'] },
+        { lbl: 'Drawer B', opts: ['1 key, 1 charger', '2 pens, 1 card', '1 cable, 3 coins'] },
+        { lbl: '2 blue pens', opts: ['in Drawer A', 'in Drawer B', 'on the desk'] }
+      ];
+      const m04Answered = new Set();
+      const m04Grid = document.getElementById('m04Grid');
+      m04Items.forEach((it, idx) => {
+        const d = document.createElement('div');
+        d.className = 'card';
+        d.innerHTML = `<div class="sub-label">${idx + 1}. ${it.lbl}</div>
+          <div class="pill-row">${it.opts.map(o => `<button class="choice-btn" type="button" data-q4="${idx}" data-o4="${o}">${o}</button>`).join('')}</div>`;
+        m04Grid.appendChild(d);
+      });
+      m04Grid.addEventListener('click', e => {
+        const b = e.target.closest('[data-q4]');
+        if (!b) return;
+        const idx = b.dataset.q4;
+        m04Grid.querySelectorAll(`[data-q4="${idx}"]`).forEach(x => x.classList.remove('is-selected'));
+        b.classList.add('is-selected');
+        m04Answered.add(idx);
+        if (m04Answered.size === m04Items.length) document.getElementById('m04LockBtn').disabled = false;
+      });
+      document.getElementById('m04LockBtn').addEventListener('click', () => {
+        document.getElementById('m04Transcript').classList.toggle('is-locked');
+      });
+      document.getElementById('m04PlayAudio').addEventListener('click', function () { pulseAudioBtn(this, 'a11-u03-l01-l01.mp3'); });
+
+      /* M05 SVG (10-object conservation) + Sound Focus (two-clip MP3 playback) */
+      function drawDeskDrawerSvg(targetId, state) {
+        const isClean = state === 'clean';
+        const deskItems = isClean ? '1 charger · 1 pen' : '1 key · 2 cables · 3 coins · 1 card';
+        const drawerItems = isClean ? '1 key · 2 cables · 3 coins · 1 card · 1 pen' : '2 pens · 1 charger';
+        const deskCount = isClean ? 2 : 7;
+        const drawerCount = isClean ? 8 : 3;
+        document.getElementById(targetId).innerHTML = `
+          <svg viewBox="0 0 680 155" style="width:100%;height:auto;display:block;">
+            <rect x="16" y="24" width="312" height="114" rx="10" fill="${isClean ? '#F0FDFA' : '#FEF8EB'}" stroke="#0B2545" stroke-width="2"/>
+            <text x="172" y="48" text-anchor="middle" font-family="IBM Plex Mono" font-size="13" font-weight="700" fill="#0B2545">desk (${deskCount})</text>
+            <text x="172" y="88" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="13" fill="#334155">${deskItems}</text>
+            <rect x="352" y="24" width="312" height="114" rx="10" fill="${isClean ? '#F0FDFA' : '#F8FAFC'}" stroke="#0B2545" stroke-width="2"/>
+            <text x="508" y="48" text-anchor="middle" font-family="IBM Plex Mono" font-size="13" font-weight="700" fill="#0B2545">drawer (${drawerCount})</text>
+            <text x="508" y="88" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="13" fill="#334155">${drawerItems}</text>
+          </svg>`;
+      }
+      drawDeskDrawerSvg('m05SvgScene', 'messy');
+      document.getElementById('m05State1Btn').addEventListener('click', () => {
+        document.getElementById('m05State1Btn').classList.add('is-selected');
+        document.getElementById('m05State2Btn').classList.remove('is-selected');
+        drawDeskDrawerSvg('m05SvgScene', 'messy');
+      });
+      document.getElementById('m05State2Btn').addEventListener('click', () => {
+        document.getElementById('m05State2Btn').classList.add('is-selected');
+        document.getElementById('m05State1Btn').classList.remove('is-selected');
+        drawDeskDrawerSvg('m05SvgScene', 'clean');
+      });
+      document.getElementById('m05ToggleSys').addEventListener('click', () => {
+        const t = document.getElementById('m05SysTable');
+        t.style.display = t.style.display === 'none' ? 'table' : 'none';
+      });
+
+      const sfItems = [
+        { id: 'sf01', clipB: 'There is a key in the drawer.', ans: 'IS' },
+        { id: 'sf02', clipB: 'There are two pens in the drawer.', ans: 'ARE' },
+        { id: 'sf03', clipB: 'There are three coins in the drawer.', ans: 'ARE' },
+        { id: 'sf04', clipB: 'There is one charger on the desk.', ans: 'IS' }
+      ];
+      const sfList = document.getElementById('m05SoundList');
+      sfItems.forEach((it, idx) => {
+        const row = document.createElement('div');
+        row.className = 'sf-item';
+        row.innerHTML = `<div class="pill-row">
+            <span class="font-mono" style="font-size:12px;font-weight:700;">${idx + 1}</span>
+            <button class="icon-btn" type="button" data-sfa="${idx}" aria-label="Play A"><svg class="ico" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg></button>
+            <button class="choice-btn" type="button" data-sfi="${idx}" data-sfv="IS">IS</button>
+            <button class="choice-btn" type="button" data-sfi="${idx}" data-sfv="ARE">ARE</button>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span id="sfText-${idx}" style="font-size:13px;color:var(--slate-500);">&mdash;</span>
+            <button class="icon-btn" id="sfB-${idx}" type="button" disabled data-sfb="${idx}" aria-label="Play B"><svg class="ico" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg></button>
+          </div>`;
+        sfList.appendChild(row);
+      });
+      sfList.addEventListener('click', e => {
+        const a = e.target.closest('[data-sfa]');
+        if (a) { const it = sfItems[a.dataset.sfa]; pulseAudioBtn(a, `a11-u03-l01-${it.id}a.mp3`); return; }
+        const bbtn = e.target.closest('[data-sfb]');
+        if (bbtn && !bbtn.disabled) { const it = sfItems[bbtn.dataset.sfb]; pulseAudioBtn(bbtn, `a11-u03-l01-${it.id}b.mp3`); return; }
+        const pick = e.target.closest('[data-sfi]');
+        if (!pick) return;
+        const idx = pick.dataset.sfi, it = sfItems[idx];
+        const ok = pick.dataset.sfv === it.ans;
+        pick.classList.remove('is-ok', 'is-err');
+        pick.classList.add(ok ? 'is-ok' : 'is-err');
+        if (ok) {
+          document.getElementById('sfText-' + idx).textContent = it.clipB;
+          document.getElementById('sfB-' + idx).disabled = false;
+        }
+      });
+
+      /* M06 Info-Gap: starts on Card B masked (Round 1); Swap resets log & disables Verify for Round 2 */
+      const cardA = [
+        ['key', '1 · in drawer'], ['pens', '2 · on desk'], ['coins', '3 · in drawer'],
+        ['cables', '0'], ['charger', '1 · on desk'], ['card', '1 · in drawer']
+      ];
+      const cardB = [
+        ['key', '0'], ['pens', '2 · in drawer'], ['coins', '0'],
+        ['cables', '2 · in drawer'], ['charger', '1 · in drawer'], ['card', '1 · on desk']
+      ];
+      const expectedR1 = { key: '0', pens: 'in drawer', coins: '0', cables: 'in drawer', charger: 'in drawer', card: 'on desk' };
+      let m06Round = 1; // 1 = Card B (student logs 6), 2 = Card A (student answers orally)
+      let m06Log = {};
+
+      function renderM06Source() {
+        const card = m06Round === 1 ? 'B' : 'A';
+        document.getElementById('m06ActiveCardLabel').textContent = 'Card ' + card;
+        document.getElementById('m06RoundLabel').textContent = m06Round === 1 ? 'R1 · 1–6' : 'R2 · 1–6';
+        const data = m06Round === 1 ? cardB : cardA;
+        document.getElementById('m06SourceCard').innerHTML = data.map(([k, v]) => `<div class="secret-cell"><div class="font-mono" style="font-size:11px;color:var(--slate-500);">${k}</div><div>${v}</div></div>`).join('');
+        document.getElementById('m06VerifyBtn').disabled = (m06Round !== 1);
+      }
+      function renderM06Log() {
+        m06Log = {};
+        const logGrid = document.getElementById('m06LogGrid');
+        logGrid.innerHTML = '';
+        Object.keys(expectedR1).forEach(obj => {
+          const row = document.createElement('div');
+          row.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;';
+          row.innerHTML = `<span class="font-mono" style="font-size:12px;font-weight:700;min-width:60px;">${obj}</span>
+            <div class="pill-row">
+              <button class="choice-btn" style="padding:4px 10px;font-size:12px;" data-log="${obj}" data-lv="in drawer" type="button">in drawer</button>
+              <button class="choice-btn" style="padding:4px 10px;font-size:12px;" data-log="${obj}" data-lv="on desk" type="button">on desk</button>
+              <button class="choice-btn" style="padding:4px 10px;font-size:12px;" data-log="${obj}" data-lv="0" type="button">0</button>
+            </div>`;
+          logGrid.appendChild(row);
+        });
+      }
+      renderM06Source();
+      renderM06Log();
+
+      document.getElementById('m06PeekBtn').addEventListener('click', () => {
+        if (!document.body.classList.contains('teacher-mode')) return;
+        document.getElementById('m06SourceCard').classList.toggle('secret-masked');
+      });
+      document.getElementById('m06SwapBtn').addEventListener('click', () => {
+        m06Round = m06Round === 1 ? 2 : 1;
+        document.getElementById('m06SourceCard').classList.add('secret-masked');
+        renderM06Source();
+        renderM06Log();
+      });
+      document.getElementById('m06GuideBtn').addEventListener('click', () => {
+        const g = document.getElementById('m06GuideBox');
+        g.style.display = g.style.display === 'none' ? 'block' : 'none';
+      });
+      document.getElementById('m06LogGrid').addEventListener('click', e => {
+        const b = e.target.closest('[data-log]');
+        if (!b || m06Round !== 1) return;
+        const obj = b.dataset.log;
+        m06Log[obj] = b.dataset.lv;
+        document.getElementById('m06LogGrid').querySelectorAll(`[data-log="${obj}"]`).forEach(x => x.classList.remove('is-selected', 'is-ok', 'is-err'));
+        b.classList.add('is-selected');
+      });
+      document.getElementById('m06VerifyBtn').addEventListener('click', () => {
+        if (m06Round !== 1) return;
+        Object.keys(expectedR1).forEach(obj => {
+          const picked = document.getElementById('m06LogGrid').querySelector(`[data-log="${obj}"].is-selected`);
+          if (!picked) return;
+          picked.classList.remove('is-selected');
+          picked.classList.add(m06Log[obj] === expectedR1[obj] ? 'is-ok' : 'is-err');
+        });
+      });
+
+      /* M07 Dynamic Final State: EXACTLY 1 object moved from State 2, rail choices shown */
+      const m07Base = { key: 'drawer', cables: 'drawer', coins: 'drawer', card: 'drawer', charger: 'desk', pen: 'desk' };
+      const m07Pos = { ...m07Base };
+      let m07MovedKey = null;
+
+      function renderM07Buttons() {
+        const wrap = document.getElementById('m07MoveButtons');
+        wrap.innerHTML = '';
+        [{ id: 1, item: 'cable', prop: 'cables' }, { id: 2, item: 'key', prop: 'key' }, { id: 3, item: 'pen', prop: 'pen' }].forEach(obj => {
+          const btn = document.createElement('button');
+          btn.className = 'choice-btn' + (m07MovedKey === obj.prop ? ' is-selected' : '');
+          btn.type = 'button';
+          const railVal = m01State[obj.id] ? ` (${m01State[obj.id]})` : '';
+          btn.textContent = `${obj.id}. ${obj.item}${railVal}`;
+          btn.disabled = m07MovedKey !== null && m07MovedKey !== obj.prop;
+          btn.addEventListener('click', () => {
+            if (m07Pos[obj.prop] === m07Base[obj.prop]) {
+              m07Pos[obj.prop] = m07Base[obj.prop] === 'drawer' ? 'desk' : 'drawer';
+              m07MovedKey = obj.prop;
+            } else {
+              m07Pos[obj.prop] = m07Base[obj.prop];
+              m07MovedKey = null;
+            }
+            renderM07Buttons();
+            renderM07();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+      function renderM07() {
+        const deskList = [], drawerList = [];
+        const label = { key: '1 key', cables: '2 cables', coins: '3 coins', card: '1 card', charger: '1 charger', pen: '1 pen' };
+        Object.keys(m07Pos).forEach(k => (m07Pos[k] === 'desk' ? deskList : drawerList).push(label[k]));
+        document.getElementById('m07SvgScene').innerHTML = `
+          <svg viewBox="0 0 600 130" style="width:100%;height:auto;display:block;">
+            <rect x="10" y="16" width="280" height="98" rx="10" fill="#F0FDFA" stroke="#0B2545" stroke-width="2"/>
+            <text x="150" y="38" text-anchor="middle" font-family="IBM Plex Mono" font-size="12" font-weight="700" fill="#0B2545">desk</text>
+            <text x="150" y="72" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="12" fill="#334155">${deskList.join(' · ') || '0'}</text>
+            <rect x="310" y="16" width="280" height="98" rx="10" fill="#F8FAFC" stroke="#0B2545" stroke-width="2"/>
+            <text x="450" y="38" text-anchor="middle" font-family="IBM Plex Mono" font-size="12" font-weight="700" fill="#0B2545">drawer</text>
+            <text x="450" y="72" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="12" fill="#334155">${drawerList.join(' · ') || '0'}</text>
+          </svg>`;
+        document.getElementById('m07KeyLine').textContent = m07Pos.key === 'drawer'
+          ? 'Here it is! The key is in the drawer.'
+          : 'Here it is! The key is on the desk.';
+      }
+      renderM07Buttons();
+      renderM07();
+      document.getElementById('m07KeyRevealBtn').addEventListener('click', () => {
+        if (!document.body.classList.contains('teacher-mode')) return;
+        const el = document.getElementById('m07KeyLine');
+        el.style.display = el.style.display === 'none' ? 'inline-flex' : 'none';
+      });
+      document.getElementById('m07CanDoToggle').addEventListener('click', () => {
+        const b = document.getElementById('m07CanDoBox');
+        b.style.display = b.style.display === 'none' ? 'block' : 'none';
+      });
+    })();
+  </script>
+</body>
+</html>

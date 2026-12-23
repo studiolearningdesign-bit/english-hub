@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A11-U03-L01 &middot; Explore Lab | L&amp;D Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-950: #071527; --navy-800: #0B2545; --teal-800: #0F766E; --teal-700: #007A87; --teal-50: #F0FDFA;
+      --gold-600: #B57C00; --gold-500: #D4A843; --gold-100: #FEF8EB; --gold-border: rgba(212,168,67,0.35);
+      --white: #FFFFFF; --slate-50: #F8FAFC; --slate-100: #F1F5F9; --slate-200: #E2E8F0; --slate-300: #CBD5E1; --slate-600: #475569; --slate-900: #0A192F;
+      --ok-700: #15803D; --ok-50: #F0FDF4; --err-700: #B91C1C; --err-50: #FEF2F2;
+      --radius-sm: 8px; --radius-md: 12px; --radius-lg: 18px; --radius-full: 9999px;
+      --shadow-sm: 0 2px 6px rgba(10,25,47,0.05);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: var(--slate-50); color: var(--slate-900); line-height: 1.55; min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; }
+    .font-mono { font-family: 'IBM Plex Mono', monospace; }
+    .ico { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+    .ico-xl { width: 38px; height: 38px; }
+    .site-header { background: var(--navy-950); border-bottom: 1px solid rgba(212,168,67,0.25); color: var(--white); position: sticky; top: 0; z-index: 100; }
+    .header-inner { max-width: 1040px; margin: 0 auto; padding: 0 24px; height: 66px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .brand-lockup { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; font-size: 13px; font-weight: 700; }
+    .brand-badge { width: 32px; height: 32px; border-radius: 8px; border: 1px solid rgba(212,168,67,0.5); display: inline-flex; align-items: center; justify-content: center; color: var(--gold-500); font-weight: 800; }
+    .icon-btn { width: 36px; height: 36px; border-radius: var(--radius-full); border: 1px solid var(--slate-300); background: var(--white); color: var(--navy-800); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+    .icon-btn:hover { border-color: var(--teal-700); background: var(--teal-50); }
+    .icon-btn-dark { border-color: rgba(255,255,255,0.22); background: rgba(255,255,255,0.06); color: var(--white); }
+    .icon-btn-active { border-color: var(--teal-500); background: var(--teal-800); color: var(--white); }
+    .page-container { max-width: 1040px; width: 100%; margin: 0 auto; padding: 24px 24px 64px; flex: 1; display: flex; flex-direction: column; gap: 20px; }
+    .hero-banner { border-radius: var(--radius-lg); padding: 26px 32px; background: linear-gradient(125deg, #071527 0%, #0B2545 65%, #133E68 100%); color: var(--white); border: 1px solid rgba(212,168,67,0.25); }
+    .hero-code { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--gold-500); margin-bottom: 4px; }
+    .hero-title { font-size: 26px; font-weight: 800; }
+    .part-card { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-lg); padding: 22px; box-shadow: var(--shadow-sm); }
+    .part-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--slate-200); }
+    .part-title { font-size: 16px; font-weight: 800; color: var(--navy-800); font-family: 'IBM Plex Mono', monospace; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .item-box { border: 1px solid var(--slate-200); border-radius: var(--radius-md); background: var(--slate-50); padding: 14px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+    .txt-in { width: 100%; padding: 8px 10px; border: 1px solid var(--slate-300); border-radius: var(--radius-sm); font-family: inherit; font-size: 13px; color: var(--navy-800); background: var(--white); text-align: center; }
+    .txt-in.is-ok { border-color: var(--ok-700); background: var(--ok-50); color: var(--ok-700); }
+    .txt-in.is-err { border-color: var(--err-700); background: var(--err-50); color: var(--err-700); }
+    .sel-in { padding: 7px 10px; border: 1px solid var(--slate-300); border-radius: var(--radius-sm); font-family: inherit; font-size: 13px; color: var(--navy-800); background: var(--white); }
+    .sel-in.is-ok { border-color: var(--ok-700); background: var(--ok-50); color: var(--ok-700); }
+    .sel-in.is-err { border-color: var(--err-700); background: var(--err-50); color: var(--err-700); }
+    .pill-row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; align-items: center; }
+    .choice-btn { padding: 6px 12px; border-radius: var(--radius-full); border: 1px solid var(--slate-300); background: var(--white); color: var(--navy-800); font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .choice-btn.is-selected { background: var(--navy-800); border-color: var(--navy-800); color: var(--white); }
+    .choice-btn.is-ok { background: var(--ok-50); border-color: var(--ok-700); color: var(--ok-700); }
+    .choice-btn.is-err { background: var(--err-50); border-color: var(--err-700); color: var(--err-700); }
+    .row-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border: 1px solid var(--slate-200); border-radius: var(--radius-md); background: var(--slate-50); flex-wrap: wrap; }
+    .example-list { display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: var(--navy-800); }
+    .example-row { padding: 10px 14px; border: 1px solid var(--slate-200); border-radius: var(--radius-sm); background: var(--slate-50); display: flex; gap: 12px; align-items: center; }
+    .example-tag { font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 700; color: var(--teal-800); min-width: 34px; }
+    .teacher-key-box { display: none; margin-top: 14px; background: var(--gold-100); border: 1px solid var(--gold-border); border-radius: var(--radius-md); padding: 12px 14px; font-size: 12.5px; color: var(--navy-800); }
+    body.teacher-mode .teacher-key-box { display: block; }
+    .photo-fill { width: 100%; height: 112px; object-fit: cover; border-radius: var(--radius-sm); border: 1px solid var(--slate-200); display: block; }
+    .site-footer { background: var(--navy-950); color: var(--slate-300); padding: 18px 24px; font-size: 12px; margin-top: auto; }
+    .footer-inner { max-width: 1040px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(7,21,39,0.62); display: none; align-items: center; justify-content: center; z-index: 300; }
+    .modal-backdrop.is-open { display: flex; }
+    .modal-card { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-lg); padding: 22px; width: 320px; text-align: center; }
+    @media (max-width: 720px) { .grid-3 { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 480px) { .grid-3 { grid-template-columns: 1fr; } }
+    @media print {
+      .teacher-key-box, body.teacher-mode .teacher-key-box, .site-header, .site-footer, .icon-btn { display: none !important; }
+      body { background: #FFFFFF; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-lockup">
+        <span class="brand-badge">LD</span>
+        <span>Learning &amp; Development Studio</span>
+      </div>
+      <div class="pill-row">
+        <a href="./index.html" class="icon-btn icon-btn-dark" aria-label="Back" title="Back"><svg class="ico" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></a>
+        <button id="teacherPinBtn" class="icon-btn icon-btn-dark" type="button" aria-label="Teacher"><svg class="ico" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <section class="hero-banner">
+      <div class="hero-code">A1.1 &middot; U03 &middot; L01</div>
+      <h1 class="hero-title">Explore &middot; The Junk Drawer</h1>
+    </section>
+
+    <!-- PART 01 -->
+    <section class="part-card">
+      <div class="part-head">
+        <span class="part-title">01</span>
+        <div class="pill-row">
+          <button class="icon-btn" id="p1Check" type="button" aria-label="Check"><svg class="ico" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></button>
+          <button class="icon-btn" id="p1Retry" type="button" aria-label="Retry"><svg class="ico" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
+        </div>
+      </div>
+      <div class="grid-3" id="p1Grid"></div>
+      <div class="teacher-key-box"><strong>Clave 01:</strong> drawer &middot; desk &middot; key &middot; coin &middot; charger &middot; cable</div>
+    </section>
+
+    <!-- PART 02 (two selectors: qty+item + location) -->
+    <section class="part-card">
+      <div class="part-head">
+        <span class="part-title">02</span>
+        <div class="pill-row">
+          <button class="icon-btn" id="p2Check" type="button" aria-label="Check"><svg class="ico" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></button>
+          <button class="icon-btn" id="p2Retry" type="button" aria-label="Retry"><svg class="ico" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;" id="p2List"></div>
+      <div class="teacher-key-box"><strong>Clave 02:</strong> e01: 1 key + on the desk &middot; e02: 2 pens + in the drawer &middot; e03: 3 coins + in the drawer &middot; e04: 1 charger + on the desk</div>
+    </section>
+
+    <!-- PART 03 (4 micro-scenes, item 3 exact per Romo #9) -->
+    <section class="part-card">
+      <div class="part-head">
+        <span class="part-title">03</span>
+        <div class="pill-row">
+          <button class="icon-btn" id="p3Check" type="button" aria-label="Check"><svg class="ico" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></button>
+          <button class="icon-btn" id="p3Retry" type="button" aria-label="Retry"><svg class="ico" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;" id="p3List"></div>
+      <div class="teacher-key-box"><strong>Clave 03:</strong> 1) is &middot; 2) are &middot; 3) The &middot; 4) isn&rsquo;t</div>
+    </section>
+
+    <!-- PART 04 (Examples only, NO Check, SVG Hide/Show self-review) -->
+    <section class="part-card">
+      <div class="part-head">
+        <span class="part-title">04</span>
+        <button class="icon-btn" id="p4Toggle" type="button" aria-label="Hide or show"><svg class="ico" viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+      </div>
+      <div class="example-list" id="p4Examples">
+        <div class="example-row"><span class="example-tag">[1]</span><span>There is one key in the drawer.</span></div>
+        <div class="example-row"><span class="example-tag">[2+]</span><span>There are two pens on the desk.</span></div>
+        <div class="example-row"><span class="example-tag">[&rarr;]</span><span>There is a key on the desk. The key is on the desk.</span></div>
+        <div class="example-row"><span class="example-tag">[?]</span><span>Is there a key in the drawer? &mdash; Yes, there is. / No, there isn&rsquo;t.</span></div>
+        <div class="example-row"><span class="example-tag">[?]</span><span>Are there two pens in the drawer? &mdash; Yes, there are. / No, there aren&rsquo;t.</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Learning &amp; Development Studio &middot; Educate &bull; Design &bull; Grow</span>
+      <span>A11-U03-L01 &middot; Explore</span>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="pinModal">
+    <div class="modal-card">
+      <h3 style="margin-bottom:10px;color:var(--navy-800);">Teacher PIN</h3>
+      <input id="pinInput" class="txt-in" type="password" inputmode="numeric" style="margin-bottom:12px;">
+      <div class="pill-row">
+        <button class="choice-btn is-selected" id="pinOk" type="button">OK</button>
+        <button class="choice-btn" id="pinCancel" type="button">&times;</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const TEACHER_PIN_HASHES = ['d21f960d', '745058e0'], AUTH_KEY = 'ld-coordinator-auth';
+      function isValidTeacherPin(pin) {
+        let h = 2166136261;
+        for (let i = 0; i < pin.length; i++) { h ^= pin.charCodeAt(i); h = Math.imul(h, 16777619); }
+        return TEACHER_PIN_HASHES.includes((h >>> 0).toString(16));
+      }
+      if (sessionStorage.getItem(AUTH_KEY) === 'granted') {
+        document.body.classList.add('teacher-mode');
+        document.getElementById('teacherPinBtn').classList.add('icon-btn-active');
+      }
+      const pinModal = document.getElementById('pinModal');
+      document.getElementById('teacherPinBtn').addEventListener('click', () => {
+        if (document.body.classList.contains('teacher-mode')) {
+          sessionStorage.removeItem(AUTH_KEY);
+          document.body.classList.remove('teacher-mode');
+          document.getElementById('teacherPinBtn').classList.remove('icon-btn-active');
+          return;
+        }
+        pinModal.classList.add('is-open');
+      });
+      document.getElementById('pinCancel').addEventListener('click', () => pinModal.classList.remove('is-open'));
+      document.getElementById('pinOk').addEventListener('click', () => {
+        if (isValidTeacherPin((document.getElementById('pinInput').value || '').trim())) {
+          sessionStorage.setItem(AUTH_KEY, 'granted');
+          document.body.classList.add('teacher-mode');
+          document.getElementById('teacherPinBtn').classList.add('icon-btn-active');
+          pinModal.classList.remove('is-open');
+        }
+      });
+
+      let currentAudio = null;
+      function pulseAudioBtn(btn, file) {
+        if (btn) {
+          btn.style.boxShadow = '0 0 0 3px rgba(212,168,67,0.35)';
+          setTimeout(() => { btn.style.boxShadow = ''; }, 650);
+        }
+        if (file) {
+          try {
+            if (currentAudio) { currentAudio.pause(); currentAudio = null; }
+            const a = new Audio('./audio/' + file);
+            currentAudio = a;
+            a.play().catch(() => {});
+          } catch (_) {}
+        }
+      }
+
+      const SVG = {
+        drawer: '<img class="photo-fill" src="./img/f04-drawer.png" alt="">',
+        desk: '<img class="photo-fill" src="./img/f05-desk.png" alt="">',
+        key: '<img class="photo-fill" src="./img/f02-key.png" alt="">',
+        coin: '<img class="photo-fill" src="./img/f06-coin.png" alt="">',
+        charger: '<img class="photo-fill" src="./img/f07-charger.png" alt="">',
+        cable: '<img class="photo-fill" src="./img/f01-cable.png" alt="">'
+      };
+
+      /* Part 01 */
+      const p1Words = ['drawer', 'desk', 'key', 'coin', 'charger', 'cable'];
+      function renderP1() {
+        document.getElementById('p1Grid').innerHTML = p1Words.map((w, i) => `
+          <div class="item-box">${SVG[w]}<input class="txt-in" id="p1-${i}" type="text" autocomplete="off" aria-label="${i+1}"></div>`).join('');
+      }
+      renderP1();
+      document.getElementById('p1Check').addEventListener('click', () => {
+        p1Words.forEach((w, i) => {
+          const el = document.getElementById('p1-' + i);
+          const ok = el.value.trim().toLowerCase() === w;
+          el.classList.remove('is-ok', 'is-err');
+          el.classList.add(ok ? 'is-ok' : 'is-err');
+        });
+      });
+      document.getElementById('p1Retry').addEventListener('click', renderP1);
+
+      /* Part 02 */
+      const p2Data = [
+        { qtyOpts: ['1 key', '2 keys', '1 card'], ansQty: '1 key', ansLoc: 'on the desk' },
+        { qtyOpts: ['1 pen', '2 pens', '2 coins'], ansQty: '2 pens', ansLoc: 'in the drawer' },
+        { qtyOpts: ['2 coins', '3 coins', '3 cards'], ansQty: '3 coins', ansLoc: 'in the drawer' },
+        { qtyOpts: ['1 cable', '1 charger', '2 chargers'], ansQty: '1 charger', ansLoc: 'on the desk' }
+      ];
+      function renderP2() {
+        document.getElementById('p2List').innerHTML = p2Data.map((it, i) => `
+          <div class="row-item">
+            <div class="pill-row">
+              <span class="font-mono" style="font-size:12px;font-weight:700;">${i + 1}</span>
+              <button class="icon-btn" type="button" data-eplay="${i}" aria-label="Play"><svg class="ico" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg></button>
+            </div>
+            <div class="pill-row">
+              <select class="sel-in" id="p2q-${i}"><option value="">&mdash;</option>${it.qtyOpts.map(o => `<option value="${o}">${o}</option>`).join('')}</select>
+              <select class="sel-in" id="p2l-${i}"><option value="">&mdash;</option><option value="in the drawer">in the drawer</option><option value="on the desk">on the desk</option></select>
+            </div>
+          </div>`).join('');
+      }
+      renderP2();
+      document.getElementById('p2List').addEventListener('click', e => {
+        const b = e.target.closest('[data-eplay]');
+        if (b) pulseAudioBtn(b, `a11-u03-l01-e0${Number(b.dataset.eplay) + 1}.mp3`);
+      });
+      document.getElementById('p2Check').addEventListener('click', () => {
+        p2Data.forEach((it, i) => {
+          const q = document.getElementById('p2q-' + i), l = document.getElementById('p2l-' + i);
+          q.classList.remove('is-ok', 'is-err'); q.classList.add(q.value === it.ansQty ? 'is-ok' : 'is-err');
+          l.classList.remove('is-ok', 'is-err'); l.classList.add(l.value === it.ansLoc ? 'is-ok' : 'is-err');
+        });
+      });
+      document.getElementById('p2Retry').addEventListener('click', renderP2);
+
+      /* Part 03 */
+      const p3Data = [
+        { tag: '[1]', text: 'There ___ one card on the desk.', opts: ['is', 'are', "isn't"], ans: 'is' },
+        { tag: '[2]', text: 'There ___ two cables in the drawer.', opts: ['is', 'are', "aren't"], ans: 'are' },
+        { tag: '[→]', text: 'There is a key on the desk. Look! ___ key is on the desk.', opts: ['The', 'A', 'Two'], ans: 'The' },
+        { tag: '[0]', text: 'Is there a coin in the drawer? — No, there ___.', opts: ['is', "isn't", "aren't"], ans: "isn't" }
+      ];
+      const p3Sel = {};
+      function renderP3() {
+        Object.keys(p3Sel).forEach(k => delete p3Sel[k]);
+        document.getElementById('p3List').innerHTML = p3Data.map((it, i) => `
+          <div class="row-item">
+            <div><span class="font-mono" style="font-size:11px;font-weight:700;color:var(--teal-800);margin-right:8px;">${it.tag}</span><span style="font-size:13.5px;font-weight:600;">${it.text}</span></div>
+            <div class="pill-row">${it.opts.map(o => `<button class="choice-btn" type="button" data-p3i="${i}" data-p3v="${o}">${o}</button>`).join('')}</div>
+          </div>`).join('');
+      }
+      renderP3();
+      document.getElementById('p3List').addEventListener('click', e => {
+        const b = e.target.closest('[data-p3i]');
+        if (!b) return;
+        const i = b.dataset.p3i;
+        p3Sel[i] = b.dataset.p3v;
+        document.querySelectorAll(`[data-p3i="${i}"]`).forEach(x => x.classList.remove('is-selected', 'is-ok', 'is-err'));
+        b.classList.add('is-selected');
+      });
+      document.getElementById('p3Check').addEventListener('click', () => {
+        p3Data.forEach((it, i) => {
+          const picked = document.querySelector(`[data-p3i="${i}"].is-selected`);
+          if (!picked) return;
+          picked.classList.remove('is-selected');
+          picked.classList.add(p3Sel[i] === it.ans ? 'is-ok' : 'is-err');
+        });
+      });
+      document.getElementById('p3Retry').addEventListener('click', renderP3);
+
+      /* Part 04 Hide/Show self-review */
+      document.getElementById('p4Toggle').addEventListener('click', () => {
+        const el = document.getElementById('p4Examples');
+        el.style.display = el.style.display === 'none' ? 'flex' : 'none';
+      });
+    })();
+  </script>
+</body>
+</html>
