@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>A11-U03-L01 &middot; Explore Lab | L&amp;D Studio</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="../../../assets/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -34,19 +35,23 @@
     .header-back-link { color: #E2E8F0; text-decoration: none; font-size: 13px; font-weight: 600; white-space: nowrap; }
     .icon-btn { width: 36px; height: 36px; border-radius: var(--radius-full); border: 1px solid var(--slate-300); background: var(--white); color: var(--navy-800); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
     .icon-btn:hover { border-color: var(--teal-700); background: var(--teal-50); }
+    .action-btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border-radius: var(--radius-full); border: 1px solid var(--slate-300); background: var(--white); color: var(--navy-800); font-family: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .action-btn:hover { border-color: var(--teal-700); color: var(--teal-800); background: var(--teal-50); }
+    .action-btn.is-primary { background: var(--navy-800); border-color: var(--navy-800); color: var(--white); }
     .page-container { max-width: 1120px; width: 100%; margin: 0 auto; padding: 28px 24px 64px; flex: 1; display: flex; flex-direction: column; gap: 20px; }
     .hero-banner {
-      border-radius: var(--radius-lg); min-height: 225px; display: flex; flex-direction: column; justify-content: flex-end;
+      border-radius: var(--radius-lg); min-height: 215px; display: flex; flex-direction: column; justify-content: flex-end;
       padding: 36px 40px; color: var(--white); border: 1px solid rgba(212,168,67,0.24);
       background:
-        linear-gradient(120deg, rgba(7,21,39,0.90) 0%, rgba(0,31,84,0.72) 55%, rgba(19,62,104,0.40) 100%),
-        url('./img/f10-clean.png') center 48%/cover no-repeat;
+        linear-gradient(120deg, rgba(7,21,39,0.92) 0%, rgba(0,31,84,0.74) 55%, rgba(19,62,104,0.44) 100%),
+        url('./img/f10-clean.jpg') center 48%/cover no-repeat;
     }
     .hero-code { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--gold-500); margin-bottom: 6px; letter-spacing: 0.06em; }
     .hero-title { font-size: clamp(1.75rem, 3vw, 2.35rem); font-weight: 800; line-height: 1.15; }
     .part-card { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-lg); padding: 26px; box-shadow: var(--shadow-sm); }
-    .part-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--slate-200); }
-    .part-title { font-size: 16px; font-weight: 800; color: var(--navy-800); font-family: 'IBM Plex Mono', monospace; }
+    .part-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--slate-200); }
+    .part-title { font-size: 15px; font-weight: 800; color: var(--navy-800); font-family: 'IBM Plex Mono', monospace; }
+    .part-sub { font-size: 13px; color: var(--slate-600); margin-bottom: 14px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
     .item-box { border: 1px solid var(--slate-200); border-radius: var(--radius-md); background: var(--slate-50); padding: 14px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
     .txt-in { width: 100%; padding: 8px 10px; border: 1px solid var(--slate-300); border-radius: var(--radius-sm); font-family: inherit; font-size: 13px; color: var(--navy-800); background: var(--white); text-align: center; }
@@ -69,13 +74,28 @@
     .photo-fill { width: 100%; height: 112px; object-fit: cover; border-radius: var(--radius-sm); border: 1px solid var(--slate-200); display: block; }
     .site-footer { background: var(--navy-950); color: #E2E8F0; padding: 26px 24px; border-top: 1px solid rgba(212,168,67,0.25); font-size: 0.82rem; margin-top: auto; }
     .footer-inner { max-width: 1120px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .footer-brand { display: inline-flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .footer-logo-wrap { display: inline-flex; align-items: center; height: 36px; overflow: hidden; flex-shrink: 0; }
+    .footer-logo-white { height: 68px; width: auto; object-fit: contain; margin: -16px 0; display: block; }
     .modal-backdrop { position: fixed; inset: 0; background: rgba(7,21,39,0.62); display: none; align-items: center; justify-content: center; z-index: 300; }
     .modal-backdrop.is-open { display: flex; }
     .modal-card { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-lg); padding: 22px; width: 320px; text-align: center; }
-    @media (max-width: 720px) { .grid-3 { grid-template-columns: 1fr 1fr; } }
-    @media (max-width: 480px) { .grid-3 { grid-template-columns: 1fr; } .brand-course-label, .brand-divider { display: none; } }
+    @media (max-width: 720px) {
+      .header-inner { height: auto; padding: 10px 16px; flex-wrap: wrap; }
+      .brand-course-label, .brand-divider { display: none; }
+      .header-actions { gap: 12px; }
+      .hero-banner { padding: 26px 22px; min-height: 185px; }
+      .grid-3 { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 480px) {
+      .grid-3 { grid-template-columns: 1fr; }
+      .page-container { padding: 18px 14px 48px; }
+      .part-card { padding: 18px 14px; }
+      .header-actions { gap: 10px; }
+      .header-teacher-link, .header-back-link { font-size: 12px; }
+    }
     @media print {
-      .teacher-key-box, body.teacher-mode .teacher-key-box, .site-header, .site-footer, .icon-btn { display: none !important; }
+      .teacher-key-box, body.teacher-mode .teacher-key-box, .site-header, .site-footer, .icon-btn, .action-btn { display: none !important; }
       body { background: #FFFFFF; }
     }
   </style>
@@ -106,12 +126,13 @@
     <!-- PART 01 -->
     <section class="part-card">
       <div class="part-head">
-        <span class="part-title">01</span>
+        <span class="part-title">Part 01 &middot; Label the Objects</span>
         <div class="pill-row">
-          <button class="icon-btn" id="p1Check" type="button" aria-label="Check"><svg class="ico" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></button>
-          <button class="icon-btn" id="p1Retry" type="button" aria-label="Retry"><svg class="ico" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
+          <button class="action-btn is-primary" id="p1Check" type="button"><svg class="ico" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>Check</span></button>
+          <button class="action-btn" id="p1Retry" type="button"><svg class="ico" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>Retry</span></button>
         </div>
       </div>
+      <p class="part-sub">Look at each photo and write the English word.</p>
       <div class="grid-3" id="p1Grid"></div>
       <div class="teacher-key-box"><strong>Clave 01:</strong> drawer &middot; desk &middot; key &middot; coin &middot; charger &middot; cable</div>
     </section>
@@ -119,35 +140,38 @@
     <!-- PART 02 (two selectors: qty+item + location) -->
     <section class="part-card">
       <div class="part-head">
-        <span class="part-title">02</span>
+        <span class="part-title">Part 02 &middot; Listen &amp; Locate</span>
         <div class="pill-row">
-          <button class="icon-btn" id="p2Check" type="button" aria-label="Check"><svg class="ico" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></button>
-          <button class="icon-btn" id="p2Retry" type="button" aria-label="Retry"><svg class="ico" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
+          <button class="action-btn is-primary" id="p2Check" type="button"><svg class="ico" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>Check</span></button>
+          <button class="action-btn" id="p2Retry" type="button"><svg class="ico" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>Retry</span></button>
         </div>
       </div>
+      <p class="part-sub">Play each clip and choose the count/object and where it is.</p>
       <div style="display:flex;flex-direction:column;gap:10px;" id="p2List"></div>
       <div class="teacher-key-box"><strong>Clave 02:</strong> e01: 1 key + on the desk &middot; e02: 2 pens + in the drawer &middot; e03: 3 coins + in the drawer &middot; e04: 1 charger + on the desk</div>
     </section>
 
-    <!-- PART 03 (4 micro-scenes, item 3 exact per Romo #9) -->
+    <!-- PART 03 -->
     <section class="part-card">
       <div class="part-head">
-        <span class="part-title">03</span>
+        <span class="part-title">Part 03 &middot; Complete the Scene</span>
         <div class="pill-row">
-          <button class="icon-btn" id="p3Check" type="button" aria-label="Check"><svg class="ico" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></button>
-          <button class="icon-btn" id="p3Retry" type="button" aria-label="Retry"><svg class="ico" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
+          <button class="action-btn is-primary" id="p3Check" type="button"><svg class="ico" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>Check</span></button>
+          <button class="action-btn" id="p3Retry" type="button"><svg class="ico" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>Retry</span></button>
         </div>
       </div>
+      <p class="part-sub">Choose the best option for each sentence.</p>
       <div style="display:flex;flex-direction:column;gap:10px;" id="p3List"></div>
       <div class="teacher-key-box"><strong>Clave 03:</strong> 1) is &middot; 2) are &middot; 3) The &middot; 4) isn&rsquo;t</div>
     </section>
 
-    <!-- PART 04 (Examples only, NO Check, SVG Hide/Show self-review) -->
+    <!-- PART 04 (Examples only, NO Check, Show/Hide self-review) -->
     <section class="part-card">
       <div class="part-head">
-        <span class="part-title">04</span>
-        <button class="icon-btn" id="p4Toggle" type="button" aria-label="Hide or show"><svg class="ico" viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+        <span class="part-title">Part 04 &middot; Language Reference</span>
+        <button class="action-btn" id="p4Toggle" type="button"><svg class="ico" viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Show / Hide</span></button>
       </div>
+      <p class="part-sub">Read the models aloud, then hide them to test yourself.</p>
       <div class="example-list" id="p4Examples">
         <div class="example-row"><span class="example-tag">[1]</span><span>There is one key in the drawer.</span></div>
         <div class="example-row"><span class="example-tag">[2+]</span><span>There are two pens on the desk.</span></div>
@@ -160,7 +184,12 @@
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <span>Learning &amp; Development Studio &middot; Educate &bull; Design &bull; Grow</span>
+      <div class="footer-brand">
+        <span class="footer-logo-wrap">
+          <img src="../../../assets/logo-white-lockup.webp" alt="Learning &amp; Development Studio" class="footer-logo-white">
+        </span>
+        <span><strong>Learning &amp; Development Studio</strong> &middot; Educate &bull; Design &bull; Grow</span>
+      </div>
       <span>A11-U03-L01 &middot; Explore</span>
     </div>
   </footer>
@@ -225,12 +254,12 @@
       }
 
       const SVG = {
-        drawer: '<img class="photo-fill" src="./img/f04-drawer.png" alt="">',
-        desk: '<img class="photo-fill" src="./img/f05-desk.png" alt="">',
-        key: '<img class="photo-fill" src="./img/f02-key.png" alt="">',
-        coin: '<img class="photo-fill" src="./img/f06-coin.png" alt="">',
-        charger: '<img class="photo-fill" src="./img/f07-charger.png" alt="">',
-        cable: '<img class="photo-fill" src="./img/f01-cable.png" alt="">'
+        drawer: '<img class="photo-fill" src="./img/f04-drawer.jpg" alt="">',
+        desk: '<img class="photo-fill" src="./img/f05-desk.jpg" alt="">',
+        key: '<img class="photo-fill" src="./img/f02-key.jpg" alt="">',
+        coin: '<img class="photo-fill" src="./img/f06-coin.jpg" alt="">',
+        charger: '<img class="photo-fill" src="./img/f07-charger.jpg" alt="">',
+        cable: '<img class="photo-fill" src="./img/f01-cable.jpg" alt="">'
       };
 
       /* Part 01 */
