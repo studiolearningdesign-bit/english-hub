@@ -3,163 +3,692 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>A11-U03-L01 &middot; The Junk Drawer | English Hub &middot; L&amp;D Studio</title>
+  <title>A1.1-U03-L01 &middot; The Junk Drawer | English Hub &middot; L&amp;D Studio</title>
   <link rel="icon" type="image/png" sizes="64x64" href="../../../assets/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --navy-950: #071527; --navy-900: #001F54; --navy-800: #0B2545; --navy-700: #133E68;
-      --teal-800: #0F766E; --teal-700: #007A87; --teal-500: #14B8A6; --teal-300: #4DD0E1; --teal-50: #F0FDFA;
-      --gold-600: #B57C00; --gold-500: #D4A843; --gold-400: #E5A922; --gold-100: #FEF8EB; --gold-border: rgba(212, 168, 67, 0.35);
-      --white: #FFFFFF; --slate-50: #F8FAFC; --slate-100: #F1F5F9; --slate-200: #E2E8F0; --slate-300: #CBD5E1; --slate-500: #64748B; --slate-600: #475569; --slate-700: #334155; --slate-800: #1E293B; --slate-900: #0A192F;
-      --ok-700: #15803D; --ok-50: #F0FDF4; --danger-600: #DC2626; --danger-50: #FEF2F2;
-      --radius-sm: 8px; --radius-md: 12px; --radius-lg: 18px; --radius-full: 9999px;
-      --shadow-sm: 0 2px 6px rgba(10, 25, 47, 0.05); --shadow-md: 0 10px 26px -6px rgba(10, 25, 47, 0.09);
+      --navy-950: #071527;
+      --navy-900: #001F54;
+      --navy-800: #0B2545;
+      --navy-700: #133E68;
+      --teal-800: #0F766E;
+      --teal-700: #007A87;
+      --teal-500: #14B8A6;
+      --teal-300: #4DD0E1;
+      --teal-50: #F0FDFA;
+      --gold-600: #B57C00;
+      --gold-500: #D4A843;
+      --gold-400: #E5A922;
+      --gold-100: #FEF8EB;
+      --gold-border: rgba(212, 168, 67, 0.35);
+      --white: #FFFFFF;
+      --slate-50: #F8FAFC;
+      --slate-100: #F1F5F9;
+      --slate-200: #E2E8F0;
+      --slate-300: #CBD5E1;
+      --slate-400: #94A3B8;
+      --slate-500: #64748B;
+      --slate-600: #475569;
+      --slate-700: #334155;
+      --slate-800: #1E293B;
+      --slate-900: #0A192F;
+      --ok-700: #15803D;
+      --ok-50: #F0FDF4;
+      --danger-600: #DC2626;
+      --danger-50: #FEF2F2;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-full: 9999px;
+      --shadow-sm: 0 2px 6px rgba(10, 25, 47, 0.05);
+      --shadow-md: 0 10px 26px -6px rgba(10, 25, 47, 0.09);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: var(--slate-50); color: var(--slate-900); line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
-    .font-mono { font-family: 'IBM Plex Mono', monospace; }
-    .svg-ico { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; display: inline-block; vertical-align: middle; }
-    .svg-ico-lg { width: 24px; height: 24px; }
-    .svg-ico-xl { width: 38px; height: 38px; }
 
-    /* OFFICIAL HEADER (1:1 parity with A1.1/u01/the-story-behind-your-name) */
-    .site-header { background: var(--navy-950); border-bottom: 1px solid rgba(212, 168, 67, 0.25); color: var(--white); position: sticky; top: 0; z-index: 100; }
-    .header-inner { max-width: 1120px; margin: 0 auto; padding: 0 24px; height: 68px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
-    .brand-lockup { display: inline-flex; align-items: center; gap: 14px; text-decoration: none; color: inherit; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--slate-50);
+      color: var(--slate-900);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-mono { font-family: 'IBM Plex Mono', monospace; }
+
+    /* === HEADER (PRE-A1 L01 PARITY · 1120px ALIGNED AXIS) === */
+    .site-header {
+      background: var(--navy-950);
+      border-bottom: 1px solid rgba(212, 168, 67, 0.25);
+      color: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 68px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: inherit;
+      min-width: 0;
+    }
     .brand-logo-wrap { display: inline-flex; align-items: center; height: 46px; overflow: hidden; flex-shrink: 0; }
     .brand-logo-white { height: 84px; width: auto; object-fit: contain; margin: -19px 0; display: block; }
-    .brand-divider { width: 1px; height: 20px; background: rgba(255, 255, 255, 0.18); }
+    .brand-divider { width: 1px; height: 20px; background: rgba(255, 255, 255, 0.18); flex-shrink: 0; }
     .brand-course-label { font-size: 13px; font-weight: 600; color: var(--slate-200); white-space: nowrap; }
     .header-actions { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
-    .header-student-btn, .header-teacher-link { background: none; border: none; font-family: inherit; font-size: 13px; cursor: pointer; padding: 4px 0; }
-    .header-student-btn { color: var(--slate-200); font-weight: 500; }
-    .header-teacher-link { color: var(--gold-500); font-weight: 700; }
+    .header-student-btn {
+      background: none; border: none; color: var(--slate-200); font-family: inherit;
+      font-size: 13px; font-weight: 500; cursor: pointer; padding: 4px 0; transition: color 0.15s;
+    }
+    .header-student-btn:hover { color: var(--white); }
+    .header-teacher-link {
+      background: none; border: none; color: var(--gold-500); font-family: inherit;
+      font-size: 13px; font-weight: 700; cursor: pointer; padding: 4px 0; transition: color 0.15s;
+    }
+    .header-teacher-link:hover { color: var(--gold-400); }
     .header-teacher-link.is-active { color: var(--teal-300); }
     .header-back-link { color: var(--slate-200); text-decoration: none; font-size: 13px; font-weight: 600; white-space: nowrap; }
+    .header-back-link:hover { color: var(--white); }
 
-    /* OFFICIAL HERO (clean, exact min-height & padding, ZERO pills inside hero) */
-    .page-container { max-width: 1120px; width: 100%; margin: 0 auto; padding: 28px 24px 64px; flex: 1; }
-    .workspace-hero-banner {
-      position: relative; border-radius: var(--radius-lg); overflow: hidden; min-height: 225px; display: flex; align-items: flex-end;
-      padding: 36px 40px; margin-bottom: 24px; color: var(--white);
-      background:
-        linear-gradient(120deg, rgba(7, 21, 39, 0.90) 0%, rgba(0, 31, 84, 0.72) 55%, rgba(19, 62, 104, 0.40) 100%),
-        url('./img/f10-clean.png') center 48%/cover no-repeat;
-      border: 1px solid rgba(212, 168, 67, 0.24); box-shadow: var(--shadow-md);
+    /* === CONTAINER & HERO (PRE-A1 L01 PARITY) === */
+    .page-container {
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 28px 24px 64px;
+      flex: 1;
     }
-    .hero-title { font-size: clamp(1.75rem, 3.2vw, 2.45rem); font-weight: 800; line-height: 1.15; margin-bottom: 10px; }
+    .workspace-hero-banner {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      min-height: 215px;
+      display: flex;
+      align-items: flex-end;
+      padding: 36px 40px;
+      margin-bottom: 24px;
+      background-color: var(--navy-900);
+      background-image:
+        linear-gradient(120deg, rgba(7, 21, 39, 0.92) 0%, rgba(0, 31, 84, 0.72) 55%, rgba(19, 62, 104, 0.42) 100%),
+        url('./img/f09-messy.jpg');
+      background-size: cover;
+      background-position: center 45%;
+      border: 1px solid rgba(212, 168, 67, 0.24);
+      box-shadow: var(--shadow-md);
+      color: var(--white);
+    }
+    .hero-content { max-width: 720px; position: relative; z-index: 2; }
+    .hero-title {
+      font-size: clamp(1.75rem, 3.2vw, 2.45rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+      color: var(--white);
+    }
     .hero-title span { color: var(--gold-500); }
-    .hero-subtitle { font-size: 1rem; color: var(--slate-200); max-width: 60ch; }
+    .hero-subtitle { font-size: 0.98rem; color: var(--slate-200); max-width: 60ch; }
 
-    /* OFFICIAL SEGMENTED BAR */
-    .module-nav-grid { display: flex; gap: 4px; background: var(--slate-100); border: 1px solid var(--slate-200); padding: 5px; border-radius: var(--radius-md); margin-bottom: 20px; overflow-x: auto; }
-    .module-tab { flex: 1 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 7px; background: transparent; border: 1px solid transparent; border-radius: var(--radius-sm); padding: 10px 13px; font-family: inherit; font-size: 0.84rem; font-weight: 600; color: var(--slate-600); cursor: pointer; white-space: nowrap; transition: all .15s ease; }
-    .module-tab .tab-num { font-family: 'IBM Plex Mono', monospace; font-size: 0.76rem; font-weight: 700; color: var(--slate-500); }
-    .module-tab.active { background: var(--white); color: var(--navy-900); box-shadow: var(--shadow-sm); border-color: var(--slate-200); font-weight: 700; }
-    .module-tab.active .tab-num { color: var(--gold-600); }
+    /* === SEGMENTED NAV (01–07) === */
+    .module-nav-grid {
+      display: flex;
+      gap: 4px;
+      background: var(--slate-100);
+      border: 1px solid var(--slate-200);
+      padding: 5px;
+      border-radius: var(--radius-md);
+      margin-bottom: 22px;
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+    .module-tab {
+      flex: 1 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      padding: 10px 13px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--slate-600);
+      cursor: pointer;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+    .module-tab:hover { color: var(--navy-900); background: rgba(255, 255, 255, 0.55); }
+    .module-tab .tab-num { font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; font-weight: 700; color: var(--slate-500); }
+    .module-tab.active {
+      background: var(--white);
+      color: var(--navy-900);
+      box-shadow: var(--shadow-sm);
+      border-color: var(--slate-200);
+      font-weight: 700;
+    }
+    .module-tab.active .tab-num { color: var(--teal-700); }
 
-    /* OFFICIAL SECTION CARD */
+    /* === MODULE PANELS & CLEAN HEADERS (NO GREEN BOX) === */
     .module-panel { display: none; }
-    .module-panel.active { display: block; }
-    .section-card { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-lg); padding: 30px; box-shadow: var(--shadow-sm); margin-bottom: 22px; }
-    .section-kicker { font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; font-weight: 700; color: var(--teal-800); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; }
-    .section-title { font-size: 1.35rem; font-weight: 800; color: var(--navy-900); margin-bottom: 8px; }
-    .section-desc { font-size: 0.94rem; color: var(--slate-600); margin-bottom: 18px; max-width: 72ch; }
-    .scenario-banner { background: var(--teal-50); border: 1px solid rgba(15, 118, 110, 0.22); border-radius: var(--radius-md); padding: 14px 18px; margin-bottom: 20px; font-size: 0.9rem; color: var(--slate-800); }
-    .scenario-banner strong { color: var(--teal-800); }
-    .mod-head-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 16px; }
+    .module-panel.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .screen-header-block { margin-bottom: 20px; }
+    .screen-eyebrow {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--teal-800);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+    .screen-heading {
+      font-size: clamp(1.4rem, 2.4vw, 1.8rem);
+      font-weight: 800;
+      color: var(--navy-900);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+    .screen-lead { font-size: 0.96rem; color: var(--slate-600); max-width: 68ch; }
 
-    /* CONTROLS & BUTTONS */
-    .icon-btn { width: 38px; height: 38px; border-radius: var(--radius-full); border: 1px solid var(--slate-300); background: var(--white); color: var(--navy-800); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: all .15s ease; }
-    .icon-btn:hover:not(:disabled) { border-color: var(--teal-700); color: var(--teal-800); background: var(--teal-50); }
-    .icon-btn:disabled { opacity: 0.45; cursor: not-allowed; }
-    .icon-btn.is-pulsing { border-color: var(--gold-500); background: var(--gold-100); color: var(--gold-600); box-shadow: 0 0 0 3px rgba(212,168,67,0.28); }
-    .pill-row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; align-items: center; }
-    .choice-btn { padding: 7px 15px; border-radius: var(--radius-full); border: 1px solid var(--slate-300); background: var(--white); color: var(--navy-800); font-family: inherit; font-size: 0.84rem; font-weight: 600; cursor: pointer; transition: all .15s ease; }
-    .choice-btn:hover:not(:disabled) { border-color: var(--teal-700); background: var(--teal-50); }
-    .choice-btn:disabled { opacity: 0.4; cursor: not-allowed; }
-    .choice-btn.is-selected { background: var(--navy-800); border-color: var(--navy-800); color: var(--white); }
+    .studio-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 26px 28px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+    }
+    .card-kicker {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--teal-800);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+    .card-title { font-size: 1.1rem; font-weight: 800; color: var(--navy-900); margin-bottom: 6px; }
+    .card-desc { font-size: 0.9rem; color: var(--slate-600); margin-bottom: 16px; max-width: 68ch; }
+    .card-head-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    /* === COLLAPSIBLE TEACHER NOTE ACCORDION (A1.2 + PRE-A1 L01 PARITY) === */
+    .teacher-note-box {
+      display: none;
+      margin-bottom: 20px;
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-md);
+      background: var(--gold-100);
+      overflow: hidden;
+    }
+    body.teacher-mode .teacher-note-box { display: block; }
+    .teacher-note-box > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 13px 18px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--navy-900);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      user-select: none;
+    }
+    .teacher-note-box > summary::-webkit-details-marker { display: none; }
+    .teacher-note-tag {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: var(--navy-900);
+      color: var(--gold-500);
+      padding: 3px 9px;
+      border-radius: var(--radius-full);
+      margin-right: 10px;
+    }
+    .teacher-note-chevron { color: var(--gold-600); font-size: 0.82rem; transition: transform 0.18s ease; }
+    .teacher-note-box[open] .teacher-note-chevron { transform: rotate(180deg); }
+    .teacher-note-body {
+      padding: 14px 18px 18px;
+      border-top: 1px solid var(--gold-border);
+      font-size: 0.86rem;
+      color: var(--slate-800);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 18px;
+    }
+    .teacher-note-body p { margin: 0; line-height: 1.5; }
+    .teacher-note-body .full-row { grid-column: 1 / -1; }
+    .teacher-note-body strong { color: var(--navy-900); }
+    .teacher-only { display: none !important; }
+    body.teacher-mode .teacher-only { display: inline-flex !important; }
+    body.teacher-mode div.teacher-only { display: block !important; }
+
+    /* === BUTTONS & PILLS === */
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .choice-btn {
+      padding: 7px 14px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--slate-300);
+      background: var(--white);
+      color: var(--navy-800);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .choice-btn:hover:not(:disabled) { border-color: var(--teal-700); background: var(--teal-50); color: var(--teal-800); }
+    .choice-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .choice-btn.is-selected { background: var(--navy-900); border-color: var(--navy-900); color: var(--white); }
     .choice-btn.is-ok { background: var(--ok-50); border-color: var(--ok-700); color: var(--ok-700); }
     .choice-btn.is-err { background: var(--danger-50); border-color: var(--danger-600); color: var(--danger-600); }
-    .btn-primary { padding: 9px 18px; border-radius: var(--radius-sm); border: 1px solid var(--navy-900); background: var(--navy-900); color: var(--white); font-family: inherit; font-size: 0.85rem; font-weight: 700; cursor: pointer; }
-    .btn-outline { padding: 9px 18px; border-radius: var(--radius-sm); border: 1px solid var(--slate-300); background: var(--white); color: var(--navy-800); font-family: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
 
-    /* GRIDS & MEDIA */
-    .card-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-    .card-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-    .card-grid-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
-    .item-card { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 16px; display: flex; flex-direction: column; gap: 12px; align-items: center; text-align: center; }
-    .media-stage { width: 100%; height: 132px; background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-sm); overflow: hidden; display: flex; align-items: center; justify-content: center; color: var(--navy-800); }
-    .photo-fill { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: inherit; }
-    .reaction-tag { min-height: 28px; font-size: 12px; font-weight: 600; padding: 4px 12px; border-radius: var(--radius-full); background: var(--slate-100); color: var(--slate-500); border: 1px solid var(--slate-200); display: inline-flex; align-items: center; }
-    .reaction-tag.is-filled { background: var(--gold-100); color: var(--gold-600); border-color: var(--gold-border); }
-    .inline-rail { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 6px 12px; background: var(--slate-100); border: 1px solid var(--slate-200); border-radius: var(--radius-full); font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--navy-800); margin-bottom: 14px; }
+    .btn-brand-primary {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 10px 20px; border-radius: var(--radius-sm);
+      border: 1px solid var(--navy-900); background: var(--navy-900); color: var(--white);
+      font-family: inherit; font-size: 0.86rem; font-weight: 700; cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .btn-brand-primary:hover:not(:disabled) { background: var(--navy-700); border-color: var(--navy-700); }
+    .btn-brand-primary:disabled { opacity: 0.45; cursor: not-allowed; }
 
-    /* FLIP CARDS */
-    .flip-card { perspective: 900px; height: 160px; cursor: pointer; }
-    .flip-inner { position: relative; width: 100%; height: 100%; transition: transform .35s ease; transform-style: preserve-3d; }
-    .flip-card.is-flipped .flip-inner { transform: rotateY(180deg); }
-    .flip-face { position: absolute; inset: 0; backface-visibility: hidden; border: 1px solid var(--slate-200); border-radius: var(--radius-md); background: var(--white); overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 8px; }
-    .flip-back { transform: rotateY(180deg); background: var(--teal-50); border-color: rgba(15,118,110,0.3); }
-    .flip-word { font-size: 16px; font-weight: 800; color: var(--navy-800); }
-    .sub-block { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--slate-200); }
-    .sub-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; gap: 10px; flex-wrap: wrap; }
-    .sub-label { font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem; font-weight: 700; color: var(--teal-800); display: inline-flex; align-items: center; gap: 6px; }
+    .btn-brand-secondary {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 9px 18px; border-radius: var(--radius-sm);
+      border: 1px solid var(--slate-300); background: var(--white); color: var(--navy-800);
+      font-family: inherit; font-size: 0.86rem; font-weight: 600; cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-brand-secondary:hover:not(:disabled) { border-color: var(--teal-700); background: var(--teal-50); color: var(--teal-800); }
+    .btn-brand-secondary:disabled { opacity: 0.45; cursor: not-allowed; }
 
-    /* SCENE & INPUTS */
-    .scene-box { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 18px; margin-bottom: 16px; }
-    .bubble-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
-    .bubble { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--slate-200); border-radius: var(--radius-md); background: var(--white); }
-    .bubble-ico { width: 38px; height: 38px; border-radius: var(--radius-full); background: var(--navy-800); color: var(--gold-500); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .bubble-text { flex: 1; font-size: 14px; font-weight: 600; color: var(--navy-800); }
-    .bubble-text.is-hidden { color: transparent; background: var(--slate-200); border-radius: 6px; user-select: none; height: 22px; }
-    .name-row { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
-    .text-input { padding: 9px 12px; border: 1px solid var(--slate-300); border-radius: var(--radius-sm); font-family: inherit; font-size: 14px; color: var(--navy-800); background: var(--white); width: 240px; max-width: 100%; }
-    .blank-line { width: 100%; padding: 10px 12px; border: 1px solid var(--slate-300); border-radius: var(--radius-sm); font-family: inherit; font-size: 14px; color: var(--navy-800); background: var(--white); }
-    .transcript-box { margin-top: 14px; padding: 14px; border: 1px solid var(--slate-200); border-radius: var(--radius-md); background: var(--slate-50); font-size: 13.5px; color: var(--slate-700); }
+    .audio-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 6px 13px; border-radius: var(--radius-full);
+      border: 1px solid var(--slate-300); background: var(--white); color: var(--navy-900);
+      font-family: inherit; font-size: 0.78rem; font-weight: 700; cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .audio-pill:hover:not(:disabled) { border-color: var(--teal-700); background: var(--teal-50); color: var(--teal-800); }
+    .audio-pill:disabled { opacity: 0.45; cursor: not-allowed; }
+    .audio-pill.is-playing { border-color: var(--gold-500); background: var(--gold-100); color: var(--gold-600); }
+    .audio-pill-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--teal-700); flex-shrink: 0; }
+    .audio-pill.is-playing .audio-pill-dot { background: var(--gold-600); }
+
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 12px; border-radius: var(--radius-full);
+      background: var(--slate-100); border: 1px solid var(--slate-200);
+      font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; font-weight: 700; color: var(--slate-600);
+    }
+    .status-pill.is-done { background: var(--ok-50); border-color: var(--ok-700); color: var(--ok-700); }
+
+    .screen-footer-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--slate-200);
+      flex-wrap: wrap;
+    }
+
+    /* === WARM-UP: KEEP IT OR LET IT GO === */
+    .warmup-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .keep-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+    }
+    .keep-photo { width: 100%; height: 210px; object-fit: cover; display: block; background: var(--slate-100); }
+    .keep-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+    .keep-label-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .keep-num { font-family: 'IBM Plex Mono', monospace; font-size: 0.74rem; font-weight: 700; color: var(--teal-800); text-transform: uppercase; letter-spacing: 0.06em; }
+    .keep-verdict { font-size: 0.82rem; font-weight: 700; color: var(--slate-500); min-height: 20px; }
+    .keep-verdict.is-keep { color: var(--ok-700); }
+    .keep-verdict.is-letgo { color: var(--gold-600); }
+    .keep-tag-row { display: flex; gap: 6px; flex-wrap: wrap; padding-top: 8px; border-top: 1px solid var(--slate-100); }
+    .mini-chip {
+      padding: 4px 10px; border-radius: var(--radius-full);
+      border: 1px solid var(--slate-200); background: var(--slate-50);
+      color: var(--slate-600); font-family: inherit; font-size: 0.76rem; font-weight: 600; cursor: pointer;
+    }
+    .mini-chip.is-selected { background: var(--teal-50); border-color: var(--teal-700); color: var(--teal-800); }
+
+    /* === RICH FLIP CARDS (A1.2 STANDARD + REAL PHOTOS) === */
+    .vocab-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 22px; }
+    .flip-card { perspective: 1000px; height: 220px; cursor: pointer; outline: none; }
+    .flip-card-inner { position: relative; width: 100%; height: 100%; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); transform-style: preserve-3d; }
+    .flip-card.is-flipped .flip-card-inner { transform: rotateY(180deg); }
+    .flip-face {
+      position: absolute; inset: 0; backface-visibility: hidden;
+      border-radius: var(--radius-lg); border: 1px solid var(--slate-200);
+      background: var(--white); box-shadow: var(--shadow-sm);
+      overflow: hidden; display: flex;
+    }
+    .flip-front-media { width: 42%; height: 100%; object-fit: cover; flex-shrink: 0; background: var(--slate-100); }
+    .flip-front-content { flex: 1; padding: 16px 18px; display: flex; flex-direction: column; justify-content: space-between; min-width: 0; }
+    .flip-term-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    .flip-term { font-size: 1.25rem; font-weight: 800; color: var(--navy-900); }
+    .flip-pos { font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; font-weight: 600; color: var(--teal-800); background: var(--teal-50); padding: 2px 8px; border-radius: var(--radius-full); white-space: nowrap; }
+    .flip-ipa { font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem; color: var(--slate-500); margin-top: 2px; }
+    .flip-example { font-size: 0.88rem; color: var(--slate-700); margin-top: 10px; line-height: 1.45; }
+    .flip-footer { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 10px; }
+    .flip-hint { font-size: 0.74rem; color: var(--slate-400); font-weight: 600; }
+    .flip-back {
+      transform: rotateY(180deg);
+      background: var(--navy-900);
+      border-color: var(--navy-900);
+      color: var(--white);
+      padding: 20px 22px;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .flip-back-label { font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; font-weight: 700; color: var(--gold-500); text-transform: uppercase; letter-spacing: 0.08em; }
+    .flip-back-word { font-size: 1.2rem; font-weight: 800; color: var(--white); margin-top: 4px; }
+    .flip-back-desc { font-size: 0.9rem; color: var(--slate-200); margin-top: 8px; line-height: 1.5; }
+    .flip-back .flip-hint { color: rgba(255,255,255,0.6); }
+
+    /* === MATCH & SORT GRIDS === */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .mini-card {
+      background: var(--slate-50); border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md); padding: 14px;
+      display: flex; flex-direction: column; gap: 10px; align-items: center; text-align: center;
+    }
+    .mini-photo { width: 100%; height: 120px; object-fit: cover; border-radius: var(--radius-sm); border: 1px solid var(--slate-200); display: block; }
+    .sort-counts { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; padding: 10px 8px; width: 100%; }
+    .count-chip {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 10px; border-radius: var(--radius-full);
+      background: var(--white); border: 1px solid var(--slate-200);
+      font-family: 'IBM Plex Mono', monospace; font-size: 0.74rem; font-weight: 700; color: var(--navy-800);
+    }
+
+    /* === AUDIO DECK (A1.2 STANDARD) === */
+    .audio-deck {
+      display: flex; align-items: center; gap: 14px;
+      background: var(--navy-950); color: var(--white);
+      padding: 14px 18px; border-radius: var(--radius-md);
+      border: 1px solid rgba(212, 168, 67, 0.28);
+    }
+    .audio-deck-play {
+      width: 42px; height: 42px; border-radius: 50%; border: none;
+      background: var(--gold-500); color: var(--navy-950);
+      font-size: 15px; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .audio-deck-play:hover { background: var(--gold-400); }
+    .audio-deck-scrubber { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+    .audio-deck-slider { width: 100%; accent-color: var(--gold-500); cursor: pointer; }
+    .audio-deck-meta {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; color: var(--slate-300);
+    }
+    .audio-deck-speed {
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.22);
+      color: var(--white); border-radius: var(--radius-sm);
+      padding: 5px 10px; font-family: 'IBM Plex Mono', monospace; font-size: 0.76rem; font-weight: 700; cursor: pointer;
+    }
+
+    /* === LISTENING VISUAL & QUESTIONS === */
+    .visual-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 18px; }
+    .scene-photo-card {
+      border: 1px solid var(--slate-200); border-radius: var(--radius-md);
+      overflow: hidden; background: var(--white); box-shadow: var(--shadow-sm);
+      position: relative;
+    }
+    .scene-photo-card img { width: 100%; height: 210px; object-fit: cover; display: block; }
+    .scene-photo-cap {
+      padding: 11px 15px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      border-top: 1px solid var(--slate-200); font-weight: 800; color: var(--navy-900); font-size: 0.92rem;
+    }
+    .scene-photo-tag { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; font-weight: 700; color: var(--slate-500); }
+    .scene-photo-card.is-winner { border-color: var(--ok-700); box-shadow: 0 0 0 2px rgba(21,128,61,0.2); }
+    .key-badge-overlay {
+      position: absolute; top: 12px; right: 12px;
+      display: none; align-items: center; gap: 8px;
+      background: var(--white); border: 1px solid var(--gold-border);
+      padding: 6px 10px 6px 6px; border-radius: var(--radius-full);
+      box-shadow: var(--shadow-md); font-size: 0.8rem; font-weight: 800; color: var(--navy-900);
+    }
+    .key-badge-overlay img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
+    .scene-photo-card.is-winner .key-badge-overlay { display: inline-flex; }
+
+    .quiz-card {
+      border: 1px solid var(--slate-200); border-radius: var(--radius-md);
+      background: var(--slate-50); padding: 15px 18px; margin-bottom: 12px;
+    }
+    .quiz-q { font-size: 0.94rem; font-weight: 700; color: var(--navy-900); margin-bottom: 10px; }
+    .feedback-msg { font-size: 0.82rem; font-weight: 700; margin-top: 8px; min-height: 18px; }
+    .feedback-msg.is-ok { color: var(--ok-700); }
+    .feedback-msg.is-err { color: var(--danger-600); }
+
+    .transcript-box {
+      margin-top: 14px; padding: 16px 18px; border-radius: var(--radius-md);
+      border: 1px solid var(--slate-200); background: var(--slate-50);
+      font-size: 0.92rem; color: var(--slate-800); line-height: 1.65;
+    }
     .transcript-box.is-locked { display: none; }
 
-    /* GRAMMAR & INFO-GAP */
-    .sys-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 13px; }
-    .sys-table th, .sys-table td { border: 1px solid var(--slate-200); padding: 9px 11px; text-align: left; }
-    .sys-table th { background: var(--navy-800); color: var(--white); font-weight: 700; font-size: 12px; }
-    .svg-scene-wrap { border: 1px solid var(--slate-200); border-radius: var(--radius-md); background: var(--white); padding: 12px; }
-    .sf-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border: 1px solid var(--slate-200); border-radius: var(--radius-md); background: var(--slate-50); flex-wrap: wrap; }
-    .secret-panel { border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 16px; background: var(--slate-50); }
-    .secret-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
-    .secret-cell { border: 1px solid var(--slate-200); border-radius: var(--radius-sm); background: var(--white); padding: 10px; text-align: center; font-size: 12.5px; font-weight: 600; color: var(--navy-800); }
-    .secret-masked { filter: blur(7px); user-select: none; pointer-events: none; }
-
-    /* TEACHER MODE */
-    .teacher-only { display: none !important; }
-    body.teacher-mode .teacher-only { display: block !important; }
-    body.teacher-mode button.teacher-only, body.teacher-mode span.teacher-only { display: inline-flex !important; }
-    .teacher-note-box { margin-top: 18px; background: var(--gold-100); border: 1px solid var(--gold-border); border-radius: var(--radius-md); padding: 14px 18px; font-size: 12.5px; color: var(--slate-900); }
-    .teacher-note-box strong { color: var(--navy-800); }
-    .teacher-meta-line { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--gold-600); margin-bottom: 6px; font-weight: 700; }
-
-    /* MODALS & FOOTER */
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(7,21,39,0.62); display: none; align-items: center; justify-content: center; z-index: 300; padding: 20px; }
-    .modal-backdrop.is-open { display: flex; }
-    .modal-box { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-lg); padding: 26px; width: 100%; max-width: 400px; text-align: center; box-shadow: var(--shadow-md); }
-    .modal-box h3 { font-size: 1.05rem; color: var(--navy-900); margin-bottom: 8px; }
-    .modal-error { color: var(--danger-600); font-size: 12.5px; min-height: 18px; margin-top: 6px; }
-    .site-footer { background: var(--navy-950); color: var(--slate-200); padding: 26px 24px; border-top: 1px solid rgba(212, 168, 67, 0.25); font-size: 0.82rem; margin-top: auto; }
-    .footer-inner { max-width: 1120px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
-    .footer-portal-btn { background: none; border: 1px solid rgba(212, 168, 67, 0.45); color: var(--gold-500); border-radius: var(--radius-sm); padding: 7px 14px; font-family: inherit; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
-
-    @media (max-width: 820px) {
-      .card-grid-3, .card-grid-5, .card-grid-2, .secret-grid { grid-template-columns: 1fr 1fr; }
-      .workspace-hero-banner { padding: 28px 24px; min-height: 180px; }
+    /* === FUNCTIONAL LANGUAGE DIALOGUE BUBBLES (CLEAR SPEAKERS) === */
+    .bubble-list { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+    .bubble-row {
+      display: flex; align-items: center; gap: 12px;
+      padding: 13px 16px; border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md); background: var(--slate-50);
     }
-    @media (max-width: 520px) {
-      .card-grid-3, .card-grid-5, .card-grid-2, .secret-grid { grid-template-columns: 1fr; }
-      .page-container { padding: 16px 14px 48px; }
-      .section-card { padding: 18px; }
-      .brand-course-label, .brand-divider { display: none; }
+    .speaker-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      min-width: 98px; flex-shrink: 0; font-size: 0.82rem; font-weight: 800; color: var(--navy-900);
+    }
+    .speaker-dot {
+      width: 32px; height: 32px; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem; font-weight: 800; color: var(--white);
+      flex-shrink: 0;
+    }
+    .speaker-dot.is-mateo { background: var(--navy-900); }
+    .speaker-dot.is-elena { background: var(--teal-700); }
+    .bubble-line { flex: 1; font-size: 0.94rem; font-weight: 600; color: var(--navy-900); cursor: pointer; }
+    .bubble-line.is-masked {
+      color: var(--slate-400); font-style: italic; font-weight: 500;
+      background: var(--white); border: 1px dashed var(--slate-300);
+      border-radius: var(--radius-sm); padding: 6px 12px;
+    }
+
+    /* === GRAMMAR TABLE, BEFORE/AFTER PHOTO SCENE & SOUND FOCUS === */
+    .grammar-table-wrap { overflow-x: auto; }
+    .grammar-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    .grammar-table th, .grammar-table td { border: 1px solid var(--slate-200); padding: 11px 14px; text-align: left; vertical-align: top; }
+    .grammar-table th { background: var(--navy-900); color: var(--white); font-weight: 700; font-size: 0.8rem; }
+    .g-pill {
+      display: inline-block; padding: 2px 9px; border-radius: var(--radius-full);
+      background: var(--teal-50); border: 1px solid rgba(15,118,110,0.25);
+      color: var(--teal-800); font-family: 'IBM Plex Mono', monospace; font-size: 0.76rem; font-weight: 700; margin-bottom: 4px;
+    }
+    .ba-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 18px; align-items: stretch; }
+    .ba-photo-wrap { border: 1px solid var(--slate-200); border-radius: var(--radius-md); overflow: hidden; background: var(--slate-100); }
+    .ba-photo-wrap img { width: 100%; height: 240px; object-fit: cover; display: block; }
+    .ba-counts { display: flex; flex-direction: column; gap: 12px; justify-content: center; }
+    .ba-zone {
+      border: 1px solid var(--slate-200); border-radius: var(--radius-md);
+      background: var(--slate-50); padding: 14px 16px;
+    }
+    .ba-zone-title {
+      font-family: 'IBM Plex Mono', monospace; font-size: 0.76rem; font-weight: 700;
+      color: var(--navy-900); margin-bottom: 8px; display: flex; justify-content: space-between;
+    }
+    .sound-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      padding: 13px 16px; border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md); background: var(--slate-50);
+    }
+    .sound-reveal { font-size: 0.88rem; font-weight: 600; color: var(--slate-600); }
+    .sound-reveal.is-unlocked { color: var(--navy-900); }
+
+    /* === SPEAKING: PARTNER A / B (A1.2 STANDARD) + TIMER + CHECKLIST === */
+    .gap-role-tabs { display: inline-flex; gap: 4px; background: var(--slate-100); border: 1px solid var(--slate-200); padding: 4px; border-radius: var(--radius-full); }
+    .gap-role-btn {
+      padding: 7px 16px; border-radius: var(--radius-full); border: none;
+      background: transparent; color: var(--slate-600); font-family: inherit; font-size: 0.84rem; font-weight: 700; cursor: pointer;
+    }
+    .gap-role-btn.active { background: var(--navy-900); color: var(--white); }
+    .gap-card-panel { display: none; }
+    .gap-card-panel.active { display: block; }
+    .kv-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+    .kv-box { border: 1px solid var(--slate-200); border-radius: var(--radius-sm); background: var(--slate-50); padding: 12px 14px; }
+    .kv-label { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; font-weight: 700; color: var(--slate-500); text-transform: uppercase; margin-bottom: 4px; }
+    .kv-val { font-size: 0.9rem; font-weight: 700; color: var(--navy-900); }
+    .kv-val.is-ask { color: var(--gold-600); }
+
+    .timer-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      padding: 12px 16px; border: 1px solid var(--slate-200); border-radius: var(--radius-md);
+      background: var(--slate-50); margin-bottom: 16px;
+    }
+    .timer-chip {
+      font-family: 'IBM Plex Mono', monospace; font-size: 1.05rem; font-weight: 800;
+      color: var(--navy-900); background: var(--white); border: 1px solid var(--slate-200);
+      border-radius: var(--radius-sm); padding: 4px 12px; min-width: 72px; text-align: center;
+    }
+    .timer-chip.is-running { border-color: var(--teal-700); color: var(--teal-800); background: var(--teal-50); }
+    .timer-chip.is-done { border-color: var(--gold-500); color: var(--gold-600); background: var(--gold-100); }
+
+    .model-lines-box {
+      margin-top: 16px; padding: 14px 18px; border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md); background: var(--slate-50); font-size: 0.9rem; color: var(--slate-700);
+    }
+    .checklist-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+    .check-item {
+      display: flex; align-items: flex-start; gap: 8px;
+      padding: 10px 12px; border: 1px solid var(--slate-200); border-radius: var(--radius-sm);
+      background: var(--slate-50); font-size: 0.84rem; font-weight: 600; color: var(--navy-800); cursor: pointer;
+    }
+    .check-item input { margin-top: 3px; accent-color: var(--teal-700); flex-shrink: 0; }
+
+    /* === EXIT TICKET === */
+    .two-col-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .zone-photo-box {
+      border: 1px solid var(--slate-200); border-radius: var(--radius-md);
+      background: var(--white); overflow: hidden;
+    }
+    .zone-photo-box img { width: 100%; height: 118px; object-fit: cover; display: block; }
+    .zone-photo-body { padding: 12px 14px; }
+    .zone-photo-title { font-family: 'IBM Plex Mono', monospace; font-size: 0.76rem; font-weight: 700; color: var(--navy-900); margin-bottom: 8px; }
+    .text-input {
+      padding: 9px 12px; border: 1px solid var(--slate-300); border-radius: var(--radius-sm);
+      font-family: inherit; font-size: 0.9rem; color: var(--navy-900); background: var(--white); width: 100%;
+    }
+    .text-input:focus, .exit-textarea:focus { outline: 2px solid var(--teal-500); border-color: var(--teal-700); }
+    .exit-textarea {
+      width: 100%; min-height: 128px; padding: 12px 14px;
+      border: 1px solid var(--slate-300); border-radius: var(--radius-sm);
+      font-family: inherit; font-size: 0.94rem; color: var(--navy-900); resize: vertical;
+    }
+    .key-line-pill {
+      margin-top: 12px; display: none; padding: 8px 14px; border-radius: var(--radius-full);
+      background: var(--gold-100); border: 1px solid var(--gold-border);
+      color: var(--navy-900); font-size: 0.86rem; font-weight: 700;
+    }
+
+    /* === MODALS & FOOTER (PRE-A1 L01 PARITY) === */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(7, 21, 39, 0.62);
+      display: none; align-items: center; justify-content: center; z-index: 300; padding: 20px;
+    }
+    .modal-backdrop.is-open { display: flex; }
+    .modal-box {
+      background: var(--white); border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg); padding: 26px; width: 100%; max-width: 390px;
+      box-shadow: var(--shadow-md); text-align: center;
+    }
+    .modal-box h3 { font-size: 1.08rem; font-weight: 800; color: var(--navy-900); margin-bottom: 8px; }
+    .modal-error { color: var(--danger-600); font-size: 0.8rem; min-height: 18px; margin-top: 6px; }
+    .site-footer {
+      background: var(--navy-950); color: var(--slate-200); padding: 26px 24px;
+      border-top: 1px solid rgba(212, 168, 67, 0.25); font-size: 0.82rem; margin-top: auto;
+    }
+    .footer-inner {
+      max-width: 1120px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+    }
+    .footer-brand { display: inline-flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .footer-logo-wrap { display: inline-flex; align-items: center; height: 36px; overflow: hidden; flex-shrink: 0; }
+    .footer-logo-white { height: 68px; width: auto; object-fit: contain; margin: -16px 0; display: block; }
+    .footer-portal-btn {
+      background: none; border: 1px solid rgba(212, 168, 67, 0.45); color: var(--gold-500);
+      border-radius: var(--radius-sm); padding: 7px 14px; font-family: inherit;
+      font-size: 0.78rem; font-weight: 700; cursor: pointer;
+    }
+    .footer-portal-btn:hover { background: rgba(212, 168, 67, 0.12); }
+
+    /* === RESPONSIVE === */
+    @media (max-width: 860px) {
+      .vocab-grid, .ba-grid, .two-col-grid, .teacher-note-body { grid-template-columns: 1fr; }
+      .warmup-grid, .grid-3, .kv-grid, .checklist-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 720px) {
+      .header-inner { height: auto; padding: 10px 16px; flex-wrap: wrap; }
+      .brand-divider, .brand-course-label { display: none; }
+      .header-actions { gap: 12px; }
+      .page-container { padding: 20px 16px 48px; }
+      .workspace-hero-banner { padding: 26px 22px; min-height: 185px; }
+      .studio-card { padding: 20px 16px; }
+      .visual-pair { grid-template-columns: 1fr; }
+      .flip-card { height: auto; min-height: 230px; }
+    }
+    @media (max-width: 480px) {
+      .warmup-grid, .grid-3, .kv-grid, .checklist-grid { grid-template-columns: 1fr; }
+      .header-actions { gap: 10px; }
+      .header-student-btn, .header-teacher-link, .header-back-link { font-size: 12px; }
+      .workspace-hero-banner { padding: 22px 18px; min-height: 165px; }
+      .module-tab { padding: 8px 11px; font-size: 0.8rem; }
+      .flip-face { flex-direction: column; }
+      .flip-front-media { width: 100%; height: 110px; }
+      .flip-card { height: 290px; }
+      .speaker-badge { min-width: 74px; }
     }
   </style>
 </head>
@@ -168,10 +697,10 @@
     <div class="header-inner">
       <a href="../index.html" class="brand-lockup" id="brandMenuLink">
         <span class="brand-logo-wrap">
-          <img src="../../../assets/logo-white-lockup.webp" alt="Learning &amp; Development Studio" class="brand-logo-white">
+          <img src="../../../assets/logo-white-lockup.webp" onerror="this.onerror=null;this.src='https://studiolearningdesign-bit.github.io/english-hub/assets/logo-white-lockup.webp';" alt="Learning &amp; Development Studio" class="brand-logo-white">
         </span>
-        <span class="brand-divider"></span>
-        <span class="brand-course-label">A1.1 &middot; Experience</span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-course-label">English Hub &middot; A1.1</span>
       </a>
       <div class="header-actions">
         <button type="button" class="header-student-btn" id="studentNameBtn" onclick="openStudentModal()">Student &middot; Guest</button>
@@ -182,273 +711,501 @@
   </header>
 
   <main class="page-container">
-    <section class="workspace-hero-banner">
-      <div>
+    <header class="workspace-hero-banner">
+      <div class="hero-content">
         <h1 class="hero-title">The <span>Junk Drawer</span></h1>
-        <p class="hero-subtitle">A1.1 &middot; Unit 03 &middot; There is a key&hellip; / There are two pens&hellip; &mdash; Studio reception, Celaya.</p>
+        <p class="hero-subtitle">We all have that messy drawer at home. Say what is in it and where the key is.</p>
       </div>
-    </section>
+    </header>
 
-    <nav class="module-nav-grid" role="tablist" aria-label="Lesson navigation">
-      <button type="button" class="module-tab active" data-tab="m01" role="tab" aria-selected="true"><span class="tab-num">01</span><span>Old / New</span></button>
-      <button type="button" class="module-tab" data-tab="m02" role="tab" aria-selected="false"><span class="tab-num">02</span><span>Drawer / Desk</span></button>
-      <button type="button" class="module-tab" data-tab="m03" role="tab" aria-selected="false"><span class="tab-num">03</span><span>Mateo / Elena</span></button>
-      <button type="button" class="module-tab" data-tab="m04" role="tab" aria-selected="false"><span class="tab-num">04</span><span>Drawer A / B</span></button>
-      <button type="button" class="module-tab" data-tab="m05" role="tab" aria-selected="false"><span class="tab-num">05</span><span>Messy / Clean</span></button>
-      <button type="button" class="module-tab" data-tab="m06" role="tab" aria-selected="false"><span class="tab-num">06</span><span>A &harr; B</span></button>
-      <button type="button" class="module-tab" data-tab="m07" role="tab" aria-selected="false"><span class="tab-num">07</span><span>The Key</span></button>
+    <nav class="module-nav-grid" role="tablist" aria-label="Lesson sections">
+      <button type="button" class="module-tab active" data-tab="s01" role="tab" aria-selected="true"><span class="tab-num">01</span> Warm-Up</button>
+      <button type="button" class="module-tab" data-tab="s02" role="tab" aria-selected="false"><span class="tab-num">02</span> Vocabulary</button>
+      <button type="button" class="module-tab" data-tab="s03" role="tab" aria-selected="false"><span class="tab-num">03</span> Listening</button>
+      <button type="button" class="module-tab" data-tab="s04" role="tab" aria-selected="false"><span class="tab-num">04</span> Functional Language</button>
+      <button type="button" class="module-tab" data-tab="s05" role="tab" aria-selected="false"><span class="tab-num">05</span> Grammar</button>
+      <button type="button" class="module-tab" data-tab="s06" role="tab" aria-selected="false"><span class="tab-num">06</span> Speaking</button>
+      <button type="button" class="module-tab" data-tab="s07" role="tab" aria-selected="false"><span class="tab-num">07</span> Exit Ticket</button>
     </nav>
 
-    <!-- 01 · Old / New -->
-    <section class="module-panel active" id="panel-m01">
-      <div class="section-card">
-        <div class="section-kicker">Module 01 &middot; Warm-Up</div>
-        <h2 class="section-title">Old or New?</h2>
-        <div class="scenario-banner">
-          <strong>Scenario:</strong> Mateo opens the shared reception drawer at the Studio in Celaya before a visitor arrives. First, look at three mystery items and decide: <em>old</em> or <em>new</em>?
+    <!-- ==================== 01 · WARM-UP ==================== -->
+    <section class="module-panel active" id="panel-s01">
+      <div class="screen-header-block">
+        <div class="screen-eyebrow">01 &middot; Warm-Up</div>
+        <h2 class="screen-heading">Keep It or Let It Go?</h2>
+        <p class="screen-lead">Three things from a messy drawer at home. Tap <strong>Keep</strong> or <strong>Let it go</strong>, then add one word.</p>
+      </div>
+
+      <details class="teacher-note-box">
+        <summary><span><span class="teacher-note-tag">Teacher Note</span>Guion en vivo &middot; Warm-Up (Keep It or Let It Go?)</span><span class="teacher-note-chevron">&#9662;</span></summary>
+        <div class="teacher-note-body">
+          <p><strong>Haz:</strong> Se&ntilde;ala las 3 fotos de objetos cotidianos de casa. No nombres todav&iacute;a <em>cable, key, pen</em>.</p>
+          <p><strong>Di (Guion literal):</strong> &laquo;Open your drawer at home! Keep it or let it go? One, two, three.&raquo;</p>
+          <p><strong>Alumno + Turno:</strong> Elige Keep / Let it go y opcionalmente una etiqueta conocida (<em>old, new, small, big</em>). Sus elecciones pasan al cierre.</p>
+          <p><strong>Errores L1 + Correcci&oacute;n:</strong> Omitir <em>is</em> (&laquo;It old&raquo;) &rarr; repite con sonrisa: &laquo;It <strong>is</strong> old.&raquo;</p>
+          <p><strong>CCQ + Clave + Paso:</strong> No hay respuesta correcta &uacute;nica. Pasa a Vocabulary cuando decida los 3 objetos.</p>
+          <p><strong>Apoyos A/B/C:</strong> A: modela &laquo;Keep! It is new.&raquo; | B: espera se&ntilde;alando la foto. | C: agrega color (&laquo;It is old and black.&raquo;).</p>
         </div>
-        <div class="card-grid-3" id="m01Cards"></div>
-        <div class="teacher-only teacher-note-box">
-          <div class="teacher-meta-line">TEACHER &middot; M01 (6 min) &middot; [P] ONLY &middot; NO Look! / NO Good or bad?</div>
-          <p><strong>Haz:</strong> Señala las 3 imágenes (F01, F02, F03) y los botones [Old] / [New]. No nombres todavía cable, key ni pen.</p>
-          <p><strong>Di (guion literal):</strong> &laquo;One, two, three. Old or new?&raquo; Tras el clic aparece &laquo;It is old.&raquo; o &laquo;It is new.&raquo;; pide color o tamaño en [P] (black, blue, small, big).</p>
-          <p><strong>Apoyos:</strong> A: señala el botón y modela &laquo;It is old.&raquo; | B: espera señalando la imagen. | C: extensión sin apoyo con 2 adjetivos (&laquo;It is old and black.&raquo;). La elección se guarda y reaparece en M02 y M07.</p>
-        </div>
+      </details>
+
+      <div class="warmup-grid" id="warmupGrid"></div>
+
+      <div class="screen-footer-actions">
+        <span></span>
+        <button type="button" class="btn-brand-primary" data-goto="s02">Next: Vocabulary &rarr;</button>
       </div>
     </section>
 
-    <!-- 02 · Drawer / Desk -->
-    <section class="module-panel" id="panel-m02">
-      <div class="section-card">
-        <div class="section-kicker">Module 02 &middot; Vocabulary</div>
-        <h2 class="section-title">Drawer / Desk</h2>
-        <p class="section-desc">Tap each card to reveal the word and listen. Then match 1&ndash;6 and classify S1&ndash;S6 (messy / clean).</p>
-        <div class="inline-rail" id="m02Rail">1: &mdash; &nbsp;|&nbsp; 2: &mdash; &nbsp;|&nbsp; 3: &mdash;</div>
-        <div class="card-grid-5" id="m02FlipGrid"></div>
-
-        <div class="sub-block">
-          <div class="sub-head">
-            <div class="sub-label">Photo-to-Word Match (1&ndash;6)</div>
-            <button class="icon-btn" id="m02MatchRetry" type="button" aria-label="Retry"><svg class="svg-ico" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
-          </div>
-          <div class="card-grid-3" id="m02MatchGrid"></div>
-        </div>
-
-        <div class="sub-block">
-          <div class="sub-head">
-            <div class="sub-label">Messy / Clean (S1&ndash;S6)</div>
-            <button class="icon-btn" id="m02BinRetry" type="button" aria-label="Retry"><svg class="svg-ico" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
-          </div>
-          <div class="card-grid-3" id="m02BinGrid"></div>
-        </div>
-
-        <div class="teacher-only teacher-note-box">
-          <div class="teacher-meta-line">TEACHER &middot; M02 (11 min) &middot; v01&ndash;v10 WORD ONLY &middot; EXAMPLES BELOW ONLY</div>
-          <p><strong>Ejemplos solo para docente (NO visibles en Flip Card):</strong> drawer: &laquo;A big drawer.&raquo; &middot; desk: &laquo;A small desk.&raquo; &middot; key: &laquo;One small key.&raquo; &middot; coin: &laquo;Three coins.&raquo; &middot; pen: &laquo;A blue pen.&raquo; &middot; cable: &laquo;Two black cables.&raquo; &middot; charger: &laquo;A new charger.&raquo; &middot; card: &laquo;A small card.&raquo; &middot; messy: &laquo;Two pens, three coins, one cable&hellip; messy!&raquo; &middot; clean: &laquo;One desk. One pen. Clean!&raquo;</p>
-          <p><strong>Bin Sort S1&ndash;S6 (ícono neutro único):</strong> S1 clean, S2 messy, S3 clean, S4 messy, S5 clean, S6 messy.</p>
-        </div>
+    <!-- ==================== 02 · VOCABULARY ==================== -->
+    <section class="module-panel" id="panel-s02">
+      <div class="screen-header-block">
+        <div class="screen-eyebrow">02 &middot; Vocabulary</div>
+        <h2 class="screen-heading">Inside the Drawer</h2>
+        <p class="screen-lead">Tap each card to flip and listen. Then match photos and sort messy vs. clean scenes.</p>
       </div>
-    </section>
 
-    <!-- 03 · Mateo / Elena -->
-    <section class="module-panel" id="panel-m03">
-      <div class="section-card">
-        <div class="mod-head-row">
+      <details class="teacher-note-box">
+        <summary><span><span class="teacher-note-tag">Teacher Note</span>Guion en vivo &middot; Vocabulary (10 Flip Cards + Match + Sort)</span><span class="teacher-note-chevron">&#9662;</span></summary>
+        <div class="teacher-note-body">
+          <p><strong>Haz:</strong> Recorre las tarjetas una por una y se&ntilde;ala objetos reales cercanos si tienes en clase o en casa.</p>
+          <p><strong>Di (Guion literal):</strong> &laquo;Listen, repeat, then flip to check the meaning.&raquo;</p>
+          <p><strong>Alumno + Turno:</strong> Escucha &rarr; eco &rarr; Photo Match (1&ndash;6) &rarr; Quick Sort (S1&ndash;S6).</p>
+          <p><strong>Errores L1 + Correcci&oacute;n:</strong> /kiː/ (<em>key</em>) vs /keɪ/ &middot; /dɛsk/ (<em>desk</em>) vs /dɛs/ &middot; /tʃɑːrdʒər/ (<em>charger</em>).</p>
+          <p><strong>CCQ + Clave + Paso:</strong> Sort S1&ndash;S6: S1 clean, S2 messy, S3 clean, S4 messy, S5 clean, S6 messy.</p>
+          <p><strong>Audio en vivo:</strong> Si falla el audio, lee: <em>drawer, desk, key, coin, pen, cable, charger, card, messy, clean</em>.</p>
+        </div>
+      </details>
+
+      <div class="vocab-grid" id="vocabFlipGrid"></div>
+
+      <div class="studio-card">
+        <div class="card-head-row">
           <div>
-            <div class="section-kicker">Module 03 &middot; Functional Language</div>
-            <h2 class="section-title">Mateo / Elena</h2>
-            <p class="section-desc" style="margin-bottom:0;">Listen first. Choose <em>drawer</em> or <em>desk</em>.</p>
+            <div class="card-kicker">Practice A</div>
+            <h3 class="card-title">Photo-to-Word Speed Match</h3>
+            <p class="card-desc" style="margin-bottom:0;">Tap the right word for each photo from the drawer.</p>
           </div>
-          <div class="pill-row">
-            <button class="icon-btn" id="m03PlayAll" type="button" aria-label="Play"><svg class="svg-ico" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg></button>
-            <button class="icon-btn teacher-only" id="m03ToggleText" type="button" aria-label="Hide or show"><svg class="svg-ico" viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          <button type="button" class="btn-brand-secondary" id="matchResetBtn">Reset</button>
+        </div>
+        <div class="grid-3" id="matchGrid"></div>
+      </div>
+
+      <div class="studio-card">
+        <div class="card-head-row">
+          <div>
+            <div class="card-kicker">Practice B</div>
+            <h3 class="card-title">Quick Sort: Messy or Clean?</h3>
+            <p class="card-desc" style="margin-bottom:0;">Look at each count and decide: <strong>messy</strong> or <strong>clean</strong>?</p>
           </div>
+          <button type="button" class="btn-brand-secondary" id="sortResetBtn">Reset</button>
         </div>
-        <div class="scene-box">
-          <div id="m03SceneSvg"></div>
-          <div class="pill-row" style="margin-top:12px;">
-            <button class="choice-btn" data-m03pick="drawer" type="button">drawer</button>
-            <button class="choice-btn" data-m03pick="desk" type="button">desk</button>
-          </div>
-        </div>
-        <div class="bubble-list" id="m03Bubbles"></div>
-        <div class="teacher-only teacher-note-box">
-          <div class="teacher-meta-line">TEACHER &middot; M03 (8 min) &middot; d01 FIRST (NO TEXT, NO KEY DRAWN) &middot; Wait a second = [P] U02</div>
-          <p><strong>d01:</strong> Mateo: &laquo;Oh, no! The drawer is messy!&raquo; | Elena: &laquo;Look! Two cables and one card.&raquo; | Mateo: &laquo;Wait a second. Is the key on the desk?&raquo; | Elena: &laquo;Here it is! The key is on the desk!&raquo;</p>
-          <p><strong>Paso:</strong> 1) Reproduce d01 con texto oculto. 2) Alumno elige [drawer] o [desk] (clave: desk; se revela la llave). 3) Usa el ojo docente para revelar f01&ndash;f04. 4) Oculta de nuevo para actuar guiado solo por los 4 íconos SVG.</p>
-        </div>
+        <div class="grid-3" id="sortGrid"></div>
+      </div>
+
+      <div class="screen-footer-actions">
+        <button type="button" class="btn-brand-secondary" data-goto="s01">&larr; Warm-Up</button>
+        <button type="button" class="btn-brand-primary" data-goto="s03">Next: Listening &rarr;</button>
       </div>
     </section>
 
-    <!-- 04 · Drawer A / B -->
-    <section class="module-panel" id="panel-m04">
-      <div class="section-card">
-        <div class="mod-head-row">
-          <div>
-            <div class="section-kicker">Module 04 &middot; Listening</div>
-            <h2 class="section-title">Drawer A / Drawer B</h2>
-            <p class="section-desc" style="margin-bottom:0;">Listen and choose 1&ndash;5.</p>
+    <!-- ==================== 03 · LISTENING ==================== -->
+    <section class="module-panel" id="panel-s03">
+      <div class="screen-header-block">
+        <div class="screen-eyebrow">03 &middot; Listening</div>
+        <h2 class="screen-heading">Looking for the Key</h2>
+        <p class="screen-lead">Compare <strong>Drawer A</strong> and <strong>Drawer B</strong>, play the audio, and answer 1&ndash;5 to unlock the transcript.</p>
+      </div>
+
+      <details class="teacher-note-box">
+        <summary><span><span class="teacher-note-tag">Teacher Note</span>Guion en vivo &middot; Listening (Audio Deck + 5 Checks)</span><span class="teacher-note-chevron">&#9662;</span></summary>
+        <div class="teacher-note-body">
+          <p><strong>Haz:</strong> Se&ntilde;ala primero las fotos de Drawer A y Drawer B. Mant&eacute;n la transcripci&oacute;n bloqueada durante la escucha.</p>
+          <p><strong>Di (Guion literal):</strong> &laquo;First listen: which drawer is messy? Second listen: counts and places.&raquo;</p>
+          <p><strong>Alumno + Turno:</strong> Escucha global &rarr; responde 1&ndash;5 con feedback inmediato &rarr; desbloquea la transcripci&oacute;n.</p>
+          <p><strong>Errores L1 + Correcci&oacute;n:</strong> Confundir <em>two</em> / <em>three</em> o perder la <em>-s</em> final en plurales (<em>coins, pens</em>).</p>
+          <p><strong>Clave:</strong> 1) messy &middot; 2) 3 coins &middot; 3) 0 keys &middot; 4) 1 key, 1 charger &middot; 5) on the desk.</p>
+          <p class="full-row"><strong>Audio en vivo:</strong> &laquo;Drawer A. It is messy! One black cable. Three coins. Drawer B. It is clean! One key. One charger. Look! Two blue pens and one card on the desk. The key is in Drawer B.&raquo;</p>
+        </div>
+      </details>
+
+      <div class="studio-card">
+        <div class="visual-pair">
+          <div class="scene-photo-card">
+            <img src="./img/f09-messy.jpg" alt="Drawer A">
+            <div class="scene-photo-cap"><span>Drawer A</span><span class="scene-photo-tag">Listen for items</span></div>
           </div>
-          <div class="pill-row">
-            <button class="icon-btn" id="m04PlayAudio" type="button" aria-label="Play"><svg class="svg-ico" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg></button>
-            <button class="icon-btn" id="m04LockBtn" type="button" disabled aria-label="Locked"><svg class="svg-ico" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>
+          <div class="scene-photo-card">
+            <img src="./img/f10-clean.jpg" alt="Drawer B">
+            <div class="scene-photo-cap"><span>Drawer B</span><span class="scene-photo-tag">Listen for items</span></div>
           </div>
         </div>
-        <div class="name-row">
-          <label class="font-mono" for="m04Name" style="font-size:12px;font-weight:700;">NAME</label>
-          <input id="m04Name" class="text-input" type="text" autocomplete="off">
+
+        <div class="audio-deck" data-deck-src="./audio/a11-u03-l01-l01.mp3">
+          <button type="button" class="audio-deck-play" aria-label="Play listening audio">&#9654;</button>
+          <div class="audio-deck-scrubber">
+            <input type="range" class="audio-deck-slider" min="0" max="100" value="0" aria-label="Audio progress">
+            <div class="audio-deck-meta">
+              <span data-deck-cur>0:00</span>
+              <span data-deck-label>Drawer A vs. Drawer B</span>
+              <span data-deck-dur>0:00</span>
+            </div>
+          </div>
+          <button type="button" class="audio-deck-speed">1x</button>
         </div>
-        <div class="card-grid-3" id="m04Grid"></div>
-        <div class="transcript-box is-locked" id="m04Transcript">
-          &laquo;Drawer A. It is messy! One black cable. Three coins. Drawer B. It is clean! One key. One charger. Look! Two blue pens and one card on the desk. The key is in Drawer B.&raquo;
+
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin:20px 0 12px;">
+          <h3 class="card-title" style="margin:0;">Comprehension Check</h3>
+          <span class="status-pill" id="listenProgress">0 / 5 answered</span>
         </div>
-        <div class="teacher-only teacher-note-box">
-          <div class="teacher-meta-line">TEACHER &middot; M04 (9 min) &middot; ENCOUNTER ONLY (NO RUBRIC, NO 4/5 GATE)</div>
-          <p><strong>Guion exacto l01:</strong> &laquo;Drawer A. It is messy! One black cable. Three coins. Drawer B. It is clean! One key. One charger. Look! Two blue pens and one card on the desk. The key is in Drawer B.&raquo;</p>
+
+        <div id="listenQuizList"></div>
+
+        <div style="margin-top:16px; display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+          <button type="button" class="btn-brand-secondary" id="toggleTranscriptBtn" disabled>Transcript Locked (Answer all 5)</button>
         </div>
+
+        <div class="transcript-box is-locked" id="listenTranscript">
+          <div class="card-kicker" style="margin-bottom:6px;">Audio Transcript</div>
+          <p>&laquo;Drawer A. It is messy! One black cable. Three coins. Drawer B. It is clean! One key. One charger. Look! Two blue pens and one card on the desk. The key is in Drawer B.&raquo;</p>
+        </div>
+      </div>
+
+      <div class="screen-footer-actions">
+        <button type="button" class="btn-brand-secondary" data-goto="s02">&larr; Vocabulary</button>
+        <button type="button" class="btn-brand-primary" data-goto="s04">Next: Functional Language &rarr;</button>
       </div>
     </section>
 
-    <!-- 05 · Messy / Clean + Sound Focus -->
-    <section class="module-panel" id="panel-m05">
-      <div class="section-card">
-        <div class="mod-head-row">
-          <div>
-            <div class="section-kicker">Module 05 &middot; Grammar in Context</div>
-            <h2 class="section-title">Messy / Clean</h2>
+    <!-- ==================== 04 · FUNCTIONAL LANGUAGE ==================== -->
+    <section class="module-panel" id="panel-s04">
+      <div class="screen-header-block">
+        <div class="screen-eyebrow">04 &middot; Functional Language</div>
+        <h2 class="screen-heading">Mateo &amp; Elena at Home</h2>
+        <p class="screen-lead">Play the conversation, guess where the key is, and notice the everyday reactions.</p>
+      </div>
+
+      <details class="teacher-note-box">
+        <summary><span><span class="teacher-note-tag">Teacher Note</span>Guion en vivo &middot; Functional Language (Mateo &amp; Elena)</span><span class="teacher-note-chevron">&#9662;</span></summary>
+        <div class="teacher-note-body">
+          <p><strong>Haz:</strong> Reproduce el di&aacute;logo con las l&iacute;neas ocultas. Espera que la alumna elija <em>In the drawer</em> o <em>On the desk</em>.</p>
+          <p><strong>Di (Guion literal):</strong> &laquo;Mateo and Elena are at home. Where is the key? In the drawer or on the desk?&raquo;</p>
+          <p><strong>Alumno + Turno:</strong> Escucha ciega &rarr; adivina el lugar (aparece la foto de la llave) &rarr; revela l&iacute;neas &rarr; repite las 4 reacciones.</p>
+          <p><strong>Errores L1 + Correcci&oacute;n:</strong> Decir &laquo;in the desk&raquo; cuando est&aacute; encima &rarr; toca la mesa plana: &laquo;<strong>On</strong> the desk.&raquo;</p>
+          <p><strong>Clave:</strong> <strong>On the desk</strong>. Reacciones: <em>Oh, no! &middot; Look! &middot; Wait a second. &middot; Here it is!</em></p>
+          <p class="full-row"><strong>Audio en vivo:</strong> Mateo: &laquo;Oh, no! The drawer is messy!&raquo; | Elena: &laquo;Look! Two cables and one card.&raquo; | Mateo: &laquo;Wait a second. Is the key on the desk?&raquo; | Elena: &laquo;Here it is! The key is on the desk!&raquo;</p>
+        </div>
+      </details>
+
+      <div class="studio-card">
+        <div class="card-head-row">
+          <div style="flex:1; min-width:260px;">
+            <div class="audio-deck" data-deck-src="./audio/a11-u03-l01-d01.mp3">
+              <button type="button" class="audio-deck-play" aria-label="Play dialogue audio">&#9654;</button>
+              <div class="audio-deck-scrubber">
+                <input type="range" class="audio-deck-slider" min="0" max="100" value="0" aria-label="Dialogue progress">
+                <div class="audio-deck-meta">
+                  <span data-deck-cur>0:00</span>
+                  <span data-deck-label>Mateo &amp; Elena at Home</span>
+                  <span data-deck-dur>0:00</span>
+                </div>
+              </div>
+              <button type="button" class="audio-deck-speed">1x</button>
+            </div>
           </div>
-          <div class="pill-row">
-            <button class="choice-btn is-selected" id="m05State1Btn" type="button">1 &middot; Messy</button>
-            <button class="choice-btn" id="m05State2Btn" type="button">2 &middot; Clean</button>
-            <button class="icon-btn" id="m05ToggleSys" type="button" aria-label="Hide or show"><svg class="svg-ico" viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          <button type="button" class="btn-brand-secondary teacher-only" id="funcToggleLinesBtn">Show / Hide All Lines</button>
+        </div>
+
+        <div class="visual-pair" style="margin-top:16px;">
+          <div class="scene-photo-card" id="funcDrawerCard">
+            <img src="./img/f04-drawer.jpg" alt="Drawer">
+            <div class="scene-photo-cap"><span>In the drawer</span><span class="scene-photo-tag">Option A</span></div>
+          </div>
+          <div class="scene-photo-card" id="funcDeskCard">
+            <img src="./img/f05-desk.jpg" alt="Desk">
+            <div class="key-badge-overlay"><img src="./img/f02-key.jpg" alt="Key"><span>Here it is!</span></div>
+            <div class="scene-photo-cap"><span>On the desk</span><span class="scene-photo-tag">Option B</span></div>
           </div>
         </div>
 
-        <table class="sys-table" id="m05SysTable">
-          <thead><tr><th>1 / 2&ndash;5</th><th>in / on &middot; the &middot; ?</th></tr></thead>
-          <tbody>
-            <tr><td class="font-mono">1</td><td>There is a key on the desk. / There is one charger in the drawer.</td></tr>
-            <tr><td class="font-mono">2&ndash;5</td><td>There are two pens in the drawer. / There are three coins on the desk.</td></tr>
-            <tr><td class="font-mono">the</td><td>There is a key on the desk. &rarr; The key is on the desk.</td></tr>
-            <tr><td class="font-mono">?</td><td>Is there a key in the drawer? &mdash; Yes, there is. / No, there isn&rsquo;t.</td></tr>
-            <tr><td class="font-mono">?</td><td>Are there two pens in the drawer? &mdash; Yes, there are. / No, there aren&rsquo;t.</td></tr>
-            <tr><td class="font-mono">in / on</td><td>Is the key in the drawer or on the desk? &mdash; The key is in the drawer.</td></tr>
-            <tr><td class="font-mono">in / on</td><td>Are the pens in the drawer or on the desk? &mdash; The pens are in the drawer.</td></tr>
-          </tbody>
-        </table>
-
-        <div class="sub-block">
-          <div class="svg-scene-wrap" id="m05SvgScene"></div>
+        <div class="btn-row" style="justify-content:center; margin-bottom:6px;">
+          <span class="font-mono" style="font-size:0.8rem; font-weight:700; color:var(--slate-600);">Where is the key?</span>
+          <button type="button" class="choice-btn" data-keyguess="drawer">In the drawer</button>
+          <button type="button" class="choice-btn" data-keyguess="desk">On the desk</button>
         </div>
+        <div class="feedback-msg" id="funcGuessFeedback" style="text-align:center;"></div>
 
-        <div class="sub-block">
-          <div class="sub-label">Sound Focus &middot; there is / there are</div>
-          <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;" id="m05SoundList"></div>
-        </div>
+        <div class="bubble-list" id="funcBubbles"></div>
+      </div>
 
-        <div class="teacher-only teacher-note-box">
-          <div class="teacher-meta-line">TEACHER &middot; M05 (11 min) &middot; 6 ECO ROUNDS &middot; TWO-CLIP SOUND FOCUS</div>
-          <p><strong>6 rondas de eco (State 1 &rarr; State 2):</strong> R1 key &laquo;Is there a key on the desk?&raquo; (S1 Yes / S2 No, the key is in the drawer) &middot; R2 cables &laquo;Are there two cables in the drawer?&raquo; (S1 No / S2 Yes) &middot; R3 coins &laquo;Are there three coins on the desk?&raquo; (S1 Yes / S2 No, in the drawer) &middot; R4 card &laquo;Is there a card on the desk?&raquo; (S1 Yes / S2 No, in the drawer) &middot; R5 charger &laquo;Is there a charger on the desk?&raquo; (S1 No / S2 Yes) &middot; R6 pens &laquo;Are the pens in the drawer or on the desk?&raquo; (S1 in the drawer / S2 one on the desk, one in the drawer).</p>
-          <p><strong>Sound Focus:</strong> sf01a &laquo;There is&hellip;&raquo; / sf01b &laquo;There is a key in the drawer.&raquo; &middot; sf02a &laquo;There are&hellip;&raquo; / sf02b &laquo;There are two pens in the drawer.&raquo; &middot; sf03a &laquo;There are&hellip;&raquo; / sf03b &laquo;There are three coins in the drawer.&raquo; &middot; sf04a &laquo;There is&hellip;&raquo; / sf04b &laquo;There is one charger on the desk.&raquo;</p>
-        </div>
+      <div class="screen-footer-actions">
+        <button type="button" class="btn-brand-secondary" data-goto="s03">&larr; Listening</button>
+        <button type="button" class="btn-brand-primary" data-goto="s05">Next: Grammar &rarr;</button>
       </div>
     </section>
 
-    <!-- 06 · A ↔ B -->
-    <section class="module-panel" id="panel-m06">
-      <div class="section-card">
-        <div class="mod-head-row">
+    <!-- ==================== 05 · GRAMMAR ==================== -->
+    <section class="module-panel" id="panel-s05">
+      <div class="screen-header-block">
+        <div class="screen-eyebrow">05 &middot; Grammar</div>
+        <h2 class="screen-heading">Messy vs. Clean (Before &amp; After)</h2>
+        <p class="screen-lead">Compare the two photos, use the table when you need it, fix 4 mistakes, and tune your ear.</p>
+      </div>
+
+      <details class="teacher-note-box">
+        <summary><span><span class="teacher-note-tag">Teacher Note</span>Guion en vivo &middot; Grammar (There is / There are, in / on, the)</span><span class="teacher-note-chevron">&#9662;</span></summary>
+        <div class="teacher-note-body">
+          <p><strong>Haz:</strong> Alterna las fotos <strong>Before (Messy)</strong> y <strong>After (Clean)</strong>. Usa <strong>Show / Hide Table</strong> para retirar el apoyo escrito.</p>
+          <p><strong>Di (Guion literal):</strong> &laquo;One thing: there is. Two or more: there are. Let&rsquo;s check what changed!&raquo;</p>
+          <p><strong>Alumno + Turno:</strong> 4&ndash;6 preguntas r&aacute;pidas sobre la foto &rarr; <strong>Spot &amp; Fix</strong> &rarr; <strong>Sound Focus</strong> (Clip A &rarr; Full Sentence).</p>
+          <p><strong>Errores L1 + Correcci&oacute;n:</strong> Decir &laquo;Have two pens&raquo; o &laquo;There is two pens&raquo; &rarr; se&ntilde;ala 2 dedos: &laquo;<strong>There are</strong> two pens.&raquo;</p>
+          <p><strong>Clave Spot &amp; Fix:</strong> 1) There are two pens &middot; 2) The key is on the desk &middot; 3) Is there a key &middot; 4) No, there aren&rsquo;t.</p>
+          <p><strong>Frontera:</strong> Sin <em>these/those</em>, sin <em>any</em>, sin <em>behind/between/in front of</em>.</p>
+        </div>
+      </details>
+
+      <div class="studio-card">
+        <div class="card-head-row">
           <div>
-            <div class="section-kicker">Module 06 &middot; Speaking</div>
-            <h2 class="section-title">Drawer A &harr; B</h2>
+            <div class="card-kicker">Reference Table</div>
+            <h3 class="card-title" style="margin:0;">There is / There are &middot; in / on &middot; the</h3>
           </div>
-          <div class="pill-row">
-            <button class="icon-btn teacher-only" id="m06PeekBtn" type="button" aria-label="Hide or show"><svg class="svg-ico" viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
-            <button class="icon-btn" id="m06SwapBtn" type="button" aria-label="Swap"><svg class="svg-ico" viewBox="0 0 24 24"><path d="M16 3l4 4-4 4"/><path d="M20 7H4"/><path d="M8 21l-4-4 4-4"/><path d="M4 17h16"/></svg></button>
-            <button class="icon-btn" id="m06GuideBtn" type="button" aria-label="Guide"><svg class="svg-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 1.5-2.5 2-2.5 3.5"/><circle cx="12" cy="17" r="0.6"/></svg></button>
+          <button type="button" class="btn-brand-secondary" id="toggleTableBtn">Hide Table</button>
+        </div>
+        <div class="grammar-table-wrap" id="grammarTableWrap">
+          <table class="grammar-table">
+            <thead>
+              <tr><th>Form</th><th>Singular (1)</th><th>Plural (2&ndash;5)</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Affirmative (+)</strong></td>
+                <td><span class="g-pill">There is</span> a key on the desk.</td>
+                <td><span class="g-pill">There are</span> two pens in the drawer.</td>
+              </tr>
+              <tr>
+                <td><strong>Question (?)</strong></td>
+                <td><span class="g-pill">Is there</span> a key in the drawer?</td>
+                <td><span class="g-pill">Are there</span> two pens in the drawer?</td>
+              </tr>
+              <tr>
+                <td><strong>Short Answer</strong></td>
+                <td>Yes, there is. / No, there isn&rsquo;t.</td>
+                <td>Yes, there are. / No, there aren&rsquo;t.</td>
+              </tr>
+              <tr>
+                <td><strong>Specific Object (the)</strong></td>
+                <td>There is a key on the desk. &rarr; <strong>The key</strong> is on the desk.</td>
+                <td>Are <strong>the pens</strong> in the drawer or on the desk?</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="studio-card">
+        <div class="card-head-row">
+          <div>
+            <div class="card-kicker">Before &amp; After</div>
+            <h3 class="card-title" style="margin:0;">Compare the Two Photos</h3>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="choice-btn is-selected" id="baMessyBtn">1 &middot; Messy (Before)</button>
+            <button type="button" class="choice-btn" id="baCleanBtn">2 &middot; Clean (After)</button>
           </div>
         </div>
-
-        <div id="m06GuideBox" class="scene-box" style="display:none;font-size:13.5px;font-weight:600;color:var(--navy-800);">
-          <span class="font-mono">1.</span> Is there a key? / Are there two pens? &nbsp;&middot;&nbsp;
-          <span class="font-mono">2.</span> Is the key in the drawer or on the desk? &nbsp;&middot;&nbsp;
-          <span class="font-mono">3.</span> Oh, no! / Look! / Here it is!
-        </div>
-
-        <div class="card-grid-2">
-          <div class="secret-panel">
-            <div class="sub-label" id="m06ActiveCardLabel">Card B</div>
-            <div class="secret-grid secret-masked" id="m06SourceCard"></div>
+        <div class="ba-grid">
+          <div class="ba-photo-wrap">
+            <img id="baPhoto" src="./img/f09-messy.jpg" alt="Messy drawer before">
           </div>
-          <div class="secret-panel">
-            <div class="sub-label" id="m06RoundLabel">R1 &middot; 1&ndash;6</div>
-            <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;" id="m06LogGrid"></div>
-            <div style="margin-top:12px;display:flex;justify-content:flex-end;">
-              <button class="icon-btn" id="m06VerifyBtn" type="button" aria-label="Check"><svg class="svg-ico" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></button>
+          <div class="ba-counts">
+            <div class="ba-zone">
+              <div class="ba-zone-title"><span>ON THE DESK</span><span id="baDeskCount">4 items</span></div>
+              <div class="btn-row" id="baDeskChips"></div>
+            </div>
+            <div class="ba-zone">
+              <div class="ba-zone-title"><span>IN THE DRAWER</span><span id="baDrawerCount">2 items</span></div>
+              <div class="btn-row" id="baDrawerChips"></div>
             </div>
           </div>
         </div>
+      </div>
 
-        <div class="teacher-only teacher-note-box">
-          <div class="teacher-meta-line">TEACHER &middot; M06 (10 min) &middot; R1 = Card B (6 logged) &middot; R2 = Card A (6 oral)</div>
-          <p><strong>R1 (Card B enmascarada):</strong> Alumno pregunta existencia (y ubicación solo si Yes), registra las 6 casillas y verifica con Check. <strong>R2 (Swap):</strong> reinicia el registro, oculta Card A y bloquea Check; preguntas sobre Card A y el alumno responde oralmente las 6.</p>
-          <p><strong>Card B:</strong> key 0, pens in drawer, coins 0, cables in drawer, charger in drawer, card on desk. <strong>Card A:</strong> key in drawer, pens on desk, coins in drawer, cables 0, charger on desk, card in drawer.</p>
-        </div>
+      <div class="studio-card">
+        <div class="card-kicker">Grammar in Context &middot; Spot &amp; Fix</div>
+        <h3 class="card-title">Fix the 4 Mistakes</h3>
+        <p class="card-desc">Each sentence has one mistake. Tap the natural correction.</p>
+        <div id="spotFixList"></div>
+      </div>
+
+      <div class="studio-card">
+        <div class="card-kicker">Sound Focus</div>
+        <h3 class="card-title">There is (1) or There are (2+)?</h3>
+        <p class="card-desc">1. Play <strong>Clip A</strong>. 2. Choose <strong>There is (1)</strong> or <strong>There are (2+)</strong>. 3. Play the <strong>Full Sentence</strong>.</p>
+        <div style="display:flex; flex-direction:column; gap:10px;" id="soundFocusList"></div>
+      </div>
+
+      <div class="screen-footer-actions">
+        <button type="button" class="btn-brand-secondary" data-goto="s04">&larr; Functional Language</button>
+        <button type="button" class="btn-brand-primary" data-goto="s06">Next: Speaking &rarr;</button>
       </div>
     </section>
 
-    <!-- 07 · The Key -->
-    <section class="module-panel" id="panel-m07">
-      <div class="section-card">
-        <div class="mod-head-row">
-          <div>
-            <div class="section-kicker">Module 07 &middot; Exit Ticket</div>
-            <h2 class="section-title">The Key</h2>
+    <!-- ==================== 06 · SPEAKING ==================== -->
+    <section class="module-panel" id="panel-s06">
+      <div class="screen-header-block">
+        <div class="screen-eyebrow">06 &middot; Speaking</div>
+        <h2 class="screen-heading">What&rsquo;s in Your Drawer?</h2>
+        <p class="screen-lead">Pick Partner A or Partner B. Don&rsquo;t look at your partner&rsquo;s list &mdash; ask what is in the drawer and on the desk!</p>
+      </div>
+
+      <details class="teacher-note-box">
+        <summary><span><span class="teacher-note-tag">Teacher Note</span>Guion en vivo &middot; Speaking (Info-Gap + Timer)</span><span class="teacher-note-chevron">&#9662;</span></summary>
+        <div class="teacher-note-body">
+          <p><strong>Haz:</strong> En clase 1-a-1 t&uacute; eres el otro rol. Alterna Round 1 y Round 2 con <strong>Switch to Round 2</strong>.</p>
+          <p><strong>Di (Guion literal):</strong> &laquo;Ask me! First: Is there a&hellip; or Are there&hellip;? If yes, ask where!&raquo;</p>
+          <p><strong>Alumno + Turno:</strong> 45 s preguntando &rarr; cambia de rol &rarr; marca los 3 puntos del Speaking Checklist.</p>
+          <p><strong>Errores L1 + Correcci&oacute;n:</strong> Omitir inversi&oacute;n (&laquo;There is a key?&raquo;) &rarr; gesto de tijera: &laquo;<strong>Is there</strong> a key?&raquo;</p>
+          <p><strong>Apoyos A/B/C:</strong> A: usa <em>Useful Model Lines</em>. B: pregunta sin leer. C: agrega una reacci&oacute;n (<em>Oh, no! / Look! / Here it is!</em>).</p>
+        </div>
+      </details>
+
+      <div class="studio-card">
+        <div class="timer-bar">
+          <div class="btn-row">
+            <span class="font-mono" style="font-size:0.78rem; font-weight:700; color:var(--teal-800); text-transform:uppercase;">Live 45s Timer</span>
+            <span class="timer-chip" id="speakTimerDisplay">00:45</span>
           </div>
-          <div class="pill-row">
-            <button class="icon-btn teacher-only" id="m07KeyRevealBtn" type="button" aria-label="Key line"><svg class="svg-ico" viewBox="0 0 24 24"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2"/></svg></button>
-            <button class="icon-btn" id="m07CanDoToggle" type="button" aria-label="Can-Do"><svg class="svg-ico" viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          <div class="btn-row">
+            <button type="button" class="btn-brand-primary" id="speakTimerStart">Start 45s</button>
+            <button type="button" class="btn-brand-secondary" id="speakTimerReset">Reset</button>
           </div>
         </div>
 
-        <div class="card-grid-2">
-          <div class="scene-box">
-            <div class="sub-label" style="margin-bottom:8px;">M01 (1 / 2 / 3)</div>
-            <div class="pill-row" id="m07MoveButtons"></div>
-            <div class="svg-scene-wrap" id="m07SvgScene" style="margin-top:12px;"></div>
-            <div class="reaction-tag is-filled" id="m07KeyLine" style="margin-top:10px;display:none;">Here it is! The key is in the drawer.</div>
+        <div class="card-head-row">
+          <div class="gap-role-tabs" role="tablist">
+            <button type="button" class="gap-role-btn active" data-gap-role="A">Partner A</button>
+            <button type="button" class="gap-role-btn" data-gap-role="B">Partner B</button>
           </div>
-          <div class="scene-box">
-            <div class="name-row">
-              <label class="font-mono" for="m07Name" style="font-size:12px;font-weight:700;">NAME</label>
-              <input id="m07Name" class="text-input" type="text" autocomplete="off">
-            </div>
-            <div style="display:flex;flex-direction:column;gap:10px;">
-              <input class="blank-line" type="text" aria-label="1" autocomplete="off">
-              <input class="blank-line" type="text" aria-label="2" autocomplete="off">
-              <input class="blank-line" type="text" aria-label="3" autocomplete="off">
-            </div>
-            <div id="m07CanDoBox" style="display:none;margin-top:14px;padding:10px;border:1px solid var(--slate-200);border-radius:var(--radius-sm);background:var(--white);font-size:12.5px;color:var(--navy-800);">
-              <span class="font-mono">key &middot; drawer &middot; desk</span> &nbsp;|&nbsp;
-              <span class="font-mono">in / on</span> &nbsp;|&nbsp;
-              <span class="font-mono">Is there&hellip;?</span> &nbsp;|&nbsp;
-              <span class="font-mono">there is / there are</span>
-            </div>
-          </div>
+          <button type="button" class="btn-brand-secondary" id="swapRoundBtn">Switch to Round 2</button>
         </div>
 
-        <div class="teacher-only teacher-note-box">
-          <div class="teacher-meta-line">TEACHER &middot; M07 (5 min) &middot; MOVE EXACTLY 1 OBJECT &middot; KEY LINE HIDDEN UNTIL REVEAL</div>
-          <p><strong>Escena:</strong> Arranca en State 2 de M05. El alumno elige y mueve <strong>un solo objeto</strong> de su riel M01 (los otros dos se bloquean hasta devolver el primero).</p>
-          <p><strong>Di:</strong> &laquo;The key?&raquo; El alumno entrega la llave en voz alta sin ver la línea escrita (&laquo;Here it is! The key is in the drawer.&raquo; o &laquo;&hellip;on the desk.&raquo;) y escribe 3 líneas en blanco reportando el estado final real.</p>
+        <div class="gap-card-panel active" id="gapPanelA">
+          <div class="card-kicker" id="gapLabelA">Round 1 &middot; Your List (Partner A)</div>
+          <div class="kv-grid" id="gapGridA"></div>
         </div>
+
+        <div class="gap-card-panel" id="gapPanelB">
+          <div class="card-kicker" id="gapLabelB">Round 1 &middot; Your List (Partner B)</div>
+          <div class="kv-grid" id="gapGridB"></div>
+        </div>
+
+        <div class="model-lines-box">
+          <div class="card-kicker" style="margin-bottom:6px;">Useful Model Lines</div>
+          <p>&bull; <em>&ldquo;Is there a key?&rdquo; &mdash; &ldquo;Yes, there is! The key is in the drawer.&rdquo;</em></p>
+          <p>&bull; <em>&ldquo;Are there two pens?&rdquo; &mdash; &ldquo;No, there aren&rsquo;t.&rdquo;</em></p>
+          <p>&bull; <em>&ldquo;Oh, no! / Look! / Here it is!&rdquo;</em></p>
+        </div>
+
+        <div style="margin-top:18px;">
+          <div class="card-kicker">Speaking Checklist</div>
+          <div class="checklist-grid">
+            <label class="check-item"><input type="checkbox"><span>I asked <em>Is there a&hellip;?</em> / <em>Are there&hellip;?</em></span></label>
+            <label class="check-item"><input type="checkbox"><span>I asked <em>in the drawer or on the desk?</em></span></label>
+            <label class="check-item"><input type="checkbox"><span>I reacted naturally (<em>Oh, no! / Look! / Here it is!</em>)</span></label>
+          </div>
+        </div>
+      </div>
+
+      <div class="screen-footer-actions">
+        <button type="button" class="btn-brand-secondary" data-goto="s05">&larr; Grammar</button>
+        <button type="button" class="btn-brand-primary" data-goto="s07">Next: Exit Ticket &rarr;</button>
+      </div>
+    </section>
+
+    <!-- ==================== 07 · EXIT TICKET ==================== -->
+    <section class="module-panel" id="panel-s07">
+      <div class="screen-header-block">
+        <div class="screen-eyebrow">07 &middot; Exit Ticket</div>
+        <h2 class="screen-heading">Move One Object &amp; Report</h2>
+        <p class="screen-lead">Move <strong>1 object</strong> from the desk to the drawer (or drawer to desk), then write 3 true sentences.</p>
+      </div>
+
+      <details class="teacher-note-box">
+        <summary><span><span class="teacher-note-tag">Teacher Note</span>Guion en vivo &middot; Exit Ticket (Blank Production)</span><span class="teacher-note-chevron">&#9662;</span></summary>
+        <div class="teacher-note-body">
+          <p><strong>Haz:</strong> Mant&eacute;n <code>NAME</code> y el cuadro de texto totalmente en blanco. La alumna mueve exactamente 1 de sus 3 objetos.</p>
+          <p><strong>Di (Guion literal):</strong> &laquo;Move one object. Ready? Where is the key? Write three true sentences.&raquo;</p>
+          <p><strong>Alumno + Turno:</strong> Mueve 1 objeto &rarr; dice d&oacute;nde est&aacute; la llave en voz alta &rarr; escribe 3 oraciones reales.</p>
+          <p><strong>Errores L1 + Correcci&oacute;n:</strong> Revisar concordancia <em>There is</em> (1) / <em>There are</em> (2+), uso de <em>in / on</em> y <em>the</em>.</p>
+          <p><strong>Apoyos A/B/C:</strong> A: abre <em>Can-Do Checklist</em> como recordatorio. B: escribe sin abrirlo. C: suma una pregunta oral con <em>Is there&hellip;?</em></p>
+        </div>
+      </details>
+
+      <div class="two-col-grid">
+        <div class="studio-card" style="margin-bottom:0;">
+          <div class="card-head-row" style="margin-bottom:10px;">
+            <div>
+              <div class="card-kicker">Your 3 Objects</div>
+              <h3 class="card-title" style="margin:0;">Tap 1 to Move It</h3>
+            </div>
+            <button type="button" class="btn-brand-secondary teacher-only" id="revealKeyLineBtn" style="padding:6px 12px; font-size:0.78rem;">Reveal Key Line</button>
+          </div>
+          <div class="btn-row" id="exitMoveButtons" style="margin-bottom:14px;"></div>
+
+          <div class="visual-pair" style="margin-bottom:0;">
+            <div class="zone-photo-box">
+              <img src="./img/f05-desk.jpg" alt="Desk">
+              <div class="zone-photo-body">
+                <div class="zone-photo-title">ON THE DESK</div>
+                <div class="btn-row" id="exitDeskChips"></div>
+              </div>
+            </div>
+            <div class="zone-photo-box">
+              <img src="./img/f04-drawer.jpg" alt="Drawer">
+              <div class="zone-photo-body">
+                <div class="zone-photo-title">IN THE DRAWER</div>
+                <div class="btn-row" id="exitDrawerChips"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="key-line-pill" id="exitKeyLine">Here it is! The key is in the drawer.</div>
+        </div>
+
+        <div class="studio-card" style="margin-bottom:0;">
+          <div class="card-kicker">Your Final Report</div>
+          <h3 class="card-title">Write 3 True Sentences</h3>
+          <div style="margin-bottom:12px;">
+            <label for="exitName" class="font-mono" style="display:block; font-size:0.72rem; font-weight:700; color:var(--slate-500); margin-bottom:4px;">NAME</label>
+            <input type="text" id="exitName" class="text-input" placeholder="" autocomplete="off">
+          </div>
+          <textarea id="exitText" class="exit-textarea" placeholder="Write 3 true sentences about your final scene..."></textarea>
+          <div style="margin-top:12px;">
+            <button type="button" class="btn-brand-secondary" id="toggleCanDoBtn">Can-Do Checklist</button>
+            <div id="canDoBox" style="display:none; margin-top:10px; padding:12px 14px; border:1px solid var(--slate-200); border-radius:var(--radius-sm); background:var(--slate-50); font-size:0.86rem; color:var(--navy-900);">
+              <label style="display:flex; gap:8px; align-items:center; margin-bottom:6px; cursor:pointer;"><input type="checkbox" style="accent-color:var(--teal-700);"> I can name objects in a drawer or on a desk.</label>
+              <label style="display:flex; gap:8px; align-items:center; margin-bottom:6px; cursor:pointer;"><input type="checkbox" style="accent-color:var(--teal-700);"> I can use <em>there is</em> (1) and <em>there are</em> (2+).</label>
+              <label style="display:flex; gap:8px; align-items:center; cursor:pointer;"><input type="checkbox" style="accent-color:var(--teal-700);"> I can say if something is <em>in</em> the drawer or <em>on</em> the desk.</label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="screen-footer-actions">
+        <button type="button" class="btn-brand-secondary" data-goto="s06">&larr; Speaking</button>
+        <button type="button" class="btn-brand-primary" data-goto="s01">Back to Start &uarr;</button>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <div><strong>Learning &amp; Development Studio</strong> &middot; Educate &bull; Design &bull; Grow &middot; English Hub &middot; The Junk Drawer (A1.1)</div>
+      <div class="footer-brand">
+        <span class="footer-logo-wrap">
+          <img src="../../../assets/logo-white-lockup.webp" onerror="this.onerror=null;this.src='https://studiolearningdesign-bit.github.io/english-hub/assets/logo-white-lockup.webp';" alt="Learning &amp; Development Studio" class="footer-logo-white">
+        </span>
+        <div><strong>Learning &amp; Development Studio</strong> &middot; Educate &bull; Design &bull; Grow &middot; English Hub &middot; The Junk Drawer (A1.1)</div>
+      </div>
       <button type="button" class="footer-portal-btn" onclick="openTeacherPortal()">Teacher's Portal &amp; Printable Version</button>
     </div>
   </footer>
@@ -456,12 +1213,12 @@
   <!-- Student Name Modal -->
   <div class="modal-backdrop" id="studentModal" role="dialog" aria-modal="true" onclick="if(event.target===this)closeStudentModal()">
     <div class="modal-box">
-      <h3>Student Name</h3>
+      <h3>Your Name</h3>
       <form onsubmit="saveStudentName(event)">
-        <input type="text" id="studentNameInput" class="text-input" placeholder="Your name" style="margin:10px auto 12px;width:100%;">
-        <div class="pill-row">
-          <button type="button" class="btn-outline" onclick="closeStudentModal()">&times;</button>
-          <button type="submit" class="btn-primary">Save</button>
+        <input type="text" id="studentNameInput" class="text-input" placeholder="e.g. Sofia" style="margin:10px 0 14px;" autocomplete="given-name">
+        <div class="btn-row" style="justify-content:center;">
+          <button type="button" class="btn-brand-secondary" onclick="closeStudentModal()">Cancel</button>
+          <button type="submit" class="btn-brand-primary">Save</button>
         </div>
       </form>
     </div>
@@ -472,11 +1229,11 @@
     <div class="modal-box">
       <h3>Teacher Access</h3>
       <form onsubmit="submitPin(event)">
-        <input type="password" id="pinInput" class="text-input" placeholder="Faculty PIN" required style="margin-top:8px;width:100%;text-align:center;">
+        <input type="password" id="pinInput" class="text-input" placeholder="Faculty PIN" required style="margin-top:8px; text-align:center;">
         <div class="modal-error" id="pinError"></div>
-        <div class="pill-row" style="margin-top:10px;">
-          <button type="button" class="btn-outline" onclick="closePinModal()">&times;</button>
-          <button type="submit" class="btn-primary">Unlock</button>
+        <div class="btn-row" style="justify-content:center; margin-top:10px;">
+          <button type="button" class="btn-brand-secondary" onclick="closePinModal()">Cancel</button>
+          <button type="submit" class="btn-brand-primary">Unlock</button>
         </div>
       </form>
     </div>
@@ -484,6 +1241,7 @@
 
   <script>
     (function () {
+      /* === AUTH & STUDENT NAME === */
       const TEACHER_PIN_HASHES = ['d21f960d', '745058e0'];
       const AUTH_KEY = 'ld-coordinator-auth';
       function isValidTeacherPin(pin) {
@@ -491,14 +1249,12 @@
         for (let i = 0; i < pin.length; i++) { h ^= pin.charCodeAt(i); h = Math.imul(h, 16777619); }
         return TEACHER_PIN_HASHES.includes((h >>> 0).toString(16));
       }
-
-      /* Student name persistence */
       function applyStudentName(name) {
         const clean = (name || '').trim() || 'Guest';
         document.getElementById('studentNameBtn').textContent = 'Student · ' + clean;
         if (clean !== 'Guest') {
-          const n4 = document.getElementById('m04Name'); if (n4 && !n4.value) n4.value = clean;
-          const n7 = document.getElementById('m07Name'); if (n7 && !n7.value) n7.value = clean;
+          const el = document.getElementById('exitName');
+          if (el && !el.value) el.value = clean;
         }
       }
       try { applyStudentName(sessionStorage.getItem('ld-student-name')); } catch (_) {}
@@ -512,16 +1268,15 @@
         window.closeStudentModal();
       };
 
-      /* Teacher PIN modal */
       let pendingPortalRedirect = false;
       function setTeacherMode(on) {
         document.body.classList.toggle('teacher-mode', on);
         document.getElementById('teacherToggleBtn').classList.toggle('is-active', on);
         if (on) {
-          document.getElementById('m04Transcript').classList.remove('is-locked');
-          document.getElementById('m04LockBtn').disabled = false;
-        } else {
-          document.getElementById('m06SourceCard').classList.add('secret-masked');
+          document.getElementById('listenTranscript').classList.remove('is-locked');
+          const b = document.getElementById('toggleTranscriptBtn');
+          b.disabled = false;
+          b.textContent = 'Hide Transcript';
         }
       }
       try { if (sessionStorage.getItem(AUTH_KEY) === 'granted') setTeacherMode(true); } catch (_) {}
@@ -561,445 +1316,522 @@
         }
       };
 
-      /* Audio playback (silent pulse fallback, zero text leak) */
-      let currentAudio = null;
-      function pulseAudioBtn(btn, file) {
-        if (btn) {
-          btn.classList.add('is-pulsing');
-          setTimeout(() => btn.classList.remove('is-pulsing'), 650);
-        }
-        if (file) {
-          try {
-            if (currentAudio) { currentAudio.pause(); currentAudio = null; }
-            const a = new Audio('./audio/' + file);
-            currentAudio = a;
-            a.play().catch(() => {});
-          } catch (_) {}
-        }
+      /* === NAVIGATION (TABS + PREVIOUS/NEXT) === */
+      function switchTab(id) {
+        document.querySelectorAll('.module-tab').forEach(b => {
+          const active = b.dataset.tab === id;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        document.querySelectorAll('.module-panel').forEach(p => {
+          p.classList.toggle('active', p.id === 'panel-' + id);
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      document.querySelectorAll('.module-tab').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+      document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.goto)));
+
+      /* === AUDIO HELPER (NO TTS) === */
+      let activeClip = null;
+      function playClip(src, btn) {
+        document.querySelectorAll('.audio-pill.is-playing').forEach(x => x.classList.remove('is-playing'));
+        if (activeClip) { activeClip.pause(); activeClip = null; }
+        const a = new Audio(src);
+        activeClip = a;
+        if (btn) btn.classList.add('is-playing');
+        a.addEventListener('ended', () => { if (btn) btn.classList.remove('is-playing'); });
+        a.play().catch(() => { if (btn) setTimeout(() => btn.classList.remove('is-playing'), 500); });
       }
 
-      /* Navigation */
-      document.querySelectorAll('.module-tab').forEach(btn => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('.module-tab').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
-          document.querySelectorAll('.module-panel').forEach(p => p.classList.remove('active'));
-          btn.classList.add('active');
-          btn.setAttribute('aria-selected', 'true');
-          document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+      /* === AUDIO DECKS (A1.2 SCRUBBER + SPEED) === */
+      function fmtTime(sec) {
+        if (!isFinite(sec) || sec < 0) return '0:00';
+        const m = Math.floor(sec / 60), s = Math.floor(sec % 60);
+        return m + ':' + String(s).padStart(2, '0');
+      }
+      const speeds = [1, 0.8, 1.25];
+      document.querySelectorAll('[data-deck-src]').forEach(deck => {
+        const audio = new Audio(deck.dataset.deckSrc);
+        const playBtn = deck.querySelector('.audio-deck-play');
+        const slider = deck.querySelector('.audio-deck-slider');
+        const curEl = deck.querySelector('[data-deck-cur]');
+        const durEl = deck.querySelector('[data-deck-dur]');
+        const spdBtn = deck.querySelector('.audio-deck-speed');
+        let spdIdx = 0;
+
+        audio.addEventListener('loadedmetadata', () => { durEl.textContent = fmtTime(audio.duration); });
+        audio.addEventListener('timeupdate', () => {
+          curEl.textContent = fmtTime(audio.currentTime);
+          if (audio.duration) slider.value = (audio.currentTime / audio.duration) * 100;
+        });
+        audio.addEventListener('ended', () => { playBtn.innerHTML = '&#9654;'; slider.value = 0; curEl.textContent = '0:00'; });
+        playBtn.addEventListener('click', () => {
+          if (audio.paused) {
+            if (activeClip && activeClip !== audio) { activeClip.pause(); }
+            activeClip = audio;
+            audio.play().catch(() => {});
+            playBtn.innerHTML = '&#10074;&#10074;';
+          } else {
+            audio.pause();
+            playBtn.innerHTML = '&#9654;';
+          }
+        });
+        slider.addEventListener('input', () => {
+          if (audio.duration) audio.currentTime = (slider.value / 100) * audio.duration;
+        });
+        spdBtn.addEventListener('click', () => {
+          spdIdx = (spdIdx + 1) % speeds.length;
+          audio.playbackRate = speeds[spdIdx];
+          spdBtn.textContent = speeds[spdIdx] + 'x';
         });
       });
 
-      const MEDIA = {
-        cable: '<img class="photo-fill" src="./img/f01-cable.png" alt="">',
-        key: '<img class="photo-fill" src="./img/f02-key.png" alt="">',
-        pen: '<img class="photo-fill" src="./img/f03-pen.png" alt="">',
-        drawer: '<img class="photo-fill" src="./img/f04-drawer.png" alt="">',
-        desk: '<img class="photo-fill" src="./img/f05-desk.png" alt="">',
-        coin: '<img class="photo-fill" src="./img/f06-coin.png" alt="">',
-        charger: '<img class="photo-fill" src="./img/f07-charger.png" alt="">',
-        card: '<img class="photo-fill" src="./img/f08-card.png" alt="">',
-        messy: '<img class="photo-fill" src="./img/f09-messy.png" alt="">',
-        clean: '<img class="photo-fill" src="./img/f10-clean.png" alt="">',
-        neutral: '<svg class="svg-ico svg-ico-xl" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="2.2"/></svg>'
-      };
-
-      /* M01 Old / New (blank reaction before choice; rail shown inside M02 & M07, NOT in hero) */
-      const m01Data = [
-        { id: 1, key: 'cable', media: MEDIA.cable },
-        { id: 2, key: 'key', media: MEDIA.key },
-        { id: 3, key: 'pen', media: MEDIA.pen }
+      /* === 01 · WARM-UP: KEEP IT OR LET IT GO === */
+      const warmupItems = [
+        { id: 1, key: 'cable', label: 'Item 1', img: './img/f01-cable.jpg' },
+        { id: 2, key: 'key', label: 'Item 2', img: './img/f02-key.jpg' },
+        { id: 3, key: 'pen', label: 'Item 3', img: './img/f03-pen.jpg' }
       ];
-      const m01State = { 1: null, 2: null, 3: null };
-      const m01Grid = document.getElementById('m01Cards');
-      m01Data.forEach(item => {
-        const el = document.createElement('div');
-        el.className = 'item-card';
-        el.innerHTML = `<div class="media-stage">${item.media}</div>
-          <div class="pill-row">
-            <button class="choice-btn" data-m01="${item.id}" data-val="old" type="button">Old</button>
-            <button class="choice-btn" data-m01="${item.id}" data-val="new" type="button">New</button>
-          </div>
-          <span class="reaction-tag" id="m01-react-${item.id}">&mdash;</span>`;
-        m01Grid.appendChild(el);
+      const warmupChoice = { 1: null, 2: null, 3: null };
+      const warmupTag = { 1: null, 2: null, 3: null };
+      const wGrid = document.getElementById('warmupGrid');
+      warmupItems.forEach(it => {
+        const card = document.createElement('div');
+        card.className = 'keep-card';
+        card.innerHTML = `
+          <img class="keep-photo" src="${it.img}" alt="${it.label}">
+          <div class="keep-body">
+            <div class="keep-label-row">
+              <span class="keep-num">${it.label}</span>
+              <span class="keep-verdict" id="wv-${it.id}">&mdash;</span>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="choice-btn" data-wk="${it.id}" data-wv="keep">Keep</button>
+              <button type="button" class="choice-btn" data-wk="${it.id}" data-wv="letgo">Let it go</button>
+            </div>
+            <div class="keep-tag-row">
+              ${['old', 'new', 'small', 'big'].map(t => `<button type="button" class="mini-chip" data-wt="${it.id}" data-tv="${t}">${t}</button>`).join('')}
+            </div>
+          </div>`;
+        wGrid.appendChild(card);
       });
-      m01Grid.addEventListener('click', e => {
-        const b = e.target.closest('[data-m01]');
-        if (!b) return;
-        const id = b.dataset.m01, val = b.dataset.val;
-        m01State[id] = val;
-        m01Grid.querySelectorAll(`[data-m01="${id}"]`).forEach(x => x.classList.toggle('is-selected', x === b));
-        const tag = document.getElementById('m01-react-' + id);
-        tag.textContent = `It is ${val}.`;
-        tag.classList.add('is-filled');
-        document.getElementById('m02Rail').textContent = `1: ${m01State[1] || '—'}  |  2: ${m01State[2] || '—'}  |  3: ${m01State[3] || '—'}`;
-        renderM07Buttons();
+      wGrid.addEventListener('click', e => {
+        const b = e.target.closest('[data-wk]');
+        if (b) {
+          const id = b.dataset.wk, val = b.dataset.wv;
+          warmupChoice[id] = val;
+          wGrid.querySelectorAll(`[data-wk="${id}"]`).forEach(x => x.classList.toggle('is-selected', x === b));
+          const el = document.getElementById('wv-' + id);
+          el.textContent = val === 'keep' ? 'Keep it!' : 'Let it go!';
+          el.className = 'keep-verdict ' + (val === 'keep' ? 'is-keep' : 'is-letgo');
+          renderExitButtons();
+          return;
+        }
+        const t = e.target.closest('[data-wt]');
+        if (t) {
+          const id = t.dataset.wt;
+          warmupTag[id] = t.dataset.tv;
+          wGrid.querySelectorAll(`[data-wt="${id}"]`).forEach(x => x.classList.toggle('is-selected', x === t));
+          renderExitButtons();
+        }
       });
 
-      /* M02 Flip Cards */
-      const vocab = [
-        ['drawer', 'v01'], ['desk', 'v02'], ['key', 'v03'], ['coin', 'v04'], ['pen', 'v05'],
-        ['cable', 'v06'], ['charger', 'v07'], ['card', 'v08'], ['messy', 'v09'], ['clean', 'v10']
+      /* === 02 · VOCABULARY: RICH FLIP CARDS + MATCH + SORT === */
+      const vocabData = [
+        { word: 'drawer', pos: 'noun', ipa: '/drɔːr/', img: './img/f04-drawer.jpg', ex: 'There is a key in the <strong>drawer</strong>.', mean: 'The box inside a table or cabinet where you put small things.', audio: 'a11-u03-l01-v01.mp3' },
+        { word: 'desk', pos: 'noun', ipa: '/desk/', img: './img/f05-desk.jpg', ex: 'There are two pens on the <strong>desk</strong>.', mean: 'A table at home for writing, work, or a computer.', audio: 'a11-u03-l01-v02.mp3' },
+        { word: 'key', pos: 'noun', ipa: '/kiː/', img: './img/f02-key.jpg', ex: 'The <strong>key</strong> is on the desk.', mean: 'Small metal object that opens a door or lock.', audio: 'a11-u03-l01-v03.mp3' },
+        { word: 'coin', pos: 'noun', ipa: '/kɔɪn/', img: './img/f06-coin.jpg', ex: 'There are three <strong>coins</strong> in the drawer.', mean: 'Small round metal money.', audio: 'a11-u03-l01-v04.mp3' },
+        { word: 'pen', pos: 'noun', ipa: '/pen/', img: './img/f03-pen.jpg', ex: 'There is a blue <strong>pen</strong> on the desk.', mean: 'Tool for writing with ink.', audio: 'a11-u03-l01-v05.mp3' },
+        { word: 'cable', pos: 'noun', ipa: '/ˈkeɪ.bəl/', img: './img/f01-cable.jpg', ex: 'There is one old <strong>cable</strong> in the drawer.', mean: 'Wire for a phone or computer.', audio: 'a11-u03-l01-v06.mp3' },
+        { word: 'charger', pos: 'noun', ipa: '/ˈtʃɑːr.dʒər/', img: './img/f07-charger.jpg', ex: 'Is there a <strong>charger</strong> on the desk?', mean: 'Device that gives battery power to a phone.', audio: 'a11-u03-l01-v07.mp3' },
+        { word: 'card', pos: 'noun', ipa: '/kɑːrd/', img: './img/f08-card.jpg', ex: 'Look! One small <strong>card</strong>.', mean: 'Flat plastic or paper card (ID, bus, or store card).', audio: 'a11-u03-l01-v08.mp3' },
+        { word: 'messy', pos: 'adjective', ipa: '/ˈmes.i/', img: './img/f09-messy.jpg', ex: 'Oh, no! The drawer is <strong>messy</strong>!', mean: 'Not organized — things everywhere.', audio: 'a11-u03-l01-v09.mp3' },
+        { word: 'clean', pos: 'adjective', ipa: '/kliːn/', img: './img/f10-clean.jpg', ex: 'One desk. One pen. <strong>Clean</strong>!', mean: 'Neat, clear, and organized.', audio: 'a11-u03-l01-v10.mp3' }
       ];
-      const flipGrid = document.getElementById('m02FlipGrid');
-      vocab.forEach(([word, code]) => {
+      const flipGrid = document.getElementById('vocabFlipGrid');
+      vocabData.forEach(v => {
         const card = document.createElement('div');
         card.className = 'flip-card';
-        card.innerHTML = `<div class="flip-inner">
-          <div class="flip-face">${MEDIA[word]}</div>
-          <div class="flip-face flip-back">
-            <div class="flip-word">${word}</div>
-            <button class="icon-btn" type="button" data-vplay="${code}" aria-label="Play"><svg class="svg-ico" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg></button>
-          </div></div>`;
+        card.setAttribute('tabindex', '0');
+        card.innerHTML = `
+          <div class="flip-card-inner">
+            <div class="flip-face">
+              <img class="flip-front-media" src="${v.img}" alt="${v.word}">
+              <div class="flip-front-content">
+                <div>
+                  <div class="flip-term-row"><span class="flip-term">${v.word}</span><span class="flip-pos">${v.pos}</span></div>
+                  <div class="flip-ipa">${v.ipa}</div>
+                  <p class="flip-example">${v.ex}</p>
+                </div>
+                <div class="flip-footer">
+                  <button type="button" class="audio-pill" data-vplay="./audio/${v.audio}"><span class="audio-pill-dot"></span><span>Listen</span></button>
+                  <span class="flip-hint">Tap to flip &#8635;</span>
+                </div>
+              </div>
+            </div>
+            <div class="flip-face flip-back">
+              <div>
+                <div class="flip-back-label">Meaning</div>
+                <div class="flip-back-word">${v.word}</div>
+                <p class="flip-back-desc">${v.mean}</p>
+              </div>
+              <div class="flip-footer">
+                <span class="flip-hint">${v.pos}</span>
+                <span class="flip-hint">Flip back &#8634;</span>
+              </div>
+            </div>
+          </div>`;
         card.addEventListener('click', e => {
           const btn = e.target.closest('[data-vplay]');
-          if (btn) { e.stopPropagation(); pulseAudioBtn(btn, `a11-u03-l01-${btn.dataset.vplay}.mp3`); return; }
+          if (btn) { e.stopPropagation(); playClip(btn.dataset.vplay, btn); return; }
           card.classList.toggle('is-flipped');
         });
         flipGrid.appendChild(card);
       });
 
-      /* M02 Match */
-      const matchItems = [
-        { img: 'key', opts: ['key', 'coin', 'card'], ans: 'key' },
-        { img: 'coin', opts: ['card', 'coin', 'key'], ans: 'coin' },
-        { img: 'cable', opts: ['charger', 'cable', 'pen'], ans: 'cable' },
-        { img: 'charger', opts: ['cable', 'charger', 'card'], ans: 'charger' },
-        { img: 'card', opts: ['coin', 'pen', 'card'], ans: 'card' },
-        { img: 'drawer', opts: ['desk', 'drawer', 'card'], ans: 'drawer' }
+      const matchData = [
+        { img: './img/f02-key.jpg', opts: ['key', 'coin', 'card'], ans: 'key' },
+        { img: './img/f06-coin.jpg', opts: ['card', 'coin', 'key'], ans: 'coin' },
+        { img: './img/f01-cable.jpg', opts: ['charger', 'cable', 'pen'], ans: 'cable' },
+        { img: './img/f07-charger.jpg', opts: ['cable', 'charger', 'card'], ans: 'charger' },
+        { img: './img/f08-card.jpg', opts: ['coin', 'pen', 'card'], ans: 'card' },
+        { img: './img/f04-drawer.jpg', opts: ['desk', 'drawer', 'card'], ans: 'drawer' }
       ];
       function renderMatch() {
-        const g = document.getElementById('m02MatchGrid');
-        g.innerHTML = '';
-        matchItems.forEach((it, idx) => {
-          const d = document.createElement('div');
-          d.className = 'item-card';
-          d.innerHTML = `<div class="media-stage" style="height:108px;">${MEDIA[it.img]}</div>
-            <div class="pill-row">${it.opts.map(o => `<button class="choice-btn" type="button" data-mi="${idx}" data-mo="${o}">${o}</button>`).join('')}</div>`;
-          g.appendChild(d);
-        });
+        document.getElementById('matchGrid').innerHTML = matchData.map((it, idx) => `
+          <div class="mini-card">
+            <img class="mini-photo" src="${it.img}" alt="Object ${idx + 1}">
+            <div class="btn-row" style="justify-content:center;">
+              ${it.opts.map(o => `<button type="button" class="choice-btn" data-mi="${idx}" data-mo="${o}">${o}</button>`).join('')}
+            </div>
+          </div>`).join('');
       }
       renderMatch();
-      document.getElementById('m02MatchGrid').addEventListener('click', e => {
+      document.getElementById('matchGrid').addEventListener('click', e => {
         const b = e.target.closest('[data-mi]');
         if (!b) return;
-        const ok = b.dataset.mo === matchItems[b.dataset.mi].ans;
-        b.classList.remove('is-ok', 'is-err');
-        b.classList.add(ok ? 'is-ok' : 'is-err');
+        const idx = b.dataset.mi;
+        document.querySelectorAll(`[data-mi="${idx}"]`).forEach(x => x.classList.remove('is-ok', 'is-err'));
+        b.classList.add(b.dataset.mo === matchData[idx].ans ? 'is-ok' : 'is-err');
       });
-      document.getElementById('m02MatchRetry').addEventListener('click', renderMatch);
+      document.getElementById('matchResetBtn').addEventListener('click', renderMatch);
 
-      /* M02 Bin Sort (neutral icon on all 6 items) */
-      const binItems = [
-        { id: 'S1', desc: '1 desk · 1 pen', ans: 'clean' },
-        { id: 'S2', desc: '1 drawer · 2 cables, 3 coins, 1 card', ans: 'messy' },
-        { id: 'S3', desc: '1 desk · 1 charger', ans: 'clean' },
-        { id: 'S4', desc: '1 desk · 3 pens, 2 cables, 3 coins', ans: 'messy' },
-        { id: 'S5', desc: '1 drawer · 1 key', ans: 'clean' },
-        { id: 'S6', desc: '1 drawer · 2 cables, 2 coins, 1 pen, 1 card', ans: 'messy' }
+      const sortData = [
+        { id: 'S1', place: 'desk', chips: ['1 pen'], ans: 'clean' },
+        { id: 'S2', place: 'drawer', chips: ['2 cables', '3 coins', '1 card'], ans: 'messy' },
+        { id: 'S3', place: 'desk', chips: ['1 charger'], ans: 'clean' },
+        { id: 'S4', place: 'desk', chips: ['3 pens', '2 cables', '3 coins'], ans: 'messy' },
+        { id: 'S5', place: 'drawer', chips: ['1 key'], ans: 'clean' },
+        { id: 'S6', place: 'drawer', chips: ['2 cables', '2 coins', '1 pen', '1 card'], ans: 'messy' }
       ];
-      function renderBin() {
-        const g = document.getElementById('m02BinGrid');
-        g.innerHTML = '';
-        binItems.forEach((it, idx) => {
-          const d = document.createElement('div');
-          d.className = 'item-card';
-          d.innerHTML = `<div class="media-stage" style="height:90px;flex-direction:column;gap:4px;">
-            ${MEDIA.neutral}
-            <span class="font-mono" style="font-size:11px;color:var(--slate-600);">${it.id} &middot; ${it.desc}</span></div>
-            <div class="pill-row">
-              <button class="choice-btn" type="button" data-bi="${idx}" data-bo="messy">messy</button>
-              <button class="choice-btn" type="button" data-bi="${idx}" data-bo="clean">clean</button>
-            </div>`;
-          g.appendChild(d);
-        });
+      function renderSort() {
+        document.getElementById('sortGrid').innerHTML = sortData.map((it, idx) => `
+          <div class="mini-card">
+            <span class="font-mono" style="font-size:0.74rem;font-weight:700;color:var(--teal-800);">${it.id} &middot; ${it.place}</span>
+            <div class="sort-counts">${it.chips.map(c => `<span class="count-chip">${c}</span>`).join('')}</div>
+            <div class="btn-row" style="justify-content:center;">
+              <button type="button" class="choice-btn" data-si="${idx}" data-so="messy">messy</button>
+              <button type="button" class="choice-btn" data-si="${idx}" data-so="clean">clean</button>
+            </div>
+          </div>`).join('');
       }
-      renderBin();
-      document.getElementById('m02BinGrid').addEventListener('click', e => {
-        const b = e.target.closest('[data-bi]');
+      renderSort();
+      document.getElementById('sortGrid').addEventListener('click', e => {
+        const b = e.target.closest('[data-si]');
         if (!b) return;
-        const ok = b.dataset.bo === binItems[b.dataset.bi].ans;
-        b.classList.remove('is-ok', 'is-err');
-        b.classList.add(ok ? 'is-ok' : 'is-err');
+        const idx = b.dataset.si;
+        document.querySelectorAll(`[data-si="${idx}"]`).forEach(x => x.classList.remove('is-ok', 'is-err'));
+        b.classList.add(b.dataset.so === sortData[idx].ans ? 'is-ok' : 'is-err');
       });
-      document.getElementById('m02BinRetry').addEventListener('click', renderBin);
+      document.getElementById('sortResetBtn').addEventListener('click', renderSort);
 
-      /* M03 Scene */
-      function renderM03Scene(showKey) {
-        const keyGraphic = showKey
-          ? `<circle cx="448" cy="88" r="14" fill="#FEF8EB" stroke="#B57C00" stroke-width="2.5"/><path d="M462 88h58M504 88v14M520 88v10" stroke="#B57C00" stroke-width="2.5" stroke-linecap="round"/>`
-          : `<text x="310" y="94" text-anchor="middle" font-family="IBM Plex Mono" font-size="24" font-weight="700" fill="#94A3B8">?</text>`;
-        document.getElementById('m03SceneSvg').innerHTML = `
-          <svg viewBox="0 0 640 160" style="width:100%;height:auto;max-height:175px;display:block;">
-            <rect x="20" y="34" width="260" height="106" rx="10" fill="#FFFFFF" stroke="#0B2545" stroke-width="2"/>
-            <text x="150" y="24" text-anchor="middle" font-family="IBM Plex Mono" font-size="12" fill="#475569">drawer</text>
-            <path d="M65 88c20-26 42 26 62 0M115 98c20-24 42 24 62 0" stroke="#0B2545" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-            <rect x="195" y="72" width="54" height="34" rx="4" fill="#F0FDFA" stroke="#0F766E" stroke-width="2"/>
-            <rect x="340" y="34" width="280" height="106" rx="10" fill="#FFFFFF" stroke="#0B2545" stroke-width="2"/>
-            <text x="480" y="24" text-anchor="middle" font-family="IBM Plex Mono" font-size="12" fill="#475569">desk</text>
-            ${keyGraphic}
-          </svg>`;
-      }
-      renderM03Scene(false);
-      const bubbles = [
-        { file: 'a11-u03-l01-f01.mp3', ico: '<path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>', text: 'Oh, no! The drawer is messy!' },
-        { file: 'a11-u03-l01-f02.mp3', ico: '<path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/>', text: 'Look! Two cables and one card.' },
-        { file: 'a11-u03-l01-f03.mp3', ico: '<path d="M9 5v14M15 5v14"/>', text: 'Wait a second. Is the key on the desk?' },
-        { file: 'a11-u03-l01-f04.mp3', ico: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>', text: 'Here it is! The key is on the desk!' }
+      /* === 03 · LISTENING: 5 CHECKS + LOCKED TRANSCRIPT === */
+      const listenQs = [
+        { q: '1. Drawer A is…', opts: ['messy', 'clean'], ans: 'messy' },
+        { q: '2. In Drawer A, how many coins?', opts: ['1 coin', '2 coins', '3 coins'], ans: '3 coins' },
+        { q: '3. In Drawer A, how many keys?', opts: ['0 keys', '1 key', '2 keys'], ans: '0 keys' },
+        { q: '4. What is in Drawer B?', opts: ['1 key, 1 charger', '2 pens, 1 card', '1 cable, 3 coins'], ans: '1 key, 1 charger' },
+        { q: '5. Where are the two blue pens?', opts: ['in Drawer A', 'in Drawer B', 'on the desk'], ans: 'on the desk' }
       ];
-      let m03Hidden = true;
-      function renderM03Bubbles() {
-        document.getElementById('m03Bubbles').innerHTML = bubbles.map(b => `<div class="bubble">
-          <span class="bubble-ico"><svg class="svg-ico" viewBox="0 0 24 24">${b.ico}</svg></span>
-          <span class="bubble-text ${m03Hidden ? 'is-hidden' : ''}">${b.text}</span>
-          <button class="icon-btn" type="button" data-fplay="${b.file}" aria-label="Play"><svg class="svg-ico" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg></button>
+      const listenAnswered = new Set();
+      document.getElementById('listenQuizList').innerHTML = listenQs.map((it, idx) => `
+        <div class="quiz-card">
+          <div class="quiz-q">${it.q}</div>
+          <div class="btn-row">${it.opts.map(o => `<button type="button" class="choice-btn" data-lq="${idx}" data-lo="${o}">${o}</button>`).join('')}</div>
+          <div class="feedback-msg" id="lfb-${idx}"></div>
         </div>`).join('');
-      }
-      renderM03Bubbles();
-      document.getElementById('m03ToggleText').addEventListener('click', () => {
-        if (!document.body.classList.contains('teacher-mode')) return;
-        m03Hidden = !m03Hidden;
-        renderM03Bubbles();
+      document.getElementById('listenQuizList').addEventListener('click', e => {
+        const b = e.target.closest('[data-lq]');
+        if (!b) return;
+        const idx = Number(b.dataset.lq), ok = b.dataset.lo === listenQs[idx].ans;
+        document.querySelectorAll(`[data-lq="${idx}"]`).forEach(x => x.classList.remove('is-ok', 'is-err'));
+        b.classList.add(ok ? 'is-ok' : 'is-err');
+        const fb = document.getElementById('lfb-' + idx);
+        fb.textContent = ok ? 'Correct!' : 'Listen again and try another option.';
+        fb.className = 'feedback-msg ' + (ok ? 'is-ok' : 'is-err');
+        listenAnswered.add(idx);
+        const prog = document.getElementById('listenProgress');
+        prog.textContent = `${listenAnswered.size} / ${listenQs.length} answered`;
+        prog.classList.toggle('is-done', listenAnswered.size === listenQs.length);
+        if (listenAnswered.size === listenQs.length) {
+          const tb = document.getElementById('toggleTranscriptBtn');
+          tb.disabled = false;
+          tb.textContent = 'Show / Hide Transcript';
+        }
       });
-      document.getElementById('m03PlayAll').addEventListener('click', function () { pulseAudioBtn(this, 'a11-u03-l01-d01.mp3'); });
-      document.getElementById('m03Bubbles').addEventListener('click', e => {
-        const b = e.target.closest('[data-fplay]');
-        if (b) pulseAudioBtn(b, b.dataset.fplay);
+      document.getElementById('toggleTranscriptBtn').addEventListener('click', () => {
+        const tr = document.getElementById('listenTranscript');
+        tr.classList.toggle('is-locked');
       });
-      document.querySelectorAll('[data-m03pick]').forEach(btn => {
+
+      /* === 04 · FUNCTIONAL LANGUAGE: MATEO & ELENA === */
+      document.querySelectorAll('[data-keyguess]').forEach(btn => {
         btn.addEventListener('click', () => {
-          btn.classList.remove('is-ok', 'is-err');
-          const ok = btn.dataset.m03pick === 'desk';
+          document.querySelectorAll('[data-keyguess]').forEach(x => x.classList.remove('is-ok', 'is-err'));
+          const ok = btn.dataset.keyguess === 'desk';
           btn.classList.add(ok ? 'is-ok' : 'is-err');
-          if (ok) renderM03Scene(true);
+          const fb = document.getElementById('funcGuessFeedback');
+          fb.textContent = ok ? 'Yes! "Here it is! The key is on the desk!"' : 'Not there — listen again!';
+          fb.className = 'feedback-msg ' + (ok ? 'is-ok' : 'is-err');
+          document.getElementById('funcDeskCard').classList.toggle('is-winner', ok);
         });
       });
 
-      /* M04 Encounter */
-      const m04Items = [
-        { lbl: 'Drawer A', opts: ['messy', 'clean'] },
-        { lbl: 'Drawer A · coin', opts: ['1 coin', '2 coins', '3 coins'] },
-        { lbl: 'Drawer A · key', opts: ['0 keys', '1 key', '2 keys'] },
-        { lbl: 'Drawer B', opts: ['1 key, 1 charger', '2 pens, 1 card', '1 cable, 3 coins'] },
-        { lbl: '2 blue pens', opts: ['in Drawer A', 'in Drawer B', 'on the desk'] }
+      const dialogLines = [
+        { speaker: 'Mateo', cls: 'is-mateo', init: 'M', text: 'Oh, no! The drawer is messy!', file: 'a11-u03-l01-f01.mp3' },
+        { speaker: 'Elena', cls: 'is-elena', init: 'E', text: 'Look! Two cables and one card.', file: 'a11-u03-l01-f02.mp3' },
+        { speaker: 'Mateo', cls: 'is-mateo', init: 'M', text: 'Wait a second. Is the key on the desk?', file: 'a11-u03-l01-f03.mp3' },
+        { speaker: 'Elena', cls: 'is-elena', init: 'E', text: 'Here it is! The key is on the desk!', file: 'a11-u03-l01-f04.mp3' }
       ];
-      const m04Answered = new Set();
-      const m04Grid = document.getElementById('m04Grid');
-      m04Items.forEach((it, idx) => {
-        const d = document.createElement('div');
-        d.className = 'item-card';
-        d.innerHTML = `<div class="sub-label">${idx + 1}. ${it.lbl}</div>
-          <div class="pill-row">${it.opts.map(o => `<button class="choice-btn" type="button" data-q4="${idx}" data-o4="${o}">${o}</button>`).join('')}</div>`;
-        m04Grid.appendChild(d);
-      });
-      m04Grid.addEventListener('click', e => {
-        const b = e.target.closest('[data-q4]');
-        if (!b) return;
-        const idx = b.dataset.q4;
-        m04Grid.querySelectorAll(`[data-q4="${idx}"]`).forEach(x => x.classList.remove('is-selected'));
-        b.classList.add('is-selected');
-        m04Answered.add(idx);
-        if (m04Answered.size === m04Items.length) document.getElementById('m04LockBtn').disabled = false;
-      });
-      document.getElementById('m04LockBtn').addEventListener('click', () => {
-        document.getElementById('m04Transcript').classList.toggle('is-locked');
-      });
-      document.getElementById('m04PlayAudio').addEventListener('click', function () { pulseAudioBtn(this, 'a11-u03-l01-l01.mp3'); });
-
-      /* M05 SVG + Sound Focus */
-      function drawDeskDrawerSvg(targetId, state) {
-        const isClean = state === 'clean';
-        const deskItems = isClean ? '1 charger · 1 pen' : '1 key · 2 cables · 3 coins · 1 card';
-        const drawerItems = isClean ? '1 key · 2 cables · 3 coins · 1 card · 1 pen' : '2 pens · 1 charger';
-        const deskCount = isClean ? 2 : 7;
-        const drawerCount = isClean ? 8 : 3;
-        document.getElementById(targetId).innerHTML = `
-          <svg viewBox="0 0 680 155" style="width:100%;height:auto;display:block;">
-            <rect x="16" y="24" width="312" height="114" rx="10" fill="${isClean ? '#F0FDFA' : '#FEF8EB'}" stroke="#0B2545" stroke-width="2"/>
-            <text x="172" y="48" text-anchor="middle" font-family="IBM Plex Mono" font-size="13" font-weight="700" fill="#0B2545">desk (${deskCount})</text>
-            <text x="172" y="88" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="13" fill="#334155">${deskItems}</text>
-            <rect x="352" y="24" width="312" height="114" rx="10" fill="${isClean ? '#F0FDFA' : '#F8FAFC'}" stroke="#0B2545" stroke-width="2"/>
-            <text x="508" y="48" text-anchor="middle" font-family="IBM Plex Mono" font-size="13" font-weight="700" fill="#0B2545">drawer (${drawerCount})</text>
-            <text x="508" y="88" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="13" fill="#334155">${drawerItems}</text>
-          </svg>`;
+      const lineOpen = [false, false, false, false];
+      function renderDialog() {
+        document.getElementById('funcBubbles').innerHTML = dialogLines.map((l, i) => `
+          <div class="bubble-row">
+            <div class="speaker-badge"><span class="speaker-dot ${l.cls}">${l.init}</span><span>${l.speaker}</span></div>
+            <div class="bubble-line ${lineOpen[i] ? '' : 'is-masked'}" data-line-idx="${i}">${lineOpen[i] ? l.text : 'Tap to reveal line'}</div>
+            <button type="button" class="audio-pill" data-fplay="./audio/${l.file}"><span class="audio-pill-dot"></span><span>Play</span></button>
+          </div>`).join('');
       }
-      drawDeskDrawerSvg('m05SvgScene', 'messy');
-      document.getElementById('m05State1Btn').addEventListener('click', () => {
-        document.getElementById('m05State1Btn').classList.add('is-selected');
-        document.getElementById('m05State2Btn').classList.remove('is-selected');
-        drawDeskDrawerSvg('m05SvgScene', 'messy');
+      renderDialog();
+      document.getElementById('funcBubbles').addEventListener('click', e => {
+        const pb = e.target.closest('[data-fplay]');
+        if (pb) { playClip(pb.dataset.fplay, pb); return; }
+        const ln = e.target.closest('[data-line-idx]');
+        if (ln) { const i = Number(ln.dataset.lineIdx); lineOpen[i] = !lineOpen[i]; renderDialog(); }
       });
-      document.getElementById('m05State2Btn').addEventListener('click', () => {
-        document.getElementById('m05State2Btn').classList.add('is-selected');
-        document.getElementById('m05State1Btn').classList.remove('is-selected');
-        drawDeskDrawerSvg('m05SvgScene', 'clean');
-      });
-      document.getElementById('m05ToggleSys').addEventListener('click', () => {
-        const t = document.getElementById('m05SysTable');
-        t.style.display = t.style.display === 'none' ? 'table' : 'none';
+      document.getElementById('funcToggleLinesBtn').addEventListener('click', () => {
+        const anyClosed = lineOpen.some(x => !x);
+        for (let i = 0; i < lineOpen.length; i++) lineOpen[i] = anyClosed;
+        renderDialog();
       });
 
-      const sfItems = [
-        { id: 'sf01', clipB: 'There is a key in the drawer.', ans: 'IS' },
-        { id: 'sf02', clipB: 'There are two pens in the drawer.', ans: 'ARE' },
-        { id: 'sf03', clipB: 'There are three coins in the drawer.', ans: 'ARE' },
-        { id: 'sf04', clipB: 'There is one charger on the desk.', ans: 'IS' }
-      ];
-      const sfList = document.getElementById('m05SoundList');
-      sfItems.forEach((it, idx) => {
-        const row = document.createElement('div');
-        row.className = 'sf-item';
-        row.innerHTML = `<div class="pill-row">
-            <span class="font-mono" style="font-size:12px;font-weight:700;">${idx + 1}</span>
-            <button class="icon-btn" type="button" data-sfa="${idx}" aria-label="Play A"><svg class="svg-ico" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg></button>
-            <button class="choice-btn" type="button" data-sfi="${idx}" data-sfv="IS">IS</button>
-            <button class="choice-btn" type="button" data-sfi="${idx}" data-sfv="ARE">ARE</button>
-          </div>
-          <div style="display:flex;align-items:center;gap:8px;">
-            <span id="sfText-${idx}" style="font-size:13px;color:var(--slate-500);">&mdash;</span>
-            <button class="icon-btn" id="sfB-${idx}" type="button" disabled data-sfb="${idx}" aria-label="Play B"><svg class="svg-ico" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg></button>
-          </div>`;
-        sfList.appendChild(row);
+      /* === 05 · GRAMMAR: TABLE TOGGLE + BEFORE/AFTER PHOTOS + SPOT & FIX + SOUND FOCUS === */
+      const tblWrap = document.getElementById('grammarTableWrap');
+      const tblBtn = document.getElementById('toggleTableBtn');
+      tblBtn.addEventListener('click', () => {
+        const hidden = tblWrap.style.display === 'none';
+        tblWrap.style.display = hidden ? 'block' : 'none';
+        tblBtn.textContent = hidden ? 'Hide Table' : 'Show Table';
       });
-      sfList.addEventListener('click', e => {
+
+      const baStates = {
+        messy: {
+          img: './img/f09-messy.jpg',
+          desk: ['1 key', '2 cables', '3 coins', '1 card'],
+          drawer: ['2 pens', '1 charger']
+        },
+        clean: {
+          img: './img/f10-clean.jpg',
+          desk: ['1 charger', '1 pen'],
+          drawer: ['1 key', '2 cables', '3 coins', '1 card', '1 pen']
+        }
+      };
+      function renderBA(mode) {
+        const st = baStates[mode];
+        document.getElementById('baPhoto').src = st.img;
+        document.getElementById('baDeskCount').textContent = st.desk.length + ' items';
+        document.getElementById('baDrawerCount').textContent = st.drawer.length + ' items';
+        document.getElementById('baDeskChips').innerHTML = st.desk.map(x => `<span class="count-chip">${x}</span>`).join('');
+        document.getElementById('baDrawerChips').innerHTML = st.drawer.map(x => `<span class="count-chip">${x}</span>`).join('');
+      }
+      renderBA('messy');
+      document.getElementById('baMessyBtn').addEventListener('click', () => {
+        document.getElementById('baMessyBtn').classList.add('is-selected');
+        document.getElementById('baCleanBtn').classList.remove('is-selected');
+        renderBA('messy');
+      });
+      document.getElementById('baCleanBtn').addEventListener('click', () => {
+        document.getElementById('baCleanBtn').classList.add('is-selected');
+        document.getElementById('baMessyBtn').classList.remove('is-selected');
+        renderBA('clean');
+      });
+
+      const spotFixData = [
+        { broken: '1. "There is two pens in the drawer."', opts: ['There are two pens in the drawer.', 'There is a pens in the drawer.'], ans: 0 },
+        { broken: '2. "There is a key. A key is on the desk."', opts: ['There is a key. The key is on the desk.', 'There are a key on the desk.'], ans: 0 },
+        { broken: '3. "There is a key in the drawer?"', opts: ['Is there a key in the drawer?', 'Are there a key in the drawer?'], ans: 0 },
+        { broken: '4. "Are there two coins?" — "No, there isn’t."', opts: ['No, there aren’t.', 'Yes, there is.'], ans: 0 }
+      ];
+      document.getElementById('spotFixList').innerHTML = spotFixData.map((it, idx) => `
+        <div class="quiz-card">
+          <div class="quiz-q">${it.broken}</div>
+          <div class="btn-row">${it.opts.map((o, oi) => `<button type="button" class="choice-btn" data-sfq="${idx}" data-sfo="${oi}">${o}</button>`).join('')}</div>
+          <div class="feedback-msg" id="sffb-${idx}"></div>
+        </div>`).join('');
+      document.getElementById('spotFixList').addEventListener('click', e => {
+        const b = e.target.closest('[data-sfq]');
+        if (!b) return;
+        const idx = Number(b.dataset.sfq), ok = Number(b.dataset.sfo) === spotFixData[idx].ans;
+        document.querySelectorAll(`[data-sfq="${idx}"]`).forEach(x => x.classList.remove('is-ok', 'is-err'));
+        b.classList.add(ok ? 'is-ok' : 'is-err');
+        const fb = document.getElementById('sffb-' + idx);
+        fb.textContent = ok ? 'Nice fix!' : 'Check singular (1) vs. plural (2+).';
+        fb.className = 'feedback-msg ' + (ok ? 'is-ok' : 'is-err');
+      });
+
+      const soundItems = [
+        { id: 'sf01', ans: 'IS', text: 'There is a key in the drawer.' },
+        { id: 'sf02', ans: 'ARE', text: 'There are two pens in the drawer.' },
+        { id: 'sf03', ans: 'ARE', text: 'There are three coins in the drawer.' },
+        { id: 'sf04', ans: 'IS', text: 'There is one charger on the desk.' }
+      ];
+      document.getElementById('soundFocusList').innerHTML = soundItems.map((it, i) => `
+        <div class="sound-row">
+          <div class="btn-row">
+            <span class="font-mono" style="font-size:0.78rem;font-weight:700;color:var(--slate-500);">${i + 1}</span>
+            <button type="button" class="audio-pill" data-sfa="./audio/a11-u03-l01-${it.id}a.mp3"><span class="audio-pill-dot"></span><span>Clip A</span></button>
+            <button type="button" class="choice-btn" data-sfi="${i}" data-sfv="IS">There is (1)</button>
+            <button type="button" class="choice-btn" data-sfi="${i}" data-sfv="ARE">There are (2+)</button>
+          </div>
+          <div class="btn-row">
+            <span class="sound-reveal" id="sr-${i}">Locked</span>
+            <button type="button" class="audio-pill" id="srb-${i}" disabled data-sfb="./audio/a11-u03-l01-${it.id}b.mp3"><span class="audio-pill-dot"></span><span>Full Sentence</span></button>
+          </div>
+        </div>`).join('');
+      document.getElementById('soundFocusList').addEventListener('click', e => {
         const a = e.target.closest('[data-sfa]');
-        if (a) { const it = sfItems[a.dataset.sfa]; pulseAudioBtn(a, `a11-u03-l01-${it.id}a.mp3`); return; }
+        if (a) { playClip(a.dataset.sfa, a); return; }
         const bbtn = e.target.closest('[data-sfb]');
-        if (bbtn && !bbtn.disabled) { const it = sfItems[bbtn.dataset.sfb]; pulseAudioBtn(bbtn, `a11-u03-l01-${it.id}b.mp3`); return; }
+        if (bbtn && !bbtn.disabled) { playClip(bbtn.dataset.sfb, bbtn); return; }
         const pick = e.target.closest('[data-sfi]');
         if (!pick) return;
-        const idx = pick.dataset.sfi, it = sfItems[idx];
-        const ok = pick.dataset.sfv === it.ans;
-        pick.classList.remove('is-ok', 'is-err');
+        const i = Number(pick.dataset.sfi), ok = pick.dataset.sfv === soundItems[i].ans;
+        document.querySelectorAll(`[data-sfi="${i}"]`).forEach(x => x.classList.remove('is-ok', 'is-err'));
         pick.classList.add(ok ? 'is-ok' : 'is-err');
         if (ok) {
-          document.getElementById('sfText-' + idx).textContent = it.clipB;
-          document.getElementById('sfB-' + idx).disabled = false;
+          const r = document.getElementById('sr-' + i);
+          r.textContent = soundItems[i].text;
+          r.classList.add('is-unlocked');
+          document.getElementById('srb-' + i).disabled = false;
         }
       });
 
-      /* M06 Info-Gap */
-      const cardA = [
-        ['key', '1 · in drawer'], ['pens', '2 · on desk'], ['coins', '3 · in drawer'],
-        ['cables', '0'], ['charger', '1 · on desk'], ['card', '1 · in drawer']
-      ];
-      const cardB = [
-        ['key', '0'], ['pens', '2 · in drawer'], ['coins', '0'],
-        ['cables', '2 · in drawer'], ['charger', '1 · in drawer'], ['card', '1 · on desk']
-      ];
-      const expectedR1 = { key: '0', pens: 'in drawer', coins: '0', cables: 'in drawer', charger: 'in drawer', card: 'on desk' };
-      let m06Round = 1, m06Log = {};
-
-      function renderM06Source() {
-        document.getElementById('m06ActiveCardLabel').textContent = 'Card ' + (m06Round === 1 ? 'B' : 'A');
-        document.getElementById('m06RoundLabel').textContent = m06Round === 1 ? 'R1 · 1–6' : 'R2 · 1–6';
-        const data = m06Round === 1 ? cardB : cardA;
-        document.getElementById('m06SourceCard').innerHTML = data.map(([k, v]) => `<div class="secret-cell"><div class="font-mono" style="font-size:11px;color:var(--slate-500);">${k}</div><div>${v}</div></div>`).join('');
-        document.getElementById('m06VerifyBtn').disabled = (m06Round !== 1);
-      }
-      function renderM06Log() {
-        m06Log = {};
-        const logGrid = document.getElementById('m06LogGrid');
-        logGrid.innerHTML = '';
-        Object.keys(expectedR1).forEach(obj => {
-          const row = document.createElement('div');
-          row.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;';
-          row.innerHTML = `<span class="font-mono" style="font-size:12px;font-weight:700;min-width:60px;">${obj}</span>
-            <div class="pill-row">
-              <button class="choice-btn" style="padding:4px 10px;font-size:12px;" data-log="${obj}" data-lv="in drawer" type="button">in drawer</button>
-              <button class="choice-btn" style="padding:4px 10px;font-size:12px;" data-log="${obj}" data-lv="on desk" type="button">on desk</button>
-              <button class="choice-btn" style="padding:4px 10px;font-size:12px;" data-log="${obj}" data-lv="0" type="button">0</button>
-            </div>`;
-          logGrid.appendChild(row);
+      /* === 06 · SPEAKING: PARTNER A / B + TIMER === */
+      const gapRounds = {
+        1: {
+          A: [['key', '1 · in drawer'], ['pens', '2 · on desk'], ['coins', '3 · in drawer'], ['cables', 'Ask Partner B!'], ['charger', 'Ask Partner B!'], ['card', 'Ask Partner B!']],
+          B: [['key', 'Ask Partner A!'], ['pens', 'Ask Partner A!'], ['coins', 'Ask Partner A!'], ['cables', '2 · in drawer'], ['charger', '1 · in drawer'], ['card', '1 · on desk']]
+        },
+        2: {
+          A: [['key', '0 · Ask Partner B!'], ['pens', 'Ask Partner B!'], ['coins', 'Ask Partner B!'], ['cables', '1 · on desk'], ['charger', '1 · on desk'], ['card', '1 · in drawer']],
+          B: [['key', '1 · on desk'], ['pens', '2 · in drawer'], ['coins', '3 · in drawer'], ['cables', 'Ask Partner A!'], ['charger', 'Ask Partner A!'], ['card', 'Ask Partner A!']]
+        }
+      };
+      let gapRound = 1;
+      function renderGap() {
+        document.getElementById('gapLabelA').textContent = `Round ${gapRound} · Your List (Partner A)`;
+        document.getElementById('gapLabelB').textContent = `Round ${gapRound} · Your List (Partner B)`;
+        ['A', 'B'].forEach(side => {
+          document.getElementById('gapGrid' + side).innerHTML = gapRounds[gapRound][side].map(([k, v]) =>
+            `<div class="kv-box"><div class="kv-label">${k}</div><div class="kv-val ${v.includes('Ask') ? 'is-ask' : ''}">${v}</div></div>`
+          ).join('');
         });
+        document.getElementById('swapRoundBtn').textContent = gapRound === 1 ? 'Switch to Round 2' : 'Back to Round 1';
       }
-      renderM06Source();
-      renderM06Log();
-      document.getElementById('m06PeekBtn').addEventListener('click', () => {
-        if (!document.body.classList.contains('teacher-mode')) return;
-        document.getElementById('m06SourceCard').classList.toggle('secret-masked');
-      });
-      document.getElementById('m06SwapBtn').addEventListener('click', () => {
-        m06Round = m06Round === 1 ? 2 : 1;
-        document.getElementById('m06SourceCard').classList.add('secret-masked');
-        renderM06Source();
-        renderM06Log();
-      });
-      document.getElementById('m06GuideBtn').addEventListener('click', () => {
-        const g = document.getElementById('m06GuideBox');
-        g.style.display = g.style.display === 'none' ? 'block' : 'none';
-      });
-      document.getElementById('m06LogGrid').addEventListener('click', e => {
-        const b = e.target.closest('[data-log]');
-        if (!b || m06Round !== 1) return;
-        const obj = b.dataset.log;
-        m06Log[obj] = b.dataset.lv;
-        document.getElementById('m06LogGrid').querySelectorAll(`[data-log="${obj}"]`).forEach(x => x.classList.remove('is-selected', 'is-ok', 'is-err'));
-        b.classList.add('is-selected');
-      });
-      document.getElementById('m06VerifyBtn').addEventListener('click', () => {
-        if (m06Round !== 1) return;
-        Object.keys(expectedR1).forEach(obj => {
-          const picked = document.getElementById('m06LogGrid').querySelector(`[data-log="${obj}"].is-selected`);
-          if (!picked) return;
-          picked.classList.remove('is-selected');
-          picked.classList.add(m06Log[obj] === expectedR1[obj] ? 'is-ok' : 'is-err');
+      renderGap();
+      document.querySelectorAll('[data-gap-role]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const r = btn.dataset.gapRole;
+          document.querySelectorAll('[data-gap-role]').forEach(x => x.classList.toggle('active', x === btn));
+          document.getElementById('gapPanelA').classList.toggle('active', r === 'A');
+          document.getElementById('gapPanelB').classList.toggle('active', r === 'B');
         });
       });
+      document.getElementById('swapRoundBtn').addEventListener('click', () => { gapRound = gapRound === 1 ? 2 : 1; renderGap(); });
 
-      /* M07 Exit Ticket */
-      const m07Base = { key: 'drawer', cables: 'drawer', coins: 'drawer', card: 'drawer', charger: 'desk', pen: 'desk' };
-      const m07Pos = { ...m07Base };
-      let m07MovedKey = null;
-      function renderM07Buttons() {
-        const wrap = document.getElementById('m07MoveButtons');
+      let secLeft = 45, timerId = null;
+      const tDisp = document.getElementById('speakTimerDisplay');
+      const tStart = document.getElementById('speakTimerStart');
+      function updateTimer() {
+        tDisp.textContent = '00:' + String(Math.max(0, secLeft)).padStart(2, '0');
+        tDisp.classList.toggle('is-running', timerId !== null && secLeft > 0);
+        tDisp.classList.toggle('is-done', secLeft === 0);
+      }
+      tStart.addEventListener('click', () => {
+        if (timerId !== null) { clearInterval(timerId); timerId = null; tStart.textContent = 'Start 45s'; updateTimer(); return; }
+        if (secLeft === 0) secLeft = 45;
+        tStart.textContent = 'Pause';
+        timerId = setInterval(() => {
+          secLeft -= 1;
+          if (secLeft <= 0) { secLeft = 0; clearInterval(timerId); timerId = null; tStart.textContent = 'Done!'; }
+          updateTimer();
+        }, 1000);
+        updateTimer();
+      });
+      document.getElementById('speakTimerReset').addEventListener('click', () => {
+        if (timerId !== null) { clearInterval(timerId); timerId = null; }
+        secLeft = 45; tStart.textContent = 'Start 45s'; updateTimer();
+      });
+
+      /* === 07 · EXIT TICKET: REAL PHOTO ZONES + MOVE 1 OBJECT === */
+      const exitBase = { key: 'drawer', cables: 'drawer', coins: 'drawer', card: 'drawer', charger: 'desk', pen: 'desk' };
+      const exitPos = { ...exitBase };
+      const exitLabels = { key: '1 key', cables: '2 cables', coins: '3 coins', card: '1 card', charger: '1 charger', pen: '1 pen' };
+      let movedKey = null;
+
+      function renderExitButtons() {
+        const wrap = document.getElementById('exitMoveButtons');
         wrap.innerHTML = '';
-        [{ id: 1, item: 'cable', prop: 'cables' }, { id: 2, item: 'key', prop: 'key' }, { id: 3, item: 'pen', prop: 'pen' }].forEach(obj => {
+        [{ id: 1, name: 'cable', prop: 'cables' }, { id: 2, name: 'key', prop: 'key' }, { id: 3, name: 'pen', prop: 'pen' }].forEach(obj => {
           const btn = document.createElement('button');
-          btn.className = 'choice-btn' + (m07MovedKey === obj.prop ? ' is-selected' : '');
           btn.type = 'button';
-          const railVal = m01State[obj.id] ? ` (${m01State[obj.id]})` : '';
-          btn.textContent = `${obj.id}. ${obj.item}${railVal}`;
-          btn.disabled = m07MovedKey !== null && m07MovedKey !== obj.prop;
+          btn.className = 'choice-btn' + (movedKey === obj.prop ? ' is-selected' : '');
+          const tag = warmupTag[obj.id] ? ` (${warmupTag[obj.id]})` : '';
+          btn.textContent = `Move ${obj.name}${tag}`;
+          btn.disabled = movedKey !== null && movedKey !== obj.prop;
           btn.addEventListener('click', () => {
-            if (m07Pos[obj.prop] === m07Base[obj.prop]) {
-              m07Pos[obj.prop] = m07Base[obj.prop] === 'drawer' ? 'desk' : 'drawer';
-              m07MovedKey = obj.prop;
+            if (exitPos[obj.prop] === exitBase[obj.prop]) {
+              exitPos[obj.prop] = exitBase[obj.prop] === 'drawer' ? 'desk' : 'drawer';
+              movedKey = obj.prop;
             } else {
-              m07Pos[obj.prop] = m07Base[obj.prop];
-              m07MovedKey = null;
+              exitPos[obj.prop] = exitBase[obj.prop];
+              movedKey = null;
             }
-            renderM07Buttons();
-            renderM07();
+            renderExitButtons();
+            renderExitZones();
           });
           wrap.appendChild(btn);
         });
       }
-      function renderM07() {
-        const deskList = [], drawerList = [];
-        const label = { key: '1 key', cables: '2 cables', coins: '3 coins', card: '1 card', charger: '1 charger', pen: '1 pen' };
-        Object.keys(m07Pos).forEach(k => (m07Pos[k] === 'desk' ? deskList : drawerList).push(label[k]));
-        document.getElementById('m07SvgScene').innerHTML = `
-          <svg viewBox="0 0 600 130" style="width:100%;height:auto;display:block;">
-            <rect x="10" y="16" width="280" height="98" rx="10" fill="#F0FDFA" stroke="#0B2545" stroke-width="2"/>
-            <text x="150" y="38" text-anchor="middle" font-family="IBM Plex Mono" font-size="12" font-weight="700" fill="#0B2545">desk</text>
-            <text x="150" y="72" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="12" fill="#334155">${deskList.join(' · ') || '0'}</text>
-            <rect x="310" y="16" width="280" height="98" rx="10" fill="#F8FAFC" stroke="#0B2545" stroke-width="2"/>
-            <text x="450" y="38" text-anchor="middle" font-family="IBM Plex Mono" font-size="12" font-weight="700" fill="#0B2545">drawer</text>
-            <text x="450" y="72" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="12" fill="#334155">${drawerList.join(' · ') || '0'}</text>
-          </svg>`;
-        document.getElementById('m07KeyLine').textContent = m07Pos.key === 'drawer'
+      function renderExitZones() {
+        const desk = [], drawer = [];
+        Object.keys(exitPos).forEach(k => (exitPos[k] === 'desk' ? desk : drawer).push(exitLabels[k]));
+        document.getElementById('exitDeskChips').innerHTML = desk.map(x => `<span class="count-chip">${x}</span>`).join('');
+        document.getElementById('exitDrawerChips').innerHTML = drawer.map(x => `<span class="count-chip">${x}</span>`).join('');
+        document.getElementById('exitKeyLine').textContent = exitPos.key === 'drawer'
           ? 'Here it is! The key is in the drawer.'
           : 'Here it is! The key is on the desk.';
       }
-      renderM07Buttons();
-      renderM07();
-      document.getElementById('m07KeyRevealBtn').addEventListener('click', () => {
+      renderExitButtons();
+      renderExitZones();
+      document.getElementById('revealKeyLineBtn').addEventListener('click', () => {
         if (!document.body.classList.contains('teacher-mode')) return;
-        const el = document.getElementById('m07KeyLine');
-        el.style.display = el.style.display === 'none' ? 'inline-flex' : 'none';
+        const el = document.getElementById('exitKeyLine');
+        el.style.display = el.style.display === 'inline-flex' ? 'none' : 'inline-flex';
       });
-      document.getElementById('m07CanDoToggle').addEventListener('click', () => {
-        const b = document.getElementById('m07CanDoBox');
+      document.getElementById('toggleCanDoBtn').addEventListener('click', () => {
+        const b = document.getElementById('canDoBox');
         b.style.display = b.style.display === 'none' ? 'block' : 'none';
       });
     })();

@@ -375,9 +375,9 @@
     </div>
 
     <section class="lessons-grid">
-      <article class="lesson-card is-soon">
+      <article class="lesson-card">
         <div class="card-visual">
-          <img class="card-photo" src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=800&q=80" alt="The Junk Drawer">
+          <img class="card-photo" src="./the-junk-drawer/img/f09-messy.jpg" alt="The Junk Drawer">
           <div class="card-visual-gradient"></div>
           <div class="card-badges">
             <span class="lesson-code font-mono">A1.1-U03-L01</span>
@@ -386,12 +386,12 @@
         <div class="card-body">
           <div>
             <h2 class="lesson-title">The Junk Drawer</h2>
-            <p class="lesson-desc">Inspect the classic household junk drawer full of old cables, mystery keys, and receipts.</p>
+            <p class="lesson-desc">Inspect that messy drawer at home full of cables, mystery keys, coins, and cards.</p>
             <div class="lesson-pills">
-              <span class="pill">It's driving me crazy</span>
+              <span class="pill">There is / There are</span>
             </div>
           </div>
-          <span class="btn-soon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg> Soon</span>
+          <a href="./the-junk-drawer/index.html" class="btn-open" id="link-u03-l01">Open Lesson &rarr;</a>
         </div>
       </article>
 
@@ -467,6 +467,11 @@
         backLinks.forEach((a) => {
           a.href = isExplore ? '../../a1-1_workspace.html?mode=explore' : '../../a1-1_workspace.html';
         });
+        const l01 = document.getElementById('link-u03-l01');
+        if (l01) {
+          l01.href = isExplore ? './the-junk-drawer/explore.html' : './the-junk-drawer/index.html';
+          l01.innerHTML = isExplore ? 'Open Explore &rarr;' : 'Open Lesson &rarr;';
+        }
       }
 
       if (btnExp) btnExp.addEventListener('click', () => applyMode('experience'));
