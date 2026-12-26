@@ -1015,6 +1015,7 @@
     </div>
   </div>
 
+  <script src="./assets/english-hub-menu-v2.js"></script>
   <script>
     (function () {
       const LOCK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>';
@@ -1028,50 +1029,7 @@
         return TEACHER_PIN_HASHES.includes((h >>> 0).toString(16));
       }
 
-      const UNITS = [
-        {
-          code: 'PA-U01',
-          title: 'First Contact',
-          href: './Pre-A1/u01/index.html',
-          live: true,
-          lessons: ['PA-01 · First Contact & Hello', 'PA-02 · Survival & Classroom English'],
-          expDesc: 'Greet someone, share your name, follow classroom directions, name objects, and ask for repetition.',
-          explDesc: 'Practice greeting formulas, sharing your name, classroom directions, immediate objects, and Yes / No confirmation.',
-          pill1: 'Hello & My name is…',
-          pill2: 'What is this? · Again, please',
-          footerText: '2 Lessons · Ready',
-          outcome: 'Greet someone, share your name, follow demonstrated classroom directions, name immediate objects, and ask for repetition.',
-          photo: './assets/pre-a1/unit-01-first-contact.jpg'
-        },
-        {
-          code: 'PA-U02',
-          title: 'Practical Information',
-          href: './Pre-A1/u02/index.html',
-          live: true,
-          lessons: ['PA-03 · Numbers & Practical Data', 'PA-04 · Everyday Signs & Prices'],
-          expDesc: 'Use numbers 0–20, days, and signs to ask Where?, What time?, How much?, and What day?, and give short answers.',
-          explDesc: 'Practice numbers 0–20, ROOM 1–5 labels, prices 1–20 pesos, days, and At + hour digital clocks.',
-          pill1: 'Numbers 0–20 · Days',
-          pill2: 'Room two · One peso · At five',
-          footerText: '2 Lessons · Ready',
-          outcome: 'Say numbers 0–20, ask for time, day, or room with set formulas, and give prices in pesos and times on the hour.',
-          photo: './assets/pre-a1/unit-03-numbers-prices.jpg'
-        },
-        {
-          code: 'PA-U03',
-          title: 'Familiar Information & Capstone',
-          href: './Pre-A1/u03/index.html',
-          live: true,
-          lessons: ['PA-05 · Phone Numbers & Contact Exchange', 'PA-06 · First Visit to the Studio (Capstone)'],
-          expDesc: 'Ask for a phone number digit by digit and connect all Studio formulas in one guided visit.',
-          explDesc: 'Practice phone digits one by one and integrate all Pre-A1 formulas with no new grammar added.',
-          pill1: 'Phone number, please?',
-          pill2: 'Capstone Studio Visit',
-          footerText: '2 Lessons · Ready',
-          outcome: 'Ask for a phone number with separate digits and complete a guided first visit to the Studio using only learned formulas.',
-          photo: './assets/pre-a1/unit-05-capstone.jpg'
-        }
-      ];
+      const UNITS = window.EnglishHubV2.preA1;
 
       let currentMode = 'experience';
       let isTeacherMode = false;
@@ -1129,7 +1087,7 @@
         grid.innerHTML = UNITS.map(function (u) {
           const desc = isExplore ? u.explDesc : u.expDesc;
           const badgeHtml = u.live
-            ? '<span class="badge-live">Ready</span>'
+            ? '<span class="badge-live">Unit menu</span>'
             : '<span class="badge-soon">Soon</span>';
 
           const actionHtml = u.live
@@ -1202,7 +1160,7 @@
             '<div class="teacher-panel-head">' +
               '<div>' +
                 '<div class="teacher-panel-kicker">Docente &middot; Mapa de Producci&oacute;n Pre-A1 (Scope &amp; Sequence v2)</div>' +
-                '<h2 class="teacher-panel-title">Mapa Curricular Pre-A1 (3 Unidades &times; 2 Lecciones)</h2>' +
+                '<h2 class="teacher-panel-title">Mapa Curricular Pre-A1 (5 unidades · 6 lecciones)</h2>' +
                 '<p class="teacher-panel-sub">Modelo dual separado: Experience (Student\'s Book) y Explore (pr&aacute;ctica formulaica). Todo Pre-A1 se ense&ntilde;a como f&oacute;rmula/chunk, sin an&aacute;lisis de <em>be</em>, sin Present Simple y sin edad.</p>' +
               '</div>' +
             '</div>' +
@@ -1218,27 +1176,11 @@
                   '</tr>' +
                 '</thead>' +
                 '<tbody>' +
-                  '<tr>' +
-                    '<td><code>PA-U01</code></td>' +
-                    '<td>PA-01 First Contact &amp; Hello + PA-02 Survival &amp; Classroom English</td>' +
-                    '<td>Hello, Hi, Good morning, My name is&hellip;, Again, please; What is this? &rarr; A pen&hellip;, Point, Show me&hellip;, Write, Yes / No, Can you repeat that?</td>' +
-                    '<td>An&aacute;lisis de <em>be</em> o imperativos, this/these como sistema, Present Simple, edad</td>' +
-                    '<td>Ready (Etapa A: lectura en vivo)</td>' +
-                  '</tr>' +
-                  '<tr>' +
-                    '<td><code>PA-U02</code></td>' +
-                    '<td>PA-03 Numbers &amp; Practical Data + PA-04 Everyday Signs &amp; Prices</td>' +
-                    '<td>N&uacute;meros 0&ndash;20, Monday&ndash;Sunday, What time? / What day? / Where? / How much?, ROOM 1&ndash;5, One peso / 2&ndash;20 pesos, At + hora</td>' +
-                    '<td>It\'s [X] pesos, edad, minutos / medias horas, precios fuera de 1&ndash;20 pesos u otra moneda, Present Simple</td>' +
-                    '<td>Ready (Etapa A: lectura en vivo)</td>' +
-                  '</tr>' +
-                  '<tr>' +
-                    '<td><code>PA-U03</code></td>' +
-                    '<td>PA-05 Phone Numbers &amp; Contact Exchange + PA-06 First Visit to the Studio (Capstone)</td>' +
-                    '<td>Phone number, please?; d&iacute;gitos separados; campo PHONE NUMBER; integraci&oacute;n cerrada</td>' +
-                    '<td>Edad, fechas de nacimiento, Present Simple, posesivos como sistema</td>' +
-                    '<td>Ready (Etapa B: PA-05 28 MP3 + PA-06 33 MP3)</td>' +
-                  '</tr>' +
+                  '<tr><td>PA-U01</td><td>PA-01 First Contact &amp; Hello</td><td>Hello; Hi; Good morning; My name is…; Again, please.</td><td>Análisis de be; Present Simple; edad</td><td>Lección disponible; revisar evidencia antes de avanzar</td></tr>' +
+                  '<tr><td>PA-U02</td><td>PA-02 Survival &amp; Classroom English</td><td>Objetos inmediatos; consignas formulaicas; Yes / No.</td><td>Sistema de demostrativos; análisis de imperativos; Present Simple</td><td>Lección disponible; revisar evidencia antes de avanzar</td></tr>' +
+                  '<tr><td>PA-U03</td><td>PA-03 Numbers &amp; Practical Data; PA-04 Everyday Signs &amp; Prices</td><td>Números 0–20; campo ROOM; precios 1–20 pesos; hora en punto; días según repertorio documentado.</td><td>Edad; minutos; precios fuera del repertorio; Present Simple</td><td>Lección disponible; revisar evidencia antes de avanzar</td></tr>' +
+                  '<tr><td>PA-U04</td><td>PA-05 Phone Numbers &amp; Contact Exchange (Encargo 1)</td><td>Phone number, please?; dígitos separados; confirmar el dato.</td><td>Edad; fecha de nacimiento; posesivos como sistema; Present Simple</td><td>Lección disponible; revisar evidencia antes de avanzar</td></tr>' +
+                  '<tr><td>PA-U05</td><td>PA-06 First Visit to the Studio (Capstone)</td><td>Integración del repertorio PA-U01–04; sin N nuevo.</td><td>Gramática futura; contenido no enseñado</td><td>Lección disponible; revisar evidencia antes de avanzar</td></tr>' +
                 '</tbody>' +
               '</table>' +
             '</div>' +
@@ -1246,7 +1188,7 @@
               '<div class="teacher-subcard">' +
                 '<h4>Rutas y Pol&iacute;tica de Audios (2 Etapas)</h4>' +
                 '<ul>' +
-                  '<li>Lecciones: <code>Pre-A1/u01/</code> a <code>Pre-A1/u03/</code> y gu&iacute;as en <code>teacher-hub/Pre-A1/</code>.</li>' +
+                  '<li>Menú V2: <code>Pre-A1/u01/</code> a <code>Pre-A1/u05/</code>; rutas de lección originales conservadas y gu&iacute;as en <code>teacher-hub/Pre-A1/</code>.</li>' +
                   '<li><strong>Etapa A:</strong> Aprobaci&oacute;n pedag&oacute;gica, visual y operativa; el docente lee el guion en vivo.</li>' +
                   '<li><strong>Etapa B:</strong> Lote final de MP3 en <code>audio/</code> una vez aprobadas las unidades.</li>' +
                 '</ul>' +

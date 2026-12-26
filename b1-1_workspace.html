@@ -792,7 +792,8 @@
     .cinema-card.is-soon:hover .card-photo {
       transform: none;
     }
-  </style>
+  @media(max-width:768px){.top-nav{height:auto;min-height:70px;flex-wrap:wrap;padding:8px 16px;gap:8px}.nav-meta{width:100%;min-width:0;flex-wrap:wrap;gap:8px}.level-select-wrap{max-width:100%;min-width:0}.level-select{max-width:210px;min-width:0}}
+</style>
 </head>
 <body>
 
@@ -929,6 +930,7 @@
     </div>
   </div>
 
+  <script src="./assets/english-hub-menu-v2.js"></script>
   <script>
     const CURRICULUM = {
   "PreA1": {
@@ -2753,6 +2755,8 @@
   }
 };
 
+    // V2 is the active General English map; the embedded legacy record is a historical fallback for other products.
+    window.EnglishHubV2.apply(CURRICULUM);
     const FILE_MAP = {
       "PreA1": "pre-a1_workspace.html",
       "A1.1": "a1-1_workspace.html",
@@ -2872,7 +2876,7 @@
 
         let statusBadge = '';
         if (isLive) {
-          statusBadge = '<span class="badge-live">Active</span>';
+          statusBadge = '<span class="badge-live">' + (item.v2Menu ? 'Unit menu' : 'Active') + '</span>';
         } else if (isSoon) {
           statusBadge = '<span class="badge-soon">Soon</span>';
         }
@@ -2915,7 +2919,7 @@
             <div class="card-footer">
               <div class="card-duration">
                 <span class="duration-dot"></span>
-                ${isSoon ? 'Scheduled' : 'Interactive Focus'}
+                ${item.v2Menu ? (item.available + ' available') : (isSoon ? 'Scheduled' : 'Interactive Focus')}
               </div>
               ${ctaButton}
             </div>
