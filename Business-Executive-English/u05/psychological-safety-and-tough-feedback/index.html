@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BE-05-L03 · Psychological Safety & Tough Feedback | English Hub · Learning &amp; Development Studio</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="../../../assets/favicon.png">
+  <style>
+@font-face{font-family:'Plus Jakarta Sans';src:url('../../assets/fonts/PlusJakartaSans-Variable.ttf') format('truetype');font-weight:300 800;font-display:swap}
+@font-face{font-family:'IBM Plex Mono';src:url('../../assets/fonts/IBMPlexMono-SemiBold.ttf') format('truetype');font-weight:600;font-display:swap}
+:root{--navy-950:#071527;--navy-900:#001F54;--navy-800:#0B2545;--navy-700:#133E68;--teal-800:#0F766E;--teal-700:#007A87;--teal-500:#14B8A6;--teal-300:#4DD0E1;--teal-50:#F0FDFA;--gold-600:#B57C00;--gold-500:#D4A843;--gold-400:#E5A922;--gold-100:#FEF8EB;--gold-border:rgba(212,168,67,.35);--white:#fff;--slate-50:#F8FAFC;--slate-100:#F1F5F9;--slate-200:#E2E8F0;--slate-300:#CBD5E1;--slate-400:#94A3B8;--slate-500:#64748B;--slate-600:#475569;--slate-700:#334155;--slate-900:#0A192F;--danger-600:#DC2626;--danger-50:#FEF2F2;--radius-sm:8px;--radius-md:12px;--radius-lg:18px;--shadow-sm:0 2px 6px rgba(10,25,47,.05);--shadow-md:0 10px 26px -6px rgba(10,25,47,.09)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{max-width:100%;overflow-x:hidden}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--slate-50);color:var(--slate-900);line-height:1.6;min-height:100vh;display:flex;flex-direction:column}
+[hidden]{display:none!important}
+button,input,select,textarea{font:inherit}
+button{touch-action:manipulation}
+img{max-width:100%;display:block}
+a{color:var(--navy-900)}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--teal-500);outline-offset:3px}
+.font-mono{font-family:'IBM Plex Mono',monospace}
+.site-header{background:var(--navy-950);color:var(--white);border-bottom:1px solid var(--gold-border);position:sticky;top:0;z-index:40}
+.header-inner{max-width:1120px;margin:0 auto;padding:0 24px;min-height:68px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.brand-lockup{display:flex;align-items:center;gap:14px;min-width:0;color:inherit;text-decoration:none}
+.brand-logo-wrap{height:46px;display:inline-flex;align-items:center;flex-shrink:0}
+.brand-logo-white{height:46px;width:auto;object-fit:contain}
+.brand-divider{height:20px;width:1px;background:rgba(255,255,255,.2);flex-shrink:0}
+.brand-course-label{font-size:13px;font-weight:600;color:var(--slate-200);white-space:nowrap}
+.header-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.header-action{background:none;border:0;padding:8px 10px;cursor:pointer;color:var(--slate-200);font-size:13px;font-weight:600;min-height:44px;min-width:44px;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center}
+.header-action.teacher{color:var(--gold-500);font-weight:700}
+.header-action.teacher.active{color:var(--teal-300)}
+.page-container{max-width:1120px;width:100%;margin:0 auto;padding:28px 24px 56px;flex:1}
+.hero{min-height:215px;border-radius:var(--radius-lg);overflow:hidden;display:flex;align-items:center;padding:36px 40px;margin-bottom:24px;position:relative;background:var(--navy-900);color:var(--white);border:1px solid var(--gold-border);box-shadow:var(--shadow-md)}
+.hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(120deg,rgba(7,21,39,.94),rgba(0,31,84,.72) 55%,rgba(19,62,104,.38)),var(--hero-photo);background-position:center 42%;background-size:cover;z-index:0}
+.hero-content{position:relative;max-width:780px;z-index:1}
+.hero h1{font-size:clamp(1.9rem,3.3vw,2.45rem);line-height:1.18;letter-spacing:-.02em;font-weight:800;margin:0 0 10px}
+.hero h1 span{color:var(--gold-500)}
+.hero p{color:var(--slate-200);font-size:.98rem;max-width:64ch}
+.teacher-bar{display:none;border:1px solid var(--gold-border);background:var(--gold-100);border-radius:10px;padding:14px 16px;margin-bottom:16px;color:var(--navy-900);font-weight:700}
+body.teacher-on .teacher-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.module-nav-grid{display:flex;gap:4px;background:var(--slate-100);border:1px solid var(--slate-200);padding:5px;border-radius:var(--radius-md);margin-bottom:24px;overflow-x:auto;scrollbar-width:thin}
+.module-tab{flex:1 0 auto;display:flex;justify-content:center;align-items:center;gap:8px;background:transparent;border:1px solid transparent;border-radius:var(--radius-sm);padding:10px 14px;font-size:.85rem;font-weight:600;color:var(--slate-600);cursor:pointer;white-space:nowrap;min-height:44px}
+.module-tab.active{background:#fff;color:var(--navy-900);box-shadow:var(--shadow-sm);border-color:var(--slate-200);font-weight:700}
+.module-tab .num{font-family:'IBM Plex Mono',monospace;font-size:.76rem;color:var(--slate-500)}
+.module-tab.active .num{color:var(--teal-700)}
+.module-panel{display:none}
+.module-panel.active{display:block;animation:reveal .18s ease-out}
+@keyframes reveal{from{opacity:.7;transform:translateY(3px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.module-panel.active{animation:none}.flip-card-inner{transition:none!important}}
+.section-card{background:#fff;border:1px solid var(--slate-200);border-radius:18px;padding:32px;box-shadow:var(--shadow-sm);margin-bottom:22px}
+.section-header{margin-bottom:22px}
+.section-title{font-size:1.45rem;font-weight:800;color:var(--navy-900);line-height:1.25;margin-bottom:6px}
+.section-lead{font-size:.95rem;color:var(--slate-600)}
+.section-kicker{font:600 .75rem 'IBM Plex Mono',monospace;letter-spacing:.065em;text-transform:uppercase;color:var(--teal-700);margin-bottom:8px}
+h3{color:var(--navy-900);font-size:1.12rem;line-height:1.32;margin-bottom:8px;font-weight:800}
+p{margin:.35rem 0}
+.subtle{font-size:.86rem;color:var(--slate-600)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border-radius:8px;font-size:.86rem;font-weight:700;padding:10px 18px;border:1px solid transparent;cursor:pointer;text-decoration:none;background:#fff;color:var(--navy-900);line-height:1.3;text-align:center}
+.btn-primary{background:var(--navy-900);color:#fff}
+.btn-primary:hover{background:var(--navy-700)}
+.btn-teal{background:var(--teal-700);color:#fff}
+.btn-teal:hover{background:var(--teal-800)}
+.btn-outline{border-color:var(--slate-300);background:#fff;color:var(--navy-900)}
+.btn-outline:hover{border-color:var(--navy-900);background:var(--slate-50)}
+.btn[aria-pressed="true"],.btn.selected{border-color:var(--teal-700);background:var(--teal-50);color:var(--teal-800)}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.module-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.surface{border:1px solid var(--slate-200);border-radius:12px;background:#fff;padding:18px}
+.feedback{margin:12px 0 0;padding:11px 14px;border-radius:8px;background:var(--slate-50);border:1px solid var(--slate-200);font-size:.88rem;min-height:44px;color:var(--slate-700)}
+.feedback.ok{color:var(--teal-800);background:var(--teal-50);border-color:#99d8d5}
+.feedback.bad{color:#B91C1C;background:var(--danger-50);border-color:#fecaca}
+.feedback:empty{display:none}
+.vocab-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.vocab-card{border:1px solid var(--slate-200);border-radius:12px;background:#fff;overflow:hidden;display:grid}
+.vocab-front,.vocab-back{grid-area:1/1;min-width:0;padding:16px}
+.vocab-back{display:flex;align-items:center;justify-content:center;text-align:center;flex-direction:column;background:var(--navy-900);color:#fff}
+.vocab-card:not(.flipped) .vocab-back,.vocab-card.flipped .vocab-front{visibility:hidden;pointer-events:none}
+.word-row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.word{font-size:1.12rem;font-weight:800;color:var(--navy-900)}
+.type{font-size:.72rem;color:var(--slate-500);font-family:'IBM Plex Mono',monospace;background:var(--slate-100);border:1px solid var(--slate-200);border-radius:999px;padding:3px 8px}
+.pron{font-size:.84rem;color:var(--slate-600);margin-top:2px}
+.example{font-size:.88rem;margin:12px 0;color:var(--slate-700);text-align:center}
+.back-word{font-size:1.35rem;font-weight:800;margin:8px 0}
+.back-meaning{font-size:.95rem;color:#e2e8f0}
+.audio-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.audio-chip{min-height:44px;min-width:44px;border:1px solid var(--slate-300);background:#fff;border-radius:8px;padding:8px 12px;font-weight:700;color:var(--navy-900);cursor:pointer}
+.audio-chip.playing{background:var(--teal-50);border-color:var(--teal-700);color:var(--teal-800)}
+.audio-status{margin-top:10px;font-size:.86rem;color:var(--slate-600);min-height:1.2em}
+.activity-box{border:1px solid var(--slate-200);border-radius:12px;padding:18px;margin-top:20px;background:var(--slate-50)}
+.activity-title{font-size:1.04rem;font-weight:800;color:var(--navy-900);margin-bottom:8px}
+.choice-btn,.react-btn{min-height:44px;border:1px solid var(--slate-300);background:#fff;border-radius:8px;padding:8px 12px;font-weight:700;cursor:pointer;color:var(--navy-900)}
+.choice-btn.is-correct,.react-btn.selected{background:var(--teal-50);border-color:var(--teal-700);color:var(--teal-800)}
+.choice-btn.is-wrong{background:var(--danger-50);border-color:#fecaca;color:#B91C1C}
+.prompt-card{border:1px solid var(--slate-200);border-radius:12px;padding:16px;background:#fff}
+.prompt-num{font:600 .72rem 'IBM Plex Mono',monospace;color:var(--teal-700);margin-bottom:6px}
+.grammar-table{border-collapse:collapse;width:100%;font-size:.9rem}
+.grammar-table th,.grammar-table td{padding:12px;text-align:left;border-bottom:1px solid var(--slate-200);vertical-align:top}
+.grammar-table th{background:var(--navy-900);color:#fff}
+.table-wrap{overflow-x:auto;border:1px solid var(--slate-200);border-radius:12px}
+.quiz-row{padding:16px;border:1px solid var(--slate-200);border-radius:12px;margin:12px 0;background:#fff}
+.checklist{display:grid;gap:10px;margin:14px 0}
+.checklist label,.cando-item{display:flex;gap:10px;align-items:flex-start;cursor:pointer;padding:12px;border:1px solid var(--slate-200);border-radius:10px;background:#fff;min-height:44px}
+.checklist input,.cando-item input{width:20px;height:20px;accent-color:var(--teal-700);margin-top:2px;flex-shrink:0}
+textarea,input[type=text],input[type=password],select{border:1px solid var(--slate-300);background:#fff;border-radius:8px;padding:10px 12px;width:100%;font-size:.92rem;color:var(--slate-900);min-height:44px}
+textarea{resize:vertical;min-height:110px;line-height:1.6}
+.teacher-note{display:none;border:1px solid var(--gold-border);background:var(--gold-100);border-radius:10px;padding:14px;margin-bottom:16px;font-size:.88rem}
+.teacher-note summary{cursor:pointer;color:var(--navy-900);font-weight:800;min-height:44px;display:flex;align-items:center}
+body.teacher-on .teacher-note{display:block}
+.teacher-steps{display:grid;gap:8px;margin-top:10px}
+.reading-box,.memo{border:1px solid var(--slate-200);border-radius:12px;padding:18px;background:#fff;margin-top:12px}
+.transcript{margin-top:16px;border:1px solid var(--slate-200);border-radius:12px;padding:16px}
+.role-card{border:1px solid var(--slate-200);border-radius:12px;padding:18px;background:var(--slate-50)}
+.studio-footer{background:var(--navy-950);border-top:1px solid var(--gold-border);color:var(--slate-200);padding:26px 24px}
+.footer-inner{max-width:1072px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:.82rem}
+.footer-brand{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.footer-logo-wrap{display:inline-flex;align-items:center;height:36px;overflow:hidden}
+.footer-logo-white{height:36px;width:auto}
+.footer-links{display:flex;gap:8px;flex-wrap:wrap}
+.footer-links button{border:0;background:none;color:var(--gold-500);cursor:pointer;font:inherit;font-weight:700;min-height:44px;padding:8px 10px}
+.dialog{border:1px solid var(--slate-200);border-radius:18px;background:#fff;padding:26px;max-width:420px;width:calc(100% - 32px);color:var(--navy-900);margin:auto;box-shadow:var(--shadow-md)}
+.dialog::backdrop{background:rgba(7,21,39,.55)}
+.dialog h2{font-size:1.35rem;font-weight:800;margin-bottom:8px}
+.rate-set{border:1px solid var(--slate-200);border-radius:12px;padding:14px;margin:10px 0}
+.rate-set legend{font-weight:800;color:var(--navy-900);padding:0 6px}
+.rate-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.rate-row label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 12px;border:1px solid var(--slate-200);border-radius:8px;background:#fff;cursor:pointer}
+.teacher-doc h2{color:var(--navy-900);font-size:1.4rem;margin:18px 0 10px}
+.teacher-doc table{width:100%;border-collapse:collapse;margin:10px 0}
+.teacher-doc th,.teacher-doc td{border:1px solid var(--slate-200);padding:8px;text-align:left;font-size:.84rem;vertical-align:top}
+.teacher-doc th{background:var(--navy-900);color:#fff}
+.unscramble-row,.place-row,.clinic-row{border:1px solid var(--slate-200);border-radius:12px;padding:14px;margin:10px 0;background:#fff}
+.token-bank{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.scene-photo{width:100%;max-height:280px;object-fit:cover;border-radius:12px;border:1px solid var(--slate-200);margin-bottom:16px}
+@media(max-width:900px){.vocab-cards,.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){
+  .header-inner{height:auto;min-height:68px;padding:10px 16px 8px;flex-wrap:wrap;gap:6px}
+  .brand-logo-wrap,.brand-logo-white{height:40px}
+  .brand-divider,.brand-course-label{display:none}
+  .header-actions{gap:6px;justify-content:space-between;width:100%;flex-wrap:nowrap}
+  .header-action{font-size:12px;min-height:44px;padding:8px}
+  #studentBtn{min-width:0;max-width:38%;overflow:hidden;text-overflow:ellipsis}
+  .page-container{padding:20px 16px 40px}
+  .hero{padding:24px 22px;min-height:185px}
+  .hero h1{font-size:1.7rem}
+  .section-card{padding:22px 16px}
+  .grid2,.grid3,.vocab-cards{grid-template-columns:1fr}
+  .module-actions{flex-wrap:wrap}
+}
+@media print{
+  body{background:#fff;color:#000}
+  .site-header,.studio-footer,.module-nav-grid,.module-actions,.no-print,.dialog,.teacher-bar{display:none!important}
+  .page-container{max-width:none;padding:0}
+  .section-card{border:0;box-shadow:none}
+  .hero{min-height:0;background:#fff!important;color:#000;border:0;box-shadow:none}
+  .hero::before{display:none}
+  .hero h1,.hero h1 span,.hero p{color:#000}
+}
+
+:root { --hero-photo: url('img/hero.jpg'); }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../index.html" class="brand-lockup" data-back="../index.html">
+        <span class="brand-logo-wrap"><img src="../../../assets/logo-white-lockup.webp" alt="Learning &amp; Development Studio" class="brand-logo-white"></span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-course-label">English Hub · Executive Business</span>
+      </a>
+      <div class="header-actions">
+        <button type="button" class="header-action" id="studentBtn">Student · Guest</button>
+        <button type="button" class="header-action teacher" id="teacherBtn">Teacher's Version ↗</button>
+        <a href="../index.html" class="header-action" data-back="../index.html">← Back to Menu</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <header class="hero">
+      <div class="hero-content">
+        <h1>Psychological Safety &amp; <span>Tough Feedback</span></h1>
+        <p>A missed client review can stay silent for weeks. How do you name the issue without shutting the team down?</p>
+      </div>
+    </header>
+
+    <div class="teacher-bar" id="teacherBar" hidden>
+      <span>Teacher's Version · Private review copy with inline notes and the printable Spanish portal.</span>
+      <button type="button" class="btn btn-outline no-print" id="portalQuick">Open Teacher's Portal</button>
+    </div>
+
+    <nav class="module-nav-grid" id="moduleNav" role="tablist" aria-label="Lesson modules"><button type="button" class="module-tab active" data-tab="m1" role="tab" aria-selected="true"><span class="num">01</span> Warm-up</button><button type="button" class="module-tab" data-tab="m2" role="tab" aria-selected="false"><span class="num">02</span> Vocabulary</button><button type="button" class="module-tab" data-tab="m3" role="tab" aria-selected="false"><span class="num">03</span> Executive Chunks</button><button type="button" class="module-tab" data-tab="m4" role="tab" aria-selected="false"><span class="num">04</span> Reading</button><button type="button" class="module-tab" data-tab="m5" role="tab" aria-selected="false"><span class="num">05</span> Grammar</button><button type="button" class="module-tab" data-tab="m6" role="tab" aria-selected="false"><span class="num">06</span> Speaking</button><button type="button" class="module-tab" data-tab="m7" role="tab" aria-selected="false"><span class="num">07</span> Exit Ticket</button></nav>
+
+    <div id="experienceView">
+      
+<section class="module-panel active" id="m1">
+  <div class="section-card">
+    <details class="teacher-note"><summary>Teacher Sequence · 01 Warm-up: The Silent Retrospective</summary><div class="teacher-steps"><div><strong>1. Setup</strong> Muestra la foto y las tres notas de la retrospectiva. Pide al alumno elegir qué silencio le resulta más familiar.</div><div><strong>2. Modeling</strong> Comparte un ejemplo propio breve: una junta donde nadie nombró un riesgo a tiempo.</div><div><strong>3. Check</strong> Haz las tres preguntas en voz alta. No adelantes todavía las oraciones hendidas [N].</div><div><strong>4. Keys</strong> No hay respuesta única. Busca que note el costo de callar un problema por miedo a la reacción.</div></div></details>
+    <div class="section-header">
+      <div class="section-kicker">01 · Warm-up</div>
+      <h2 class="section-title">The Silent Retrospective</h2>
+      <p class="section-lead">Look at this project review. Three people noticed a risk. Nobody said it out loud. Choose the silence that feels closest to your workplace, then discuss the questions.</p>
+    </div>
+    <img class="scene-photo" src="img/hero.jpg" alt="Two professionals in a calm one-on-one conversation">
+    <div class="grid3">
+      <button type="button" class="react-btn" onclick="pickSilence(this)">The analyst saw the data gap and stayed quiet.</button>
+      <button type="button" class="react-btn" onclick="pickSilence(this)">The lead noticed the tone was sharp and changed the subject.</button>
+      <button type="button" class="react-btn" onclick="pickSilence(this)">The client asked a hard question and the room went silent.</button>
+    </div>
+    <div class="feedback" id="silenceFb"></div>
+    <div class="grid3" style="margin-top:18px">
+      <div class="prompt-card"><div class="prompt-num">QUESTION 01</div><p>When was the last time a team stayed quiet even though someone saw a problem?</p></div>
+      <div class="prompt-card"><div class="prompt-num">QUESTION 02</div><p>What usually happens in your company after someone raises bad news?</p></div>
+      <div class="prompt-card"><div class="prompt-num">QUESTION 03</div><p>What makes tough feedback feel useful, and what makes it feel personal?</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="module-panel" id="m2">
+  <div class="section-card">
+    <details class="teacher-note"><summary>Teacher Sequence · 02 Vocabulary: 6 Feedback Collocations + Unscramble</summary><div class="teacher-steps"><div><strong>1. Setup</strong> Pide voltear las 6 tarjetas con el botón Turn the card y escuchar palabra y ejemplo.</div><div><strong>2. Modeling</strong> Modela name the behavior y share the impact con un caso neutro de tu trabajo.</div><div><strong>3. Check</strong> En Unscramble, el alumno reconstruye cada colocación y la usa en una oración oral.</div><div><strong>4. Keys</strong> 1 psychological safety · 2 name the behavior · 3 share the impact · 4 invite a response · 5 growth conversation · 6 close the feedback loop.</div></div></details>
+    <div class="section-header">
+      <div class="section-kicker">02 · Vocabulary</div>
+      <h2 class="section-title">Six Feedback Collocations</h2>
+      <p class="section-lead">Open each card with Turn the card. Play the studio audio for the expression and the example.</p>
+    </div>
+    <div class="vocab-cards" id="vocabGrid"></div>
+    <div class="audio-status" id="vocabAudioStatus"></div>
+    <div class="activity-box">
+      <div class="activity-title">Unscramble the Collocation</div>
+      <p class="subtle">Rebuild each executive collocation, then say one workplace sentence with it.</p>
+      <div id="unscrambleList"></div>
+    </div>
+  </div>
+</section>
+
+<section class="module-panel" id="m3">
+  <div class="section-card">
+    <details class="teacher-note"><summary>Teacher Sequence · 03 Executive Chunks + Tone Contrast</summary><div class="teacher-steps"><div><strong>1. Setup</strong> Presenta los 4 bloques como frases fijas. No desgloses su gramática interna.</div><div><strong>2. Modeling</strong> Contrasta el audio áspero con el audio calmado de What I noticed is...</div><div><strong>3. Check</strong> Pide repetir cada chunk con tono ejecutivo, sin subir el volumen.</div><div><strong>4. Keys</strong> Speak up / Blind spot / Constructive pushback / Safe to fail.</div></div></details>
+    <div class="section-header">
+      <div class="section-kicker">03 · Executive Chunks</div>
+      <h2 class="section-title">Four Blocks for Safer Feedback</h2>
+      <p class="section-lead">Learn these expressions as complete spoken blocks. Then compare a sharp tone with a calm executive tone.</p>
+    </div>
+    <div class="vocab-cards" id="chunksGrid"></div>
+    <div class="audio-status" id="chunksAudioStatus"></div>
+    <div class="activity-box">
+      <div class="activity-title">Intelligibility Focus: Sharp vs. Calm Delivery</div>
+      <p class="subtle">Listen to both versions. Notice the pause before the key idea in the calm version.</p>
+      <div class="btn-row">
+        <button type="button" class="audio-chip" onclick="playStudioAudio('audio/pron_sharp.mp3','pronAudioStatus', this)">▶ Play Sharp</button>
+        <button type="button" class="audio-chip" onclick="playStudioAudio('audio/pron_calm.mp3','pronAudioStatus', this)">▶ Play Calm</button>
+      </div>
+      <div class="audio-status" id="pronAudioStatus"></div>
+    </div>
+  </div>
+</section>
+
+<section class="module-panel" id="m4">
+  <div class="section-card">
+    <details class="teacher-note"><summary>Teacher Sequence · 04 Reading: After the Missed Review</summary><div class="teacher-steps"><div><strong>1. Setup</strong> Pide leer en silencio primero. El audio es opcional después de la lectura.</div><div><strong>2. Modeling</strong> Señala que el texto ya usa What I noticed is y What worked well was, sin explicar aún la regla.</div><div><strong>3. Check</strong> Haz las 3 preguntas de comprensión. Claves: 1-B, 2-A, 3-C.</div><div><strong>4. Keys</strong> En la segunda lectura, pide marcar speak up, blind spot, constructive pushback y safe to fail.</div></div></details>
+    <div class="section-header">
+      <div class="section-kicker">04 · Reading</div>
+      <h2 class="section-title">After the Missed Client Review</h2>
+      <p class="section-lead">Read this internal note from Elena Vargas, Head of Client Delivery. Then answer the questions. You may listen after you read.</p>
+    </div>
+    <article class="reading-box">
+      <p><strong>Internal note · Client Delivery</strong></p>
+      <p>Last Thursday the review pack reached the client two hours late. What worked well was the recovery call that afternoon. What I noticed is that two analysts saw the gap on Wednesday and did not speak up. That silence was a blind spot for the team, not a lack of effort.</p>
+      <p>I want this team to feel safe to fail in a pilot, and I also need constructive pushback before a client date. In tomorrow's growth conversation I will name the behavior, share the impact, and invite a response. Then I will close the feedback loop in writing.</p>
+    </article>
+    <div class="btn-row">
+      <button type="button" class="audio-chip" onclick="playStudioAudio('audio/reading_note.mp3','readingAudioStatus', this)">▶ Listen after reading</button>
+    </div>
+    <div class="audio-status" id="readingAudioStatus"></div>
+    <div id="readingQuiz"></div>
+  </div>
+</section>
+
+<section class="module-panel" id="m5">
+  <div class="section-card">
+    <details class="teacher-note"><summary>Teacher Sequence · 05 Grammar: Cleft Sentences & Softening Critics</summary><div class="teacher-steps"><div><strong>1. Setup</strong> Explica en 2 líneas: las oraciones hendidas ponen el foco en el hecho, no en el carácter.</div><div><strong>2. Modeling</strong> Contrasta You are careless con What I noticed is that the file was incomplete.</div><div><strong>3. Check</strong> Error Clinic sin marcar el error. Luego Match form to intention.</div><div><strong>4. Keys</strong> Clinic: What worked well was the recovery call. / What I noticed is that two analysts stayed quiet. / What would help is an earlier risk flag. Match: 1 cleft soften, 2 character attack, 3 cleft focus.</div></div></details>
+    <div class="section-header">
+      <div class="section-kicker">05 · Grammar</div>
+      <h2 class="section-title">Cleft Sentences &amp; Softening Critics</h2>
+      <p class="section-lead">Use a cleft sentence to put the useful fact first. This keeps the critique on the work, not on the person.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="grammar-table">
+        <thead><tr><th>Form</th><th>Example</th><th>Use</th></tr></thead>
+        <tbody>
+          <tr><td>What + clause + was/is</td><td>What worked well was the recovery call.</td><td>Name a strength before the critique.</td></tr>
+          <tr><td>What I noticed is...</td><td>What I noticed is that two analysts stayed quiet.</td><td>Soften a difficult observation.</td></tr>
+          <tr><td>What would help is...</td><td>What would help is an earlier risk flag.</td><td>Move from the problem to a next step.</td></tr>
+          <tr><td>Yes/No and Wh-</td><td>Was what worked well the recovery call? What did you notice?</td><td>Check understanding without blame.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="activity-box">
+      <div class="activity-title">Error Clinic: Find &amp; Fix</div>
+      <p class="subtle">Each line has one problem. Rewrite the full corrected sentence. The error is not marked.</p>
+      <div id="grammarClinic"></div>
+      <button type="button" class="btn btn-teal" onclick="checkGrammarClinic()">Check corrections</button>
+      <div class="feedback" id="grammarClinicScore"></div>
+    </div>
+    <div class="activity-box">
+      <div class="activity-title">Match Form to Intention</div>
+      <div id="intentMatch"></div>
+    </div>
+  </div>
+</section>
+
+<section class="module-panel" id="m6">
+  <div class="section-card">
+    <details class="teacher-note"><summary>Teacher Sequence · 06 Speaking: SBI Feedback Roleplay</summary><div class="teacher-steps"><div><strong>1. Setup</strong> El alumno elige una tarjeta SBI. El docente interpreta a la persona que recibe el feedback.</div><div><strong>2. Modeling</strong> Da un modelo de 40 segundos: Situation, Behavior, Impact, invite a response.</div><div><strong>3. Check</strong> Usa el checklist con casillas reales. Pide una segunda vuelta si aparece un juicio de carácter.</div><div><strong>4. Keys</strong> Evidencia: nombra situación y conducta, comparte impacto, usa al menos una hendida y un chunk.</div></div></details>
+    <div class="section-header">
+      <div class="section-kicker">06 · Speaking</div>
+      <h2 class="section-title">SBI Feedback Roleplay</h2>
+      <p class="section-lead">Choose one card. Give live feedback with Situation, Behavior, and Impact. Your coach will play the colleague and ask one follow-up question.</p>
+    </div>
+    <div class="grid3" id="sbiCards"></div>
+    <div class="role-card" id="sbiActive" style="margin-top:16px">Select a card to begin.</div>
+    <h3 style="margin-top:18px">Speaking Checklist</h3>
+    <div class="checklist">
+      <label><input type="checkbox"> I named the situation and the specific behavior.</label>
+      <label><input type="checkbox"> I shared the impact without a character judgment.</label>
+      <label><input type="checkbox"> I used at least one cleft sentence to soften the critique.</label>
+      <label><input type="checkbox"> I invited a response and used one executive chunk.</label>
+    </div>
+  </div>
+</section>
+
+<section class="module-panel" id="m7">
+  <div class="section-card">
+    <details class="teacher-note"><summary>Teacher Sequence · 07 Exit Ticket</summary><div class="teacher-steps"><div><strong>1. Setup</strong> El cuadro está en blanco a propósito. Pide 2 o 3 líneas reales.</div><div><strong>2. Modeling</strong> No ofrezcas un modelo para copiar.</div><div><strong>3. Check</strong> Revisa la hendida y la ausencia de You are always...</div><div><strong>4. Keys</strong> El CTA principal abre Explore para las notas de preparación 1-on-1.</div></div></details>
+    <div class="section-header">
+      <div class="section-kicker">07 · Exit Ticket</div>
+      <h2 class="section-title">Exit Ticket</h2>
+      <p class="section-lead">Write 2 to 3 lines of feedback you need to give this week. Name the behavior, share the impact, and soften the critique.</p>
+    </div>
+    <textarea id="exitTicketInput" placeholder="Write your 2–3 lines here..."></textarea>
+    
+    <div id="candoBlock"></div>
+    <label for="practiseInput" class="subtle">One thing I want to practise</label>
+    <input type="text" id="practiseInput" placeholder="Write one skill you want to practise next.">
+    <div class="btn-row">
+      <button type="button" class="btn btn-teal" onclick="showView('explore')">Open Explore →</button>
+    </div>
+  </div>
+</section>
+
+    </div>
+
+    <div id="exploreView" hidden>
+      
+<section class="section-card">
+  <div class="section-header">
+    <div class="section-kicker">Explore · Autonomous consolidation</div>
+    <h2 class="section-title">Psychological Safety &amp; Tough Feedback</h2>
+    <p class="section-lead">Recall the language, repair four lines, and write preparation notes for a real 1-on-1 evaluation.</p>
+  </div>
+  <button type="button" class="btn btn-outline no-print" onclick="window.print()">Print worksheet</button>
+</section>
+<section class="section-card">
+  <div class="section-kicker">Explore · 01</div>
+  <h2 class="section-title">Choose the Exact Expression</h2>
+  <div id="exploreRecall"></div>
+  <button type="button" class="btn btn-teal" onclick="checkExploreRecall()">Check answers</button>
+  <div class="feedback" id="exploreRecallScore"></div>
+</section>
+<section class="section-card">
+  <div class="section-kicker">Explore · 02</div>
+  <h2 class="section-title">Spot &amp; Fix</h2>
+  <p class="section-lead">Each sentence has one problem. Rewrite the full corrected sentence. The error is not marked.</p>
+  <div id="exploreClinic"></div>
+  <button type="button" class="btn btn-teal" onclick="checkExploreClinic()">Verify corrections</button>
+  <div class="feedback" id="exploreClinicScore"></div>
+</section>
+<section class="section-card">
+  <div class="section-kicker">Explore · 03</div>
+  <h2 class="section-title">1-on-1 Evaluation Prep Notes</h2>
+  <p class="section-lead">Prepare a real growth conversation. Use at least two collocations, one cleft sentence, and one executive chunk.</p>
+  <label for="exPerson">Colleague and situation</label>
+  <input type="text" id="exPerson" data-explore>
+  <label for="exSbi">Situation, behavior, and impact</label>
+  <textarea id="exSbi" data-explore></textarea>
+  <label for="exAsk">The question you will use to invite a response</label>
+  <textarea id="exAsk" data-explore></textarea>
+  <div class="btn-row">
+    <button type="button" class="btn btn-teal" onclick="persistExplore(); document.getElementById('exploreSave').textContent='Prep notes saved.'">Save notes</button>
+    <span class="subtle" id="exploreSave"></span>
+  </div>
+</section>
+
+    </div>
+
+    <div id="portalView" hidden>
+      
+<article class="section-card teacher-doc">
+  <div class="section-kicker">Portal docente · BE-05-L03</div>
+  <h2>Psychological Safety &amp; Tough Feedback</h2>
+  <p>Track 05 · People, Leadership &amp; Organizational Culture · B1+ / B2+ · Sesión oral TBLT.</p>
+  <button type="button" class="btn btn-outline no-print" onclick="window.print()">Imprimir portal</button>
+  <h3>1. Delimitación curricular</h3>
+  <p><strong>P:</strong> pasado simple, presente perfecto básico, lenguaje de juntas y 1-on-1.<br>
+  <strong>N:</strong> Cleft sentences &amp; softening critics: What worked well was... / What I noticed is... / What would help is...<br>
+  <strong>L:</strong> Speak up · Blind spot · Constructive pushback · Safe to fail.<br>
+  <strong>F:</strong> juicios de carácter (You are always...). Una sola estructura gramatical nueva.</p>
+  <h3>2. Plan de clase</h3>
+  <ol>
+    <li>01 Warm-up · The Silent Retrospective (8 min). Activar con la foto y las tres preguntas. Sin adelantar [N].</li>
+    <li>02 Vocabulary · 6 colocaciones + Unscramble (10 min).</li>
+    <li>03 Executive Chunks · 4 bloques + contraste de tono (8 min).</li>
+    <li>04 Reading · nota interna de Elena Vargas (8 min). Lectura primero; audio después. Claves 1-B, 2-A, 3-C.</li>
+    <li>05 Grammar · hendidas y suavizado (10 min). Clinic + Match.</li>
+    <li>06 Speaking · SBI Feedback Roleplay (12 min).</li>
+    <li>07 Exit Ticket · 2–3 líneas + Can-Do de 3 niveles (5 min). Explore: notas de preparación 1-on-1.</li>
+  </ol>
+  <h3>3. Guiones de audio para ElevenLabs</h3>
+  <table>
+    <thead><tr><th>Archivo</th><th>Texto exacto</th></tr></thead>
+    <tbody>
+      <tr><td>vocab_01_word.mp3 / vocab_01_ex.mp3</td><td>Psychological safety. / Psychological safety lets people raise a risk before it becomes a crisis.</td></tr>
+      <tr><td>vocab_02_word.mp3 / vocab_02_ex.mp3</td><td>Name the behavior. / In the 1-on-1, name the behavior you observed, not the person's character.</td></tr>
+      <tr><td>vocab_03_word.mp3 / vocab_03_ex.mp3</td><td>Share the impact. / After you name the behavior, share the impact on the client and the team.</td></tr>
+      <tr><td>vocab_04_word.mp3 / vocab_04_ex.mp3</td><td>Invite a response. / Good feedback does not end with a speech. Invite a response and listen.</td></tr>
+      <tr><td>vocab_05_word.mp3 / vocab_05_ex.mp3</td><td>Growth conversation. / Treat the review as a growth conversation, not a public correction.</td></tr>
+      <tr><td>vocab_06_word.mp3 / vocab_06_ex.mp3</td><td>Close the feedback loop. / Send a short note the next day to close the feedback loop.</td></tr>
+      <tr><td>chunk_01_word.mp3 / chunk_01_ex.mp3</td><td>Speak up. / If the timeline looks unsafe, speak up in the meeting.</td></tr>
+      <tr><td>chunk_02_word.mp3 / chunk_02_ex.mp3</td><td>Blind spot. / The late handoff was a blind spot, not a lack of effort.</td></tr>
+      <tr><td>chunk_03_word.mp3 / chunk_03_ex.mp3</td><td>Constructive pushback. / I need constructive pushback on this draft before Friday.</td></tr>
+      <tr><td>chunk_04_word.mp3 / chunk_04_ex.mp3</td><td>Safe to fail. / A pilot is safe to fail if we review it without blame.</td></tr>
+      <tr><td>pron_sharp.mp3</td><td>(Sharp, fast) You stayed quiet and that hurt the client.</td></tr>
+      <tr><td>pron_calm.mp3</td><td>(Calm, pause) What I noticed is... two analysts saw the gap and stayed quiet.</td></tr>
+      <tr><td>reading_note.mp3</td><td>Last Thursday the review pack reached the client two hours late. What worked well was the recovery call that afternoon. What I noticed is that two analysts saw the gap on Wednesday and did not speak up. That silence was a blind spot for the team, not a lack of effort. I want this team to feel safe to fail in a pilot, and I also need constructive pushback before a client date. In tomorrow's growth conversation I will name the behavior, share the impact, and invite a response. Then I will close the feedback loop in writing.</td></tr>
+    </tbody>
+  </table>
+  <h3>4. Claves</h3>
+  <p>Reading: 1-B the recovery call · 2-A two analysts saw the gap and stayed quiet · 3-C name the behavior, share the impact, invite a response.<br>
+  Grammar clinic: What worked well was the recovery call. / What I noticed is that two analysts stayed quiet. / What would help is an earlier risk flag.<br>
+  Explore clinic: What I noticed is that the handoff notes arrived late. / What worked well was the client recovery call. / What would help is a written risk flag on Wednesday. / What I noticed is that the review pack was incomplete.</p>
+  <h3>5. Rúbrica NO y E0–E3</h3>
+  <p><strong>NO:</strong> no hubo oportunidad válida de producción oral.<br>
+  <strong>E0:</strong> no logra dar feedback ni con apoyos; usa solo juicios de carácter.<br>
+  <strong>E1:</strong> logro parcial; mezcla SBI o evita la hendida.<br>
+  <strong>E2:</strong> nombra conducta e impacto, usa una hendida y un chunk, e invita una respuesta.<br>
+  <strong>E3:</strong> responde al seguimiento del docente con flexibilidad y cierra el loop.</p>
+</article>
+
+    </div>
+
+    <div class="module-actions" id="moduleActions">
+      <button type="button" class="btn btn-outline" id="prevBtn">← Previous</button>
+      <button type="button" class="btn btn-primary" id="nextBtn">Next →</button>
+    </div>
+  </main>
+
+  <footer class="studio-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="footer-logo-wrap"><img src="../../../assets/logo-white-lockup.webp" alt="Learning &amp; Development Studio" class="footer-logo-white"></span>
+        <span>Educate • Design • Grow · English Hub · Psychological Safety & Tough Feedback (Executive Business)</span>
+      </div>
+      <div class="footer-links">
+        <button type="button" id="experienceLink">Experience</button>
+        <button type="button" id="exploreLink">Explore</button>
+        <button type="button" id="portalLink">Teacher's Portal &amp; Printable Version</button>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="dialog" id="studentDialog">
+    <form method="dialog">
+      <h2>Welcome</h2>
+      <p>What is your name?</p>
+      <label for="studentInput" class="subtle">Name</label>
+      <input id="studentInput" maxlength="40" autocomplete="name">
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" id="saveName">Continue</button>
+        <button class="btn btn-outline" value="cancel">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="dialog" id="teacherDialog">
+    <form method="dialog">
+      <h2>Teacher's Version</h2>
+      <p>Enter your authorized faculty PIN to continue.</p>
+      <label for="pinInput" class="subtle">Faculty PIN</label>
+      <input id="pinInput" type="password" inputmode="numeric" autocomplete="off" maxlength="12">
+      <div class="feedback" id="pinFeedback" role="status"></div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" id="unlockBtn">Open</button>
+        <button class="btn btn-outline" value="cancel">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <audio id="player" preload="none"></audio>
+  <script>
+  const LESSON = {"store": "ld_be_u05_l03", "tabs": ["m1", "m2", "m3", "m4", "m5", "m6", "m7"], "vocab": [{"word": "psychological safety", "pos": "noun phrase", "ipa": "/ˌsaɪ.kəˈlɑː.dʒɪ.kəl ˈseɪf.ti/", "example": "Psychological safety lets people raise a risk before it becomes a crisis.", "meaning": "A team climate where people can speak honestly without fear of blame.", "wAudio": "audio/vocab_01_word.mp3", "eAudio": "audio/vocab_01_ex.mp3"}, {"word": "name the behavior", "pos": "verb phrase", "ipa": "/neɪm ðə bɪˈheɪ.vjɚ/", "example": "In the 1-on-1, name the behavior you observed, not the person's character.", "meaning": "To describe the specific action you saw, instead of judging the person.", "wAudio": "audio/vocab_02_word.mp3", "eAudio": "audio/vocab_02_ex.mp3"}, {"word": "share the impact", "pos": "verb phrase", "ipa": "/ʃer ði ˈɪm.pækt/", "example": "After you name the behavior, share the impact on the client and the team.", "meaning": "To explain the real consequence of what happened.", "wAudio": "audio/vocab_03_word.mp3", "eAudio": "audio/vocab_03_ex.mp3"}, {"word": "invite a response", "pos": "verb phrase", "ipa": "/ɪnˈvaɪt ə rɪˈspɑːns/", "example": "Good feedback does not end with a speech. Invite a response and listen.", "meaning": "To ask the other person for their view before you close the conversation.", "wAudio": "audio/vocab_04_word.mp3", "eAudio": "audio/vocab_04_ex.mp3"}, {"word": "growth conversation", "pos": "noun phrase", "ipa": "/ɡroʊθ ˌkɑːn.vɚˈseɪ.ʃən/", "example": "Treat the review as a growth conversation, not a public correction.", "meaning": "A private talk focused on improvement, not punishment.", "wAudio": "audio/vocab_05_word.mp3", "eAudio": "audio/vocab_05_ex.mp3"}, {"word": "close the feedback loop", "pos": "verb phrase", "ipa": "/kloʊz ðə ˈfiːd.bæk luːp/", "example": "Send a short note the next day to close the feedback loop.", "meaning": "To confirm what was agreed and check that the change actually happened.", "wAudio": "audio/vocab_06_word.mp3", "eAudio": "audio/vocab_06_ex.mp3"}], "chunks": [{"word": "Speak up", "pos": "Team voice", "ipa": "/spiːk ʌp/", "example": "If the timeline looks unsafe, speak up in the meeting.", "meaning": "Say the concern out loud instead of staying silent.", "wAudio": "audio/chunk_01_word.mp3", "eAudio": "audio/chunk_01_ex.mp3"}, {"word": "Blind spot", "pos": "Unseen gap", "ipa": "/ˈblaɪnd spɑːt/", "example": "The late handoff was a blind spot, not a lack of effort.", "meaning": "A problem the person cannot see without outside feedback.", "wAudio": "audio/chunk_02_word.mp3", "eAudio": "audio/chunk_02_ex.mp3"}, {"word": "Constructive pushback", "pos": "Useful challenge", "ipa": "/kənˈstrʌk.tɪv ˈpʊʃ.bæk/", "example": "I need constructive pushback on this draft before Friday.", "meaning": "A respectful challenge that improves the work.", "wAudio": "audio/chunk_03_word.mp3", "eAudio": "audio/chunk_03_ex.mp3"}, {"word": "Safe to fail", "pos": "Learning climate", "ipa": "/seɪf tə feɪl/", "example": "A pilot is safe to fail if we review it without blame.", "meaning": "A setting where a mistake can be discussed and used for learning.", "wAudio": "audio/chunk_04_word.mp3", "eAudio": "audio/chunk_04_ex.mp3"}], "cando": ["I can use six feedback collocations to describe a real workplace conversation.", "I can soften a critique with cleft sentences such as What I noticed is...", "I can give SBI feedback that names behavior and impact without a character judgment."]};
+  
+function pickSilence(btn) {
+  document.querySelectorAll('#m1 .react-btn').forEach((b) => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  document.getElementById('silenceFb').textContent = 'Say why this silence is costly, then answer the three questions.';
+}
+const UNSCRAMBLE = [
+  { tiles: ['safety', 'psychological'], ans: 'psychological safety' },
+  { tiles: ['behavior', 'the', 'name'], ans: 'name the behavior' },
+  { tiles: ['impact', 'the', 'share'], ans: 'share the impact' },
+  { tiles: ['a', 'invite', 'response'], ans: 'invite a response' },
+  { tiles: ['conversation', 'growth'], ans: 'growth conversation' },
+  { tiles: ['loop', 'the', 'feedback', 'close'], ans: 'close the feedback loop' },
+];
+function renderUnscramble() {
+  document.getElementById('unscrambleList').innerHTML = UNSCRAMBLE.map((item, i) => `
+    <div class="unscramble-row">
+      <div class="token-bank">${item.tiles.map((t) => `<button type="button" class="choice-btn" onclick="addTile(${i}, '${t}', this)">${t}</button>`).join('')}</div>
+      <input type="text" id="un${i}" readonly placeholder="Build the collocation">
+      <div class="btn-row">
+        <button type="button" class="btn btn-outline" onclick="resetTiles(${i})">Reset</button>
+        <button type="button" class="btn btn-teal" onclick="checkTile(${i})">Check</button>
+      </div>
+      <div class="feedback" id="unFb${i}"></div>
+    </div>`).join('');
+}
+function addTile(i, tile, btn) {
+  const input = document.getElementById('un' + i);
+  input.value = (input.value ? input.value + ' ' : '') + tile;
+  btn.disabled = true;
+}
+function resetTiles(i) {
+  document.getElementById('un' + i).value = '';
+  document.querySelectorAll('#unscrambleList .unscramble-row')[i].querySelectorAll('.choice-btn').forEach((b) => { b.disabled = false; });
+}
+function checkTile(i) {
+  const ok = normalizeAnswer(document.getElementById('un' + i).value) === normalizeAnswer(UNSCRAMBLE[i].ans);
+  const fb = document.getElementById('unFb' + i);
+  fb.className = 'feedback ' + (ok ? 'ok' : 'bad');
+  fb.textContent = ok ? 'Correct. Now say one workplace sentence.' : 'Rebuild the collocation and try again.';
+}
+const READING_QS = [
+  { q: '1. What worked well after the late review pack?', opts: ['A public warning in the team chat', 'The recovery call that afternoon', 'A new client contract'], ans: 1 },
+  { q: '2. What did Elena notice?', opts: ['Two analysts saw the gap and did not speak up', 'The client cancelled the review', 'The recovery call failed'], ans: 0 },
+  { q: '3. What will Elena do in the growth conversation?', opts: ['Judge the analysts as careless', 'Skip the written follow-up', 'Name the behavior, share the impact, and invite a response'], ans: 2 },
+];
+function renderReadingQuiz() {
+  document.getElementById('readingQuiz').innerHTML = READING_QS.map((item, qi) => `
+    <div class="quiz-row"><div>${item.q}</div><div class="btn-row">${item.opts.map((opt, oi) => `<button type="button" class="choice-btn" onclick="answerReading(${qi}, ${oi}, this)">${opt}</button>`).join('')}</div><div class="feedback" id="rq${qi}"></div></div>`).join('');
+}
+function answerReading(qi, oi, btn) {
+  const row = btn.parentElement;
+  row.querySelectorAll('.choice-btn').forEach((b) => b.classList.remove('is-correct', 'is-wrong'));
+  const ok = oi === READING_QS[qi].ans;
+  btn.classList.add(ok ? 'is-correct' : 'is-wrong');
+  document.getElementById('rq' + qi).textContent = ok ? 'Correct.' : 'Read the note again and try another option.';
+}
+const GRAMMAR_CLINIC = [
+  { bad: 'What worked well the recovery call.', answers: ['What worked well was the recovery call.', 'What worked well was the recovery call'] },
+  { bad: 'What I noticed two analysts stayed quiet.', answers: ['What I noticed is that two analysts stayed quiet.', 'What I noticed was that two analysts stayed quiet.'] },
+  { bad: 'What would help an earlier risk flag.', answers: ['What would help is an earlier risk flag.', 'What would help is an earlier risk flag'] },
+];
+function renderGrammarClinic() {
+  document.getElementById('grammarClinic').innerHTML = GRAMMAR_CLINIC.map((item, i) => `
+    <div class="clinic-row"><p>${item.bad}</p><input type="text" id="gc${i}" placeholder="Rewrite the full sentence"><div class="feedback" id="gcFb${i}"></div></div>`).join('');
+}
+function checkGrammarClinic() {
+  let ok = 0;
+  GRAMMAR_CLINIC.forEach((item, i) => {
+    const good = matchesExpected(document.getElementById('gc' + i).value, item.answers);
+    const fb = document.getElementById('gcFb' + i);
+    fb.className = 'feedback ' + (good ? 'ok' : 'bad');
+    fb.textContent = good ? 'Accurate fix.' : 'Rewrite the full sentence and try again.';
+    if (good) ok++;
+  });
+  document.getElementById('grammarClinicScore').textContent = ok + ' / ' + GRAMMAR_CLINIC.length + ' corrected';
+}
+const INTENT = [
+  { line: 'What worked well was the recovery call.', opts: ['Soften and name a strength', 'Attack character'], ans: 0 },
+  { line: 'You are always careless with client files.', opts: ['Soften and name a strength', 'Attack character'], ans: 1 },
+  { line: 'What I noticed is that two analysts stayed quiet.', opts: ['Attack character', 'Soften a difficult observation'], ans: 1 },
+];
+function renderIntent() {
+  document.getElementById('intentMatch').innerHTML = INTENT.map((item, i) => `
+    <div class="quiz-row"><p>${item.line}</p><div class="btn-row">${item.opts.map((opt, oi) => `<button type="button" class="choice-btn" onclick="answerIntent(${i}, ${oi}, this)">${opt}</button>`).join('')}</div><div class="feedback" id="in${i}"></div></div>`).join('');
+}
+function answerIntent(i, oi, btn) {
+  const ok = oi === INTENT[i].ans;
+  btn.classList.add(ok ? 'is-correct' : 'is-wrong');
+  document.getElementById('in' + i).textContent = ok ? 'Correct.' : 'Look at the intention again.';
+}
+const SBI = [
+  { title: 'Late risk flag', body: 'Situation: Wednesday planning meeting. Behavior: the analyst saw a data gap and stayed quiet. Impact: the client pack went out two hours late.' },
+  { title: 'Sharp review comment', body: 'Situation: Friday design review. Behavior: the lead interrupted twice and said the draft was useless. Impact: two designers stopped offering ideas.' },
+  { title: 'Missing handoff notes', body: 'Situation: Monday operations handoff. Behavior: the notes arrived after the meeting. Impact: the night shift repeated three checks.' },
+];
+function renderSbi() {
+  document.getElementById('sbiCards').innerHTML = SBI.map((card, i) => `<button type="button" class="choice-btn" onclick="openSbi(${i})">${card.title}</button>`).join('');
+}
+function openSbi(i) {
+  document.getElementById('sbiActive').innerHTML = `<strong>${SBI[i].title}</strong><p>${SBI[i].body}</p><p>Give the feedback now. Start with what worked well, then use SBI.</p>`;
+}
+const EXPLORE_RECALL = [
+  { s: 'A team with ____ can raise a risk before it becomes a crisis.', ans: 'psychological safety', opts: ['psychological safety', 'blind spot', 'growth conversation'] },
+  { s: 'Please ____ you observed, not the person\'s character.', ans: 'name the behavior', opts: ['speak up', 'name the behavior', 'safe to fail'] },
+  { s: 'The late handoff was a ____ , not a lack of effort.', ans: 'blind spot', opts: ['blind spot', 'constructive pushback', 'growth conversation'] },
+  { s: 'I need ____ on this draft before Friday.', ans: 'constructive pushback', opts: ['invite a response', 'constructive pushback', 'close the feedback loop'] },
+];
+function renderExploreRecall() {
+  document.getElementById('exploreRecall').innerHTML = EXPLORE_RECALL.map((item, i) => `
+    <div class="quiz-row"><p>${item.s}</p><select id="er${i}" data-explore><option value="">Choose...</option>${item.opts.map((o) => `<option value="${o}">${o}</option>`).join('')}</select><div class="feedback" id="erFb${i}"></div></div>`).join('');
+}
+function checkExploreRecall() {
+  let ok = 0;
+  EXPLORE_RECALL.forEach((item, i) => {
+    const good = document.getElementById('er' + i).value === item.ans;
+    document.getElementById('erFb' + i).className = 'feedback ' + (good ? 'ok' : 'bad');
+    document.getElementById('erFb' + i).textContent = good ? 'Correct.' : 'Check the context and try again.';
+    if (good) ok++;
+  });
+  document.getElementById('exploreRecallScore').textContent = ok + ' / ' + EXPLORE_RECALL.length + ' correct';
+  persistExplore();
+}
+const EXPLORE_CLINIC = [
+  { bad: 'What I noticed the handoff notes arrived late.', answers: ['What I noticed is that the handoff notes arrived late.', 'What I noticed was that the handoff notes arrived late.'] },
+  { bad: 'What worked well the client recovery call.', answers: ['What worked well was the client recovery call.'] },
+  { bad: 'What would help a written risk flag on Wednesday.', answers: ['What would help is a written risk flag on Wednesday.'] },
+  { bad: 'You are always careless with the review pack.', answers: ['What I noticed is that the review pack was incomplete.', 'What I noticed was that the review pack was incomplete.'] },
+];
+function renderExploreClinic() {
+  document.getElementById('exploreClinic').innerHTML = EXPLORE_CLINIC.map((item, i) => `
+    <div class="clinic-row"><p>${item.bad}</p><input type="text" id="ec${i}" data-explore placeholder="Rewrite the full sentence"><div class="feedback" id="ecFb${i}"></div></div>`).join('');
+}
+function checkExploreClinic() {
+  let ok = 0;
+  EXPLORE_CLINIC.forEach((item, i) => {
+    const good = matchesExpected(document.getElementById('ec' + i).value, item.answers);
+    document.getElementById('ecFb' + i).className = 'feedback ' + (good ? 'ok' : 'bad');
+    document.getElementById('ecFb' + i).textContent = good ? 'Accurate fix.' : 'Rewrite the full sentence and try again.';
+    if (good) ok++;
+  });
+  document.getElementById('exploreClinicScore').textContent = ok + ' / ' + EXPLORE_CLINIC.length + ' corrected';
+  persistExplore();
+}
+function initLesson() {
+  renderUnscramble();
+  renderReadingQuiz();
+  renderGrammarClinic();
+  renderIntent();
+  renderSbi();
+  renderExploreRecall();
+  renderExploreClinic();
+  document.getElementById('candoBlock').innerHTML = LESSON.cando.map((text, i) => `
+    <fieldset class="rate-set"><legend>${text}</legend><div class="rate-row">
+      <label><input type="radio" name="rate${i}" value="own"> On my own</label>
+      <label><input type="radio" name="rate${i}" value="help"> With help</label>
+      <label><input type="radio" name="rate${i}" value="practice"> I need practice</label>
+    </div></fieldset>`).join('');
+  document.querySelectorAll('input[name^="rate"]').forEach((el) => el.addEventListener('change', persistExit));
+}
+
+  
+const VALID_PINS = ['2064', '0410'];
+const STORE = LESSON.store;
+let teacher = false;
+let currentView = 'experience';
+let currentTab = 'm1';
+let activeAudioBtn = null;
+const player = document.getElementById('player');
+
+function persistStudentName(name) {
+  const clean = (name || '').trim();
+  try {
+    if (clean) localStorage.setItem('ld_student_name', clean);
+    else localStorage.removeItem('ld_student_name');
+    if (clean) localStorage.setItem('ld-english-hub.name', clean);
+    else localStorage.removeItem('ld-english-hub.name');
+    const raw = localStorage.getItem('ld-english-hub');
+    const data = raw ? JSON.parse(raw) : {};
+    if (clean) data.name = clean;
+    else delete data.name;
+    delete data.studentName;
+    localStorage.setItem('ld-english-hub', JSON.stringify(data));
+  } catch (_) {}
+  return clean;
+}
+function getStudentName() {
+  const params = new URLSearchParams(window.location.search);
+  const urlParam = (params.get('name') || '').trim();
+  if (urlParam) return persistStudentName(urlParam);
+  try {
+    const simpleName = (localStorage.getItem('ld_student_name') || '').trim();
+    if (simpleName) return simpleName;
+    const dotted = (localStorage.getItem('ld-english-hub.name') || '').trim();
+    if (dotted) return dotted;
+    const stored = localStorage.getItem('ld-english-hub');
+    if (stored) {
+      const parsed = JSON.parse(stored);
+      const hubName = ((parsed.name || parsed.studentName || '') + '').trim();
+      if (hubName) return hubName;
+    }
+  } catch (_) {}
+  return '';
+}
+function withParams(path) {
+  const next = new URL(path, window.location.href);
+  const name = getStudentName();
+  if (name) next.searchParams.set('name', name);
+  next.searchParams.delete('role');
+  return path.split('?')[0].split('#')[0] + next.search + next.hash;
+}
+function syncNameUi() {
+  const name = getStudentName();
+  const btn = document.getElementById('studentBtn');
+  btn.textContent = 'Student · ' + (name || 'Guest');
+  document.getElementById('studentInput').value = name;
+  document.querySelectorAll('[data-back]').forEach((a) => {
+    a.href = withParams(a.getAttribute('data-back'));
+  });
+  const url = new URL(window.location.href);
+  if (name) url.searchParams.set('name', name);
+  else url.searchParams.delete('name');
+  url.searchParams.delete('role');
+  history.replaceState({}, '', url.pathname.split('/').pop() + url.search + url.hash);
+}
+function openNameDialog() {
+  document.getElementById('studentDialog').showModal();
+  setTimeout(() => document.getElementById('studentInput').focus(), 40);
+}
+function saveStudentName() {
+  persistStudentName(document.getElementById('studentInput').value);
+  document.getElementById('studentDialog').close();
+  syncNameUi();
+}
+
+function setTeacherMode(on) {
+  teacher = !!on;
+  document.body.classList.toggle('teacher-on', teacher);
+  const btn = document.getElementById('teacherBtn');
+  btn.classList.toggle('active', teacher);
+  btn.textContent = teacher ? "Teacher's Version · On" : "Teacher's Version ↗";
+  document.getElementById('teacherBar').hidden = !teacher;
+}
+function openTeacherDialog() {
+  if (teacher) {
+    setTeacherMode(false);
+    if (currentView === 'portal') showView('experience');
+    return;
+  }
+  document.getElementById('pinFeedback').textContent = '';
+  document.getElementById('pinInput').value = '';
+  document.getElementById('teacherDialog').showModal();
+  setTimeout(() => document.getElementById('pinInput').focus(), 40);
+}
+function unlockTeacher() {
+  const val = (document.getElementById('pinInput').value || '').trim();
+  if (VALID_PINS.includes(val)) {
+    setTeacherMode(true);
+    document.getElementById('teacherDialog').close();
+    if (window.__pendingPortal) {
+      window.__pendingPortal = false;
+      showView('portal');
+    }
+  } else {
+    document.getElementById('pinFeedback').textContent = 'Incorrect PIN. Please try again.';
+  }
+}
+
+function stopAudio() {
+  player.pause();
+  if (activeAudioBtn) {
+    activeAudioBtn.classList.remove('playing');
+    activeAudioBtn = null;
+  }
+}
+function playStudioAudio(src, statusId, btn) {
+  stopAudio();
+  const status = document.getElementById(statusId);
+  if (btn) {
+    btn.classList.add('playing');
+    activeAudioBtn = btn;
+  }
+  player.src = src;
+  const fail = () => {
+    if (status) status.textContent = 'Studio audio queued';
+    if (btn) btn.classList.remove('playing');
+    if (activeAudioBtn === btn) activeAudioBtn = null;
+  };
+  player.onended = () => {
+    if (btn) btn.classList.remove('playing');
+    if (activeAudioBtn === btn) activeAudioBtn = null;
+  };
+  player.onerror = fail;
+  player.play().then(() => {
+    if (status) status.textContent = 'Playing studio audio';
+  }).catch(fail);
+}
+
+function renderFlipCards(items, gridId, statusId, isChunk) {
+  const grid = document.getElementById(gridId);
+  grid.innerHTML = items.map((item, i) => `
+    <article class="vocab-card" id="${gridId}-card-${i}">
+      <div class="vocab-front">
+        <div class="word-row">
+          <div>
+            <div class="word">${item.word}</div>
+            <div class="pron font-mono">${item.ipa}</div>
+          </div>
+          <span class="type">${item.pos}</span>
+        </div>
+        <p class="example">"${item.example}"</p>
+        <div class="audio-row">
+          <button type="button" class="audio-chip" onclick="playStudioAudio('${item.wAudio}','${statusId}', this)">▶ ${isChunk ? 'Expression' : 'Word'}</button>
+          <button type="button" class="audio-chip" onclick="playStudioAudio('${item.eAudio}','${statusId}', this)">▶ Example</button>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-outline" aria-pressed="false" onclick="turnCard('${gridId}', ${i}, this)">Turn the card</button>
+        </div>
+      </div>
+      <div class="vocab-back">
+        <div class="back-word">${item.word}</div>
+        <div class="back-meaning">${item.meaning}</div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-outline" aria-pressed="true" onclick="turnCard('${gridId}', ${i}, this)">Turn the card</button>
+        </div>
+      </div>
+    </article>
+  `).join('');
+}
+function turnCard(gridId, i, btn) {
+  const card = document.getElementById(gridId + '-card-' + i);
+  const flipped = card.classList.toggle('flipped');
+  card.querySelectorAll('button[aria-pressed]').forEach((b) => b.setAttribute('aria-pressed', flipped ? 'true' : 'false'));
+}
+
+function scrollActiveTab() {
+  const nav = document.getElementById('moduleNav');
+  const active = nav.querySelector('.module-tab.active');
+  if (active) active.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+}
+function goTab(id) {
+  currentTab = id;
+  document.querySelectorAll('.module-panel').forEach((p) => p.classList.toggle('active', p.id === id));
+  document.querySelectorAll('.module-tab').forEach((t) => {
+    const on = t.dataset.tab === id;
+    t.classList.toggle('active', on);
+    t.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  const order = LESSON.tabs;
+  const idx = order.indexOf(id);
+  document.getElementById('prevBtn').disabled = idx <= 0;
+  document.getElementById('nextBtn').textContent = idx === order.length - 1 ? 'Open Explore →' : 'Next →';
+  scrollActiveTab();
+  window.scrollTo(0, 0);
+}
+function goPrev() {
+  const idx = LESSON.tabs.indexOf(currentTab);
+  if (idx > 0) goTab(LESSON.tabs[idx - 1]);
+}
+function goNext() {
+  const idx = LESSON.tabs.indexOf(currentTab);
+  if (idx === LESSON.tabs.length - 1) showView('explore');
+  else goTab(LESSON.tabs[idx + 1]);
+}
+
+function showView(view) {
+  if (view === 'portal' && !teacher) {
+    window.__pendingPortal = true;
+    openTeacherDialog();
+    return;
+  }
+  currentView = view;
+  document.getElementById('experienceView').hidden = view !== 'experience';
+  document.getElementById('exploreView').hidden = view !== 'explore';
+  document.getElementById('portalView').hidden = view !== 'portal';
+  document.getElementById('moduleNav').hidden = view !== 'experience';
+  document.getElementById('moduleActions').hidden = view !== 'experience';
+  const url = new URL(window.location.href);
+  if (view === 'explore') url.hash = 'explore';
+  else if (view === 'portal') url.hash = 'portal';
+  else url.hash = '';
+  const name = getStudentName();
+  if (name) url.searchParams.set('name', name);
+  history.replaceState({}, '', url.pathname.split('/').pop() + url.search + url.hash);
+  window.scrollTo(0, 0);
+}
+
+function normalizeAnswer(value) {
+  return (value || '')
+    .toLowerCase()
+    .replace(/[’‘]/g, "'")
+    .replace(/\bi'm\b/g, 'i am')
+    .replace(/\bi'd\b/g, 'i would')
+    .replace(/\bi've\b/g, 'i have')
+    .replace(/\bi'll\b/g, 'i will')
+    .replace(/\bwhat's\b/g, 'what is')
+    .replace(/\bthat's\b/g, 'that is')
+    .replace(/\bit's\b/g, 'it is')
+    .replace(/\bdon't\b/g, 'do not')
+    .replace(/\bcan't\b/g, 'cannot')
+    .replace(/\bwon't\b/g, 'will not')
+    .replace(/\blet's\b/g, 'let us')
+    .replace(/[^a-z0-9'\s]/g, ' ')
+    .replace(/'/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+function matchesExpected(input, answers) {
+  const got = normalizeAnswer(input);
+  return (answers || []).some((item) => got === normalizeAnswer(item));
+}
+
+function saveStore(key, value) {
+  try { localStorage.setItem(STORE + '_' + key, JSON.stringify(value)); } catch (_) {}
+}
+function loadStore(key, fallback) {
+  try {
+    const raw = localStorage.getItem(STORE + '_' + key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch (_) { return fallback; }
+}
+
+function persistExit() {
+  const payload = {
+    text: document.getElementById('exitTicketInput').value,
+    practise: document.getElementById('practiseInput').value,
+    rates: LESSON.cando.map((_, i) => {
+      const picked = document.querySelector('input[name="rate' + i + '"]:checked');
+      return picked ? picked.value : '';
+    })
+  };
+  saveStore('exit', payload);
+}
+function restoreExit() {
+  const saved = loadStore('exit', null);
+  if (!saved) return;
+  if (saved.text) document.getElementById('exitTicketInput').value = saved.text;
+  if (saved.practise) document.getElementById('practiseInput').value = saved.practise;
+  (saved.rates || []).forEach((val, i) => {
+    if (!val) return;
+    const el = document.querySelector('input[name="rate' + i + '"][value="' + val + '"]');
+    if (el) el.checked = true;
+  });
+}
+function persistExplore() {
+  const payload = {};
+  document.querySelectorAll('[data-explore]').forEach((el) => { payload[el.id] = el.value; });
+  saveStore('explore', payload);
+}
+function restoreExplore() {
+  const saved = loadStore('explore', {});
+  Object.keys(saved || {}).forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.value = saved[id];
+  });
+}
+
+document.getElementById('studentBtn').onclick = openNameDialog;
+document.getElementById('saveName').onclick = saveStudentName;
+document.getElementById('teacherBtn').onclick = openTeacherDialog;
+document.getElementById('unlockBtn').onclick = unlockTeacher;
+document.getElementById('pinInput').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') { e.preventDefault(); unlockTeacher(); }
+});
+document.getElementById('prevBtn').onclick = goPrev;
+document.getElementById('nextBtn').onclick = goNext;
+document.getElementById('experienceLink').onclick = () => showView('experience');
+document.getElementById('exploreLink').onclick = () => showView('explore');
+document.getElementById('portalLink').onclick = () => showView('portal');
+document.getElementById('portalQuick').onclick = () => showView('portal');
+document.querySelectorAll('.module-tab').forEach((tab) => {
+  tab.addEventListener('click', () => goTab(tab.dataset.tab));
+});
+['exitTicketInput', 'practiseInput'].forEach((id) => {
+  document.getElementById(id).addEventListener('input', persistExit);
+});
+document.querySelectorAll('input[name^="rate"]').forEach((el) => el.addEventListener('change', persistExit));
+document.querySelectorAll('[data-explore]').forEach((el) => el.addEventListener('input', persistExplore));
+
+renderFlipCards(LESSON.vocab, 'vocabGrid', 'vocabAudioStatus', false);
+renderFlipCards(LESSON.chunks, 'chunksGrid', 'chunksAudioStatus', true);
+if (typeof initLesson === 'function') initLesson();
+restoreExit();
+restoreExplore();
+syncNameUi();
+goTab('m1');
+const params = new URLSearchParams(location.search);
+if (location.hash === '#explore' || params.get('mode') === 'explore') showView('explore');
+else if (location.hash === '#portal') showView('portal');
+
+  </script>
+</body>
+</html>
