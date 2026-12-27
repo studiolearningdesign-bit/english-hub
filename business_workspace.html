@@ -210,7 +210,7 @@
     }
     .tracks-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr));
       gap: 22px;
     }
     .track-card {
@@ -221,12 +221,25 @@
       display: flex;
       flex-direction: column;
       box-shadow: var(--shadow-sm);
-      transition: transform 0.2s, box-shadow 0.2s;
+      transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
     }
     .track-card:hover {
       transform: translateY(-3px);
       box-shadow: var(--shadow-md);
     }
+    .track-card.is-soon {
+      opacity: 0.78;
+      background: #F8FAFC;
+    }
+    .track-card.is-soon:hover {
+      transform: none;
+      box-shadow: var(--shadow-sm);
+      opacity: 0.9;
+    }
+    .track-card.is-soon .card-photo {
+      filter: grayscale(55%) saturate(0.6) brightness(0.94);
+    }
+    .track-card.is-soon:hover .card-photo { transform: none; }
     .card-visual {
       position: relative;
       height: 172px;
@@ -325,28 +338,79 @@
       background: var(--teal-700);
       border-color: var(--teal-700);
     }
+    .btn-soon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      background: var(--slate-100);
+      border: 1px solid var(--slate-200);
+      color: var(--slate-500);
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .btn-soon:hover {
+      background: var(--slate-200);
+      color: var(--slate-600);
+    }
     .site-footer {
-      border-top: 1px solid var(--slate-200);
+      background: var(--navy-950);
+      border-top: 1px solid rgba(212, 168, 67, 0.28);
+      color: var(--slate-200);
       padding: 22px 24px;
+      margin-top: 8px;
+    }
+    .footer-inner {
       max-width: 1200px;
       margin: 0 auto;
       display: flex;
-      justify-content: space-between;
+      align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
-      font-size: 0.8rem;
-      color: var(--slate-500);
+      gap: 14px;
+      font-size: 0.82rem;
     }
-    @media (max-width: 640px) {
+    .footer-brand-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .footer-logo-wrap { display: inline-flex; align-items: center; height: 36px; overflow: hidden; }
+    .footer-logo-white { height: 68px; width: auto; object-fit: contain; margin: -16px 0; display: block; }
+    @media (max-width: 720px) {
       .workspace-hero-banner { padding: 36px 24px; }
+      .header-inner {
+        height: auto;
+        min-height: 68px;
+        padding: 10px 16px 8px;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
       .brand-course-label, .brand-divider { display: none; }
+      .header-actions {
+        width: 100%;
+        justify-content: space-between;
+        flex-wrap: nowrap;
+        gap: 10px;
+      }
+      .student-pill {
+        min-width: 0;
+        max-width: 58%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        text-align: left;
+      }
+      .nav-back-link { flex-shrink: 0; }
+      .content-wrapper { padding: 24px 16px 56px; }
+      .mode-switch-group { width: 100%; display: grid; grid-template-columns: 1fr 1fr; }
+      .mode-switch-btn { white-space: normal; text-align: center; }
     }
   </style>
 </head>
 <body>
   <header class="site-header">
     <div class="header-inner">
-      <a href="./index.html" class="brand-lockup">
+      <a href="./index.html" class="brand-lockup" data-base="./index.html">
         <span class="brand-logo-wrap">
           <img src="./assets/logo-white-lockup.webp" onerror="this.onerror=null;this.src='https://learning-development-studio.github.io/english-hub/assets/logo-white-lockup.webp';" alt="Learning &amp; Development Studio" class="brand-logo-white">
         </span>
@@ -355,7 +419,7 @@
       </a>
       <div class="header-actions">
         <button type="button" class="student-pill" id="studentNameBtn" onclick="editStudentName()">Student &middot; Guest</button>
-        <a href="./index.html" class="nav-back-link">&larr; English Hub Home</a>
+        <a href="./index.html" class="nav-back-link" data-base="./index.html">&larr; English Hub Home</a>
       </div>
     </div>
   </header>
@@ -375,13 +439,13 @@
     </div>
 
     <section class="tracks-grid">
-      <article class="track-card">
+      <article class="track-card is-soon">
         <div class="card-visual">
           <img class="card-photo" src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80" alt="Track 01 Crisis & Operations">
           <div class="card-visual-gradient"></div>
           <div class="card-badges">
             <span class="track-code font-mono">TRACK 01</span>
-            <span class="track-count font-mono">4 Lessons</span>
+            <span class="track-count font-mono">Coming Soon</span>
           </div>
         </div>
         <div class="card-body">
@@ -394,17 +458,17 @@
               <span class="pill">Past Deduction</span>
             </div>
           </div>
-          <a href="./Business-Executive-English/u01/index.html" class="btn-open track-link" data-base="./Business-Executive-English/u01/index.html">Open Track 01 &rarr;</a>
+          <a href="./Business-Executive-English/u01/index.html" class="btn-soon track-link" data-base="./Business-Executive-English/u01/index.html">Coming Soon &rarr;</a>
         </div>
       </article>
 
-      <article class="track-card">
+      <article class="track-card is-soon">
         <div class="card-visual">
           <img class="card-photo" src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=800&q=80" alt="Track 02 Meetings & Alignment">
           <div class="card-visual-gradient"></div>
           <div class="card-badges">
             <span class="track-code font-mono">TRACK 02</span>
-            <span class="track-count font-mono">4 Lessons</span>
+            <span class="track-count font-mono">Coming Soon</span>
           </div>
         </div>
         <div class="card-body">
@@ -417,17 +481,17 @@
               <span class="pill">Softeners</span>
             </div>
           </div>
-          <a href="./Business-Executive-English/u02/index.html" class="btn-open track-link" data-base="./Business-Executive-English/u02/index.html">Open Track 02 &rarr;</a>
+          <a href="./Business-Executive-English/u02/index.html" class="btn-soon track-link" data-base="./Business-Executive-English/u02/index.html">Coming Soon &rarr;</a>
         </div>
       </article>
 
-      <article class="track-card">
+      <article class="track-card is-soon">
         <div class="card-visual">
           <img class="card-photo" src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=800&q=80" alt="Track 03 Client Relations & Diplomatic Pushback">
           <div class="card-visual-gradient"></div>
           <div class="card-badges">
             <span class="track-code font-mono">TRACK 03</span>
-            <span class="track-count font-mono">4 Lessons</span>
+            <span class="track-count font-mono">Coming Soon</span>
           </div>
         </div>
         <div class="card-body">
@@ -440,17 +504,17 @@
               <span class="pill">Impact Trends</span>
             </div>
           </div>
-          <a href="./Business-Executive-English/u03/index.html" class="btn-open track-link" data-base="./Business-Executive-English/u03/index.html">Open Track 03 &rarr;</a>
+          <a href="./Business-Executive-English/u03/index.html" class="btn-soon track-link" data-base="./Business-Executive-English/u03/index.html">Coming Soon &rarr;</a>
         </div>
       </article>
 
-      <article class="track-card">
+      <article class="track-card is-soon">
         <div class="card-visual">
           <img class="card-photo" src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=800&q=80" alt="Track 04 Finance, Contracts & Legal Friction">
           <div class="card-visual-gradient"></div>
           <div class="card-badges">
             <span class="track-code font-mono">TRACK 04</span>
-            <span class="track-count font-mono">4 Lessons</span>
+            <span class="track-count font-mono">Coming Soon</span>
           </div>
         </div>
         <div class="card-body">
@@ -463,7 +527,7 @@
               <span class="pill">Obligation</span>
             </div>
           </div>
-          <a href="./Business-Executive-English/u04/index.html" class="btn-open track-link" data-base="./Business-Executive-English/u04/index.html">Open Track 04 &rarr;</a>
+          <a href="./Business-Executive-English/u04/index.html" class="btn-soon track-link" data-base="./Business-Executive-English/u04/index.html">Coming Soon &rarr;</a>
         </div>
       </article>
 
@@ -473,7 +537,7 @@
           <div class="card-visual-gradient"></div>
           <div class="card-badges">
             <span class="track-code font-mono">TRACK 05</span>
-            <span class="track-count font-mono">5 Lessons &middot; Live</span>
+            <span class="track-count font-mono">3 of 5 Lessons &middot; Live</span>
           </div>
         </div>
         <div class="card-body">
@@ -481,7 +545,7 @@
             <h2 class="track-title">People, Leadership &amp; Culture</h2>
             <p class="track-desc">Set boundaries at work, defend ROI in 1-on-1s, build psychological safety, delegate cleanly, and resolve team friction.</p>
             <div class="track-pills">
-              <span class="pill">BE-05-L04 Live</span>
+              <span class="pill">L01 · L02 · L04 Live</span>
               <span class="pill">Causatives</span>
               <span class="pill">TED Talks</span>
             </div>
@@ -490,13 +554,13 @@
         </div>
       </article>
 
-      <article class="track-card">
+      <article class="track-card is-soon">
         <div class="card-visual">
           <img class="card-photo" src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80" alt="Track 06 Boardroom Strategy & Executive Vision">
           <div class="card-visual-gradient"></div>
           <div class="card-badges">
             <span class="track-code font-mono">TRACK 06</span>
-            <span class="track-count font-mono">3 Lessons</span>
+            <span class="track-count font-mono">Coming Soon</span>
           </div>
         </div>
         <div class="card-body">
@@ -509,43 +573,73 @@
               <span class="pill">Emphasis</span>
             </div>
           </div>
-          <a href="./Business-Executive-English/u06/index.html" class="btn-open track-link" data-base="./Business-Executive-English/u06/index.html">Open Track 06 &rarr;</a>
+          <a href="./Business-Executive-English/u06/index.html" class="btn-soon track-link" data-base="./Business-Executive-English/u06/index.html">Coming Soon &rarr;</a>
         </div>
       </article>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div><strong>Learning &amp; Development Studio</strong> &middot; Educate &bull; Design &bull; Grow</div>
-    <div>Curriculum 2026 &middot; Executive Business English &middot; 6 Lifecycle Tracks</div>
+    <div class="footer-inner">
+      <div class="footer-brand-row">
+        <span class="footer-logo-wrap">
+          <img src="./assets/logo-white-lockup.webp" onerror="this.onerror=null;this.src='https://learning-development-studio.github.io/english-hub/assets/logo-white-lockup.webp';" alt="Learning &amp; Development Studio" class="footer-logo-white">
+        </span>
+        <span>Educate &bull; Design &bull; Grow &middot; English Hub &middot; Executive Business Lifecycle Tracks (Executive Business)</span>
+      </div>
+    </div>
   </footer>
 
   <script>
-    function loadStudentName() {
-      let name = '';
+    function persistStudentName(name) {
+      const clean = (name || '').trim();
       try {
-        name = localStorage.getItem('ld_student_name') || '';
-        if (!name) {
-          const raw = localStorage.getItem('ld-english-hub');
-          if (raw) name = (JSON.parse(raw).studentName || '');
+        if (clean) localStorage.setItem('ld_student_name', clean);
+        else localStorage.removeItem('ld_student_name');
+        const raw = localStorage.getItem('ld-english-hub');
+        const data = raw ? JSON.parse(raw) : {};
+        if (clean) data.name = clean;
+        else delete data.name;
+        delete data.studentName;
+        localStorage.setItem('ld-english-hub', JSON.stringify(data));
+      } catch (_) {}
+      return clean;
+    }
+    function getStudentName() {
+      const params = new URLSearchParams(window.location.search);
+      const urlParam = (params.get('name') || '').trim();
+      if (urlParam) return persistStudentName(urlParam);
+      try {
+        const simpleName = (localStorage.getItem('ld_student_name') || '').trim();
+        if (simpleName) return simpleName;
+        const stored = localStorage.getItem('ld-english-hub');
+        if (stored) {
+          const parsed = JSON.parse(stored);
+          const hubName = ((parsed.name || parsed.studentName || '') + '').trim();
+          if (hubName) return hubName;
         }
       } catch (_) {}
+      return '';
+    }
+    function loadStudentName() {
+      const name = getStudentName();
       const btn = document.getElementById('studentNameBtn');
       if (btn) btn.textContent = 'Student \u00B7 ' + (name || 'Guest');
     }
     function editStudentName() {
-      const current = localStorage.getItem('ld_student_name') || '';
+      const current = getStudentName();
       const next = prompt('Enter your name:', current);
       if (next === null) return;
+      persistStudentName(next);
+      const url = new URL(window.location.href);
       const clean = next.trim();
-      try {
-        localStorage.setItem('ld_student_name', clean);
-        const raw = localStorage.getItem('ld-english-hub');
-        const data = raw ? JSON.parse(raw) : {};
-        data.studentName = clean;
-        localStorage.setItem('ld-english-hub', JSON.stringify(data));
-      } catch (_) {}
+      if (clean) url.searchParams.set('name', clean);
+      else url.searchParams.delete('name');
+      history.replaceState({}, '', url.pathname.split('/').pop() + url.search);
       loadStudentName();
+      if (typeof window.applyWorkspaceMode === 'function') {
+        window.applyWorkspaceMode(new URLSearchParams(window.location.search).get('mode') === 'explore' ? 'explore' : 'experience');
+      }
     }
 
     (function () {
@@ -553,7 +647,7 @@
       const btnExp = document.getElementById('uSwitchExp');
       const btnExpl = document.getElementById('uSwitchExpl');
       const hint = document.getElementById('uSwitchHint');
-      const links = document.querySelectorAll('.track-link');
+      const links = document.querySelectorAll('.track-link, .brand-lockup, .nav-back-link');
 
       function applyMode(mode) {
         const isExplore = mode === 'explore';
@@ -570,11 +664,22 @@
             ? 'Mode: Explore (Written & Autonomous Consolidation)'
             : 'Mode: Experience (Oral-First Executive Session)';
         }
+        const url = new URL(window.location.href);
+        if (isExplore) url.searchParams.set('mode', 'explore');
+        else url.searchParams.delete('mode');
+        const name = getStudentName();
+        if (name) url.searchParams.set('name', name);
+        history.replaceState({}, '', url.pathname.split('/').pop() + url.search);
         links.forEach((a) => {
-          const base = a.dataset.base;
-          a.href = isExplore ? base + '?mode=explore' : base;
+          const base = a.dataset.base || (a.getAttribute('href') || '').split('?')[0];
+          a.dataset.base = base;
+          const next = new URL(base, window.location.href);
+          if (isExplore && a.classList.contains('track-link')) next.searchParams.set('mode', 'explore');
+          if (name) next.searchParams.set('name', name);
+          a.href = base + next.search;
         });
       }
+      window.applyWorkspaceMode = applyMode;
 
       if (btnExp) btnExp.addEventListener('click', () => applyMode('experience'));
       if (btnExpl) btnExpl.addEventListener('click', () => applyMode('explore'));

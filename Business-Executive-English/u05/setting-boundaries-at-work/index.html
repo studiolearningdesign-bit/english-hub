@@ -908,8 +908,31 @@
     @media (max-width: 780px) {
       .workspace-hero-banner { padding: 26px 22px; min-height: 180px; }
       .section-card { padding: 22px 18px; }
-      .header-inner { height: auto; padding: 12px 16px; flex-wrap: wrap; }
+      .header-inner {
+        height: auto;
+        min-height: 68px;
+        padding: 10px 16px 8px;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
       .brand-course-label, .brand-divider { display: none; }
+      .header-actions {
+        width: 100%;
+        justify-content: space-between;
+        flex-wrap: nowrap;
+        gap: 8px;
+      }
+      .header-student-btn {
+        min-width: 0;
+        max-width: 38%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .header-teacher-link, .header-back-link {
+        flex-shrink: 0;
+        white-space: nowrap;
+      }
     }
   </style>
 </head>
@@ -1079,7 +1102,7 @@
         <div class="section-header">
           <div class="section-kicker">03 &middot; Functional Language</div>
           <h2 class="section-title">Executive Chunks for Saying No Professionally</h2>
-          <p class="section-lead">Learn these four expressions as complete spoken blocks. Click each card to see when leaders use it.</p>
+          <p class="section-lead">Learn these four expressions as complete spoken blocks. Click each card to see when leaders use them.</p>
         </div>
 
         <div class="flip-grid" id="chunksGrid"></div>
@@ -1342,30 +1365,70 @@
 
   <script>
     /* === STUDENT NAME & TEACHER PIN === */
-    function loadStudentName() {
-      let name = '';
+    function persistStudentName(name) {
+      const clean = (name || '').trim();
       try {
-        name = localStorage.getItem('ld_student_name') || '';
-        if (!name) {
-          const raw = localStorage.getItem('ld-english-hub');
-          if (raw) name = (JSON.parse(raw).studentName || '');
-        }
-      } catch (_) {}
-      const btn = document.getElementById('studentNameBtn');
-      if (btn) btn.textContent = 'Student \u00B7 ' + (name || 'Guest');
-    }
-    function editStudentName() {
-      const current = localStorage.getItem('ld_student_name') || '';
-      const next = prompt('Enter your name:', current);
-      if (next === null) return;
-      const clean = next.trim();
-      try {
-        localStorage.setItem('ld_student_name', clean);
+        if (clean) localStorage.setItem('ld_student_name', clean);
+        else localStorage.removeItem('ld_student_name');
         const raw = localStorage.getItem('ld-english-hub');
         const data = raw ? JSON.parse(raw) : {};
-        data.studentName = clean;
+        if (clean) data.name = clean;
+        else delete data.name;
+        delete data.studentName;
         localStorage.setItem('ld-english-hub', JSON.stringify(data));
       } catch (_) {}
+      return clean;
+    }
+    function getStudentName() {
+      const params = new URLSearchParams(window.location.search);
+      const urlParam = (params.get('name') || '').trim();
+      if (urlParam) return persistStudentName(urlParam);
+      try {
+        const simpleName = (localStorage.getItem('ld_student_name') || '').trim();
+        if (simpleName) return simpleName;
+        const stored = localStorage.getItem('ld-english-hub');
+        if (stored) {
+          const parsed = JSON.parse(stored);
+          const hubName = ((parsed.name || parsed.studentName || '') + '').trim();
+          if (hubName) return hubName;
+        }
+      } catch (_) {}
+      return '';
+    }
+    function withParams(path, includeMode) {
+      const next = new URL(path, window.location.href);
+      const params = new URLSearchParams(window.location.search);
+      if (includeMode) next.searchParams.set('mode', 'explore');
+      const name = getStudentName();
+      if (name) next.searchParams.set('name', name);
+      if (params.get('role') === 'teacher') next.searchParams.set('role', 'teacher');
+      return path.split('?')[0] + next.search;
+    }
+    function syncLessonLinks() {
+      document.querySelectorAll('.brand-lockup, .header-back-link, .module-footer-nav a.btn-primary').forEach((a) => {
+        a.href = withParams('../index.html', false);
+      });
+      document.querySelectorAll('a.btn-outline').forEach((a) => {
+        const href = a.getAttribute('href') || '';
+        if (href.indexOf('explore.html') !== -1) a.href = withParams('./explore.html', false);
+      });
+      const url = new URL(window.location.href);
+      const name = getStudentName();
+      if (name) url.searchParams.set('name', name);
+      else url.searchParams.delete('name');
+      history.replaceState({}, '', url.pathname.split('/').pop() + url.search);
+    }
+    function loadStudentName() {
+      const name = getStudentName();
+      const btn = document.getElementById('studentNameBtn');
+      if (btn) btn.textContent = 'Student \u00B7 ' + (name || 'Guest');
+      syncLessonLinks();
+    }
+    function editStudentName() {
+      const current = getStudentName();
+      const next = prompt('Enter your name:', current);
+      if (next === null) return;
+      persistStudentName(next);
       loadStudentName();
     }
 
@@ -1452,7 +1515,7 @@
       },
       {
         word: 'at full capacity',
-        pos: 'prep phrase',
+        pos: 'adjective phrase',
         ipa: '/æt fʊl kəˈpæs.ə.ti/',
         example: 'Our engineering team is at full capacity until Friday.',
         meaning: 'Completely booked with zero extra room for new tasks right now.',
