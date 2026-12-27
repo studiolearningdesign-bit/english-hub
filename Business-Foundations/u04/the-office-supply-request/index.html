@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BF-U04-L01 · The Office Supply Request | English Hub · L&amp;D Studio</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="../../../assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-950:#071527; --navy-900:#001F54; --navy-800:#0B2545; --navy-700:#133E68;
+      --teal-800:#0F766E; --teal-700:#007A87; --teal-500:#14B8A6; --teal-300:#4DD0E1; --teal-50:#F0FDFA;
+      --gold-600:#B57C00; --gold-500:#D4A843; --gold-400:#E5A922; --gold-100:#FEF8EB; --gold-border:rgba(212,168,67,.35);
+      --white:#fff; --slate-50:#F8FAFC; --slate-100:#F1F5F9; --slate-200:#E2E8F0; --slate-300:#CBD5E1; --slate-500:#64748B; --slate-600:#475569; --slate-700:#334155; --slate-900:#0A192F;
+      --danger-600:#DC2626; --danger-50:#FEF2F2;
+      --radius-sm:8px; --radius-md:12px; --radius-lg:18px; --radius-full:9999px;
+      --shadow-sm:0 2px 6px rgba(10,25,47,.05); --shadow-md:0 10px 26px -6px rgba(10,25,47,.09);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--slate-50);color:var(--slate-900);line-height:1.6;min-height:100vh;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+    [hidden]{display:none!important}
+    button,input,textarea{font:inherit}
+    img{max-width:100%;display:block}
+    .font-mono{font-family:'IBM Plex Mono',monospace}
+    .svg-ico{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+    .site-header{background:var(--navy-950);border-bottom:1px solid var(--gold-border);color:var(--white);position:sticky;top:0;z-index:40}
+    .header-inner{max-width:1120px;margin:0 auto;padding:0 24px;min-height:68px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+    .brand-lockup{display:inline-flex;align-items:center;gap:14px;text-decoration:none;color:inherit;min-width:0}
+    .brand-logo-wrap{display:inline-flex;align-items:center;height:46px;overflow:hidden;flex-shrink:0}
+    .brand-logo-white{height:84px;width:auto;object-fit:contain;margin:-19px 0;display:block}
+    .brand-divider{width:1px;height:20px;background:rgba(255,255,255,.18)}
+    .brand-course-label{font-size:13px;font-weight:600;color:var(--slate-200);white-space:nowrap}
+    .header-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+    .header-action{background:none;border:0;padding:4px 0;cursor:pointer;color:var(--slate-200);font-size:13px;font-weight:600;min-height:44px;white-space:nowrap}
+    .header-action.teacher{color:var(--gold-500);font-weight:700}
+    .header-action.teacher.active{color:var(--teal-300)}
+    .page-container{max-width:1120px;width:100%;margin:0 auto;padding:28px 24px 56px;flex:1}
+    .hero{min-height:215px;border-radius:var(--radius-lg);overflow:hidden;display:flex;align-items:flex-end;padding:36px 40px;margin-bottom:22px;position:relative;background:var(--navy-900);color:var(--white);border:1px solid var(--gold-border);box-shadow:var(--shadow-md)}
+    .hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(120deg,rgba(7,21,39,.94),rgba(0,31,84,.72) 55%,rgba(19,62,104,.38)),url('img/hero-meeting-room.jpg');background-position:center 46%;background-size:cover;z-index:0}
+    .hero-content{position:relative;z-index:1;max-width:780px}
+    .hero-kicker{font-family:'IBM Plex Mono',monospace;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal-300);margin-bottom:8px}
+    .hero h1{font-size:clamp(1.7rem,3.2vw,2.4rem);line-height:1.18;font-weight:800;margin:0 0 10px}
+    .hero h1 span{color:var(--gold-500)}
+    .hero p{color:var(--slate-200);font-size:.98rem;max-width:64ch}
+    .module-nav{display:flex;gap:4px;background:var(--slate-100);border:1px solid var(--slate-200);padding:5px;border-radius:var(--radius-md);margin-bottom:12px;overflow-x:auto;position:sticky;top:76px;z-index:30}
+    .module-tab{flex:1 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:7px;background:transparent;border:1px solid transparent;border-radius:var(--radius-sm);padding:10px 12px;font-size:.84rem;font-weight:600;color:var(--slate-600);cursor:pointer;white-space:nowrap;min-height:44px}
+    .module-tab .tab-num{font-family:'IBM Plex Mono',monospace;font-size:.74rem;font-weight:700;color:var(--slate-500)}
+    .module-tab.active{background:#fff;color:var(--navy-900);box-shadow:var(--shadow-sm);border-color:var(--slate-200);font-weight:700}
+    .module-tab.active .tab-num{color:var(--teal-700)}
+    .audio-status{font-family:'IBM Plex Mono',monospace;font-size:.75rem;color:var(--gold-600);font-weight:600;min-height:20px;margin-bottom:12px}
+    .section-card{background:#fff;border:1px solid var(--slate-200);border-radius:18px;padding:30px;box-shadow:var(--shadow-sm);margin-bottom:20px}
+    .section-kicker{font-family:'IBM Plex Mono',monospace;font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal-700);margin-bottom:6px}
+    .section-title{font-size:1.42rem;font-weight:800;color:var(--navy-900);line-height:1.25;margin-bottom:4px}
+    .section-lead{font-size:.94rem;color:var(--slate-600);margin-bottom:18px}
+    .teacher-note{display:none;background:var(--gold-100);border:1px solid var(--gold-border);border-radius:var(--radius-md);padding:14px 16px;margin-bottom:18px;font-size:.85rem;color:var(--slate-700)}
+    body.teacher-on .teacher-note{display:block}
+    .teacher-bar{display:none;background:var(--navy-950);color:#fff;border:1px solid var(--gold-border);border-radius:var(--radius-md);padding:12px 16px;margin-bottom:16px;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+    body.teacher-on .teacher-bar{display:flex}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border-radius:8px;font-size:.86rem;font-weight:700;padding:10px 16px;border:1px solid transparent;cursor:pointer;text-decoration:none;background:#fff;color:var(--navy-900)}
+    .btn-primary{background:var(--navy-900);color:#fff}
+    .btn-teal{background:var(--teal-700);color:#fff}
+    .btn-outline{border-color:var(--slate-300)}
+    .btn-gold{background:var(--gold-500);color:var(--navy-950)}
+    .btn-row,.step-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:20px}
+    .audio-btn{display:inline-flex;align-items:center;gap:6px;background:var(--teal-50);color:var(--teal-800);border:1px solid rgba(15,118,110,.25);border-radius:var(--radius-full);padding:6px 12px;font-size:.78rem;font-weight:700;cursor:pointer;min-height:36px}
+    .choice-btn{background:#fff;border:1px solid var(--slate-300);border-radius:var(--radius-full);padding:8px 14px;font-size:.85rem;font-weight:600;color:var(--slate-700);cursor:pointer}
+    .choice-btn.selected{background:var(--navy-900);color:#fff;border-color:var(--navy-900)}
+    .fb{font-weight:800;margin-left:8px}
+    .fb.ok{color:var(--teal-800)} .fb.bad{color:var(--danger-600)}
+    .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .photo{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;background:var(--slate-100)}
+    .object-photo{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:#f7f5f0}
+    .prompt-list{display:grid;gap:10px;margin-top:16px}
+    .prompt-item{background:var(--slate-50);border:1px solid var(--slate-200);border-radius:8px;padding:12px 14px;font-weight:600;color:var(--navy-900)}
+    .flip-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-bottom:20px}
+    .flip-card{perspective:800px;height:210px;cursor:pointer}
+    .flip-inner{position:relative;width:100%;height:100%;transition:transform .35s ease;transform-style:preserve-3d}
+    .flip-card.is-flipped .flip-inner{transform:rotateY(180deg)}
+    .flip-face{position:absolute;inset:0;backface-visibility:hidden;border:1px solid var(--slate-200);border-radius:12px;padding:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:#fff;text-align:center}
+    .flip-back{transform:rotateY(180deg);background:var(--teal-50);border-color:var(--teal-700)}
+    .flip-word{font-size:1.05rem;font-weight:800;color:var(--navy-900)}
+    .map-photo{width:100%;border-radius:12px;border:1px solid var(--slate-200);margin-bottom:12px}
+    .map-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:0 0 16px}
+    .map-item{border:1px solid var(--slate-200);border-radius:12px;overflow:hidden;background:#fff;text-align:center}
+    .map-item img{width:100%;aspect-ratio:4/3;object-fit:cover}
+    .map-item span{display:block;padding:8px;font-size:.8rem;font-weight:700;color:var(--navy-900)}
+    .mod-chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 18px}
+    .mod-chip{background:var(--gold-100);border:1px solid var(--gold-border);border-radius:999px;padding:6px 12px;font-size:.82rem;font-weight:700;color:var(--navy-900)}
+    .touch-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+    .touch-card{border:1px solid var(--slate-200);border-radius:12px;overflow:hidden;background:#fff;cursor:pointer;padding:0}
+    .touch-card img{width:100%;aspect-ratio:4/3;object-fit:cover}
+    .touch-card.selected{outline:3px solid var(--teal-700)}
+    .q-block{background:var(--slate-50);border:1px solid var(--slate-200);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+    .q-stem{font-weight:700;color:var(--navy-900);margin-bottom:8px}
+    .choices-wrap{display:flex;gap:8px;flex-wrap:wrap}
+    .people{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:16px}
+    .person{background:var(--slate-50);border:1px solid var(--slate-200);border-radius:12px;overflow:hidden}
+    .person img{width:100%;height:180px;object-fit:cover}
+    .person div{padding:10px 12px;font-weight:700;color:var(--navy-900)}
+    .audio-row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}
+    .transcript-box{display:none;background:var(--slate-50);border:1px solid var(--slate-200);border-radius:12px;padding:16px;margin-top:16px}
+    .transcript-box.open{display:block}
+    .notice-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-bottom:16px}
+    .notice-item{background:var(--teal-50);border:1px solid rgba(15,118,110,.25);border-radius:8px;padding:12px 14px;font-weight:700;color:var(--navy-900)}
+    .grammar-table{width:100%;border-collapse:collapse;font-size:.88rem;margin-bottom:16px}
+    .grammar-table th,.grammar-table td{border:1px solid var(--slate-200);padding:10px 12px;text-align:left;vertical-align:top}
+    .grammar-table th{background:var(--navy-950);color:#fff;font-family:'IBM Plex Mono',monospace;font-size:.78rem}
+    .look-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+    .look-card{border:1px solid var(--slate-200);border-radius:12px;overflow:hidden;background:#fff}
+    .look-card img{width:100%;aspect-ratio:4/3;object-fit:cover}
+    .look-card p{padding:10px 12px;font-weight:700;color:var(--navy-900);font-size:.88rem}
+    .sound-focus{background:var(--navy-950);color:#fff;border:1px solid var(--gold-border);border-radius:12px;padding:18px;margin-top:18px}
+    .sound-focus h3{color:var(--gold-400);font-family:'IBM Plex Mono',monospace;font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px}
+    .sf-row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:8px 0;border-top:1px solid rgba(255,255,255,.12)}
+    .sf-row:first-of-type{border-top:none}
+    .echo-grid,.spot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+    .echo-card{background:var(--slate-50);border:1px solid var(--slate-200);border-radius:12px;padding:14px}
+    .spinner-wrap{display:grid;grid-template-columns:minmax(220px,320px) 1fr;gap:20px;align-items:center}
+    .wheel-stage{position:relative;width:min(100%,300px);margin:0 auto}
+    .wheel{width:100%;aspect-ratio:1;border-radius:50%;background:conic-gradient(#001F54 0 60deg,#0F766E 60deg 120deg,#133E68 120deg 180deg,#B57C00 180deg 240deg,#0F5A6E 240deg 300deg,#5A4628 300deg 360deg);border:8px solid var(--gold-500);position:relative;transition:transform 2.4s cubic-bezier(.12,.7,.2,1);box-shadow:var(--shadow-md)}
+    .wheel-stage::after{content:'';position:absolute;top:-16px;left:50%;transform:translateX(-50%);border-left:12px solid transparent;border-right:12px solid transparent;border-top:18px solid #B91C1C;z-index:2}
+    .wheel-label{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;text-align:center;padding:56px;pointer-events:none;text-shadow:0 1px 8px rgba(7,21,39,.7);z-index:1}
+    .wheel-seg{position:absolute;inset:16px;display:flex;justify-content:center;align-items:flex-start;pointer-events:none}
+    .wheel-seg span{color:#fff;font-size:.62rem;font-weight:800;text-align:center;max-width:78px;line-height:1.15;text-shadow:0 1px 6px rgba(7,21,39,.75)}
+    .shelf-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
+    .shelf-item{border:1px solid var(--slate-200);border-radius:12px;overflow:hidden;background:#fff;position:relative}
+    .shelf-item img{width:100%;aspect-ratio:4/3;object-fit:cover}
+    .shelf-item span{display:block;padding:8px 10px;font-size:.82rem;font-weight:700;color:var(--navy-900)}
+    .oos{position:absolute;top:8px;right:8px;background:#B91C1C;color:#fff;font-size:.7rem;font-weight:800;padding:4px 8px;border-radius:999px}
+    .checklist{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:14px}
+    .check-item{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--slate-200);border-radius:8px;padding:10px 12px;font-weight:600;color:var(--navy-900)}
+    .check-item .svg-ico{color:var(--teal-700)}
+    .cando{display:none;margin-top:18px}
+    .cando.open{display:block}
+    .cando-row{background:var(--slate-50);border:1px solid var(--slate-200);border-radius:10px;padding:12px;margin-bottom:10px}
+    .cando-row p{font-weight:700;color:var(--navy-900);margin-bottom:8px}
+    .text-input,textarea{width:100%;border:1px solid var(--slate-300);border-radius:8px;padding:8px 10px;background:#fff;color:var(--navy-900)}
+    .menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .menu-card{border:1px solid var(--slate-200);border-radius:14px;overflow:hidden;background:#fff}
+    .menu-card img{width:100%;height:160px;object-fit:cover}
+    .menu-card div{padding:16px}
+    .dialog{border:0;border-radius:16px;padding:0;max-width:420px;width:calc(100% - 32px)}
+    .dialog form{padding:24px}
+    .dialog::backdrop{background:rgba(7,21,39,.7)}
+    .studio-footer{background:var(--navy-950);border-top:1px solid var(--gold-border);color:var(--slate-200);padding:22px 24px;font-size:.82rem}
+    .footer-inner{max-width:1120px;margin:0 auto;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .footer-links{display:flex;gap:14px;flex-wrap:wrap}
+    .footer-links button{background:none;border:0;color:var(--slate-200);cursor:pointer;font-weight:600}
+    .key-panel{display:none;background:var(--gold-100);border:1px solid var(--gold-border);border-radius:14px;padding:18px;margin-bottom:16px}
+    body.key-on .key-panel{display:block}
+    .print-only{display:none}
+    @media (max-width:800px){
+      .duo,.people,.menu-grid,.spinner-wrap,.touch-grid{grid-template-columns:1fr}
+      .header-inner,.page-container{padding-left:16px;padding-right:16px}
+      .hero{padding:28px 20px;min-height:190px}
+      .module-nav{top:108px}
+      .section-card{padding:20px}
+      .brand-course-label{display:none}
+    }
+    @media print{
+      .site-header,.studio-footer,.module-nav,.audio-status,.btn,.audio-btn,.no-print,.teacher-bar{display:none!important}
+      body{background:#fff}
+      .section-card{box-shadow:none;border:0;padding:0}
+      .hero{min-height:0;background:#fff!important;color:#000;border:0}
+      .hero::before{display:none}
+      .hero h1,.hero p{color:#000}
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-lockup" href="#menu" id="brandHome">
+        <span class="brand-logo-wrap"><img src="../../../assets/logo-white-lockup.webp" alt="L&amp;D Studio" class="brand-logo-white"></span>
+        <span class="brand-divider"></span>
+        <span class="brand-course-label">Business Foundations · U04</span>
+      </a>
+      <div class="header-actions">
+        <button class="header-action" id="studentBtn" type="button">Student · Guest</button>
+        <button class="header-action teacher" id="teacherBtn" type="button">Teacher's Version ↗</button>
+        <button class="header-action" id="menuBtn" type="button">← Back to Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <header class="hero">
+      <div class="hero-content">
+        <div class="hero-kicker">BF-U04-L01 · A1.2</div>
+        <h1>The Office <span>Supply Request</span></h1>
+        <p>The client meeting is not ready. Can I have a printed agenda?</p>
+      </div>
+    </header>
+
+    <div class="teacher-bar" id="teacherBar">
+      <span><strong>Teacher's Version</strong> · Private review copy.</span>
+      <button type="button" class="btn btn-gold" id="portalQuick">Teacher's Portal</button>
+    </div>
+
+    <nav class="module-nav" id="nav" aria-label="Lesson modules"></nav>
+    <div class="audio-status" id="audioStatus" aria-live="polite"></div>
+    <div id="view"></div>
+    <div class="step-footer no-print" id="moduleActions">
+      <button type="button" class="btn btn-outline" id="prev">← Previous</button>
+      <button type="button" class="btn btn-primary" id="next">Next →</button>
+    </div>
+  </main>
+
+  <footer class="studio-footer">
+    <div class="footer-inner">
+      <div>Learning &amp; Development Studio · Educate • Design • Grow<br>English Hub · The Office Supply Request (BF-U04)</div>
+      <div class="footer-links">
+        <button type="button" id="experienceLink">Experience</button>
+        <button type="button" id="exploreLink">Explore</button>
+        <button type="button" id="portalLink">Teacher's Portal &amp; Printable Version ↗</button>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="dialog" id="studentDialog">
+    <form method="dialog">
+      <h2>Welcome</h2>
+      <p>What's your name?</p>
+      <label for="studentInput">Name</label>
+      <input id="studentInput" maxlength="28" autocomplete="off" class="text-input" style="margin:8px 0 14px">
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" id="saveName">Continue</button>
+        <button class="btn btn-outline" value="cancel">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="dialog" id="teacherDialog">
+    <form method="dialog">
+      <h2>Teacher's Version</h2>
+      <p>Enter your teacher PIN to continue.</p>
+      <label for="pin">Teacher PIN</label>
+      <input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="12" class="text-input" style="margin:8px 0">
+      <div id="pinFeedback" class="fb bad" role="status"></div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" id="unlock">Open</button>
+        <button class="btn btn-outline" value="cancel">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <audio id="player" preload="none"></audio>
+
+  <script>
+  (function () {
+    const TEACHER_PIN_HASHES = ['d21f960d', '745058e0'];
+    const titles = ['Warm-up','Vocabulary','Listening','Key Formulas','Grammar','Speaking','Exit Ticket'];
+    const $ = (id) => document.getElementById(id);
+    const player = $('player');
+    let view = 'menu';
+    let teacher = false;
+    let goal = 'menu';
+    let transcriptOpen = false;
+    let spokenDone = false;
+    let spinIndex = -1;
+    let spinning = false;
+    let listenAnswers = {};
+    let touchIndex = 0;
+    let touchScore = 0;
+
+    function isValidPin(pin) {
+      let h = 2166136261;
+      for (let i = 0; i < pin.length; i++) { h ^= pin.charCodeAt(i); h = Math.imul(h, 16777619); }
+      return TEACHER_PIN_HASHES.includes((h >>> 0).toString(16));
+    }
+
+    function stopAudio() {
+      player.pause();
+      player.removeAttribute('src');
+      player.load();
+      $('audioStatus').textContent = '';
+    }
+    function playAudio(src) {
+      stopAudio();
+      player.src = src;
+      $('audioStatus').textContent = 'Playing…';
+      player.play().catch(function () { $('audioStatus').textContent = 'Tap Play again.'; });
+    }
+    player.addEventListener('ended', function () { $('audioStatus').textContent = ''; });
+    player.addEventListener('error', function () { $('audioStatus').textContent = 'Audio unavailable.'; });
+
+    function studentName() {
+      return ($('studentInput').value || '').trim().slice(0, 28);
+    }
+    function setStudentPill() {
+      const n = studentName();
+      $('studentBtn').textContent = 'Student · ' + (n || 'Guest');
+    }
+    function withName(url) {
+      const u = new URL(url, location.href);
+      const n = studentName();
+      if (n) u.searchParams.set('name', n);
+      return u.pathname.split('/').pop() + u.search + u.hash;
+    }
+
+    const notes = {
+      m01: `<strong>01 · Warm-up</strong><p><strong>Propósito:</strong> activar <em>there is</em> y abrir el problema de la sala, sin enseñar la petición.</p><p><strong>Do:</strong> 1. Mostrar las dos mesas. 2. Dar tiempo de mirar. 3. Una pregunta a la vez. 4. Pedir que señale. 5. No modelar <em>Can I have…?</em> todavía.</p><p><strong>Say:</strong> Look at Table A. Is there an agenda? Look at Table B. Is there a projector?</p><p><strong>Check:</strong> acepta señalar o <em>Yes, there is. / No, there isn't.</em></p><p><strong>Transition:</strong> The meeting room needs supplies. Look at the words.</p><p><strong>Si se atasca:</strong> señalar el objeto. <strong>Si termina rápido:</strong> pedir que nombre un objeto más de cada mesa.</p><p><strong>Error probable:</strong> poner el modificador después del sustantivo. No corregirlo todavía.</p><p><strong>Señal de paso:</strong> señala la mesa con la agenda y nombra al menos un objeto.</p>`,
+      m02: `<strong>02 · Vocabulary</strong><p><strong>Propósito:</strong> presentar el vocabulario corporativo nuevo.</p><p><strong>Do:</strong> 1. Abrir una tarjeta. 2. Audio. 3. Repetición. 4. Mapa y modificadores junto al objeto. 5. Listen and touch.</p><p><strong>Say:</strong> This is a binder. Listen. Repeat. This is a gray binder.</p><p><strong>Check:</strong> el modelo del docente pone el modificador antes del sustantivo.</p><p><strong>Transition:</strong> Now listen to Lucía and Andrés.</p><p><strong>Si se atasca:</strong> volver a la foto y al audio. <strong>Si termina rápido:</strong> pedir <em>a letter-size notepad</em> y <em>a wireless HDMI adapter</em> mirando el mapa.</p><p><strong>Error probable:</strong> <em>a binder gray</em>. Corrección modelada: <em>a gray binder</em>.</p><p><strong>Señal de paso:</strong> reconoce de oído las seis palabras y al menos un grupo modificador + sustantivo.</p>`,
+      m03: `<strong>03 · Listening</strong><p><strong>Propósito:</strong> encontrar la petición, el faltante y los 4 chunks en uso.</p><p><strong>Do:</strong> 1. Mostrar a Lucía y Andrés. 2. Reproducir sin transcripción. 3. Responder. 4. Submit. 5. Abrir la transcripción y señalar los chunks, sin explicar <em>can</em>.</p><p><strong>Say:</strong> Listen. What does Lucía ask for?</p><p><strong>Check:</strong> Q4 usa <em>does</em>, que es [P].</p><p><strong>Transition:</strong> You heard the answers. Now use them.</p><p><strong>Si se atasca:</strong> repetir el audio de esa pregunta. <strong>Si termina rápido:</strong> pedir que diga en voz alta lo que Andrés ofrece en lugar del proyector.</p><p><strong>Error probable:</strong> creer que Andrés sí tiene el proyector portátil.</p><p><strong>Señal de paso:</strong> responde con la fuente oída y puede señalar <em>Here you are</em> o <em>Sorry, we don't have…</em>.</p><p>Claves: Q1 printed agenda · Q2 Yes, he does. · Q3 portable projector · Q4 No, he doesn't. · Q5 flip chart · Q6 wireless HDMI adapter · Q7 printed agenda · Q8 printed agenda.</p>`,
+      m04: `<strong>04 · Key Formulas</strong><p><strong>Propósito:</strong> practicar los 4 chunks como bloques.</p><p><strong>Do:</strong> 1. Recordar el momento de 03. 2. Decir el prompt. 3. El alumno dice el chunk. 4. Echo Check. 5. No desglosar <em>can</em>.</p><p><strong>Say:</strong> S1 Andrés gives Lucía the printed agenda. What does he say? → Here you are. · S2 Lucía asks for a printed agenda. Andrés says yes and gives it. What does he say first? → Of course. · S3 Lucía asks for the portable projector. Andrés does not have it. What does he say? → Sorry, we don't have the portable projector. · S4 Lucía says thank you. What does Andrés say? → You're welcome.</p><p><strong>Check:</strong> <em>Sorry, we don't have…</em> se acepta con el objeto de la fuente.</p><p><strong>Transition:</strong> Now look at the request.</p><p><strong>Si se atasca:</strong> repetir el fragmento de 03. <strong>Si termina rápido:</strong> cambiar el objeto de S3 a <em>a gray binder</em>.</p><p><strong>Error probable:</strong> responder solo <em>Yes</em>. Modelar el chunk.</p><p><strong>Señal de paso:</strong> produce al menos tres de los cuatro chunks.</p>`,
+      m05: `<strong>05 · Grammar</strong><p><strong>Propósito:</strong> sistematizar el [N] y reparar tres errores fosilizados de transferencia: <em>be</em> delante del verbo base, modificador después del sustantivo, y respuesta corta sin <em>do</em>.</p><p><strong>Do:</strong> 1. Notice. 2. Cuadro. 3. Look and ask. 4. Calibración: decir la forma fosilizada una vez, esperar la reparación, confirmar con la foto. 5. Sound Focus.</p><p><strong>Say:</strong> Can I have a printed agenda? Look at the picture. Ask for it.</p><p><strong>Check:</strong> <em>I need</em>, no <em>I am need</em>. <em>a gray binder</em>, no <em>a binder gray</em>. <em>Yes, I do</em>, no <em>Yes, I like</em>.</p><p><strong>Calibración oral (solo docente):</strong> C1 I am need a gray binder. → I need a gray binder. · C2 I am prefer the printed agenda. → I prefer the printed agenda. · C3 Can I have a binder gray? → Can I have a gray binder? · C4 Can I have an agenda printed? → Can I have a printed agenda? · C5 Do you like the flip chart? Yes, I like. → Yes, I do.</p><p><strong>Transition:</strong> Now spin for a meeting.</p><p><strong>Si se atasca:</strong> dar el inicio <em>I need…</em> o señalar el orden en la foto. <strong>Si termina rápido:</strong> una calibración más con <em>a wireless presentation clicker</em>.</p><p><strong>Señal de paso:</strong> produce una petición con el modificador delante y repara al menos dos de las cinco calibraciones.</p>`,
+      m06: `<strong>06 · Speaking</strong><p><strong>Propósito:</strong> petición y alternativa en voz alta, con un estante visible y un faltante real.</p><p><strong>Do:</strong> 1. El alumno gira. 2. Mira el estante y la etiqueta <em>Out of Stock</em>. 3. Pide. 4. Si falta, elige alternativa y la dice. 5. El docente verifica lo oído. 6. Otro giro.</p><p><strong>Say:</strong> Spin. Look at the shelf. What does this meeting need? Ask for it.</p><p><strong>Check:</strong> la alternativa tiene que estar disponible en ese estante. Reparar <em>I am need</em> y el modificador después del sustantivo si aparecen.</p><p><strong>Transition:</strong> Now prepare one meeting yourself.</p><p><strong>Si se atasca:</strong> apoyo B, señalar el artículo disponible sin decir la frase. <strong>Si termina rápido:</strong> otro giro, con otro faltante.</p><p><strong>Error probable:</strong> pedir otra vez el artículo agotado y no ofrecer alternativa.</p><p><strong>Señal de paso:</strong> pide con <em>Can I have…?</em> y, ante <em>Out of Stock</em>, nombra una alternativa disponible.</p><p>Sin tarjetas A/B. El docente responde como Andrés: <em>Of course. Here you are.</em> o <em>Sorry, we don't have…</em></p>`,
+      m07: `<strong>07 · Exit Ticket</strong><p><strong>Propósito:</strong> micro-producción oral antes del Can-Do.</p><p><strong>Do:</strong> 1. Mostrar el estante. 2. El alumno pide sin leer un modelo. 3. Resuelve el clicker agotado. 4. Registrar evidencia. 5. Abrir Can-Do. 6. Ofrecer Explore.</p><p><strong>Say:</strong> Look at the shelf. Ask for two things. The clicker is out of stock. What do you prefer?</p><p><strong>Check:</strong> petición, orden del modificador, ausencia de <em>am</em> delante de <em>need/prefer</em>, alternativa. El botón no demuestra desempeño.</p><p><strong>Transition:</strong> Take the same request to Explore.</p><p><strong>Si se atasca:</strong> señalar dos objetos. <strong>Si termina rápido:</strong> pedir también el letter-size notepad.</p><p><strong>Error probable:</strong> leer notas en lugar de hablar.</p><p><strong>Señal de paso:</strong> pide dos artículos y resuelve el faltante en voz alta.</p>`
+    };
+
+    const vocab = [
+      ['binder','img/binder.jpg','audio/bf_u04_l01_vocab_01.mp3'],
+      ['clipboard','img/clipboard.jpg','audio/bf_u04_l01_vocab_02.mp3'],
+      ['highlighter','img/highlighter.jpg','audio/bf_u04_l01_vocab_03.mp3'],
+      ['projector','img/projector.jpg','audio/bf_u04_l01_vocab_04.mp3'],
+      ['whiteboard','img/whiteboard.jpg','audio/bf_u04_l01_vocab_05.mp3'],
+      ['agenda','img/agenda.jpg','audio/bf_u04_l01_vocab_06.mp3']
+    ];
+    const touch = [
+      { audio:'audio/bf_u04_l01_vocab_01.mp3', key:'binder', opts:[['binder','img/binder.jpg'],['clipboard','img/clipboard.jpg'],['notepad','img/letter-size-notepad.jpg']] },
+      { audio:'audio/bf_u04_l01_vocab_03.mp3', key:'highlighter', opts:[['highlighter','img/highlighter.jpg'],['clipboard','img/clipboard.jpg'],['agenda','img/agenda.jpg']] },
+      { audio:'audio/bf_u04_l01_vocab_04.mp3', key:'projector', opts:[['projector','img/projector.jpg'],['whiteboard','img/whiteboard.jpg'],['flip chart','img/flip-chart.jpg']] },
+      { audio:'audio/bf_u04_l01_vocab_07.mp3', key:'printed agenda', opts:[['printed agenda','img/printed-agenda.jpg'],['handout','img/handout.jpg'],['gray binder','img/gray-binder.jpg']] },
+      { audio:'audio/bf_u04_l01_vocab_08.mp3', key:'wireless presentation clicker', opts:[['wireless presentation clicker','img/wireless-clicker.jpg'],['USB drive','img/usb-drive.jpg'],['HDMI adapter','img/wireless-hdmi-adapter.jpg']] },
+      { audio:'audio/bf_u04_l01_vocab_09.mp3', key:'portable projector', opts:[['portable projector','img/portable-projector.jpg'],['whiteboard','img/whiteboard.jpg'],['toner cartridge','img/toner-cartridge.jpg']] }
+    ];
+    const listenQs = [
+      ['Q1','What does Lucía ask for in 03A?',['printed agenda','gray binder','clipboard'],'printed agenda'],
+      ['Q2','After Lucía asks, does Andrés give her the printed agenda?',['Yes, he does.','No, he doesn\'t.'],'Yes, he does.'],
+      ['Q3','What does Lucía ask for first in 03B?',['portable projector','USB drive','highlighter'],'portable projector'],
+      ['Q4','Does Andrés have the portable projector?',['Yes, he does.','No, he doesn\'t.'],'No, he doesn\'t.'],
+      ['Q5','What does Lucía take in 03B?',['flip chart','whiteboard'],'flip chart'],
+      ['Q6','What does Lucía need in 03C?',['wireless HDMI adapter','toner cartridge'],'wireless HDMI adapter'],
+      ['Q7','What does Andrés like?',['printed agenda','handout'],'printed agenda'],
+      ['Q8','What does Andrés prefer?',['printed agenda','handout'],'printed agenda']
+    ];
+    const scenarios = [
+      { name:'Client Pitch', img:'img/shelf-client-pitch.jpg', items:[['printed agenda','img/printed-agenda.jpg',false],['wireless presentation clicker','img/wireless-clicker.jpg',false],['portable projector','img/portable-projector.jpg',true],['gray binder','img/gray-binder.jpg',false],['whiteboard','img/whiteboard.jpg',false]] },
+      { name:'Board Review', img:'img/shelf-board-review.jpg', items:[['gray binder','img/gray-binder.jpg',true],['printed agenda','img/printed-agenda.jpg',false],['handout','img/handout.jpg',false],['clipboard','img/clipboard.jpg',false]] },
+      { name:'Hybrid Call', img:'img/shelf-hybrid-call.jpg', items:[['wireless HDMI adapter','img/wireless-hdmi-adapter.jpg',true],['USB drive','img/usb-drive.jpg',false],['portable projector','img/portable-projector.jpg',false],['whiteboard','img/whiteboard.jpg',false]] },
+      { name:'Team Training', img:'img/shelf-team-training.jpg', items:[['flip chart','img/flip-chart.jpg',true],['highlighter','img/highlighter.jpg',false],['handout','img/handout.jpg',false],['whiteboard','img/whiteboard.jpg',false]] },
+      { name:'Vendor Audit', img:'img/shelf-vendor-audit.jpg', items:[['clipboard','img/clipboard.jpg',false],['letter-size notepad','img/letter-size-notepad.jpg',true],['printed agenda','img/printed-agenda.jpg',false],['toner cartridge','img/toner-cartridge.jpg',false]] },
+      { name:'New-Client Kickoff', img:'img/shelf-kickoff.jpg', items:[['printed agenda','img/printed-agenda.jpg',false],['gray binder','img/gray-binder.jpg',false],['presentation clicker','img/wireless-clicker.jpg',true],['handout','img/handout.jpg',false]] }
+    ];
+
+    function teacherNote(id) { return '<div class="teacher-note">' + notes[id] + '</div>'; }
+    function playBtn(src, label) { return '<button type="button" class="audio-btn" data-play="' + src + '">' + (label || 'Play') + '</button>'; }
+    function lineIco() { return '<svg class="svg-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><path d="M8.5 12.2l2.3 2.3 4.7-5"></path></svg>'; }
+    function wheelAngle(index) { return -(index * 60 + 30); }
+    function orientWheelLabels() {
+      const wheel = $('wheel');
+      if (!wheel) return;
+      const match = /rotate\(([-\d.]+)deg\)/.exec(wheel.style.transform || '');
+      const wheelRot = match ? Number(match[1]) : (spinIndex >= 0 ? wheelAngle(spinIndex) : 0);
+      wheel.querySelectorAll('.wheel-seg').forEach(function (seg, i) {
+        const span = seg.querySelector('span');
+        if (span) span.style.transform = 'rotate(' + (-(wheelRot + i * 60 + 30)) + 'deg)';
+      });
+    }
+    const mapWords = [
+      ['flip chart','img/flip-chart.jpg'],
+      ['handout','img/handout.jpg'],
+      ['presentation clicker','img/wireless-clicker.jpg'],
+      ['USB drive','img/usb-drive.jpg'],
+      ['HDMI adapter','img/wireless-hdmi-adapter.jpg'],
+      ['toner cartridge','img/toner-cartridge.jpg'],
+      ['notepad','img/letter-size-notepad.jpg']
+    ];
+    const modPairs = [
+      ['a printed agenda','img/printed-agenda.jpg'],
+      ['a wireless presentation clicker','img/wireless-clicker.jpg'],
+      ['the portable projector','img/portable-projector.jpg'],
+      ['a letter-size notepad','img/letter-size-notepad.jpg'],
+      ['a gray binder','img/gray-binder.jpg']
+    ];
+
+    function menuView() {
+      return '<section class="section-card"><h2 class="section-title">Choose your experience</h2><p class="section-lead">NorteBajío Logística · Celaya Office</p><div class="menu-grid"><article class="menu-card"><img src="img/hero-meeting-room.jpg" alt="Meeting room"><div><h3>Experience</h3><p>The client meeting is not ready. Can I have a printed agenda?</p><button type="button" class="btn btn-primary" data-go="m01">Begin</button></div></article><article class="menu-card"><img src="img/printed-agenda.jpg" alt="Printed agenda"><div><h3>Explore</h3><p>Practice the same request on paper.</p><button type="button" class="btn btn-teal" data-go="explore">Open</button></div></article></div></section>';
+    }
+
+    function warmView() {
+      return '<section class="section-card">' + teacherNote('m01') + '<div class="section-kicker">Module 01 · Warm-up</div><h2 class="section-title">The Meeting Room</h2><p class="section-lead">Look at the two tables.</p><div class="duo"><figure><img class="photo" src="img/table-a.jpg" alt="Table A"><figcaption class="font-mono" style="margin-top:8px;font-weight:700">Table A</figcaption></figure><figure><img class="photo" src="img/table-b.jpg" alt="Table B"><figcaption class="font-mono" style="margin-top:8px;font-weight:700">Table B</figcaption></figure></div><div class="prompt-list"><div class="prompt-item">1. Look at Table A. Is there an agenda?</div><div class="prompt-item">2. Look at Table B. Is there a projector?</div><div class="prompt-item">3. What is on Table A?</div><div class="prompt-item">4. Is the meeting room ready?</div></div></section>';
+    }
+
+    function vocabView() {
+      const cards = vocab.map(function (v) {
+        return '<article class="flip-card" data-flip><div class="flip-inner"><div class="flip-face"><img class="object-photo" src="' + v[1] + '" alt=""><div class="flip-word">' + v[0] + '</div>' + playBtn(v[2]) + '</div><div class="flip-face flip-back"><div class="flip-word">' + v[0] + '</div>' + playBtn(v[2], 'Listen') + '</div></div></article>';
+      }).join('');
+      const mapGrid = mapWords.map(function (item) {
+        return '<article class="map-item"><img src="' + item[1] + '" alt=""><span>' + item[0] + '</span></article>';
+      }).join('');
+      const modGrid = modPairs.map(function (item) {
+        return '<article class="map-item"><img src="' + item[1] + '" alt=""><span>' + item[0] + '</span></article>';
+      }).join('');
+      return '<section class="section-card">' + teacherNote('m02') + '<div class="section-kicker">Module 02 · Vocabulary</div><h2 class="section-title">Meeting Supplies</h2><p class="section-lead">Look, listen and repeat.</p><div class="flip-grid">' + cards + '</div><h3>Meeting prep map</h3><img class="map-photo" src="img/map-meeting-prep.jpg" alt="Meeting prep map"><div class="map-grid">' + mapGrid + '</div><h3>Modifiers with the object</h3><div class="map-grid">' + modGrid + '</div><h3>Listen and touch</h3><div id="touchBox"></div></section>';
+    }
+
+    function renderTouch() {
+      const box = $('touchBox');
+      if (!box) return;
+      if (touchIndex >= touch.length) {
+        box.innerHTML = '<p class="prompt-item">Listen and touch · complete</p>';
+        return;
+      }
+      const t = touch[touchIndex];
+      box.innerHTML = '<div class="q-block"><div class="q-stem">V' + (touchIndex + 1) + ' · Listen and touch. <span class="fb" id="touchFb"></span></div>' + playBtn(t.audio, 'Listen') + '<div class="touch-grid" style="margin-top:12px">' + t.opts.map(function (o) {
+        return '<button type="button" class="touch-card" data-touch="' + o[0] + '"><img src="' + o[1] + '" alt=""></button>';
+      }).join('') + '</div></div>';
+    }
+
+    function listeningView() {
+      const linesA = [['Lucía','Andrés, can I have a printed agenda?','audio/bf_u04_l01_03a_1.mp3'],['Andrés','Of course. Here you are.','audio/bf_u04_l01_03a_2.mp3'],['Lucía','Thank you.','audio/bf_u04_l01_03a_3.mp3'],['Andrés',"You're welcome.",'audio/bf_u04_l01_03a_4.mp3']];
+      const linesB = [['Lucía','Can I have the portable projector?','audio/bf_u04_l01_03b_1.mp3'],['Andrés',"Sorry, we don't have the portable projector. We have a whiteboard.",'audio/bf_u04_l01_03b_2.mp3'],['Lucía','I prefer the portable projector.','audio/bf_u04_l01_03b_3.mp3'],['Andrés',"We don't have it. We have a flip chart.",'audio/bf_u04_l01_03b_4.mp3'],['Lucía','Can I have the flip chart?','audio/bf_u04_l01_03b_5.mp3'],['Andrés','Here you are.','audio/bf_u04_l01_03b_6.mp3']];
+      const linesC = [['Lucía','I need a wireless HDMI adapter. Can I have a wireless HDMI adapter?','audio/bf_u04_l01_03c_1.mp3'],['Andrés','Of course.','audio/bf_u04_l01_03c_2.mp3'],['Lucía','Do you like the printed agenda or the handout?','audio/bf_u04_l01_03c_3.mp3'],['Andrés',"I like the printed agenda. I don't like the handout. I prefer the printed agenda.",'audio/bf_u04_l01_03c_4.mp3'],['Lucía','Here you are.','audio/bf_u04_l01_03c_5.mp3']];
+      function block(title, lines) {
+        return '<h3>' + title + '</h3><div class="audio-row">' + lines.map(function (l, i) { return playBtn(l[2], title + ' · ' + (i + 1)); }).join('') + '</div>';
+      }
+      const qs = listenQs.map(function (q) {
+        return '<div class="q-block"><div class="q-stem">' + q[0] + ' · ' + q[1] + ' <span class="fb" id="fb' + q[0] + '"></span></div><div class="choices-wrap">' + q[2].map(function (o) {
+          return '<button type="button" class="choice-btn" data-q="' + q[0] + '" data-val="' + o.replace(/'/g, '&#39;') + '">' + o + '</button>';
+        }).join('') + '</div></div>';
+      }).join('');
+      const trans = function (title, lines) {
+        return '<p><strong>' + title + '</strong></p>' + lines.map(function (l) { return '<p><strong>' + l[0] + ':</strong> ' + l[1] + '</p>'; }).join('');
+      };
+      return '<section class="section-card">' + teacherNote('m03') + '<div class="section-kicker">Module 03 · Listening</div><h2 class="section-title">At the Supply Room</h2><p class="section-lead">Listen to Lucía and Andrés.</p><div class="people"><article class="person"><img src="img/lucia.jpg" alt="Lucía Herrera"><div>Lucía Herrera · Office coordinator</div></article><article class="person"><img src="img/andres.jpg" alt="Andrés Molina"><div>Andrés Molina · Supply room</div></article></div>' + block('03A', linesA) + block('03B', linesB) + block('03C', linesC) + qs + '<div class="btn-row"><button type="button" class="btn btn-primary" id="submitListen">Submit</button></div><div class="transcript-box' + ((transcriptOpen || teacher) ? ' open' : '') + '" id="transcript"><h3>Transcript</h3>' + trans('03A', linesA) + trans('03B', linesB) + trans('03C', linesC) + '</div></section>';
+    }
+
+    function formulasView() {
+      return '<section class="section-card">' + teacherNote('m04') + '<div class="section-kicker">Module 04 · Key Formulas</div><h2 class="section-title">Here You Are</h2><p class="section-lead">Listen. Then say the answer.</p><h3>Spot in Use</h3><p class="section-lead">Your teacher says the situation. You say the answer.</p><div class="spot-grid"><div class="echo-card"><strong>S1</strong><p>Listen to your teacher. Say the answer.</p></div><div class="echo-card"><strong>S2</strong><p>Listen to your teacher. Say the answer.</p></div><div class="echo-card"><strong>S3</strong><p>Listen to your teacher. Say the answer.</p></div><div class="echo-card"><strong>S4</strong><p>Listen to your teacher. Say the answer.</p></div></div><h3 style="margin-top:18px">Echo Check</h3><div class="echo-grid"><div class="echo-card">' + playBtn('audio/bf_u04_l01_echo_01.mp3', 'E1') + '<p>Say the formula.</p></div><div class="echo-card">' + playBtn('audio/bf_u04_l01_echo_02.mp3', 'E2') + '<p>Say the formula.</p></div><div class="echo-card">' + playBtn('audio/bf_u04_l01_echo_03.mp3', 'E3') + '<p>Say the formula.</p></div><div class="echo-card">' + playBtn('audio/bf_u04_l01_echo_04.mp3', 'E4') + '<p>Say the formula.</p></div></div></section>';
+    }
+
+    function grammarView() {
+      const looks = [
+        ['G1','img/printed-agenda.jpg','Look and ask.'],
+        ['G2','img/gray-binder.jpg','Look and ask.'],
+        ['G3','img/wireless-clicker.jpg','Look and ask.'],
+        ['G4','img/portable-projector.jpg','Look and ask.'],
+        ['G5','img/letter-size-notepad.jpg','Look and ask.'],
+        ['G6','img/printed-agenda.jpg','Listen. Then answer.']
+      ];
+      return '<section class="section-card">' + teacherNote('m05') + '<div class="section-kicker">Module 05 · Grammar</div><h2 class="section-title">Can I Have…?</h2><p class="section-lead">Look at the requests. What do you hear?</p><h3>Notice</h3><div class="notice-list"><div class="notice-item">Can I have a printed agenda?</div><div class="notice-item">Can I have a gray binder?</div><div class="notice-item">I need a wireless HDMI adapter.</div><div class="notice-item">I want the portable projector.</div><div class="notice-item">Do you like the printed agenda?</div><div class="notice-item">Yes, I do.</div><div class="notice-item">I prefer the printed agenda.</div></div><h3>Understand</h3><table class="grammar-table"><thead><tr><th></th><th>Pattern</th></tr></thead><tbody><tr><td>Request</td><td>Can I have + a/an/the + modifier + thing?</td></tr><tr><td>Need / want</td><td>I need / I want + thing. Not <em>am</em> + need.</td></tr><tr><td>Like</td><td>Do you like + thing? → Yes, I do. / No, I don\'t.</td></tr><tr><td>Prefer</td><td>I prefer + thing.</td></tr><tr><td>Order</td><td>modifier + thing: a printed agenda · a gray binder · a wireless presentation clicker · the portable projector · a letter-size notepad</td></tr></tbody></table><h3>Look and ask</h3><div class="look-grid">' + looks.map(function (g) {
+        return '<article class="look-card"><img src="' + g[1] + '" alt=""><p>' + g[0] + ' · ' + g[2] + (g[0] === 'G6' ? ' ' + playBtn('audio/bf_u04_l01_sf_02.mp3', 'Listen') : '') + '</p></article>';
+      }).join('') + '</div><h3 style="margin-top:18px">Say the natural form</h3><p class="section-lead">Your teacher says a sentence. You say the natural form and point to the picture.</p><div class="look-grid"><article class="look-card"><img src="img/gray-binder.jpg" alt=""><p>C1 · Say the natural form.</p></article><article class="look-card"><img src="img/printed-agenda.jpg" alt=""><p>C2 · Say the natural form.</p></article><article class="look-card"><img src="img/gray-binder.jpg" alt=""><p>C3 · Say the natural form.</p></article><article class="look-card"><img src="img/printed-agenda.jpg" alt=""><p>C4 · Say the natural form.</p></article><article class="look-card"><img src="img/flip-chart.jpg" alt=""><p>C5 · Say the natural form.</p></article></div><div class="sound-focus"><h3>Sound Focus</h3><div class="sf-row"><span>Can I have a printed agenda? · request, voice goes up</span>' + playBtn('audio/bf_u04_l01_sf_01.mp3') + '</div><div class="sf-row"><span>Do you like the printed agenda? · question, voice goes up</span>' + playBtn('audio/bf_u04_l01_sf_02.mp3') + '</div><div class="sf-row"><span>I prefer the printed agenda. · statement, voice goes down</span>' + playBtn('audio/bf_u04_l01_sf_03.mp3') + '</div></div></section>';
+    }
+
+    function shelfHtml(sc) {
+      return '<img class="map-photo" src="' + sc.img + '" alt="' + sc.name + ' shelf"><div class="shelf-grid">' + sc.items.map(function (it) {
+        return '<article class="shelf-item"><img src="' + it[1] + '" alt="">' + (it[2] ? '<span class="oos">Out of Stock</span>' : '') + '<span>' + it[0] + '</span></article>';
+      }).join('') + '</div>';
+    }
+
+    function speakingView() {
+      const current = spinIndex >= 0 ? scenarios[spinIndex] : null;
+      const segs = scenarios.map(function (sc, i) {
+        return '<div class="wheel-seg" style="transform:rotate(' + (i * 60 + 30) + 'deg)"><span>' + sc.name + '</span></div>';
+      }).join('');
+      return '<section class="section-card">' + teacherNote('m06') + '<div class="section-kicker">Module 06 · Speaking</div><h2 class="section-title">Meeting Room Setup</h2><p class="section-lead">Spin. Look at the shelf. Ask for what the meeting needs.</p><div class="spinner-wrap"><div><div class="wheel-stage"><div class="wheel" id="wheel">' + segs + '</div><div class="wheel-label" id="wheelLabel">' + (current ? current.name : 'Spin') + '</div></div><div class="btn-row" style="justify-content:center"><button type="button" class="btn btn-primary" id="spinBtn">Spin</button></div></div><div>' + (current ? '<h3>' + current.name + '</h3>' + shelfHtml(current) : '<p class="prompt-item">Spin to open a meeting shelf.</p>') + '</div></div><h3 style="margin-top:18px">Speaking Checklist</h3><div class="checklist"><label class="check-item"><input type="checkbox">' + lineIco() + ' Can I have a printed agenda?</label><label class="check-item"><input type="checkbox">' + lineIco() + ' I need… / I want… / I prefer…</label><label class="check-item"><input type="checkbox">' + lineIco() + ' Here you are. / Of course.</label><label class="check-item"><input type="checkbox">' + lineIco() + ' Sorry, we don\'t have…</label><label class="check-item"><input type="checkbox">' + lineIco() + ' Yes, I do. / No, I don\'t.</label></div></section>';
+    }
+
+    function exitView() {
+      const items = [
+        ['a printed agenda','img/printed-agenda.jpg',false],
+        ['a gray binder','img/gray-binder.jpg',false],
+        ['a wireless presentation clicker','img/wireless-clicker.jpg',true],
+        ['a flip chart','img/flip-chart.jpg',false],
+        ['a letter-size notepad','img/letter-size-notepad.jpg',false]
+      ];
+      const goals = ['I can ask for meeting supplies.','I can say what I need and what I prefer.','I can answer a request: Here you are. / Sorry, we don\'t have…'];
+      return '<section class="section-card">' + teacherNote('m07') + '<div class="section-kicker">Module 07 · Exit Ticket</div><h2 class="section-title">My Meeting Setup</h2><p class="section-lead">The client meeting needs supplies. Ask for them.</p><img class="map-photo" src="img/exit-shelf.jpg" alt="Exit shelf"><div class="shelf-grid">' + items.map(function (it) {
+        return '<article class="shelf-item"><img src="' + it[1] + '" alt="">' + (it[2] ? '<span class="oos">Out of Stock</span>' : '') + '<span>' + it[0] + '</span></article>';
+      }).join('') + '</div><ol class="prompt-list"><li class="prompt-item">Ask for two things on the shelf.</li><li class="prompt-item">Say what you need.</li><li class="prompt-item">The wireless presentation clicker is out of stock. Ask for it, then choose an alternative.</li><li class="prompt-item">Say what you prefer: the printed agenda or the handout.</li></ol><div class="btn-row"><button type="button" class="btn btn-primary" id="spokenBtn">I\'ve asked for the supplies and chosen an alternative.</button></div><div class="cando' + (spokenDone ? ' open' : '') + '" id="candoBox"><h3>Can-Do</h3>' + goals.map(function (g, i) {
+        return '<div class="cando-row"><p>' + g + '</p><div class="choices-wrap"><button type="button" class="choice-btn" data-cando="' + i + '">On my own</button><button type="button" class="choice-btn" data-cando="' + i + '">With help</button><button type="button" class="choice-btn" data-cando="' + i + '">I need practice</button></div></div>';
+      }).join('') + '<label for="practiceNote">One thing I want to practice.</label><textarea id="practiceNote" rows="3" class="text-input" style="margin-top:8px"></textarea><div class="btn-row"><button type="button" class="btn btn-teal" data-go="explore">Explore →</button></div></div></section>';
+    }
+
+    function exploreView() {
+      return '<article class="section-card"><div class="section-kicker">BF-U04-L01 · Explore</div><h2 class="section-title">The Office Supply Request</h2><p class="section-lead">Name ______________________ Date ____________</p><button type="button" class="btn btn-outline no-print" onclick="print()">Print worksheet</button> <button type="button" class="btn btn-outline no-print" id="keyBtn">Answer Key</button><div class="key-panel" id="keyPanel"><h3>Answer Key</h3><p><strong>Part 01</strong> 1. Can I have a printed agenda? · 2. Can I have a gray binder? · 3. Can I have a wireless presentation clicker?</p><p><strong>Part 02</strong> 1. The portable projector. · 2. The flip chart. · 3. No, he doesn\'t.</p><p><strong>Part 03</strong> 1. a printed agenda · 2. a gray binder · 3. a letter-size notepad</p><p><strong>Part 04</strong> 1. Here you are. · 2. Sorry, we don\'t have the portable projector. · 3. You\'re welcome.</p></div><h3>Part 01 · Can I have…?</h3><div class="look-grid"><article class="look-card"><img src="img/printed-agenda.jpg" alt=""><p>1. Write the request.</p><input class="text-input" style="margin:0 12px 12px"></article><article class="look-card"><img src="img/gray-binder.jpg" alt=""><p>2. Write the request.</p><input class="text-input" style="margin:0 12px 12px"></article><article class="look-card"><img src="img/wireless-clicker.jpg" alt=""><p>3. Write the request.</p><input class="text-input" style="margin:0 12px 12px"></article></div><h3 style="margin-top:18px">Part 02 · need / prefer</h3><p>Lucía needs the portable projector. She prefers the flip chart when the projector is out of stock.</p><div class="prompt-list"><div class="prompt-item">1. What does Lucía need? <input class="text-input" style="margin-top:8px"></div><div class="prompt-item">2. What does Lucía prefer when the projector is out of stock? <input class="text-input" style="margin-top:8px"></div><div class="prompt-item">3. Does Andrés have the portable projector? <input class="text-input" style="margin-top:8px"></div></div><h3 style="margin-top:18px">Part 03 · modifier + noun</h3><div class="look-grid"><article class="look-card"><img src="img/printed-agenda.jpg" alt=""><p>1. agenda / printed / a</p><input class="text-input" style="margin:0 12px 12px"></article><article class="look-card"><img src="img/gray-binder.jpg" alt=""><p>2. binder / gray / a</p><input class="text-input" style="margin:0 12px 12px"></article><article class="look-card"><img src="img/letter-size-notepad.jpg" alt=""><p>3. notepad / letter-size / a</p><input class="text-input" style="margin:0 12px 12px"></article></div><h3 style="margin-top:18px">Part 04 · respuestas</h3><div class="prompt-list"><div class="prompt-item">1. Andrés gives Lucía a printed agenda. <input class="text-input" style="margin-top:8px"></div><div class="prompt-item">2. Andrés does not have the portable projector. <input class="text-input" style="margin-top:8px"></div><div class="prompt-item">3. Lucía says thank you. <input class="text-input" style="margin-top:8px"></div></div><div class="btn-row no-print"><button type="button" class="btn btn-outline" data-go="m01">← Experience</button></div></article>';
+    }
+
+    function portalView() {
+      return '<article class="section-card teacher-doc"><div class="section-kicker">Business Foundations · BF-U04 · L01</div><h2 class="section-title">The Office Supply Request · Teacher\'s Portal</h2><button type="button" class="btn btn-outline no-print" onclick="print()">Print lesson plan</button><h3>Planeación didáctica · El pedido de material de reunión</h3><p>Lucía prepara la sala de juntas. Pide una agenda impresa. El proyector portátil no está y Andrés ofrece un flip chart. Meta oral: pedir con <em>Can I have…?</em>, usar <em>need / want / prefer</em> sin <em>am</em> delante, poner el modificador antes del sustantivo, y responder <em>Yes, I do.</em></p><p><strong>P:</strong> Present Simple con do/does, have/has, there is/are, a/an, posición del adjetivo. <strong>N:</strong> Can I have…?, like / don\'t like, prefer, need / want, modificador + sustantivo. <strong>L:</strong> Here you are. / Of course. / Sorry, we don\'t have… / You\'re welcome.</p><p><strong>Reparación fosilizada, solo guía:</strong> “I am need” → I need · “I am prefer” → I prefer · “a binder gray” → a gray binder · “an agenda printed” → a printed agenda · “Yes, I like.” → Yes, I do.</p><p><strong>No explicar:</strong> Can I have…? como verbo can de habilidad. <strong>No evaluar:</strong> precios, números 21–100, some/any, could, would like. <strong>Speaking:</strong> spinner y estante vivo. No usar tarjetas A/B.</p><p><strong>Escala:</strong> NO / E0 / E1 / E2 / E3. A/B/C de apoyo, aparte. NO = no observado. NO no es E0.</p><h3>Guiones de audio</h3><p>03A · Lucía: Andrés, can I have a printed agenda? · Andrés: Of course. Here you are. · Lucía: Thank you. · Andrés: You\'re welcome.</p><p>03B · Lucía: Can I have the portable projector? · Andrés: Sorry, we don\'t have the portable projector. We have a whiteboard. · Lucía: I prefer the portable projector. · Andrés: We don\'t have it. We have a flip chart. · Lucía: Can I have the flip chart? · Andrés: Here you are.</p><p>03C · Lucía: I need a wireless HDMI adapter. Can I have a wireless HDMI adapter? · Andrés: Of course. · Lucía: Do you like the printed agenda or the handout? · Andrés: I like the printed agenda. I don\'t like the handout. I prefer the printed agenda. · Lucía: Here you are.</p><h3>Claves</h3><p>Listening: printed agenda · Yes, he does. · portable projector · No, he doesn\'t. · flip chart · wireless HDMI adapter · printed agenda · printed agenda.</p><p>Explore: Can I have a printed agenda? · Can I have a gray binder? · Can I have a wireless presentation clicker? · The portable projector. · The flip chart. · No, he doesn\'t. · a printed agenda · a gray binder · a letter-size notepad · Here you are. · Sorry, we don\'t have the portable projector. · You\'re welcome.</p><h3>Rúbrica</h3><table class="grammar-table"><thead><tr><th>Dimensión</th><th>E0</th><th>E1</th><th>E2</th><th>E3</th><th>NO</th></tr></thead><tbody><tr><td>Petición con modificador delante</td><td>No pide</td><td>Imita, o pone el modificador después</td><td>Pide con el orden correcto</td><td>Ajusta el modificador según el estante</td><td>Sin oportunidad</td></tr><tr><td>Respuesta a la petición</td><td>No responde</td><td>Repite un chunk sin mirar el estante</td><td>Usa la fórmula según el estante</td><td>Ofrece la alternativa disponible</td><td>Sin oportunidad</td></tr><tr><td>need / want / prefer</td><td>No los usa</td><td>Usa am delante del verbo</td><td>Dice I need / I prefer</td><td>Usa need/want junto a la petición</td><td>Sin oportunidad</td></tr><tr><td>Respuesta corta con do</td><td>No responde</td><td>Dice Yes, I like.</td><td>Dice Yes, I do. / No, I don\'t.</td><td>Añade la preferencia</td><td>Sin oportunidad</td></tr></tbody></table><p>Nombre __________________ Apoyos A/B/C __________ Nivel ___ Próximo paso ______________</p></article>';
+    }
+
+    function renderNav() {
+      const show = view.indexOf('m0') === 0;
+      $('nav').hidden = !show;
+      $('moduleActions').hidden = !show;
+      if (!show) return;
+      const n = Number(view.slice(2));
+      $('nav').innerHTML = titles.map(function (t, i) {
+        const id = 'm0' + (i + 1);
+        return '<button type="button" class="module-tab' + (view === id ? ' active' : '') + '" data-go="' + id + '"><span class="tab-num">0' + (i + 1) + '</span> ' + t + '</button>';
+      }).join('');
+      $('prev').disabled = n === 1;
+      $('next').textContent = n === 7 ? 'Explore →' : 'Next →';
+    }
+
+    function render() {
+      stopAudio();
+      document.body.classList.toggle('teacher-on', teacher);
+      $('teacherBtn').textContent = teacher ? "Student's Version" : "Teacher's Version ↗";
+      $('teacherBtn').classList.toggle('active', teacher);
+      const map = { menu: menuView, m01: warmView, m02: vocabView, m03: listeningView, m04: formulasView, m05: grammarView, m06: speakingView, m07: exitView, explore: exploreView, portal: portalView };
+      $('view').innerHTML = (map[view] || menuView)();
+      renderNav();
+      if (view === 'm02') renderTouch();
+      if (view === 'm06') {
+        const wheel = $('wheel');
+        if (wheel && spinIndex >= 0) wheel.style.transform = 'rotate(' + wheelAngle(spinIndex) + 'deg)';
+        orientWheelLabels();
+      }
+      window.scrollTo(0, 0);
+    }
+
+    function go(next) {
+      if (next === 'portal' && !teacher) { goal = 'portal'; $('teacherDialog').showModal(); return; }
+      view = next;
+      if (next === 'explore') history.replaceState(null, '', location.pathname + location.search + '#explore');
+      else if (next === 'menu') history.replaceState(null, '', location.pathname + location.search + '#menu');
+      else history.replaceState(null, '', location.pathname + location.search);
+      render();
+    }
+
+    document.addEventListener('click', function (e) {
+      const play = e.target.closest('[data-play]');
+      if (play) { e.preventDefault(); e.stopPropagation(); playAudio(play.getAttribute('data-play')); return; }
+      const flip = e.target.closest('[data-flip]');
+      if (flip && !e.target.closest('[data-play]')) { flip.classList.toggle('is-flipped'); return; }
+      const goBtn = e.target.closest('[data-go]');
+      if (goBtn) { go(goBtn.getAttribute('data-go')); return; }
+      const choice = e.target.closest('[data-q]');
+      if (choice) {
+        const q = choice.getAttribute('data-q');
+        listenAnswers[q] = choice.getAttribute('data-val');
+        choice.parentElement.querySelectorAll('.choice-btn').forEach(function (b) { b.classList.remove('selected'); });
+        choice.classList.add('selected');
+        return;
+      }
+      const touchBtn = e.target.closest('[data-touch]');
+      if (touchBtn) {
+        const t = touch[touchIndex];
+        const ok = touchBtn.getAttribute('data-touch') === t.key;
+        const fb = $('touchFb');
+        fb.textContent = ok ? '✓' : '✕';
+        fb.className = 'fb ' + (ok ? 'ok' : 'bad');
+        touchBtn.classList.add('selected');
+        if (ok) { touchScore++; setTimeout(function () { touchIndex++; renderTouch(); }, 450); }
+        return;
+      }
+      const cando = e.target.closest('[data-cando]');
+      if (cando) {
+        cando.parentElement.querySelectorAll('.choice-btn').forEach(function (b) { b.classList.remove('selected'); });
+        cando.classList.add('selected');
+      }
+    });
+
+    document.addEventListener('click', function (e) {
+      if (e.target.id === 'submitListen') {
+        let all = true;
+        listenQs.forEach(function (q) {
+          const fb = $('fb' + q[0]);
+          const ok = listenAnswers[q[0]] === q[3];
+          if (!ok) all = false;
+          fb.textContent = ok ? '✓' : '✕';
+          fb.className = 'fb ' + (ok ? 'ok' : 'bad');
+        });
+        transcriptOpen = true;
+        $('transcript').classList.add('open');
+      }
+      if (e.target.id === 'spinBtn' && !spinning) {
+        spinning = true;
+        const next = Math.floor(Math.random() * scenarios.length);
+        const extra = 4 + Math.floor(Math.random() * 3);
+        const wheel = $('wheel');
+        const deg = extra * 360 + (360 - next * 60 - 30);
+        wheel.style.transform = 'rotate(' + deg + 'deg)';
+        setTimeout(function () {
+          spinIndex = next;
+          spinning = false;
+          render();
+        }, 2500);
+      }
+      if (e.target.id === 'spokenBtn') {
+        spokenDone = true;
+        $('candoBox').classList.add('open');
+        $('candoBox').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      if (e.target.id === 'keyBtn') {
+        if (teacher || document.body.classList.contains('key-on')) {
+          document.body.classList.toggle('key-on');
+        } else {
+          goal = 'explore-key';
+          $('teacherDialog').showModal();
+        }
+      }
+    });
+
+    $('prev').onclick = function () {
+      const n = Number(view.slice(2));
+      if (n > 1) go('m0' + (n - 1));
+    };
+    $('next').onclick = function () {
+      const n = Number(view.slice(2));
+      if (n < 7) go('m0' + (n + 1));
+      else go('explore');
+    };
+    $('experienceLink').onclick = function () { go('m01'); };
+    $('exploreLink').onclick = function () { go('explore'); };
+    $('portalLink').onclick = $('portalQuick').onclick = function () { go('portal'); };
+    $('studentBtn').onclick = function () { $('studentDialog').showModal(); };
+    $('saveName').onclick = function () {
+      $('studentInput').value = studentName();
+      setStudentPill();
+      const u = new URL(location.href);
+      const n = studentName();
+      if (n) u.searchParams.set('name', n); else u.searchParams.delete('name');
+      history.replaceState(null, '', u.pathname + u.search + u.hash);
+      $('studentDialog').close();
+    };
+    $('teacherBtn').onclick = function () {
+      if (teacher) { teacher = false; document.body.classList.remove('key-on'); go(view === 'portal' ? 'm01' : view); }
+      else { goal = view; $('teacherDialog').showModal(); }
+    };
+    $('unlock').onclick = function () {
+      if (isValidPin(($('pin').value || '').trim())) {
+        teacher = true;
+        $('teacherDialog').close();
+        if (goal === 'explore-key') { document.body.classList.add('key-on'); go('explore'); }
+        else go(goal === 'portal' ? 'portal' : goal);
+        if (view === 'm03') { transcriptOpen = true; render(); }
+      } else $('pinFeedback').textContent = '✕';
+    };
+    $('teacherDialog').addEventListener('close', function () { $('pin').value = ''; $('pinFeedback').textContent = ''; });
+    function backToMenu(e) {
+      if (e) e.preventDefault();
+      const back = new URL('../index.html', location.href);
+      const n = studentName();
+      if (n) back.searchParams.set('name', n);
+      if (view === 'explore') back.searchParams.set('mode', 'explore');
+      location.href = back.href;
+    }
+    $('menuBtn').onclick = backToMenu;
+    $('brandHome').onclick = function (e) { e.preventDefault(); go('menu'); };
+
+    const initial = (new URLSearchParams(location.search).get('name') || '').trim().slice(0, 28);
+    if (initial) { $('studentInput').value = initial; setStudentPill(); }
+    if (location.hash === '#explore') view = 'explore';
+    else if (location.hash === '#menu') view = 'menu';
+    else view = 'menu';
+    window.addEventListener('hashchange', function () {
+      if (location.hash === '#explore' && view !== 'explore') go('explore');
+      else if ((location.hash === '#menu' || location.hash === '') && view !== 'menu' && view.indexOf('m0') !== 0) go('menu');
+    });
+    render();
+  })();
+  </script>
+</body>
+</html>
