@@ -276,9 +276,30 @@
     .stage-heading h2 { font-size: 1.25rem; font-weight: 800; color: var(--navy-900); }
     .stage-heading span { font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem; font-weight: 600; color: var(--teal-700); }
 
+    .stage-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .cefr-chip {
+      display: inline-flex;
+      align-items: center;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--navy-900);
+      background: rgba(212, 168, 67, 0.16);
+      border: 1px solid var(--gold-border);
+      padding: 3px 9px;
+      border-radius: var(--radius-full);
+    }
+
     .units-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(310px, 100%), 1fr));
       gap: 22px;
     }
 
@@ -304,6 +325,20 @@
     .card-photo { width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s ease; }
     .unit-card:hover .card-photo { transform: scale(1.04); }
 
+    .cefr-badge {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #fef08a;
+      background: rgba(7, 21, 39, 0.82);
+      border: 1px solid rgba(212, 168, 67, 0.45);
+      padding: 3px 9px;
+      border-radius: var(--radius-full);
+    }
+
     .card-visual-gradient {
       position: absolute;
       inset: 0;
@@ -318,6 +353,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
       gap: 8px;
     }
 
@@ -361,6 +397,12 @@
       border: 1px solid var(--slate-200);
       padding: 3px 9px;
       border-radius: var(--radius-full);
+    }
+
+    .pill.case-pill {
+      color: var(--navy-900);
+      background: rgba(212, 168, 67, 0.16);
+      border-color: rgba(212, 168, 67, 0.4);
     }
 
     .btn-open {
@@ -426,6 +468,12 @@
     @media (max-width: 720px) {
       .workspace-hero-banner { padding: 32px 24px; min-height: 220px; }
       .header-inner { height: auto; padding: 12px 16px; flex-wrap: wrap; }
+      .brand-course-label, .brand-divider { display: none; }
+      .content-wrapper { padding: 24px 16px 56px; }
+      .controls-bar { padding: 12px; }
+      .stage-heading { align-items: flex-start; }
+      .stage-meta { justify-content: flex-start; }
+      .stage-heading h2 { font-size: 1.1rem; }
     }
   </style>
 </head>
@@ -445,17 +493,17 @@
 
   <main class="content-wrapper">
     <header class="workspace-hero-banner">
-      <div class="hero-pill">Business Foundations &middot; 3 Stages &middot; 16 Macro-Units</div>
+      <div class="hero-pill">Business Foundations &middot; 3 Stages &middot; 16 Macro-Units &middot; 44 Lessons + 15 Case Studios</div>
       <h1 class="hero-title">Workplace English from <span>Foundations to Bridge</span></h1>
-      <p class="hero-desc">Strengthen your core English in real corporate scenarios: directories, daily operations, client calls, incident reports, project roadmaps, and workplace diplomacy.</p>
+      <p class="hero-desc">Strengthen your core English in real corporate scenarios: directories, daily operations, client visits, incident reports, meetings, and the Executive Bridge Capstone.</p>
     </header>
 
     <div class="controls-bar">
       <div class="stage-filter-group" role="tablist" aria-label="Course Stages">
         <button type="button" class="stage-btn active" data-stage="all" role="tab" aria-selected="true">All Stages</button>
-        <button type="button" class="stage-btn" data-stage="s1" role="tab" aria-selected="false">Stage 1 · Clarity &amp; Essentials</button>
-        <button type="button" class="stage-btn" data-stage="s2" role="tab" aria-selected="false">Stage 2 · Updates &amp; Decisions</button>
-        <button type="button" class="stage-btn" data-stage="s3" role="tab" aria-selected="false">Stage 3 · Diplomacy &amp; Strategy</button>
+        <button type="button" class="stage-btn" data-stage="s1" role="tab" aria-selected="false">Stage 1 · Workplace Foundations</button>
+        <button type="button" class="stage-btn" data-stage="s2" role="tab" aria-selected="false">Stage 2 · Operational Communication</button>
+        <button type="button" class="stage-btn" data-stage="s3" role="tab" aria-selected="false">Stage 3 · Professional Bridge</button>
       </div>
       <div class="mode-switch-group" role="tablist" aria-label="Lesson Mode">
         <button type="button" class="mode-switch-btn active exp" id="bfSwitchExp" role="tab" aria-selected="true">Experience</button>
@@ -474,7 +522,7 @@
         </span>
         <div>Educate &bull; Design &bull; Grow &middot; English Hub &middot; Business Foundations</div>
       </div>
-      <div>Curriculum 2026 &middot; Stages 1–3</div>
+      <div>Curriculum 2026 &middot; Scope &amp; Sequence v3 &middot; Stages 1–3</div>
     </div>
   </footer>
 
@@ -484,13 +532,16 @@
     const STAGES = [
       {
         id: 's1',
-        title: 'Stage 1 · Clarity & Essentials',
-        cefr: 'Units 01–05 · Core Workplace Communication',
+        title: 'Stage 1 · Workplace Foundations',
+        cefr: 'A1.1–A1.2',
+        meta: 'U01–U05 · 15 lessons + 5 Case Studios',
         units: [
           {
             code: 'BF-U01',
+            cefr: 'A1.1',
             title: 'Corporate Identity & Inquiries',
-            lessons: '3 Lessons',
+            lessons: '3 Lessons + Case',
+            caseLabel: 'Case Studio',
             desc: 'Verify personnel directories, clarify roles and availability, and handle ownership and first interviews.',
             pills: ['To Be', 'Possessives & \'s', 'Have / Has'],
             photo: 'photo-1486406146926-c627a92ad1ab',
@@ -499,8 +550,10 @@
           },
           {
             code: 'BF-U02',
+            cefr: 'A1.1',
             title: 'Office Spaces, Tools & Onboarding',
-            lessons: '3 Lessons',
+            lessons: '3 Lessons + Case',
+            caseLabel: 'Case Studio',
             desc: 'Walk through office layouts, locate rooms and equipment, give clear instructions, and describe team profiles.',
             pills: ['There is / are', 'Prepositions & Imperatives', 'Adjectives'],
             photo: 'photo-1497366216548-37526070297c',
@@ -509,8 +562,10 @@
           },
           {
             code: 'BF-U03',
+            cefr: 'A1.2',
             title: 'Daily Operations & Schedules',
-            lessons: '3 Lessons',
+            lessons: '3 Lessons + Case',
+            caseLabel: 'Case Studio',
             desc: 'Explain daily workflows, departmental responsibilities, schedules, and recurring workplace habits.',
             pills: ['Present Simple', 'Do / Does', 'Frequency'],
             photo: 'photo-1552664730-d307ca884978',
@@ -519,18 +574,22 @@
           },
           {
             code: 'BF-U04',
+            cefr: 'A1.2',
             title: 'Resources, Budgets & Client Hospitality',
-            lessons: '2 Lessons',
-            desc: 'Track office supplies, ask about quantities and budgets, and host clients politely during business meals.',
-            pills: ['Countable / Uncountable', 'Some / Any', 'Polite Requests'],
+            lessons: '4 Lessons + Case',
+            caseLabel: 'Case Studio',
+            desc: 'Request office supplies, host a client business lunch, schedule meetings, and collect reception contact details.',
+            pills: ['Polite Requests', 'Preferences & Prices', 'Scheduling', 'Contact Details'],
             photo: 'photo-1556761175-5973dc0f32e7',
             live: false
           },
           {
             code: 'BF-U05',
+            cefr: 'A1.2',
             title: 'Capabilities & Right Now Status',
-            lessons: '2 Lessons',
-            desc: 'Report what is happening right now versus routine tasks, and discuss team skills and permissions.',
+            lessons: '2 Lessons + Case',
+            caseLabel: 'Case Studio',
+            desc: 'Report what is happening right now versus routine tasks, discuss team skills, and ask for help with office work.',
             pills: ['Present Continuous', 'Simple vs. Continuous', 'Can / Can\'t'],
             photo: 'photo-1522071820081-009f0129c71c',
             live: false
@@ -539,31 +598,38 @@
       },
       {
         id: 's2',
-        title: 'Stage 2 · Updates & Decisions',
-        cefr: 'Units 06–10 · Operational Communication',
+        title: 'Stage 2 · Operational Communication',
+        cefr: 'A2.1–A2.2',
+        meta: 'U06–U10 · 12 lessons + 5 Case Studios',
         units: [
           {
             code: 'BF-U06',
-            title: 'Past Reports & Incident Logs',
-            lessons: '3 Lessons',
-            desc: 'Report what happened yesterday, log system outages, and debrief business trips in chronological order.',
-            pills: ['Past Simple', 'Regular -ed & Irregulars', 'Did / Subject Qs'],
+            cefr: 'A2.1',
+            title: 'Quantities, Past Reports & Incident Logs',
+            lessons: '4 Lessons + Case',
+            caseLabel: 'Case Studio',
+            desc: 'Track supplies, invoices, and quantities, then report where the team was, log system outages, and debrief business trips.',
+            pills: ['Countable / Uncountable', 'Some / Any', 'Quantifiers', 'Past Simple'],
             photo: 'photo-1454165804606-c3d57bc86b40',
             live: false
           },
           {
             code: 'BF-U07',
-            title: 'Policies, Contingencies & Transit',
-            lessons: '2 Lessons',
-            desc: 'State standard company rules, outline contingency plans with clients, and navigate business travel.',
-            pills: ['Zero Conditional', 'First Conditional', 'Movement Prepositions'],
+            cefr: 'A2.1',
+            title: 'Client Site Directions & Procedures',
+            lessons: '2 Lessons + Case',
+            caseLabel: 'Case Studio',
+            desc: 'Give and follow directions to a client site, sequence visit steps, and use basic if-contingency formulas in instructions.',
+            pills: ['Directions', 'Sequencing', 'Instructions', 'If Formulas'],
             photo: 'photo-1521737604893-d14cc237f11d',
             live: false
           },
           {
             code: 'BF-U08',
+            cefr: 'A2.2',
             title: 'Vendors, Constraints & Proposals',
-            lessons: '2 Lessons',
+            lessons: '2 Lessons + Case',
+            caseLabel: 'Case Studio',
             desc: 'Compare vendor quotes, evaluate options objectively, and flag budget or capacity limits.',
             pills: ['Comparatives & Superlatives', 'As... As', 'Too / Enough'],
             photo: 'photo-1460925895917-afdab827c52f',
@@ -571,17 +637,21 @@
           },
           {
             code: 'BF-U09',
+            cefr: 'A2.2',
             title: 'Rules, Advice & Future Plans',
-            lessons: '2 Lessons',
-            desc: 'Give practical workplace advice, clarify compliance rules, and align quarterly plans and confirmed meetings.',
+            lessons: '2 Lessons + Case',
+            caseLabel: 'Case Studio',
+            desc: 'Give practical workplace advice, clarify compliance rules, and align quarterly plans, phone calls, and confirmed meetings.',
             pills: ['Should / Have to / Mustn\'t', 'Will / Going to', 'Future Agendas'],
             photo: 'photo-1506784983877-45594efa4cbe',
             live: false
           },
           {
             code: 'BF-U10',
+            cefr: 'A2.2',
             title: 'Career Experience & Track Record',
-            lessons: '2 Lessons',
+            lessons: '2 Lessons + Case',
+            caseLabel: 'Case Studio',
             desc: 'Present professional experience in interviews and shift smoothly from highlights to specific past stories.',
             pills: ['Present Perfect (ever/never)', 'Perfect vs. Past Simple'],
             photo: 'photo-1573497019940-1c28c88b4f3e',
@@ -591,60 +661,73 @@
       },
       {
         id: 's3',
-        title: 'Stage 3 · Diplomacy & Strategy',
-        cefr: 'Units 11–16 · Bridge to Executive',
+        title: 'Stage 3 · Professional Bridge',
+        cefr: 'B1.1–B1.2 → B1+',
+        meta: 'U11–U16 · 17 lessons + 5 Case Studios · Capstone',
         units: [
           {
             code: 'BF-U11',
+            cefr: 'B1.1',
             title: 'Incident Context & Legacy Habits',
-            lessons: '2 Lessons',
-            desc: 'Reconstruct interrupted events during operational incidents and contrast past workflows with today.',
+            lessons: '2 Lessons + Case',
+            caseLabel: 'Case Studio',
+            desc: 'Reconstruct a supplier delay with When the Supplier Missed the Deadline, debrief it in The Supplier Delay Debrief, and contrast past workflows with today.',
             pills: ['Past Continuous vs. Simple', '-ed / -ing Adjectives', 'Used to'],
             photo: 'photo-1519389950473-47ba0277781c',
             live: false
           },
           {
             code: 'BF-U12',
+            cefr: 'B1.1',
             title: 'Project Duration & Milestones',
-            lessons: '2 Lessons',
-            desc: 'Track tenure, ongoing account ownership, and deliverables that are already complete or still pending.',
+            lessons: '2 Lessons + Case',
+            caseLabel: 'Case Studio',
+            desc: 'Track tenure, ongoing account ownership, deliverable status, and short internal follow-up messages.',
             pills: ['For / Since', 'Already / Yet / Just'],
             photo: 'photo-1531403009284-440f080d1e12',
             live: false
           },
           {
             code: 'BF-U13',
-            title: 'Workplace Diplomacy & Precision',
-            lessons: '2 Lessons',
-            desc: 'Ask sensitive questions diplomatically and define key clients, contacts, and systems with precision.',
-            pills: ['Indirect Questions', 'Defining Relative Clauses'],
+            cefr: 'B1.1',
+            title: 'Contingencies & Verb Patterns',
+            lessons: '2 Lessons + Case',
+            caseLabel: 'Case Studio',
+            desc: 'Negotiate company policy with Zero and First Conditional, state opinions, and choose gerund or infinitive patterns.',
+            pills: ['Zero & First Conditional', 'Verb Patterns', 'Policy Negotiation'],
             photo: 'photo-1551836022-d5d88e9218df',
             live: false
           },
           {
             code: 'BF-U14',
-            title: 'Strategic Choices & Hypotheticals',
-            lessons: '2 Lessons',
-            desc: 'Discuss operational trade-offs, avoid common pitfalls, and propose hypothetical budget or team scenarios.',
-            pills: ['Verb Patterns (-ing / to)', 'Second Conditional'],
+            cefr: 'B1.1–B1.2',
+            title: 'Workplace Diplomacy & Precision',
+            lessons: '4 Lessons + Case',
+            caseLabel: 'Case Studio',
+            desc: 'Ask indirect questions, define contacts with relative clauses, make polite Could you / Would you requests, and write to the client.',
+            pills: ['Indirect Questions', 'Relative Clauses', 'Could you / Would you', 'Workplace Email'],
             photo: 'photo-1553877522-43269d4ea984',
             live: false
           },
           {
             code: 'BF-U15',
-            title: 'Meetings, Processes & Outsourcing',
-            lessons: '3 Lessons',
-            desc: 'Summarize leadership decisions, explain how operations run, and coordinate outsourced services.',
-            pills: ['Reported Speech', 'Passive Voice', 'Causatives'],
+            cefr: 'B1.2',
+            title: 'Meetings, Precision & Clarification',
+            lessons: '4 Lessons + Case',
+            caseLabel: 'Case Studio',
+            desc: 'Confirm figures, percentages, and trends, clarify meaning, recommend with evidence, and run a meeting or present an update.',
+            pills: ['Question Tags', 'Numbers & Trends', 'Clarification', 'Meetings & Presentations'],
             photo: 'photo-1542744173-8e7e53415bb0',
             live: false
           },
           {
             code: 'BF-U16',
-            title: 'Deduction, Verification & Executive Bridge',
-            lessons: '3 Lessons',
-            desc: 'Draw evidence-based conclusions, confirm agreements, soften difficult updates, and complete the Capstone review.',
-            pills: ['Deduction Modals', 'Question Tags', 'Intro Hedging'],
+            cefr: 'B1.2 → B1+',
+            title: 'Executive Bridge',
+            lessons: '3 Lessons · Capstone',
+            caseLabel: 'Capstone',
+            desc: 'Write notes, summaries, and voicemail memos, prepare for a job interview, and complete the Capstone operations review.',
+            pills: ['Notes & Summaries', 'Job Interview', 'Capstone'],
             photo: 'photo-1507679799987-c73779587ccf',
             live: false
           }
@@ -665,7 +748,10 @@
           <section class="stage-section ${hidden ? 'is-hidden' : ''}">
             <div class="stage-heading">
               <h2>${stage.title}</h2>
-              <span>${stage.cefr}</span>
+              <div class="stage-meta">
+                <span class="cefr-chip">${stage.cefr}</span>
+                <span>${stage.meta}</span>
+              </div>
             </div>
             <div class="units-grid">
               ${stage.units.map(u => {
@@ -675,6 +761,7 @@
                     <div class="card-visual">
                       <img class="card-photo" src="https://images.unsplash.com/${u.photo}?auto=format&fit=crop&w=800&q=80" alt="${u.title}">
                       <div class="card-visual-gradient"></div>
+                      <span class="cefr-badge font-mono">${u.cefr}</span>
                       <div class="card-badges">
                         <span class="unit-code font-mono">${u.code}</span>
                         <span class="unit-count font-mono">${u.lessons}</span>
@@ -685,6 +772,7 @@
                         <h3 class="unit-title">${u.title}</h3>
                         <p class="unit-desc">${u.desc}</p>
                         <div class="unit-pills">
+                          ${u.caseLabel ? `<span class="pill case-pill">${u.caseLabel}</span>` : ''}
                           ${u.pills.map(p => `<span class="pill">${p}</span>`).join('')}
                         </div>
                       </div>
@@ -719,6 +807,8 @@
       const isExplore = currentMode === 'explore';
       document.getElementById('bfSwitchExp').classList.toggle('active', !isExplore);
       document.getElementById('bfSwitchExpl').classList.toggle('active', isExplore);
+      document.getElementById('bfSwitchExp').setAttribute('aria-selected', isExplore ? 'false' : 'true');
+      document.getElementById('bfSwitchExpl').setAttribute('aria-selected', isExplore ? 'true' : 'false');
       renderStages();
     }
 
