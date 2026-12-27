@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BF-U04-L02 · The Client Business Lunch | English Hub · L&amp;D Studio</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="../../../assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-950:#071527; --navy-900:#001F54; --navy-800:#0B2545; --navy-700:#133E68;
+      --teal-800:#0F766E; --teal-700:#007A87; --teal-500:#14B8A6; --teal-300:#4DD0E1; --teal-50:#F0FDFA;
+      --gold-600:#B57C00; --gold-500:#D4A843; --gold-400:#E5A922; --gold-100:#FEF8EB; --gold-border:rgba(212,168,67,.35);
+      --white:#fff; --slate-50:#F8FAFC; --slate-100:#F1F5F9; --slate-200:#E2E8F0; --slate-300:#CBD5E1; --slate-500:#64748B; --slate-600:#475569; --slate-700:#334155; --slate-900:#0A192F;
+      --danger-600:#DC2626; --danger-50:#FEF2F2;
+      --radius-sm:8px; --radius-md:12px; --radius-lg:18px; --radius-full:9999px;
+      --shadow-sm:0 2px 6px rgba(10,25,47,.05); --shadow-md:0 10px 26px -6px rgba(10,25,47,.09);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--slate-50);color:var(--slate-900);line-height:1.6;min-height:100vh;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+    [hidden]{display:none!important}
+    button,input,textarea{font:inherit}
+    img{max-width:100%;display:block}
+    .font-mono{font-family:'IBM Plex Mono',monospace}
+    .svg-ico{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+    .site-header{background:var(--navy-950);border-bottom:1px solid var(--gold-border);color:var(--white);position:sticky;top:0;z-index:40}
+    .header-inner{max-width:1120px;margin:0 auto;padding:0 24px;min-height:68px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+    .brand-lockup{display:inline-flex;align-items:center;gap:14px;text-decoration:none;color:inherit;min-width:0}
+    .brand-logo-wrap{display:inline-flex;align-items:center;height:46px;overflow:hidden;flex-shrink:0}
+    .brand-logo-white{height:84px;width:auto;object-fit:contain;margin:-19px 0;display:block}
+    .brand-divider{width:1px;height:20px;background:rgba(255,255,255,.18)}
+    .brand-course-label{font-size:13px;font-weight:600;color:var(--slate-200);white-space:nowrap}
+    .header-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+    .header-action{background:none;border:0;padding:4px 0;cursor:pointer;color:var(--slate-200);font-size:13px;font-weight:600;min-height:44px;white-space:nowrap}
+    .header-action.teacher{color:var(--gold-500);font-weight:700}
+    .header-action.teacher.active{color:var(--teal-300)}
+    .page-container{max-width:1120px;width:100%;margin:0 auto;padding:28px 24px 56px;flex:1}
+    .hero{min-height:215px;border-radius:var(--radius-lg);overflow:hidden;display:flex;align-items:flex-end;padding:36px 40px;margin-bottom:22px;position:relative;background:var(--navy-900);color:var(--white);border:1px solid var(--gold-border);box-shadow:var(--shadow-md)}
+    .hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(120deg,rgba(7,21,39,.94),rgba(0,31,84,.72) 55%,rgba(19,62,104,.38)),url('img/hero-business-lunch.jpg');background-position:center 46%;background-size:cover;z-index:0}
+    .hero-content{position:relative;z-index:1;max-width:780px}
+    .hero-kicker{font-family:'IBM Plex Mono',monospace;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal-300);margin-bottom:8px}
+    .hero h1{font-size:clamp(1.7rem,3.2vw,2.4rem);line-height:1.18;font-weight:800;margin:0 0 10px}
+    .hero h1 span{color:var(--gold-500)}
+    .hero p{color:var(--slate-200);font-size:.98rem;max-width:64ch}
+    .module-nav{display:flex;gap:4px;background:var(--slate-100);border:1px solid var(--slate-200);padding:5px;border-radius:var(--radius-md);margin-bottom:12px;overflow-x:auto;position:sticky;top:76px;z-index:30}
+    .module-tab{flex:1 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:7px;background:transparent;border:1px solid transparent;border-radius:var(--radius-sm);padding:10px 12px;font-size:.84rem;font-weight:600;color:var(--slate-600);cursor:pointer;white-space:nowrap;min-height:44px}
+    .module-tab .tab-num{font-family:'IBM Plex Mono',monospace;font-size:.74rem;font-weight:700;color:var(--slate-500)}
+    .module-tab.active{background:#fff;color:var(--navy-900);box-shadow:var(--shadow-sm);border-color:var(--slate-200);font-weight:700}
+    .module-tab.active .tab-num{color:var(--teal-700)}
+    .audio-status{font-family:'IBM Plex Mono',monospace;font-size:.75rem;color:var(--gold-600);font-weight:600;min-height:20px;margin-bottom:12px}
+    .section-card{background:#fff;border:1px solid var(--slate-200);border-radius:18px;padding:30px;box-shadow:var(--shadow-sm);margin-bottom:20px}
+    .section-kicker{font-family:'IBM Plex Mono',monospace;font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal-700);margin-bottom:6px}
+    .section-title{font-size:1.42rem;font-weight:800;color:var(--navy-900);line-height:1.25;margin-bottom:4px}
+    .section-lead{font-size:.94rem;color:var(--slate-600);margin-bottom:18px}
+    .teacher-note{display:none;background:var(--gold-100);border:1px solid var(--gold-border);border-radius:var(--radius-md);padding:14px 16px;margin-bottom:18px;font-size:.85rem;color:var(--slate-700)}
+    body.teacher-on .teacher-note{display:block}
+    .teacher-bar{display:none;background:var(--navy-950);color:#fff;border:1px solid var(--gold-border);border-radius:var(--radius-md);padding:12px 16px;margin-bottom:16px;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+    body.teacher-on .teacher-bar{display:flex}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border-radius:8px;font-size:.86rem;font-weight:700;padding:10px 16px;border:1px solid transparent;cursor:pointer;text-decoration:none;background:#fff;color:var(--navy-900)}
+    .btn-primary{background:var(--navy-900);color:#fff}
+    .btn-teal{background:var(--teal-700);color:#fff}
+    .btn-outline{border-color:var(--slate-300)}
+    .btn-gold{background:var(--gold-500);color:var(--navy-950)}
+    .btn-row,.step-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:20px}
+    .audio-btn{display:inline-flex;align-items:center;gap:6px;background:var(--teal-50);color:var(--teal-800);border:1px solid rgba(15,118,110,.25);border-radius:var(--radius-full);padding:6px 12px;font-size:.78rem;font-weight:700;cursor:pointer;min-height:36px}
+    .choice-btn{background:#fff;border:1px solid var(--slate-300);border-radius:var(--radius-full);padding:8px 14px;font-size:.85rem;font-weight:600;color:var(--slate-700);cursor:pointer}
+    .choice-btn.selected{background:var(--navy-900);color:#fff;border-color:var(--navy-900)}
+    .fb{font-weight:800;margin-left:8px}
+    .fb.ok{color:var(--teal-800)} .fb.bad{color:var(--danger-600)}
+    .seq-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    .photo{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;background:var(--slate-100)}
+    .object-photo{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:#f7f5f0}
+    .prompt-list{display:grid;gap:10px;margin-top:16px}
+    .prompt-item{background:var(--slate-50);border:1px solid var(--slate-200);border-radius:8px;padding:12px 14px;font-weight:600;color:var(--navy-900)}
+    .flip-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-bottom:20px}
+    .flip-card{perspective:800px;height:210px;cursor:pointer}
+    .flip-inner{position:relative;width:100%;height:100%;transition:transform .35s ease;transform-style:preserve-3d}
+    .flip-card.is-flipped .flip-inner{transform:rotateY(180deg)}
+    .flip-face{position:absolute;inset:0;backface-visibility:hidden;border:1px solid var(--slate-200);border-radius:12px;padding:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:#fff;text-align:center}
+    .flip-back{transform:rotateY(180deg);background:var(--teal-50);border-color:var(--teal-700)}
+    .flip-word{font-size:1.05rem;font-weight:800;color:var(--navy-900)}
+    .map-photo{width:100%;border-radius:12px;border:1px solid var(--slate-200);margin-bottom:12px}
+    .map-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:0 0 16px}
+    .map-item{border:1px solid var(--slate-200);border-radius:12px;overflow:hidden;background:#fff;text-align:center}
+    .map-item img{width:100%;aspect-ratio:4/3;object-fit:cover}
+    .map-item span{display:block;padding:8px;font-size:.8rem;font-weight:700;color:var(--navy-900)}
+    .weather-strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:0 0 18px}
+    .place-card{width:min(100%,220px);margin:0 auto 14px;border:1px solid var(--slate-200);border-radius:12px;overflow:hidden;background:#fff;cursor:grab}
+    .place-card img{width:100%;aspect-ratio:4/3;object-fit:cover}
+    .zone-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+    .zone-card{border:1px solid var(--slate-200);border-radius:12px;overflow:hidden;background:#fff;cursor:pointer;padding:0}
+    .zone-card img{width:100%;aspect-ratio:4/3;object-fit:cover}
+    .zone-card.selected{outline:3px solid var(--teal-700)}
+    .q-block{background:var(--slate-50);border:1px solid var(--slate-200);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+    .q-stem{font-weight:700;color:var(--navy-900);margin-bottom:8px}
+    .choices-wrap{display:flex;gap:8px;flex-wrap:wrap}
+    .people{display:grid;grid-template-columns:repeat(2,minmax(0,320px));gap:14px;margin-bottom:16px;justify-content:start}
+    .person{background:var(--slate-50);border:1px solid var(--slate-200);border-radius:12px;overflow:hidden}
+    .person img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 18%;display:block;background:var(--slate-100)}
+    .person div{padding:10px 12px;font-weight:700;color:var(--navy-900)}
+    .listen-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(240px,.9fr);gap:16px;align-items:start;margin-bottom:16px}
+    .audio-row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}
+    .transcript-box{display:none;background:var(--slate-50);border:1px solid var(--slate-200);border-radius:12px;padding:16px;margin-top:16px}
+    .transcript-box.open{display:block}
+    .notice-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-bottom:16px}
+    .notice-item{background:var(--teal-50);border:1px solid rgba(15,118,110,.25);border-radius:8px;padding:12px 14px;font-weight:700;color:var(--navy-900)}
+    .grammar-table{width:100%;border-collapse:collapse;font-size:.88rem;margin-bottom:16px}
+    .grammar-table th,.grammar-table td{border:1px solid var(--slate-200);padding:10px 12px;text-align:left;vertical-align:top}
+    .grammar-table th{background:var(--navy-950);color:#fff;font-family:'IBM Plex Mono',monospace;font-size:.78rem}
+    .look-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+    .look-card{border:1px solid var(--slate-200);border-radius:12px;overflow:hidden;background:#fff}
+    .look-card img{width:100%;aspect-ratio:4/3;object-fit:cover}
+    .look-card p{padding:10px 12px;font-weight:700;color:var(--navy-900);font-size:.88rem}
+    .num-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:16px}
+    .num-chip{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--slate-200);border-radius:10px;padding:8px 10px;background:#fff;font-weight:700;color:var(--navy-900)}
+    .sound-focus{background:var(--navy-950);color:#fff;border:1px solid var(--gold-border);border-radius:12px;padding:18px;margin-top:18px}
+    .sound-focus h3{color:var(--gold-400);font-family:'IBM Plex Mono',monospace;font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px}
+    .sf-row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:8px 0;border-top:1px solid rgba(255,255,255,.12)}
+    .sf-row:first-of-type{border-top:none}
+    .echo-grid,.spot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+    .echo-card{background:var(--slate-50);border:1px solid var(--slate-200);border-radius:12px;padding:14px}
+    .moment-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+    .moment-card{border:1px solid var(--slate-200);border-radius:12px;overflow:hidden;background:#fff;cursor:pointer;padding:0}
+    .moment-card img{width:100%;aspect-ratio:16/10;object-fit:cover}
+    .moment-card.selected{outline:3px solid var(--teal-700)}
+    .lunch-table{display:grid;grid-template-columns:minmax(180px,.7fr) minmax(220px,.9fr) minmax(240px,1.1fr);gap:14px;align-items:start}
+    .panel{border:1px solid var(--slate-200);border-radius:12px;overflow:hidden;background:#fff}
+    .panel img{width:100%;aspect-ratio:16/10;object-fit:cover}
+    .panel img.menu-board,img.menu-board{aspect-ratio:auto;object-fit:contain;height:auto;width:100%;background:#f7f5f0}
+    .panel .panel-body{padding:12px 14px}
+    .panel h3{font-size:.95rem;color:var(--navy-900);margin-bottom:6px}
+    .taste-line{font-weight:600;color:var(--slate-700);font-size:.9rem}
+    .menu-board{width:100%;border-radius:12px;border:1px solid var(--slate-200)}
+    .checklist{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:14px}
+    .check-item{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--slate-200);border-radius:8px;padding:10px 12px;font-weight:600;color:var(--navy-900)}
+    .check-item .svg-ico{color:var(--teal-700)}
+    .cando{display:none;margin-top:18px}
+    .cando.open{display:block}
+    .cando-row{background:var(--slate-50);border:1px solid var(--slate-200);border-radius:10px;padding:12px;margin-bottom:10px}
+    .cando-row p{font-weight:700;color:var(--navy-900);margin-bottom:8px}
+    .text-input,textarea{width:100%;border:1px solid var(--slate-300);border-radius:8px;padding:8px 10px;background:#fff;color:var(--navy-900)}
+    .menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .menu-card{border:1px solid var(--slate-200);border-radius:14px;overflow:hidden;background:#fff}
+    .menu-card img{width:100%;height:160px;object-fit:cover}
+    .menu-card div{padding:16px}
+    .dialog{border:0;border-radius:16px;padding:0;max-width:420px;width:calc(100% - 32px)}
+    .dialog form{padding:24px}
+    .dialog::backdrop{background:rgba(7,21,39,.7)}
+    .studio-footer{background:var(--navy-950);border-top:1px solid var(--gold-border);color:var(--slate-200);padding:22px 24px;font-size:.82rem}
+    .footer-inner{max-width:1120px;margin:0 auto;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .footer-links{display:flex;gap:14px;flex-wrap:wrap}
+    .footer-links button{background:none;border:0;color:var(--slate-200);cursor:pointer;font-weight:600}
+    .key-panel{display:none;background:var(--gold-100);border:1px solid var(--gold-border);border-radius:14px;padding:18px;margin-bottom:16px}
+    body.key-on .key-panel{display:block}
+    .pair-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
+    .pair-item{border:1px solid var(--slate-200);border-radius:10px;overflow:hidden;background:#fff}
+    .pair-item img{width:100%;aspect-ratio:4/3;object-fit:cover}
+    .pair-item span{display:block;padding:8px 10px;font-weight:700;color:var(--navy-900);font-size:.86rem}
+    @media (max-width:900px){
+      .listen-layout,.lunch-table,.seq-grid,.zone-grid,.moment-grid,.weather-strip,.people,.menu-grid,.pair-row{grid-template-columns:1fr}
+      .people{grid-template-columns:minmax(0,360px)}
+      .header-inner,.page-container{padding-left:16px;padding-right:16px}
+      .hero{padding:28px 20px;min-height:190px}
+      .module-nav{top:108px}
+      .section-card{padding:20px}
+      .brand-course-label{display:none}
+    }
+    @media print{
+      .site-header,.studio-footer,.module-nav,.audio-status,.btn,.audio-btn,.no-print,.teacher-bar{display:none!important}
+      body{background:#fff}
+      .section-card{box-shadow:none;border:0;padding:0}
+      .hero{min-height:0;background:#fff!important;color:#000;border:0}
+      .hero::before{display:none}
+      .hero h1,.hero p{color:#000}
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-lockup" href="#menu" id="brandHome">
+        <span class="brand-logo-wrap"><img src="../../../assets/logo-white-lockup.webp" alt="L&amp;D Studio" class="brand-logo-white"></span>
+        <span class="brand-divider"></span>
+        <span class="brand-course-label">Business Foundations · U04</span>
+      </a>
+      <div class="header-actions">
+        <button class="header-action" id="studentBtn" type="button">Student · Guest</button>
+        <button class="header-action teacher" id="teacherBtn" type="button">Teacher's Version ↗</button>
+        <button class="header-action" id="menuBtn" type="button">← Back to Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <header class="hero">
+      <div class="hero-content">
+        <div class="hero-kicker">BF-U04-L02 · A1.2</div>
+        <h1>The Client <span>Business Lunch</span></h1>
+        <p>The client is here. It's sunny today.</p>
+      </div>
+    </header>
+
+    <div class="teacher-bar" id="teacherBar">
+      <span><strong>Teacher's Version</strong> · Private review copy.</span>
+      <button type="button" class="btn btn-gold" id="portalQuick">Teacher's Portal</button>
+    </div>
+
+    <nav class="module-nav" id="nav" aria-label="Lesson modules"></nav>
+    <div class="audio-status" id="audioStatus" aria-live="polite"></div>
+    <div id="view"></div>
+    <div class="step-footer no-print" id="moduleActions">
+      <button type="button" class="btn btn-outline" id="prev">← Previous</button>
+      <button type="button" class="btn btn-primary" id="next">Next →</button>
+    </div>
+  </main>
+
+  <footer class="studio-footer">
+    <div class="footer-inner">
+      <div>Learning &amp; Development Studio · Educate • Design • Grow<br>English Hub · The Client Business Lunch (BF-U04)</div>
+      <div class="footer-links">
+        <button type="button" id="experienceLink">Experience</button>
+        <button type="button" id="exploreLink">Explore</button>
+        <button type="button" id="portalLink">Teacher's Portal &amp; Printable Version ↗</button>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="dialog" id="studentDialog">
+    <form method="dialog">
+      <h2>Welcome</h2>
+      <p>What's your name?</p>
+      <label for="studentInput">Name</label>
+      <input id="studentInput" maxlength="28" autocomplete="off" class="text-input" style="margin:8px 0 14px">
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" id="saveName">Continue</button>
+        <button class="btn btn-outline" value="cancel">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="dialog" id="teacherDialog">
+    <form method="dialog">
+      <h2>Teacher's Version</h2>
+      <p>Enter your teacher PIN to continue.</p>
+      <label for="pin">Teacher PIN</label>
+      <input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="12" class="text-input" style="margin:8px 0">
+      <div id="pinFeedback" class="fb bad" role="status"></div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" id="unlock">Open</button>
+        <button class="btn btn-outline" value="cancel">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <audio id="player" preload="none"></audio>
+
+  <script>
+  (function () {
+    const TEACHER_PIN_HASHES = ['d21f960d', '745058e0'];
+    const titles = ['Warm-up','Vocabulary','Listening','Key Formulas','Grammar','Speaking','Exit Ticket'];
+    const $ = (id) => document.getElementById(id);
+    const player = $('player');
+    let view = 'menu';
+    let teacher = false;
+    let goal = 'menu';
+    let transcriptOpen = false;
+    let spokenDone = false;
+    let listenAnswers = {};
+    let placeIndex = 0;
+    let placeScore = 0;
+    let lineIndex = 0;
+    let lineScore = 0;
+    let clientIndex = 0;
+
+    function isValidPin(pin) {
+      let h = 2166136261;
+      for (let i = 0; i < pin.length; i++) { h ^= pin.charCodeAt(i); h = Math.imul(h, 16777619); }
+      return TEACHER_PIN_HASHES.includes((h >>> 0).toString(16));
+    }
+
+    function stopAudio() {
+      player.pause();
+      player.removeAttribute('src');
+      player.load();
+      $('audioStatus').textContent = '';
+    }
+    function playAudio(src) {
+      stopAudio();
+      player.src = src;
+      $('audioStatus').textContent = 'Playing…';
+      player.play().catch(function () { $('audioStatus').textContent = 'Tap Play again.'; });
+    }
+    player.addEventListener('ended', function () { $('audioStatus').textContent = ''; });
+    player.addEventListener('error', function () { $('audioStatus').textContent = 'Audio unavailable.'; });
+
+    function studentName() {
+      return ($('studentInput').value || '').trim().slice(0, 28);
+    }
+    function setStudentPill() {
+      const n = studentName();
+      $('studentBtn').textContent = 'Student · ' + (n || 'Guest');
+    }
+
+    const notes = {
+      m01: `<strong>01 · Warm-up</strong><p><strong>Propósito:</strong> activar <em>there is</em>, <em>Do/Does</em> y los gustos de L01, y abrir la comida de negocios, sin enseñar todavía las fórmulas corteses, el clima ni los precios.</p><p><strong>Do:</strong> 1. Mostrar las tres fotos en orden. 2. Dar tiempo de mirar. 3. Una pregunta a la vez. 4. Pedir que señale la foto. 5. No modelar <em>I would like…</em> ni <em>Would you like…?</em> todavía.</p><p><strong>Say:</strong> Look at the photos. Is Lucía at the restaurant? What does Fernanda like?</p><p><strong>Check:</strong> acepta señalar o <em>Yes, she is. / Yes, there is.</em> En la 3 y la 4, acepta <em>Chicken soup.</em> y <em>No, she doesn't.</em></p><p><strong>Transition:</strong> Look at the menu. Look at the words.</p><p><strong>Si se atasca:</strong> señalar la foto correspondiente. <strong>Si termina rápido:</strong> preguntar <em>Do you like chicken soup?</em> y aceptar <em>Yes, I do. / No, I don't.</em></p><p><strong>Error probable:</strong> <em>Yes, she like.</em> No corregirlo todavía; se retoma en 05.</p><p><strong>Señal de paso:</strong> señala la mesa y dice qué le gusta a Fernanda.</p>`,
+      m02: `<strong>02 · Vocabulary</strong><p><strong>Propósito:</strong> presentar el vocabulario nuevo del menú y del clima.</p><p><strong>Do:</strong> 1. Abrir una tarjeta. 2. Audio. 3. Repetición. 4. Mapa del menú y franja del clima. 5. Listen and place. 6. El alumno dice la palabra.</p><p><strong>Say:</strong> This is the menu. Listen. Repeat. This is chicken soup.</p><p><strong>Check:</strong> la zona sale de lo que se oye y de la foto, no de una palabra escrita en la ficha. Las zonas no llevan etiqueta escrita.</p><p><strong>Transition:</strong> Now listen to Lucía and Fernanda.</p><p><strong>Si se atasca:</strong> volver a la foto y al audio. <strong>Si termina rápido:</strong> pedir que nombre una bebida y un platillo más del mapa.</p><p><strong>Error probable:</strong> confundir <em>lime water</em> con <em>hibiscus water</em>. Volver a las dos fotos.</p><p><strong>Señal de paso:</strong> coloca al menos seis de las ocho fichas y dice la palabra.</p><p><strong>Significados:</strong> menu = menú; bill = cuenta; total = total; chicken soup = sopa de pollo; grilled chicken = pollo a la parrilla; lime water = agua de limón; cheese quesadilla = quesadilla de queso; chicken salad = ensalada de pollo; fish fillet = filete de pescado; hibiscus water = agua de jamaica; orange juice = jugo de naranja; flan = flan; sunny = soleado; cloudy = nublado; rainy = lluvioso; hot = caluroso; cold = frío; budget = presupuesto.</p><p>Claves Listen and place: V1 plato · V2 vaso · V3 postre · V4 ventana · V5 plato · V6 vaso · V7 ventana · V8 plato.</p>`,
+      m03: `<strong>03 · Listening</strong><p><strong>Propósito:</strong> encontrar en uso el clima, el apoyo, el ofrecimiento, el pedido cortés y el total.</p><p><strong>Do:</strong> 1. Mostrar a Lucía y Fernanda, con el encuadre 4:5. 2. Reproducir sin transcripción. 3. Responder. 4. Submit. 5. Abrir la transcripción y señalar los chunks, sin explicar <em>would</em>, <em>could</em> ni <em>let</em>.</p><p><strong>Say:</strong> Listen. What does Fernanda want to eat?</p><p><strong>Check:</strong> Q5 usa <em>does</em>, que es [P]. Q8 se verifica contra el menú: 45 + 25 = 70.</p><p><strong>Transition:</strong> You heard the lunch. Now use the words.</p><p><strong>Si se atasca:</strong> repetir el audio de esa pregunta. <strong>Si termina rápido:</strong> pedir que diga en voz alta la frase de clima de 03A.</p><p><strong>Error probable:</strong> sumar mal el total o elegir el precio de un solo artículo.</p><p><strong>Señal de paso:</strong> responde con la fuente oída y puede señalar <em>Would you like…?</em> o <em>I would like…</em> en la transcripción.</p><p>Claves: Q1 Yes, it is. · Q2 the menu · Q3 chicken soup · Q4 lime water · Q5 Yes, she does. · Q6 45 pesos · Q7 25 pesos · Q8 70 pesos.</p>`,
+      m04: `<strong>04 · Key Formulas</strong><p><strong>Propósito:</strong> practicar los 4 chunks como bloques, en el orden de la comida.</p><p><strong>Do:</strong> 1. Recordar el momento de 03. 2. Reproducir la línea. 3. El alumno la coloca. 4. Echo Check: el alumno dice la fórmula. 5. No desglosar <em>would</em>, <em>could</em> ni <em>let</em>.</p><p><strong>Say:</strong> Listen. Where is this? Say it.</p><p><strong>Check:</strong> <em>Would you like…?</em> es ofrecer. <em>I would like…</em> y <em>Could I get…?</em> son pedir. Se distinguen por quién habla y para qué, no por una regla modal.</p><p><strong>Transition:</strong> Now look at the menu and the prices.</p><p><strong>Si se atasca:</strong> repetir el fragmento de 03. <strong>Si termina rápido:</strong> cambiar el platillo del eco a <em>grilled chicken</em>.</p><p><strong>Error probable:</strong> usar <em>Would you like…?</em> para pedir para sí. Modelar <em>I would like…</em>.</p><p><strong>Señal de paso:</strong> coloca al menos tres líneas y produce al menos tres de los cuatro chunks.</p><p>Claves Lunch Line: S1 llegada · S2 ofrecimiento · S3 pedido · S4 pedido. Echo: Let me help you. / Would you like the chicken soup? / I would like the chicken soup. / Could I get the lime water?</p>`,
+      m05: `<strong>05 · Grammar</strong><p><strong>Propósito:</strong> organizar las fórmulas como bloques y reparar errores fosilizados de transferencia: <em>be</em> delante de la fórmula o del verbo, falta de <em>it</em> en el clima, y traducción de “¿Cuánto cuesta?” como “How much is cost?”.</p><p><strong>Do:</strong> 1. Notice. 2. Cuadro. 3. Números 21–100 en voz alta, decenas y combinaciones. 4. Read the menu. Say the total. 5. Calibración: decir la forma fosilizada una vez, esperar la reparación, confirmar con la foto o el menú. 6. Sound Focus.</p><p><strong>Say:</strong> Look at the menu. How much is it? Say the total.</p><p><strong>Check:</strong> <em>I would like</em>, no <em>I am would like</em>. <em>It's sunny today</em>, no <em>Is sunny today</em>. <em>How much is it?</em>, no <em>How much is cost?</em>. El total coincide con el menú.</p><p><strong>Calibración oral (solo docente):</strong> C1 I am would like the grilled chicken. → I would like the grilled chicken. · C2 Is sunny today. → It's sunny today. · C3 How much is cost? → How much is it? · C4 It cost 70 pesos. → It's 70 pesos. · C5 I am like the chicken soup. → I like the chicken soup.</p><p><strong>Transition:</strong> Now host a client at the table.</p><p><strong>Si se atasca:</strong> señalar los dos precios y dar el inicio <em>It's…</em> <strong>Si termina rápido:</strong> un total más, chicken soup + flan = 75 pesos.</p><p><strong>Error probable:</strong> los de la tabla de calibración, y decir el número en español.</p><p><strong>Señal de paso:</strong> dice al menos tres totales correctos y repara al menos dos de las cinco calibraciones.</p><p><strong>CCQ:</strong> ¿<em>Would you like…?</em> lo dice quien ofrece o quien pide? Quien ofrece. ¿De dónde sale el total? Del menú.</p><p>Claves: G1 It's 70 pesos. · G2 It's 90 pesos. · G3 It's 90 pesos. · G4 It's 85 pesos. · G5 It's 100 pesos. · G6 It's rainy today. · G7 Would you like the grilled chicken? · G8 I would like the flan. / Could I get the flan?</p>`,
+      m06: `<strong>06 · Speaking</strong><p><strong>Propósito:</strong> atender la comida en voz alta: clima, oferta según el gusto, pedido cortés y total desde el menú.</p><p><strong>Do:</strong> 1. El alumno pulsa Next client. 2. Mira la ventana, la tarjeta de gustos y el menú. 3. Dice el clima. 4. Ofrece. 5. El docente pide como el cliente. 6. El alumno confirma el total. 7. Otro cliente.</p><p><strong>Say:</strong> Look at the window. Look at the client. What do you offer? Say the total.</p><p><strong>Check:</strong> la oferta respeta la tarjeta de gustos. El total coincide con el menú. Reparar <em>I am would like</em>, <em>Is sunny today</em> y <em>How much is cost?</em> si aparecen.</p><p><strong>Transition:</strong> Now host one client yourself.</p><p><strong>Si se atasca:</strong> apoyo B, señalar la ventana o los dos precios sin decir la frase. <strong>Si termina rápido:</strong> otro cliente, y pedir que el alumno también pida algo para sí.</p><p><strong>Error probable:</strong> ofrecer lo que el cliente no quiere, o decir el precio de un solo artículo como total.</p><p><strong>Señal de paso:</strong> dice el clima, ofrece según el gusto y confirma un total correcto.</p><p>Sin tarjetas A/B. Claves: 1 Fernanda · sunny · chicken soup + lime water = 70 · 2 Ricardo · cloudy · grilled chicken + hibiscus water = 90 · 3 Daniela · rainy · cheese quesadilla + orange juice = 90 · 4 Óscar · hot · chicken salad + lime water = 85 · 5 Patricia · cold · fish fillet + lime water = 100 · 6 Javier · sunny · chicken soup + flan = 75.</p>`,
+      m07: `<strong>07 · Exit Ticket</strong><p><strong>Propósito:</strong> micro-producción oral nueva antes del Can-Do.</p><p><strong>Do:</strong> 1. Mostrar la mesa final. 2. El alumno habla sin leer un modelo. 3. Decir el pedido de Mariana. 4. Registrar evidencia por dimensión. 5. Abrir Can-Do. 6. Ofrecer Explore.</p><p><strong>Say:</strong> A new client is here. Say the weather. Offer a dish. Say the total.</p><p><strong>Check:</strong> clima con <em>It's</em>, oferta según el gusto, total 95 pesos, fórmula de precio. El botón no demuestra desempeño.</p><p><strong>Transition:</strong> Take the same lunch to Explore.</p><p><strong>Si se atasca:</strong> señalar la ventana o los dos precios. <strong>Si termina rápido:</strong> pedir que ofrezca también una bebida.</p><p><strong>Error probable:</strong> leer notas en lugar de hablar, o sumar mal.</p><p><strong>Señal de paso:</strong> dice el clima, ofrece y confirma 95 pesos en voz alta.</p><p>Clave docente: grilled chicken 65 + flan 30 = 95 pesos. Mariana likes grilled chicken. She doesn't like chicken soup. It's cloudy today.</p>`
+    };
+
+    const vocab = [
+      ['menu','img/menu.jpg','audio/bf_u04_l02_vocab_01.mp3'],
+      ['bill','img/bill.jpg','audio/bf_u04_l02_vocab_02.mp3'],
+      ['total','img/total.jpg','audio/bf_u04_l02_vocab_03.mp3'],
+      ['chicken soup','img/chicken-soup.jpg','audio/bf_u04_l02_vocab_04.mp3'],
+      ['grilled chicken','img/grilled-chicken.jpg','audio/bf_u04_l02_vocab_05.mp3'],
+      ['lime water','img/lime-water.jpg','audio/bf_u04_l02_vocab_06.mp3']
+    ];
+    const menuMap = [
+      ['cheese quesadilla','img/cheese-quesadilla.jpg','audio/bf_u04_l02_vocab_07.mp3'],
+      ['chicken salad','img/chicken-salad.jpg','audio/bf_u04_l02_vocab_08.mp3'],
+      ['fish fillet','img/fish-fillet.jpg','audio/bf_u04_l02_vocab_09.mp3'],
+      ['hibiscus water','img/hibiscus-water.jpg','audio/bf_u04_l02_vocab_10.mp3'],
+      ['orange juice','img/orange-juice.jpg','audio/bf_u04_l02_vocab_11.mp3'],
+      ['flan','img/flan.jpg','audio/bf_u04_l02_vocab_12.mp3']
+    ];
+    const weather = [
+      ['sunny','img/weather-sunny.jpg','audio/bf_u04_l02_vocab_13.mp3'],
+      ['cloudy','img/weather-cloudy.jpg','audio/bf_u04_l02_vocab_14.mp3'],
+      ['rainy','img/weather-rainy.jpg','audio/bf_u04_l02_vocab_15.mp3'],
+      ['hot','img/weather-hot.jpg','audio/bf_u04_l02_vocab_16.mp3'],
+      ['cold','img/weather-cold.jpg','audio/bf_u04_l02_vocab_17.mp3']
+    ];
+    const zones = [
+      ['plate','img/zone-plate.jpg'],
+      ['glass','img/zone-glass.jpg'],
+      ['dessert','img/zone-dessert.jpg'],
+      ['window','img/zone-window.jpg']
+    ];
+    const placeItems = [
+      { audio:'audio/bf_u04_l02_vocab_07.mp3', img:'img/cheese-quesadilla.jpg', key:'plate' },
+      { audio:'audio/bf_u04_l02_vocab_10.mp3', img:'img/hibiscus-water.jpg', key:'glass' },
+      { audio:'audio/bf_u04_l02_vocab_12.mp3', img:'img/flan.jpg', key:'dessert' },
+      { audio:'audio/bf_u04_l02_vocab_15.mp3', img:'img/weather-rainy.jpg', key:'window' },
+      { audio:'audio/bf_u04_l02_vocab_08.mp3', img:'img/chicken-salad.jpg', key:'plate' },
+      { audio:'audio/bf_u04_l02_vocab_11.mp3', img:'img/orange-juice.jpg', key:'glass' },
+      { audio:'audio/bf_u04_l02_vocab_13.mp3', img:'img/weather-sunny.jpg', key:'window' },
+      { audio:'audio/bf_u04_l02_vocab_09.mp3', img:'img/fish-fillet.jpg', key:'plate' }
+    ];
+    const listenQs = [
+      ['Q1','In 03A, is it sunny?',['Yes, it is.','No, it isn\'t.'],'Yes, it is.'],
+      ['Q2','What does Lucía give Fernanda in 03A?',['the menu','the bill'],'the menu'],
+      ['Q3','What does Fernanda want to eat in 03B?',['chicken soup','grilled chicken','fish fillet'],'chicken soup'],
+      ['Q4','What does Fernanda prefer to drink?',['lime water','hibiscus water','orange juice'],'lime water'],
+      ['Q5','Does Lucía say yes to the lime water?',['Yes, she does.','No, she doesn\'t.'],'Yes, she does.'],
+      ['Q6','What is the price of the chicken soup?',['45 pesos','65 pesos','25 pesos'],'45 pesos'],
+      ['Q7','What is the price of the lime water?',['25 pesos','35 pesos','45 pesos'],'25 pesos']
+    ];
+    const lunchLines = [
+      { id:'S1', audio:'audio/bf_u04_l02_03a_4.mp3', key:'arrival' },
+      { id:'S2', audio:'audio/bf_u04_l02_03b_1.mp3', key:'offer' },
+      { id:'S3', audio:'audio/bf_u04_l02_03b_2.mp3', key:'order' },
+      { id:'S4', audio:'audio/bf_u04_l02_echo_04.mp3', key:'order' }
+    ];
+    const moments = [
+      ['arrival','img/lunch-arrival.jpg'],
+      ['offer','img/lunch-offer.jpg'],
+      ['order','img/lunch-order.jpg']
+    ];
+    const numbers = [
+      ['30','thirty','audio/bf_u04_l02_num_01.mp3'],
+      ['40','forty','audio/bf_u04_l02_num_02.mp3'],
+      ['50','fifty','audio/bf_u04_l02_num_03.mp3'],
+      ['60','sixty','audio/bf_u04_l02_num_04.mp3'],
+      ['70','seventy','audio/bf_u04_l02_num_05.mp3'],
+      ['80','eighty','audio/bf_u04_l02_num_06.mp3'],
+      ['90','ninety','audio/bf_u04_l02_num_07.mp3'],
+      ['100','one hundred','audio/bf_u04_l02_num_08.mp3'],
+      ['25','twenty-five','audio/bf_u04_l02_num_09.mp3'],
+      ['35','thirty-five','audio/bf_u04_l02_num_10.mp3'],
+      ['45','forty-five','audio/bf_u04_l02_num_11.mp3'],
+      ['55','fifty-five','audio/bf_u04_l02_num_12.mp3'],
+      ['65','sixty-five','audio/bf_u04_l02_num_13.mp3'],
+      ['75','seventy-five','audio/bf_u04_l02_num_14.mp3'],
+      ['85','eighty-five','audio/bf_u04_l02_num_15.mp3'],
+      ['95','ninety-five','audio/bf_u04_l02_num_16.mp3']
+    ];
+    const clients = [
+      { name:'Fernanda Ríos', img:'img/table-client-01.jpg', weather:'img/weather-sunny.jpg', taste:'Fernanda likes chicken soup. She doesn\'t like fish.' },
+      { name:'Ricardo Peña', img:'img/table-client-02.jpg', weather:'img/weather-cloudy.jpg', taste:'Ricardo likes grilled chicken. He doesn\'t like chicken soup.' },
+      { name:'Daniela Cruz', img:'img/table-client-03.jpg', weather:'img/weather-rainy.jpg', taste:'Daniela likes cheese quesadilla. She doesn\'t like chicken salad.' },
+      { name:'Óscar Medina', img:'img/table-client-04.jpg', weather:'img/weather-hot.jpg', taste:'Óscar likes chicken salad. He doesn\'t like fish.' },
+      { name:'Patricia León', img:'img/table-client-05.jpg', weather:'img/weather-cold.jpg', taste:'Patricia likes fish fillet. She doesn\'t like cheese quesadilla.' },
+      { name:'Javier Soto', img:'img/table-client-06.jpg', weather:'img/weather-sunny.jpg', taste:'Javier likes chicken soup. He likes flan. He doesn\'t like grilled chicken.' }
+    ];
+
+    function teacherNote(id) { return '<div class="teacher-note">' + notes[id] + '</div>'; }
+    function playBtn(src, label) { return '<button type="button" class="audio-btn" data-play="' + src + '">' + (label || 'Play') + '</button>'; }
+    function lineIco() { return '<svg class="svg-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><path d="M8.5 12.2l2.3 2.3 4.7-5"></path></svg>'; }
+
+    function menuView() {
+      return '<section class="section-card"><h2 class="section-title">Choose your experience</h2><p class="section-lead">NorteBajío Logística · Celaya Office</p><div class="menu-grid"><article class="menu-card"><img src="img/hero-business-lunch.jpg" alt="Business lunch"><div><h3>Experience</h3><p>The client is here. It\'s sunny today.</p><button type="button" class="btn btn-primary" data-go="m01">Begin</button></div></article><article class="menu-card"><img src="img/menu-board.jpg" alt="Menu"><div><h3>Explore</h3><p>Practice the same lunch on paper.</p><button type="button" class="btn btn-teal" data-go="explore">Open</button></div></article></div></section>';
+    }
+
+    function warmView() {
+      return '<section class="section-card">' + teacherNote('m01') + '<div class="section-kicker">Module 01 · Warm-up</div><h2 class="section-title">The Client Is Here</h2><p class="section-lead">Look at the photos.</p><div class="seq-grid"><figure><img class="photo" src="img/arrival-door.jpg" alt="Arrival"><figcaption class="font-mono" style="margin-top:8px;font-weight:700">1 · Arrival</figcaption></figure><figure><img class="photo" src="img/table-for-two.jpg" alt="Table for two"><figcaption class="font-mono" style="margin-top:8px;font-weight:700">2 · Table</figcaption></figure><figure><img class="photo" src="img/taste-card-fernanda.jpg" alt="Taste card"><figcaption class="font-mono" style="margin-top:8px;font-weight:700">3 · Taste card</figcaption></figure></div><div class="prompt-list"><div class="prompt-item">1. Is Lucía at the restaurant?</div><div class="prompt-item">2. Is there a table for the client?</div><div class="prompt-item">3. What does Fernanda like?</div><div class="prompt-item">4. Does Fernanda like fish?</div></div></section>';
+    }
+
+    function vocabView() {
+      const cards = vocab.map(function (v) {
+        return '<article class="flip-card" data-flip><div class="flip-inner"><div class="flip-face"><img class="object-photo" src="' + v[1] + '" alt=""><div class="flip-word">' + v[0] + '</div>' + playBtn(v[2]) + '</div><div class="flip-face flip-back"><div class="flip-word">' + v[0] + '</div>' + playBtn(v[2], 'Listen') + '</div></div></article>';
+      }).join('');
+      const mapGrid = menuMap.map(function (item) {
+        return '<article class="map-item"><img src="' + item[1] + '" alt=""><span>' + item[0] + '</span>' + playBtn(item[2]) + '</article>';
+      }).join('');
+      const weatherGrid = weather.map(function (item) {
+        return '<article class="map-item"><img src="' + item[1] + '" alt=""><span>' + item[0] + '</span>' + playBtn(item[2]) + '</article>';
+      }).join('');
+      return '<section class="section-card">' + teacherNote('m02') + '<div class="section-kicker">Module 02 · Vocabulary</div><h2 class="section-title">The Menu</h2><p class="section-lead">Look, listen and repeat.</p><div class="flip-grid">' + cards + '</div><h3>Menu map</h3><img class="map-photo" src="img/menu-board.jpg" alt="Business lunch menu"><div class="map-grid">' + mapGrid + '</div><h3>Budget</h3><div class="map-grid"><article class="map-item"><img src="img/bill.jpg" alt=""><span>bill</span></article><article class="map-item"><img src="img/budget-note.jpg" alt=""><span>budget</span></article></div><h3>Weather</h3><div class="weather-strip">' + weatherGrid + '</div><h3>Listen and place</h3><p class="section-lead">Listen. Place the photo. Then say the word.</p><div id="placeBox"></div></section>';
+    }
+
+    function renderPlace() {
+      const box = $('placeBox');
+      if (!box) return;
+      if (placeIndex >= placeItems.length) {
+        box.innerHTML = '<p class="prompt-item">Listen and place · complete</p>';
+        return;
+      }
+      const t = placeItems[placeIndex];
+      box.innerHTML = '<div class="q-block"><div class="q-stem">V' + (placeIndex + 1) + ' · Listen and place. <span class="fb" id="placeFb"></span></div>' + playBtn(t.audio, 'Listen') + '<div class="place-card" draggable="true" id="placeCard"><img src="' + t.img + '" alt=""></div><div class="zone-grid">' + zones.map(function (z) {
+        return '<button type="button" class="zone-card" data-zone="' + z[0] + '"><img src="' + z[1] + '" alt=""></button>';
+      }).join('') + '</div><p class="section-lead" id="sayWord" hidden>Say the word.</p></div>';
+    }
+
+    function listeningView() {
+      const linesA = [['Fernanda','Hello, Lucía.','audio/bf_u04_l02_03a_1.mp3'],['Lucía','Hello, Fernanda. It\'s sunny today.','audio/bf_u04_l02_03a_2.mp3'],['Fernanda','Yes, it is.','audio/bf_u04_l02_03a_3.mp3'],['Lucía','Let me help you. This is the menu.','audio/bf_u04_l02_03a_4.mp3']];
+      const linesB = [['Lucía','Would you like the chicken soup?','audio/bf_u04_l02_03b_1.mp3'],['Fernanda','Yes. I would like the chicken soup.','audio/bf_u04_l02_03b_2.mp3'],['Lucía','Would you like lime water or hibiscus water?','audio/bf_u04_l02_03b_3.mp3'],['Fernanda','I prefer lime water. Could I get the lime water?','audio/bf_u04_l02_03b_4.mp3'],['Lucía','Of course.','audio/bf_u04_l02_03b_5.mp3']];
+      const linesC = [['Fernanda','How much is it?','audio/bf_u04_l02_03c_1.mp3'],['Lucía','The chicken soup is 45 pesos. The lime water is 25 pesos. It\'s 70 pesos.','audio/bf_u04_l02_03c_2.mp3'],['Fernanda','Thank you.','audio/bf_u04_l02_03c_3.mp3'],['Lucía','You\'re welcome.','audio/bf_u04_l02_03c_4.mp3']];
+      function block(title, lines) {
+        return '<h3>' + title + '</h3><div class="audio-row">' + lines.map(function (l, i) { return playBtn(l[2], title + ' · ' + (i + 1)); }).join('') + '</div>';
+      }
+      const qs = listenQs.map(function (q) {
+        return '<div class="q-block"><div class="q-stem">' + q[0] + ' · ' + q[1] + ' <span class="fb" id="fb' + q[0] + '"></span></div><div class="choices-wrap">' + q[2].map(function (o) {
+          return '<button type="button" class="choice-btn' + (listenAnswers[q[0]] === o ? ' selected' : '') + '" data-q="' + q[0] + '" data-val="' + o.replace(/'/g, '&#39;') + '">' + o + '</button>';
+        }).join('') + '</div></div>';
+      }).join('');
+      const trans = function (title, lines) {
+        return '<p><strong>' + title + '</strong></p>' + lines.map(function (l) { return '<p><strong>' + l[0] + ':</strong> ' + l[1] + '</p>'; }).join('');
+      };
+      return '<section class="section-card">' + teacherNote('m03') + '<div class="section-kicker">Module 03 · Listening</div><h2 class="section-title">At the Business Lunch</h2><p class="section-lead">Listen to Lucía and Fernanda.</p><div class="listen-layout"><div class="people"><article class="person"><img src="img/lucia.jpg" alt="Lucía Herrera"><div>Lucía Herrera · Office coordinator</div></article><article class="person"><img src="img/fernanda.jpg" alt="Fernanda Ríos"><div>Fernanda Ríos · Client</div></article></div><img class="menu-board" src="img/menu-board.jpg" alt="Business lunch menu"></div>' + block('03A', linesA) + block('03B', linesB) + block('03C', linesC) + qs + '<div class="q-block"><div class="q-stem">Q8 · What is the total? <span class="fb" id="fbQ8"></span></div><p class="section-lead">Read the two prices. Write or say the total.</p><input class="text-input" id="q8Total" inputmode="numeric" placeholder="pesos" value="' + (listenAnswers.Q8 || '') + '"></div><div class="btn-row"><button type="button" class="btn btn-primary" id="submitListen">Submit</button></div><div class="transcript-box' + ((transcriptOpen || teacher) ? ' open' : '') + '" id="transcript"><h3>Transcript</h3>' + trans('03A', linesA) + trans('03B', linesB) + trans('03C', linesC) + '</div></section>';
+    }
+
+    function formulasView() {
+      return '<section class="section-card">' + teacherNote('m04') + '<div class="section-kicker">Module 04 · Key Formulas</div><h2 class="section-title">Would You Like…?</h2><p class="section-lead">Listen. Then put the lunch in order.</p><h3>Lunch Line</h3><p class="section-lead">Listen. Place the line on the photo.</p><div id="lineBox"></div><h3 style="margin-top:18px">Echo Check</h3><div class="echo-grid"><div class="echo-card">' + playBtn('audio/bf_u04_l02_echo_01.mp3', 'E1') + '<p>Say the formula.</p></div><div class="echo-card">' + playBtn('audio/bf_u04_l02_echo_02.mp3', 'E2') + '<p>Say the formula.</p></div><div class="echo-card">' + playBtn('audio/bf_u04_l02_echo_03.mp3', 'E3') + '<p>Say the formula.</p></div><div class="echo-card">' + playBtn('audio/bf_u04_l02_echo_04.mp3', 'E4') + '<p>Say the formula.</p></div></div></section>';
+    }
+
+    function renderLine() {
+      const box = $('lineBox');
+      if (!box) return;
+      if (lineIndex >= lunchLines.length) {
+        box.innerHTML = '<p class="prompt-item">Lunch Line · complete</p>';
+        return;
+      }
+      const t = lunchLines[lineIndex];
+      box.innerHTML = '<div class="q-block"><div class="q-stem">' + t.id + ' · Listen. Where is this? <span class="fb" id="lineFb"></span></div>' + playBtn(t.audio, 'Listen') + '<div class="moment-grid">' + moments.map(function (m) {
+        return '<button type="button" class="moment-card" data-moment="' + m[0] + '"><img src="' + m[1] + '" alt=""></button>';
+      }).join('') + '</div></div>';
+    }
+
+    function grammarView() {
+      const totals = [
+        ['G1','img/chicken-soup.jpg','chicken soup · 45 pesos','img/lime-water.jpg','lime water · 25 pesos'],
+        ['G2','img/grilled-chicken.jpg','grilled chicken · 65 pesos','img/hibiscus-water.jpg','hibiscus water · 25 pesos'],
+        ['G3','img/cheese-quesadilla.jpg','cheese quesadilla · 55 pesos','img/orange-juice.jpg','orange juice · 35 pesos'],
+        ['G4','img/chicken-salad.jpg','chicken salad · 60 pesos','img/lime-water.jpg','lime water · 25 pesos'],
+        ['G5','img/fish-fillet.jpg','fish fillet · 75 pesos','img/lime-water.jpg','lime water · 25 pesos']
+      ];
+      return '<section class="section-card">' + teacherNote('m05') + '<div class="section-kicker">Module 05 · Grammar</div><h2 class="section-title">I Would Like…</h2><p class="section-lead">Look at the lunch. What do you hear?</p><h3>Notice</h3><div class="notice-list"><div class="notice-item">It\'s sunny today.</div><div class="notice-item">Would you like the chicken soup?</div><div class="notice-item">I would like the chicken soup.</div><div class="notice-item">Could I get the lime water?</div><div class="notice-item">How much is it?</div><div class="notice-item">It\'s 70 pesos.</div></div><h3>Understand</h3><table class="grammar-table"><thead><tr><th></th><th>Pattern</th></tr></thead><tbody><tr><td>Weather</td><td>It\'s + weather + today: It\'s sunny today. · It\'s rainy today.</td></tr><tr><td>Offer</td><td>Would you like + dish or drink?</td></tr><tr><td>Order</td><td>I would like + dish or drink. · Could I get + dish or drink?</td></tr><tr><td>Price</td><td>How much is it? — It\'s + number + pesos.</td></tr><tr><td>Numbers</td><td>30 thirty · 40 forty · 50 fifty · 60 sixty · 70 seventy · 80 eighty · 90 ninety · 100 one hundred</td></tr><tr><td>Numbers</td><td>25 twenty-five · 35 thirty-five · 45 forty-five · 55 fifty-five · 65 sixty-five · 75 seventy-five · 85 eighty-five · 95 ninety-five</td></tr></tbody></table><h3>Numbers 21–100</h3><div class="num-grid">' + numbers.map(function (n) {
+        return '<div class="num-chip"><span>' + n[0] + ' · ' + n[1] + '</span>' + playBtn(n[2]) + '</div>';
+      }).join('') + '</div><h3>Read the menu. Say the total.</h3><img class="menu-board" src="img/menu-board.jpg" alt="Business lunch menu" style="margin-bottom:12px"><div class="look-grid">' + totals.map(function (g) {
+        return '<article class="look-card"><div class="pair-row"><div class="pair-item"><img src="' + g[1] + '" alt=""><span>' + g[2] + '</span></div><div class="pair-item"><img src="' + g[3] + '" alt=""><span>' + g[4] + '</span></div></div><p>' + g[0] + ' · Say the total.</p></article>';
+      }).join('') + '<article class="look-card"><img src="img/weather-rainy.jpg" alt=""><p>G6 · Say the weather.</p></article><article class="look-card"><img src="img/grilled-chicken.jpg" alt=""><p>G7 · Offer this dish.</p></article><article class="look-card"><img src="img/flan.jpg" alt=""><p>G8 · Order this dessert.</p></article></div><h3 style="margin-top:18px">Say the natural form</h3><p class="section-lead">Your teacher says a sentence. You say the natural form and point to the picture.</p><div class="look-grid"><article class="look-card"><img src="img/grilled-chicken.jpg" alt=""><p>C1 · Say the natural form.</p></article><article class="look-card"><img src="img/weather-sunny.jpg" alt=""><p>C2 · Say the natural form.</p></article><article class="look-card"><img class="menu-board" src="img/menu-board.jpg" alt=""><p>C3 · Say the natural form.</p></article><article class="look-card"><img src="img/total.jpg" alt=""><p>C4 · Say the natural form.</p></article><article class="look-card"><img src="img/chicken-soup.jpg" alt=""><p>C5 · Say the natural form.</p></article></div><div class="sound-focus"><h3>Sound Focus</h3><div class="sf-row"><span>Would you like the chicken soup? · offer, voice goes up</span>' + playBtn('audio/bf_u04_l02_sf_01.mp3') + '</div><div class="sf-row"><span>I would like the chicken soup. · order, voice goes down</span>' + playBtn('audio/bf_u04_l02_sf_02.mp3') + '</div><div class="sf-row"><span>It\'s seventy pesos. · confirmation, voice goes down</span>' + playBtn('audio/bf_u04_l02_sf_03.mp3') + '</div></div></section>';
+    }
+
+    function tableHtml(client, extraLead) {
+      return '<div class="lunch-table"><article class="panel"><img src="' + client.weather + '" alt="Window"><div class="panel-body"><h3>Window</h3><p class="taste-line">Look at the window.</p></div></article><article class="panel"><img src="' + client.img + '" alt="' + client.name + '"><div class="panel-body"><h3>' + client.name + '</h3><p class="taste-line">' + client.taste + '</p></div></article><article class="panel"><img class="menu-board" src="img/menu-board.jpg" alt="Business lunch menu"><div class="panel-body"><h3>Menu</h3><p class="taste-line">Read the prices. Say the total.</p></div></article></div>' + (extraLead || '');
+    }
+
+    function speakingView() {
+      const client = clients[clientIndex];
+      return '<section class="section-card">' + teacherNote('m06') + '<div class="section-kicker">Module 06 · Speaking</div><h2 class="section-title">The Business Lunch Table</h2><p class="section-lead">Look at the window. Look at the client. Offer, order and say the total.</p>' + tableHtml(client) + '<div class="btn-row"><button type="button" class="btn btn-primary" id="nextClient">Next client</button></div><h3 style="margin-top:18px">Speaking Checklist</h3><div class="checklist"><label class="check-item"><input type="checkbox">' + lineIco() + ' It\'s sunny today.</label><label class="check-item"><input type="checkbox">' + lineIco() + ' Would you like the chicken soup?</label><label class="check-item"><input type="checkbox">' + lineIco() + ' I would like… / Could I get…?</label><label class="check-item"><input type="checkbox">' + lineIco() + ' Let me help you.</label><label class="check-item"><input type="checkbox">' + lineIco() + ' How much is it? — It\'s 70 pesos.</label></div></section>';
+    }
+
+    function exitView() {
+      const goals = [
+        'I can say the weather: It\'s sunny today.',
+        'I can offer: Would you like the chicken soup?',
+        'I can order: I would like… / Could I get…?',
+        'I can say the total: It\'s 70 pesos.'
+      ];
+      const client = { name:'Mariana Solís', img:'img/exit-table.jpg', weather:'img/weather-cloudy.jpg', taste:'Mariana likes grilled chicken. She doesn\'t like chicken soup.' };
+      return '<section class="section-card">' + teacherNote('m07') + '<div class="section-kicker">Module 07 · Exit Ticket</div><h2 class="section-title">My Business Lunch</h2><p class="section-lead">A new client is here. It\'s cloudy today.</p>' + tableHtml(client) + '<ol class="prompt-list"><li class="prompt-item">Say the weather.</li><li class="prompt-item">Offer a dish. Look at what the client likes.</li><li class="prompt-item">The client says: I would like the grilled chicken. Could I get the flan? Say the total.</li><li class="prompt-item">Ask for the bill: How much is it?</li></ol><div class="btn-row"><button type="button" class="btn btn-primary" id="spokenBtn">I\'ve hosted the client and said the total.</button></div><div class="cando' + (spokenDone ? ' open' : '') + '" id="candoBox"><h3>Can-Do</h3>' + goals.map(function (g, i) {
+        return '<div class="cando-row"><p>' + g + '</p><div class="choices-wrap"><button type="button" class="choice-btn" data-cando="' + i + '">On my own</button><button type="button" class="choice-btn" data-cando="' + i + '">With help</button><button type="button" class="choice-btn" data-cando="' + i + '">I need practice</button></div></div>';
+      }).join('') + '<label for="practiceNote">One thing I want to practice.</label><textarea id="practiceNote" rows="3" class="text-input" style="margin-top:8px"></textarea><div class="btn-row"><button type="button" class="btn btn-teal" data-go="explore">Explore →</button></div></div></section>';
+    }
+
+    function exploreView() {
+      return '<article class="section-card"><div class="section-kicker">BF-U04-L02 · Explore</div><h2 class="section-title">The Client Business Lunch</h2><p class="section-lead">Name ______________________ Date ____________</p><button type="button" class="btn btn-outline no-print" onclick="print()">Print worksheet</button> <button type="button" class="btn btn-outline no-print" id="keyBtn">Answer Key</button><div class="key-panel" id="keyPanel"><h3>Answer Key</h3><p><strong>Part 01</strong> 1. menu · 2. bill · 3. chicken soup · 4. hibiscus water · 5. flan · 6. rainy</p><p><strong>Part 02</strong> 1. It\'s sunny today. · 2. It\'s cloudy today. · 3. It\'s cold today.</p><p><strong>Part 03</strong> 1. Would you like the chicken soup? · 2. I would like the chicken soup. · 3. Could I get the lime water? · 4. Let me help you.</p><p><strong>Part 04</strong> 1. forty · 2. sixty-five · 3. ninety · 4. It\'s 85 pesos. · 5. It\'s 95 pesos. · 6. It\'s 100 pesos.</p></div><h3>Part 01 · The menu</h3><div class="look-grid"><article class="look-card"><img src="img/menu.jpg" alt=""><p>1. Write the word.</p><input class="text-input" style="margin:0 12px 12px"></article><article class="look-card"><img src="img/bill.jpg" alt=""><p>2. Write the word.</p><input class="text-input" style="margin:0 12px 12px"></article><article class="look-card"><img src="img/chicken-soup.jpg" alt=""><p>3. Write the word.</p><input class="text-input" style="margin:0 12px 12px"></article><article class="look-card"><img src="img/hibiscus-water.jpg" alt=""><p>4. Write the word.</p><input class="text-input" style="margin:0 12px 12px"></article><article class="look-card"><img src="img/flan.jpg" alt=""><p>5. Write the word.</p><input class="text-input" style="margin:0 12px 12px"></article><article class="look-card"><img src="img/weather-rainy.jpg" alt=""><p>6. Write the word.</p><input class="text-input" style="margin:0 12px 12px"></article></div><h3 style="margin-top:18px">Part 02 · It\'s + weather</h3><div class="look-grid"><article class="look-card"><img src="img/weather-sunny.jpg" alt=""><p>1. Write the sentence.</p><input class="text-input" style="margin:0 12px 12px"></article><article class="look-card"><img src="img/weather-cloudy.jpg" alt=""><p>2. Write the sentence.</p><input class="text-input" style="margin:0 12px 12px"></article><article class="look-card"><img src="img/weather-cold.jpg" alt=""><p>3. Write the sentence.</p><input class="text-input" style="margin:0 12px 12px"></article></div><h3 style="margin-top:18px">Part 03 · Offer and order</h3><div class="prompt-list"><div class="prompt-item">1. Lucía offers chicken soup to Fernanda. <input class="text-input" style="margin-top:8px"></div><div class="prompt-item">2. Fernanda orders chicken soup. <input class="text-input" style="margin-top:8px"></div><div class="prompt-item">3. Fernanda orders lime water. <input class="text-input" style="margin-top:8px"></div><div class="prompt-item">4. Lucía helps Fernanda with the menu. <input class="text-input" style="margin-top:8px"></div></div><h3 style="margin-top:18px">Part 04 · Numbers and the total</h3><img class="menu-board" src="img/menu-board.jpg" alt="Business lunch menu" style="margin-bottom:12px"><div class="prompt-list"><div class="prompt-item">1. Write the number: 40 <input class="text-input" style="margin-top:8px"></div><div class="prompt-item">2. Write the number: 65 <input class="text-input" style="margin-top:8px"></div><div class="prompt-item">3. Write the number: 90 <input class="text-input" style="margin-top:8px"></div><div class="prompt-item">4. cheese quesadilla + flan. What is the total? <input class="text-input" style="margin-top:8px"></div><div class="prompt-item">5. chicken salad + orange juice. What is the total? <input class="text-input" style="margin-top:8px"></div><div class="prompt-item">6. fish fillet + hibiscus water. What is the total? <input class="text-input" style="margin-top:8px"></div></div><div class="btn-row no-print"><button type="button" class="btn btn-outline" data-go="m01">← Experience</button></div></article>';
+    }
+
+    function portalView() {
+      return '<article class="section-card teacher-doc"><div class="section-kicker">Business Foundations · BF-U04 · L02</div><h2 class="section-title">The Client Business Lunch · Teacher\'s Portal</h2><button type="button" class="btn btn-outline no-print" onclick="print()">Print lesson plan</button><h3>Planeación didáctica · La comida de negocios con el cliente</h3><p>Lucía recibe a Fernanda Ríos en un restaurante de Celaya. Abre con el clima, le ofrece la sopa de pollo, Fernanda pide agua de limón y confirman el total: 70 pesos. Meta oral: atender una comida de negocios sencilla con fórmulas corteses como bloques, decir el clima y confirmar el total en pesos desde el menú.</p><p><strong>P:</strong> Can I have…?, like / don\'t like, prefer, need / want, Present Simple con do/does, have/has, there is/are, números 0–20, How much? con precios de 1 a 20 pesos. <strong>N:</strong> I would like…, Could I get…?, Would you like…?, Let me help you., It\'s + clima + today, números 21–100, How much is it? — It\'s [X] pesos., menu, bill, total, platillos, bebidas, flan, clima, budget. <strong>L:</strong> Let me help you. / Would you like…? / I would like… / Could I get…?</p><p><strong>Reparación fosilizada, solo guía:</strong> “I am would like” → I would like · “I am like” → I like · “Is sunny today” → It\'s sunny today · “How much is cost?” → How much is it? · “It cost 70 pesos” → It\'s 70 pesos · “Yes, I like.” → Yes, I do.</p><p><strong>No explicar:</strong> would, could ni let me como sistema. Son bloques fijos. Could I get…? no demuestra el sistema de could, que es U14-L03. <strong>No evaluar:</strong> some/any, cantidad, How much / How many como sistema, pasado, comparativos, Let\'s…. <strong>Speaking:</strong> mesa de comida de negocios con ventana, tarjeta de gustos y menú. No usar tarjetas A/B. No repetir el spinner ni el estante de L01.</p><p><strong>Precios:</strong> siempre en pesos. El total se deriva del menú.</p><p><strong>Escala:</strong> NO / E0 / E1 / E2 / E3. A/B/C de apoyo, aparte. NO = no observado. NO no es E0.</p><h3>Guiones de audio</h3><p>03A · Fernanda: Hello, Lucía. · Lucía: Hello, Fernanda. It\'s sunny today. · Fernanda: Yes, it is. · Lucía: Let me help you. This is the menu.</p><p>03B · Lucía: Would you like the chicken soup? · Fernanda: Yes. I would like the chicken soup. · Lucía: Would you like lime water or hibiscus water? · Fernanda: I prefer lime water. Could I get the lime water? · Lucía: Of course.</p><p>03C · Fernanda: How much is it? · Lucía: The chicken soup is 45 pesos. The lime water is 25 pesos. It\'s 70 pesos. · Fernanda: Thank you. · Lucía: You\'re welcome.</p><h3>Claves</h3><p>Listening: Yes, it is. · the menu · chicken soup · lime water · Yes, she does. · 45 pesos · 25 pesos · 70 pesos.</p><p>Explore: menu · bill · chicken soup · hibiscus water · flan · rainy · It\'s sunny today. · It\'s cloudy today. · It\'s cold today. · Would you like the chicken soup? · I would like the chicken soup. · Could I get the lime water? · Let me help you. · forty · sixty-five · ninety · It\'s 85 pesos. · It\'s 95 pesos. · It\'s 100 pesos.</p><p>Exit Ticket: It\'s cloudy today. Would you like the grilled chicken? Total: 95 pesos.</p><h3>Rúbrica</h3><table class="grammar-table"><thead><tr><th>Dimensión</th><th>E0</th><th>E1</th><th>E2</th><th>E3</th><th>NO</th></tr></thead><tbody><tr><td>Clima como small talk</td><td>No lo dice</td><td>Imita, u omite It\'s</td><td>Dice It\'s + weather + today</td><td>Responde y sigue con la mesa</td><td>Sin oportunidad</td></tr><tr><td>Ofrecer según el gusto</td><td>No ofrece</td><td>Ofrece sin mirar el gusto del cliente</td><td>Ofrece con Would you like…? según la tarjeta</td><td>Ajusta la oferta si el cliente pide otra cosa</td><td>Sin oportunidad</td></tr><tr><td>Pedir con cortesía</td><td>No pide</td><td>Usa am delante de la fórmula, o solo señala</td><td>Pide con I would like… o Could I get…?</td><td>Usa las dos fórmulas según el platillo o la bebida</td><td>Sin oportunidad</td></tr><tr><td>Total en pesos</td><td>No dice el total</td><td>Dice un precio suelto o un número incorrecto</td><td>Dice It\'s [X] pesos con el total del menú</td><td>Pregunta How much is it? y confirma el total</td><td>Sin oportunidad</td></tr></tbody></table><p>Nombre __________________ Apoyos A/B/C __________ Nivel ___ Próximo paso ______________</p></article>';
+    }
+
+    function renderNav() {
+      const show = view.indexOf('m0') === 0;
+      $('nav').hidden = !show;
+      $('moduleActions').hidden = !show;
+      if (!show) return;
+      const n = Number(view.slice(2));
+      $('nav').innerHTML = titles.map(function (t, i) {
+        const id = 'm0' + (i + 1);
+        return '<button type="button" class="module-tab' + (view === id ? ' active' : '') + '" data-go="' + id + '"><span class="tab-num">0' + (i + 1) + '</span> ' + t + '</button>';
+      }).join('');
+      $('prev').disabled = n === 1;
+      $('next').textContent = n === 7 ? 'Explore →' : 'Next →';
+    }
+
+    function render() {
+      stopAudio();
+      document.body.classList.toggle('teacher-on', teacher);
+      $('teacherBtn').textContent = teacher ? "Student's Version" : "Teacher's Version ↗";
+      $('teacherBtn').classList.toggle('active', teacher);
+      const map = { menu: menuView, m01: warmView, m02: vocabView, m03: listeningView, m04: formulasView, m05: grammarView, m06: speakingView, m07: exitView, explore: exploreView, portal: portalView };
+      $('view').innerHTML = (map[view] || menuView)();
+      renderNav();
+      if (view === 'm02') renderPlace();
+      if (view === 'm04') renderLine();
+      window.scrollTo(0, 0);
+    }
+
+    function go(next) {
+      if (next === 'portal' && !teacher) { goal = 'portal'; $('teacherDialog').showModal(); return; }
+      view = next;
+      if (next === 'explore') history.replaceState(null, '', location.pathname + location.search + '#explore');
+      else if (next === 'menu') history.replaceState(null, '', location.pathname + location.search + '#menu');
+      else history.replaceState(null, '', location.pathname + location.search);
+      render();
+    }
+
+    function checkPlace(zone) {
+      const t = placeItems[placeIndex];
+      const ok = zone === t.key;
+      const fb = $('placeFb');
+      fb.textContent = ok ? '✓' : '✕';
+      fb.className = 'fb ' + (ok ? 'ok' : 'bad');
+      if (ok) {
+        placeScore++;
+        const say = $('sayWord');
+        if (say) say.hidden = false;
+        setTimeout(function () { placeIndex++; renderPlace(); }, 700);
+      }
+    }
+
+    document.addEventListener('click', function (e) {
+      const play = e.target.closest('[data-play]');
+      if (play) { e.preventDefault(); e.stopPropagation(); playAudio(play.getAttribute('data-play')); return; }
+      const flip = e.target.closest('[data-flip]');
+      if (flip && !e.target.closest('[data-play]')) { flip.classList.toggle('is-flipped'); return; }
+      const goBtn = e.target.closest('[data-go]');
+      if (goBtn) { go(goBtn.getAttribute('data-go')); return; }
+      const choice = e.target.closest('[data-q]');
+      if (choice) {
+        const q = choice.getAttribute('data-q');
+        listenAnswers[q] = choice.getAttribute('data-val');
+        choice.parentElement.querySelectorAll('.choice-btn').forEach(function (b) { b.classList.remove('selected'); });
+        choice.classList.add('selected');
+        return;
+      }
+      const zoneBtn = e.target.closest('[data-zone]');
+      if (zoneBtn) {
+        zoneBtn.classList.add('selected');
+        checkPlace(zoneBtn.getAttribute('data-zone'));
+        return;
+      }
+      const momentBtn = e.target.closest('[data-moment]');
+      if (momentBtn) {
+        const t = lunchLines[lineIndex];
+        const ok = momentBtn.getAttribute('data-moment') === t.key;
+        const fb = $('lineFb');
+        fb.textContent = ok ? '✓' : '✕';
+        fb.className = 'fb ' + (ok ? 'ok' : 'bad');
+        momentBtn.classList.add('selected');
+        if (ok) { lineScore++; setTimeout(function () { lineIndex++; renderLine(); }, 450); }
+        return;
+      }
+      const cando = e.target.closest('[data-cando]');
+      if (cando) {
+        cando.parentElement.querySelectorAll('.choice-btn').forEach(function (b) { b.classList.remove('selected'); });
+        cando.classList.add('selected');
+      }
+    });
+
+    document.addEventListener('dragstart', function (e) {
+      const card = e.target.closest('#placeCard');
+      if (!card) return;
+      e.dataTransfer.setData('text/plain', 'place');
+      e.dataTransfer.effectAllowed = 'move';
+    });
+    document.addEventListener('dragover', function (e) {
+      if (e.target.closest('[data-zone]')) e.preventDefault();
+    });
+    document.addEventListener('drop', function (e) {
+      const zoneBtn = e.target.closest('[data-zone]');
+      if (!zoneBtn) return;
+      e.preventDefault();
+      zoneBtn.classList.add('selected');
+      checkPlace(zoneBtn.getAttribute('data-zone'));
+    });
+
+    document.addEventListener('click', function (e) {
+      if (e.target.id === 'submitListen') {
+        listenQs.forEach(function (q) {
+          const fb = $('fb' + q[0]);
+          const ok = listenAnswers[q[0]] === q[3];
+          fb.textContent = ok ? '✓' : '✕';
+          fb.className = 'fb ' + (ok ? 'ok' : 'bad');
+        });
+        const raw = (($('q8Total') && $('q8Total').value) || '').trim();
+        listenAnswers.Q8 = raw;
+        const n = parseInt(raw.replace(/[^\d]/g, ''), 10);
+        const ok8 = n === 70;
+        $('fbQ8').textContent = ok8 ? '✓' : '✕';
+        $('fbQ8').className = 'fb ' + (ok8 ? 'ok' : 'bad');
+        transcriptOpen = true;
+        $('transcript').classList.add('open');
+      }
+      if (e.target.id === 'nextClient') {
+        clientIndex = (clientIndex + 1) % clients.length;
+        render();
+      }
+      if (e.target.id === 'spokenBtn') {
+        spokenDone = true;
+        $('candoBox').classList.add('open');
+        $('candoBox').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      if (e.target.id === 'keyBtn') {
+        if (teacher || document.body.classList.contains('key-on')) {
+          document.body.classList.toggle('key-on');
+        } else {
+          goal = 'explore-key';
+          $('teacherDialog').showModal();
+        }
+      }
+    });
+
+    $('prev').onclick = function () {
+      const n = Number(view.slice(2));
+      if (n > 1) go('m0' + (n - 1));
+    };
+    $('next').onclick = function () {
+      const n = Number(view.slice(2));
+      if (n < 7) go('m0' + (n + 1));
+      else go('explore');
+    };
+    $('experienceLink').onclick = function () { go('m01'); };
+    $('exploreLink').onclick = function () { go('explore'); };
+    $('portalLink').onclick = $('portalQuick').onclick = function () { go('portal'); };
+    $('studentBtn').onclick = function () { $('studentDialog').showModal(); };
+    $('saveName').onclick = function () {
+      $('studentInput').value = studentName();
+      setStudentPill();
+      const u = new URL(location.href);
+      const n = studentName();
+      if (n) u.searchParams.set('name', n); else u.searchParams.delete('name');
+      history.replaceState(null, '', u.pathname + u.search + u.hash);
+      $('studentDialog').close();
+    };
+    $('teacherBtn').onclick = function () {
+      if (teacher) { teacher = false; document.body.classList.remove('key-on'); go(view === 'portal' ? 'm01' : view); }
+      else { goal = view; $('teacherDialog').showModal(); }
+    };
+    $('unlock').onclick = function () {
+      if (isValidPin(($('pin').value || '').trim())) {
+        teacher = true;
+        $('teacherDialog').close();
+        if (goal === 'explore-key') { document.body.classList.add('key-on'); go('explore'); }
+        else go(goal === 'portal' ? 'portal' : goal);
+        if (view === 'm03') { transcriptOpen = true; render(); }
+      } else $('pinFeedback').textContent = '✕';
+    };
+    $('teacherDialog').addEventListener('close', function () { $('pin').value = ''; $('pinFeedback').textContent = ''; });
+    function backToMenu(e) {
+      if (e) e.preventDefault();
+      const back = new URL('../index.html', location.href);
+      const n = studentName();
+      if (n) back.searchParams.set('name', n);
+      if (view === 'explore') back.searchParams.set('mode', 'explore');
+      location.href = back.href;
+    }
+    $('menuBtn').onclick = backToMenu;
+    $('brandHome').onclick = function (e) { e.preventDefault(); go('menu'); };
+
+    const initial = (new URLSearchParams(location.search).get('name') || '').trim().slice(0, 28);
+    if (initial) { $('studentInput').value = initial; setStudentPill(); }
+    if (location.hash === '#explore') view = 'explore';
+    else if (location.hash === '#menu') view = 'menu';
+    else view = 'menu';
+    window.addEventListener('hashchange', function () {
+      if (location.hash === '#explore' && view !== 'explore') go('explore');
+      else if ((location.hash === '#menu' || location.hash === '') && view !== 'menu' && view.indexOf('m0') !== 0) go('menu');
+    });
+    render();
+  })();
+  </script>
+</body>
+</html>
