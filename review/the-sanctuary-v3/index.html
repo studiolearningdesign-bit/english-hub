@@ -101,6 +101,7 @@ h3{color:var(--navy-900);font-size:1.12rem;line-height:1.32;margin-bottom:8px;fo
 @media(max-width:820px){.lab{display:flex;flex-direction:column;gap:10px}.lab table{width:100%}.studio{position:sticky;bottom:0;top:auto;background:white;width:100%;z-index:2;padding:5px 0}.lab .world{max-width:420px}.lab #worldTools button{font-size:11px;padding:4px;min-height:32px}.lab #caption{margin:4px 0}.lab #positions td{padding:2px;font-size:13px}.lab #positions button{min-height:35px;font-size:13px}.bigpair{grid-template-columns:1fr;gap:8px}.bigpair svg{max-height:225px}.bigpair .visual{font-size:15px;padding:3px}}
 .phrase{height:100%}.phrase>div[id^=back]{padding:45px 12px}.phrase>div[id^=back] h3{font-size:1.3rem}@media(max-width:680px){.phrase{min-height:390px}.studio{position:static}}
 @media print{.teacher-doc p{margin:6px 0!important;line-height:1.35!important}.teacher-doc h3{margin:9px 0 5px!important}.teacher-doc h3:last-of-type,.teacher-doc p:nth-last-of-type(-n+3){break-after:avoid}}
+#view .section-kicker + .section-title + .section-lead{margin:0 0 20px}
 </style></head><body>
 <header class="site-header"><div class="header-inner"><a class="brand-lockup" href="#menu" aria-label="English Hub menu"><span class="brand-logo-wrap"><img id="logo" class="brand-logo-white" alt="Learning &amp; Development Studio"></span><span class="brand-divider"></span><span class="brand-course-label">English Hub · A1.1</span></a><div class="header-actions"><button class="header-action" id="studentBtn" type="button">Student · Guest</button><button class="header-action teacher" id="teacherBtn" type="button">Teacher's Version ↗</button><button class="header-action" id="menuBtn" type="button">← Back to Menu</button></div></div></header>
 <main class="page-container" id="main"><header class="hero"><div class="hero-content"><h1 id="heroTitle">The <span>Sanctuary</span></h1><p id="heroText">A kitchen at night or ten quiet minutes in a parked car? Where’s your happy place?</p></div></header>
@@ -289,7 +290,12 @@ const notes=[
 const $=id=>document.getElementById(id), E=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'), B=(label,fn,cl='outline',attr='')=>'<button type="button" class="btn btn-'+cl+'" onclick="'+fn+'" '+attr+'>'+label+'</button>',p=t=>'<p>'+t+'</p>',pairs=(...items)=>'<div class="duo">'+items.map(x=>'<div>'+x+'</div>').join('')+'</div>',pic=(k,alt)=>'<img class="photo2" src="'+I[k]+'" alt="'+alt+'">',cue=i=>'<dl class="teacher-cue">'+notes[i].slice(1).map((s,k)=>'<dt>'+['Do','Say','Check','Transition'][k]+'</dt><dd>'+s+'</dd>').join('')+'</dl>';
 let n=0,teacher=false,goal=0,selection=-1,room=0,quiz=[0,0,0],qs=[1,6,2,5,3,0,7,4],found={},pos=0,task=0,marked=-1,moveOptions=[],rolled=0,photo=0,checks={},draft={},done=false,flip={},practice=0,correct=false,hit=[false,false,false],chosen={},busy=false;
 const titles=['Warm-Up','Vocabulary','Watch & Listen','Grammar','Speaking','Exit Ticket'],vocab=['Kitchen','Stove','Bedroom','Bed','Living room','Couch','Bathroom','Bathtub'],loc=['in','on','under','next to','behind','between','in front of'],where=['the drawer','the table','the table','the chair','the table','the table and the chair','the table'];
-function block(i,lead,html){return '<section class="section-card" id="step'+i+'">'+(teacher?'<details class="teacher-note"><summary>Teacher’s Notes · '+notes[i][0]+'</summary>'+cue(i)+'</details>':'')+'<h2 class="section-title">'+notes[i][0]+'</h2><p class="section-lead">'+lead+'</p>'+html+'</section>'}
+function block(i,lead,html){
+ const sectionIndex=[0,1,5,9,14,16].indexOf(i);
+ const label=sectionIndex<0?'':'<div class="section-kicker">0'+(sectionIndex+1)+' · '+titles[sectionIndex].toUpperCase()+'</div>';
+ const guide=teacher?'<details class="teacher-note"><summary>Teacher’s Notes · '+notes[i][0]+'</summary>'+cue(i)+'</details>':'';
+ return '<section class="section-card" id="step'+i+'">'+label+'<h2 class="section-title">'+notes[i][0]+'</h2><p class="section-lead">'+lead+'</p>'+guide+html+'</section>'
+}
 function play(i,t){return B('▶ '+(t||(i%2?'Example':'Word')),'sound('+i+',this)')}
 let active;
 function stop(){let a=$('player');a.pause();if(active){active.classList.remove('playing');active=null}}
