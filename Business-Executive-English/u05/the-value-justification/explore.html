@@ -92,6 +92,27 @@
     .studio-site-footer { background: var(--navy-950); border-top: 1px solid rgba(212, 168, 67, 0.28); color: var(--slate-200); padding: 24px; margin-top: 28px; font-size: 0.82rem; }
     .footer-inner { max-width: 980px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
 
+    @media (max-width: 720px) {
+      .header-inner {
+        height: auto;
+        min-height: 68px;
+        padding: 10px 16px 8px;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .brand-course-label, .brand-divider { display: none; }
+      .header-actions {
+        width: 100%;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .header-link, .header-gold-link { font-size: 12px; }
+      .page-container { padding: 20px 16px 48px; }
+      .explore-hero { padding: 24px 20px; }
+      .section-card { padding: 20px 16px; }
+    }
+
     @media print {
       .site-header, .no-print, .studio-site-footer { display: none !important; }
       body { background: #FFFFFF; color: #000000; }
@@ -124,7 +145,7 @@
       <div>
         <div class="explore-kicker">BE-05-L02 &middot; Autonomous Pitch Studio</div>
         <h1 class="explore-title">The Value Justification <span>1-on-1</span></h1>
-        <p class="explore-sub">Autonomous written consolidation: fix tense-contrast errors, rewrite effort-based drafts into measurable value, and craft your full 3-part Value Pitch.</p>
+        <p class="explore-sub">Autonomous written consolidation: fix tense-contrast errors and craft your full 3-part Value Pitch.</p>
       </div>
       <button type="button" class="btn btn-gold no-print" onclick="window.print()">Print Worksheet</button>
     </header>
@@ -176,10 +197,26 @@
 
   <script>
     const CLINIC_DATA = [
-      { bad: '1. Since May, the new process saved us six hours every week.', key: 'has saved', hint: 'Use Present Perfect (has saved) with "Since May".' },
-      { bad: '2. Last quarter, I have launched the regional training program.', key: 'i launched', hint: 'Use Past Simple (launched) with "Last quarter".' },
-      { bad: '3. Over the past year, I took on three extra enterprise accounts.', key: 'have taken on', hint: 'Use Present Perfect (have taken on) with "Over the past year".' }
+      { bad: '1. Since May, the new process saved us six hours every week.', answers: ['Since May, the new process has saved us six hours every week.'], hint: 'Use Present Perfect (has saved) with "Since May".' },
+      { bad: '2. Last quarter, I have launched the regional training program.', answers: ['Last quarter, I launched the regional training program.'], hint: 'Use Past Simple (launched) with "Last quarter".' },
+      { bad: '3. Over the past year, I took on three extra enterprise accounts.', answers: ['Over the past year, I have taken on three extra enterprise accounts.', "Over the past year, I've taken on three extra enterprise accounts."], hint: 'Use Present Perfect (have taken on) with "Over the past year".' }
     ];
+    function normalizeAnswer(value) {
+      return (value || '')
+        .toLowerCase()
+        .replace(/[’‘]/g, "'")
+        .replace(/\bi'd\b/g, 'i would')
+        .replace(/\bi've\b/g, 'i have')
+        .replace(/\bi'll\b/g, 'i will')
+        .replace(/[^a-z0-9'\s]/g, ' ')
+        .replace(/'/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+    function matchesExpected(input, answers) {
+      const got = normalizeAnswer(input);
+      return (answers || []).some((item) => got === normalizeAnswer(item));
+    }
     function renderClinic() {
       document.getElementById('clinicList').innerHTML = CLINIC_DATA.map((c, i) => `
         <div class="task-row">
@@ -194,7 +231,7 @@
       CLINIC_DATA.forEach((c, i) => {
         const val = document.getElementById('cl' + i).value.trim().toLowerCase();
         const fb = document.getElementById('clFb' + i);
-        if (val.includes(c.key)) { ok++; fb.className = 'fb-line fb-ok'; fb.textContent = 'Accurate fix!'; }
+        if (matchesExpected(val, c.answers)) { ok++; fb.className = 'fb-line fb-ok'; fb.textContent = 'Accurate fix!'; }
         else { fb.className = 'fb-line fb-err'; fb.textContent = 'Hint: ' + c.hint; }
       });
       document.getElementById('clinicScore').textContent = ok + ' / ' + CLINIC_DATA.length + ' fixed';
@@ -212,8 +249,54 @@
       st.textContent = 'Value Pitch saved locally. Print this worksheet anytime.';
     }
 
+    function persistStudentName(name) {
+      const clean = (name || '').trim();
+      try {
+        if (clean) localStorage.setItem('ld_student_name', clean);
+        const raw = localStorage.getItem('ld-english-hub');
+        const data = raw ? JSON.parse(raw) : {};
+        if (clean) data.name = clean;
+        delete data.studentName;
+        localStorage.setItem('ld-english-hub', JSON.stringify(data));
+      } catch (_) {}
+      return clean;
+    }
+    function getStudentName() {
+      const params = new URLSearchParams(window.location.search);
+      const urlParam = (params.get('name') || '').trim();
+      if (urlParam) return persistStudentName(urlParam);
+      try {
+        const simpleName = (localStorage.getItem('ld_student_name') || '').trim();
+        if (simpleName) return simpleName;
+        const stored = localStorage.getItem('ld-english-hub');
+        if (stored) {
+          const parsed = JSON.parse(stored);
+          const hubName = ((parsed.name || parsed.studentName || '') + '').trim();
+          if (hubName) return hubName;
+        }
+      } catch (_) {}
+      return '';
+    }
+    function withParams(path, includeMode) {
+      const next = new URL(path, window.location.href);
+      if (includeMode) next.searchParams.set('mode', 'explore');
+      const name = getStudentName();
+      if (name) next.searchParams.set('name', name);
+      return path.split('?')[0] + next.search;
+    }
+    function syncExploreLinks() {
+      document.querySelectorAll('.brand-lockup').forEach((a) => { a.href = withParams('../index.html', true); });
+      document.querySelectorAll('.header-gold-link').forEach((a) => { a.href = withParams('./index.html', false); });
+      document.querySelectorAll('.header-link').forEach((a) => { a.href = withParams('../index.html', true); });
+      const url = new URL(window.location.href);
+      const name = getStudentName();
+      if (name) url.searchParams.set('name', name);
+      history.replaceState({}, '', 'explore.html' + url.search);
+    }
+
     (function init() {
       renderClinic();
+      syncExploreLinks();
       try {
         const raw = localStorage.getItem('ld_be_u05_l02_explore_pitch');
         if (raw) {
