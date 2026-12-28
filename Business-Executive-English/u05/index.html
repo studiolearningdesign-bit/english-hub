@@ -528,6 +528,8 @@
       try {
         if (clean) localStorage.setItem('ld_student_name', clean);
         else localStorage.removeItem('ld_student_name');
+        if (clean) localStorage.setItem('ld-english-hub.name', clean);
+        else localStorage.removeItem('ld-english-hub.name');
         const raw = localStorage.getItem('ld-english-hub');
         const data = raw ? JSON.parse(raw) : {};
         if (clean) data.name = clean;
@@ -544,6 +546,8 @@
       try {
         const simpleName = (localStorage.getItem('ld_student_name') || '').trim();
         if (simpleName) return simpleName;
+        const dotted = (localStorage.getItem('ld-english-hub.name') || '').trim();
+        if (dotted) return dotted;
         const stored = localStorage.getItem('ld-english-hub');
         if (stored) {
           const parsed = JSON.parse(stored);
@@ -559,7 +563,11 @@
       if (includeMode && params.get('mode') === 'explore') next.searchParams.set('mode', 'explore');
       const name = getStudentName();
       if (name) next.searchParams.set('name', name);
-      return path.split('?')[0].split('#')[0] + next.search + next.hash;
+      const clean = path.split('?')[0];
+      const hashAt = clean.indexOf('#');
+      const base = hashAt >= 0 ? clean.slice(0, hashAt) : clean;
+      const hash = hashAt >= 0 ? clean.slice(hashAt) : '';
+      return base + next.search + hash;
     }
 
     (function () {
@@ -596,10 +604,10 @@
           a.href = withParams(base, true);
         });
         const lessons = [
-          ['link-u05-l01', './setting-boundaries-at-work/index.html', './setting-boundaries-at-work/explore.html'],
-          ['link-u05-l02', './the-value-justification/index.html', './the-value-justification/explore.html'],
+          ['link-u05-l01', './setting-boundaries-at-work/index.html', './setting-boundaries-at-work/index.html#explore'],
+          ['link-u05-l02', './the-value-justification/index.html', './the-value-justification/index.html#explore'],
           ['link-u05-l03', './psychological-safety-and-tough-feedback/index.html', './psychological-safety-and-tough-feedback/index.html#explore'],
-          ['link-u05-l04', './executive-bandwidth-and-delegation/index.html', './executive-bandwidth-and-delegation/explore.html'],
+          ['link-u05-l04', './executive-bandwidth-and-delegation/index.html', './executive-bandwidth-and-delegation/index.html#explore'],
           ['link-u05-l05', './cross-departmental-conflict-resolution/index.html', './cross-departmental-conflict-resolution/index.html#explore']
         ];
         lessons.forEach(([id, exp, expl]) => {
