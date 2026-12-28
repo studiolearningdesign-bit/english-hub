@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher Portal · BF-U05-CASE The Live Status Board | L&amp;D Studio</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="../../../assets/favicon.png">
+  <style>
+    @font-face { font-family: 'Plus Jakarta Sans'; src: url('../../../Business-Foundations/u05/fonts/PlusJakartaSans-Variable.ttf') format('truetype'); font-weight: 100 800; font-display: swap; }
+    @font-face { font-family: 'IBM Plex Mono'; src: url('../../../Business-Foundations/u05/fonts/IBMPlexMono-Regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+    @font-face { font-family: 'IBM Plex Mono'; src: url('../../../Business-Foundations/u05/fonts/IBMPlexMono-SemiBold.ttf') format('truetype'); font-weight: 600 700; font-display: swap; }
+    :root { --navy-950:#071527; --navy-800:#0B2545; --gold-500:#D4A843; --gold-100:#FEF8EB; --slate-50:#F8FAFC; --slate-200:#E2E8F0; --err-50:#FEF2F2; --err-700:#B91C1C; }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{max-width:100%;overflow-x:hidden}
+    body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--slate-50);color:#0A192F;line-height:1.5;font-size:14px}
+    .font-mono{font-family:'IBM Plex Mono',monospace}
+    #teacherGate{min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--navy-950);padding:20px}
+    .gate-card{background:#fff;border-radius:16px;padding:28px;width:100%;max-width:380px;text-align:center;border:1px solid rgba(212,168,67,.4)}
+    .gate-card input{width:180px;padding:9px 12px;border:1px solid #CBD5E1;border-radius:8px;text-align:center;margin:12px 0}
+    .gate-card button{padding:8px 18px;border-radius:999px;border:none;background:var(--navy-800);color:#fff;font-weight:700;cursor:pointer}
+    #teacherContent{display:none;max-width:980px;margin:0 auto;padding:24px 24px 56px}
+    body.auth-unlocked #teacherGate{display:none}
+    body.auth-unlocked #teacherContent{display:block}
+    .doc-head{background:var(--navy-950);color:#fff;padding:22px 26px;border-radius:14px;margin-bottom:18px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+    .print-btn,.back-link{padding:7px 14px;border-radius:999px;border:1px solid rgba(212,168,67,.6);background:transparent;color:var(--gold-500);font-weight:700;cursor:pointer;font-family:inherit;text-decoration:none}
+    h2{font-size:16px;color:var(--navy-800);margin:22px 0 8px;padding-bottom:5px;border-bottom:1px solid var(--slate-200)}
+    .callout{background:var(--gold-100);border:1px solid rgba(212,168,67,.4);border-radius:10px;padding:11px 14px;margin:8px 0}
+    .stop-box{background:var(--err-50);border:1px solid #FECACA;border-radius:10px;padding:11px 14px;margin:8px 0;color:var(--err-700)}
+    table{width:100%;border-collapse:collapse;margin:8px 0 12px;font-size:12.5px;background:#fff}
+    th,td{border:1px solid var(--slate-200);padding:7px 9px;text-align:left;vertical-align:top}
+    th{background:var(--navy-800);color:#fff}
+    .script{background:#fff;border:1px solid var(--slate-200);border-radius:10px;padding:12px 14px;margin:8px 0}
+    @media print {
+      body:not(.auth-unlocked) #teacherContent, #teacherGate, .print-btn, .back-link { display:none !important; }
+      body.auth-unlocked #teacherContent { display:block !important; padding:0; }
+      .doc-head { background:#fff; color:#0B2545; border:1px solid var(--slate-200); }
+    }
+  </style>
+</head>
+<body>
+  <div id="teacherGate">
+    <div class="gate-card">
+      <h1>Teacher’s Portal</h1>
+      <p style="font-size:12px;color:#475569;">BF-U05-CASE · The Live Status Board</p>
+      <input id="gatePin" type="password" inputmode="numeric" placeholder="PIN" autocomplete="off">
+      <div><button id="gateBtn" type="button">Entrar</button></div>
+      <p id="gateErr" style="display:none;color:#B91C1C;font-size:12px;margin-top:8px;">PIN incorrecto</p>
+    </div>
+  </div>
+  <main id="teacherContent">
+    <div class="doc-head">
+      <div>
+        <div class="font-mono" style="font-size:11px;color:var(--gold-500);">LEARNING &amp; DEVELOPMENT STUDIO · EDUCATE • DESIGN • GROW</div>
+        <h1>BF-U05-CASE · The Live Status Board</h1>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <a class="back-link" href="../../../Business-Foundations/u05/case-studio-the-live-status-board/index.html">Volver al Case Studio</a>
+        <button class="print-btn" type="button" onclick="window.print()">Imprimir</button>
+      </div>
+    </div>
+    <div class="callout">Cierre integrador U05. Cero gramática [N] nueva. Integra Present Continuous vs Simple, can/can't, preferencias + -ing y repertorio U03–U04. Mode A claves cerradas. Mode B oficina propia. Escala NO / E0–E3 por dimensión.</div>
+
+    <h2>00 · Preparación rápida y matriz cerrada [P] / [N] / [F]</h2>
+    <table>
+      <thead><tr><th>[P] de U05 + U03–U04</th><th>[N]</th><th>[F]</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Present Continuous y contraste con Simple; can/can't; like / don't mind + -ing; horarios; frecuencia; tareas de oficina.</td>
+          <td>Ninguno. Solo integración.</td>
+          <td>Futuro con Continuous; pasado; some/any; condicionales; comparativos; could/would como sistema; ranking de personas reales.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Tarea: actualizar el tablero con (1) ahora vs usual, (2) quién puede cada tarea urgente, (3) quién likes / doesn't mind. Entrega: briefing oral + memo escrito.</p>
+
+    <h2>01 · Plan de clase paso a paso (60 min)</h2>
+    <table>
+      <thead><tr><th>Estación</th><th>Propósito y clics</th><th>Apoyos A / B / C</th><th>Señal / No hacer</th></tr></thead>
+      <tbody>
+        <tr><td><strong>01 Board</strong><br>8 min</td><td>Leer tablero usual vs right now y las 3 tareas urgentes.</td><td>A: tabla. B: una fila. C: el alumno resume 2 filas.</td><td>No añadas gramática nueva.</td></tr>
+        <tr><td><strong>02 Profiles</strong><br>7 min</td><td>Leer can / can't y preferencias de 4 perfiles ficticios.</td><td>A: perfiles. B: una persona. C: el alumno compara dos skills sin ranking.</td><td>No uses better than.</td></tr>
+        <tr><td><strong>03 Listen</strong><br>8 min</td><td>Lectura en vivo del briefing. C1–C3.</td><td>A: segunda lectura. B: repetir línea. C: resumen oral.</td><td>Texto oculto hasta Submit.</td></tr>
+        <tr><td><strong>04 Check</strong><br>8 min</td><td>C1–C6 contra tablero, perfiles y briefing.</td><td>A: fuentes abiertas. B: una fuente. C: sin releer.</td><td>Claves cerradas Mode A.</td></tr>
+        <tr><td><strong>05 Builder</strong><br>10 min</td><td>Mode A empresa ficticia. Mode B oficina propia.</td><td>A: marcos. B: un campo. C: memo libre.</td><td>Mode A debe coincidir con fuentes.</td></tr>
+        <tr><td><strong>06 Briefing</strong><br>12 min</td><td>Briefing oral con checklist.</td><td>A: checklist. B: una pregunta. C: preguntas extra del docente.</td><td>Evalúa evidencia oral.</td></tr>
+        <tr><td><strong>07 Memo</strong><br>7 min</td><td>Memo escrito del tablero.</td><td>A: 4 campos. B: 2 campos. C: memo completo.</td><td>Registra NO / E0–E3 por dimensión.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>02 · Board Plan y Stop List [F]</h2>
+    <div class="callout">Pizarra de integración: now vs every morning · can / can't · likes / doesn't mind + -ing · Ask [Name]. Tres tareas: fix the printer · check invoices · speak English with a client.</div>
+    <div class="stop-box"><strong>Stop [F]:</strong> no enseñes gramática nueva. No uses some/any, pasado, condicionales, comparativos ni ranking de personas reales.</div>
+
+    <h2>03 · Claves completas (Experience + Mode A)</h2>
+    <p><strong>C1</strong> checking reports · <strong>C2</strong> checks reports · <strong>C3</strong> Diego · <strong>C4</strong> Jorge · <strong>C5</strong> Paola · <strong>C6</strong> No, he isn't.</p>
+    <p><strong>Mode A sample:</strong> Mariana is checking reports now. She checks reports every morning. Ask Diego. He can fix the printer and he doesn't mind fixing the printer. Jorge likes checking invoices. Ask Paola. She can speak English.</p>
+    <p><strong>Mode B:</strong> producción abierta; exige ahora vs usual, can/can't y preferencia.</p>
+
+    <h2>04 · Guion maestro de lectura en vivo</h2>
+    <p>Lee el briefing completo dos veces. Pausa entre hablantes. El alumno no ve el texto antes de Submit.</p>
+    <div class="script">
+      <strong>Mariana:</strong> I'm checking reports right now. I check reports every morning.<br>
+      <strong>Diego:</strong> I'm calling a client. I can fix the printer. I don't mind fixing the printer.<br>
+      <strong>Jorge:</strong> I'm waiting for a file. I like checking invoices. I can't drive.<br>
+      <strong>Paola:</strong> I'm free right now. I can speak English. I like calling clients.
+    </div>
+
+    <h2>05 · Hoja imprimible de observación (NO / E0–E3 + Apoyo A/B/C)</h2>
+    <p>Alumno ______________________ Fecha ____________ Mode A ☐ Mode B ☐</p>
+    <table>
+      <thead><tr><th>Dimensión</th><th>NO</th><th>E0</th><th>E1</th><th>E2</th><th>E3</th><th>Apoyo A / B / C</th></tr></thead>
+      <tbody>
+        <tr><td>D1 Ahora vs usual desde el tablero</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td>A ☐ B ☐ C ☐</td></tr>
+        <tr><td>D2 can / can't para asignar la tarea</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td>A ☐ B ☐ C ☐</td></tr>
+        <tr><td>D3 Preferencia like / doesn't mind + -ing</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td>A ☐ B ☐ C ☐</td></tr>
+        <tr><td>D4 Briefing oral del tablero</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td>A ☐ B ☐ C ☐</td></tr>
+        <tr><td>D5 Memo escrito</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td>A ☐ B ☐ C ☐</td></tr>
+        <tr><td>D6 Uso de fuentes Mode A o datos Mode B</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td>A ☐ B ☐ C ☐</td></tr>
+      </tbody>
+    </table>
+    <p>Notas: ________________________________________________________________</p>
+  </main>
+  <script>
+    (function () {
+      const TEACHER_PIN_HASHES = ['d21f960d', '745058e0'], KEY = 'ld-coordinator-auth';
+      function isValidTeacherPin(pin) {
+        let h = 2166136261;
+        for (let i = 0; i < pin.length; i++) { h ^= pin.charCodeAt(i); h = Math.imul(h, 16777619); }
+        return TEACHER_PIN_HASHES.includes((h >>> 0).toString(16));
+      }
+      if (sessionStorage.getItem(KEY) === 'granted') document.body.classList.add('auth-unlocked');
+      document.getElementById('gateBtn').addEventListener('click', function () {
+        if (isValidTeacherPin((document.getElementById('gatePin').value || '').trim())) {
+          sessionStorage.setItem(KEY, 'granted');
+          document.body.classList.add('auth-unlocked');
+        } else document.getElementById('gateErr').style.display = 'block';
+      });
+    })();
+  </script>
+</body>
+</html>
