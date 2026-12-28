@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher Portal · BF-U05-L01 Live Status | L&amp;D Studio</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="../../../assets/favicon.png">
+  <style>
+    @font-face { font-family: 'Plus Jakarta Sans'; src: url('../../../Business-Foundations/u05/fonts/PlusJakartaSans-Variable.ttf') format('truetype'); font-weight: 100 800; font-display: swap; }
+    @font-face { font-family: 'IBM Plex Mono'; src: url('../../../Business-Foundations/u05/fonts/IBMPlexMono-Regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+    @font-face { font-family: 'IBM Plex Mono'; src: url('../../../Business-Foundations/u05/fonts/IBMPlexMono-SemiBold.ttf') format('truetype'); font-weight: 600 700; font-display: swap; }
+    :root { --navy-950:#071527; --navy-900:#001F54; --navy-800:#0B2545; --teal-800:#0F766E; --gold-600:#B57C00; --gold-500:#D4A843; --gold-100:#FEF8EB; --slate-50:#F8FAFC; --slate-100:#F1F5F9; --slate-200:#E2E8F0; --slate-600:#475569; --slate-900:#0A192F; --err-50:#FEF2F2; --err-700:#B91C1C; }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{max-width:100%;overflow-x:hidden}
+    body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--slate-50);color:var(--slate-900);line-height:1.5;font-size:14px}
+    .font-mono{font-family:'IBM Plex Mono',monospace}
+    #teacherGate{min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--navy-950);padding:20px}
+    .gate-card{background:#fff;border-radius:16px;padding:28px;width:100%;max-width:380px;text-align:center;border:1px solid rgba(212,168,67,.4)}
+    .gate-card h1{font-size:18px;color:var(--navy-800);margin-bottom:6px}
+    .gate-card input{width:180px;padding:9px 12px;border:1px solid #CBD5E1;border-radius:8px;text-align:center;font-size:15px;margin:12px 0}
+    .gate-card button{padding:8px 18px;border-radius:999px;border:none;background:var(--navy-800);color:#fff;font-weight:700;cursor:pointer}
+    #teacherContent{display:none;max-width:980px;margin:0 auto;padding:24px 24px 56px}
+    body.auth-unlocked #teacherGate{display:none}
+    body.auth-unlocked #teacherContent{display:block}
+    .doc-head{background:var(--navy-950);color:#fff;padding:22px 26px;border-radius:14px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+    .doc-head h1{font-size:20px;font-weight:800}
+    .print-btn,.back-link{padding:7px 14px;border-radius:999px;border:1px solid rgba(212,168,67,.6);background:transparent;color:var(--gold-500);font-weight:700;cursor:pointer;font-family:inherit;text-decoration:none}
+    h2{font-size:16px;color:var(--navy-800);margin:22px 0 8px;padding-bottom:5px;border-bottom:1px solid var(--slate-200)}
+    .callout{background:var(--gold-100);border:1px solid rgba(212,168,67,.4);border-radius:10px;padding:11px 14px;margin:8px 0;font-size:13px}
+    .stop-box{background:var(--err-50);border:1px solid #FECACA;border-radius:10px;padding:11px 14px;margin:8px 0;color:var(--err-700);font-size:13px}
+    table{width:100%;border-collapse:collapse;margin:8px 0 12px;font-size:12.5px;background:#fff}
+    th,td{border:1px solid var(--slate-200);padding:7px 9px;text-align:left;vertical-align:top}
+    th{background:var(--navy-800);color:#fff;font-weight:700}
+    .script{background:#fff;border:1px solid var(--slate-200);border-radius:10px;padding:12px 14px;margin:8px 0}
+    @media print {
+      body:not(.auth-unlocked) #teacherContent, #teacherGate, .print-btn, .back-link { display:none !important; }
+      body.auth-unlocked #teacherContent { display:block !important; padding:0; }
+      body { background:#fff; font-size:11pt; }
+      .doc-head { background:#fff; color:var(--navy-800); border:1px solid var(--slate-200); }
+    }
+  </style>
+</head>
+<body>
+  <div id="teacherGate">
+    <div class="gate-card">
+      <h1>Teacher’s Portal</h1>
+      <p style="font-size:12px;color:#475569;">BF-U05-L01 · Live Status: What's Happening Now?</p>
+      <input id="gatePin" type="password" inputmode="numeric" placeholder="PIN" autocomplete="off">
+      <div><button id="gateBtn" type="button">Entrar</button></div>
+      <p id="gateErr" style="display:none;color:#B91C1C;font-size:12px;margin-top:8px;">PIN incorrecto</p>
+    </div>
+  </div>
+
+  <main id="teacherContent">
+    <div class="doc-head">
+      <div>
+        <div class="font-mono" style="font-size:11px;color:var(--gold-500);">LEARNING &amp; DEVELOPMENT STUDIO · EDUCATE • DESIGN • GROW</div>
+        <h1>BF-U05-L01 · Live Status: What's Happening Now?</h1>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <a class="back-link" href="../../../Business-Foundations/u05/live-status-whats-happening-now/index.html">Volver a la lección</a>
+        <button class="print-btn" type="button" onclick="window.print()">Imprimir</button>
+      </div>
+    </div>
+
+    <div class="callout"><strong>Siglas:</strong> [P] previo · [N] nuevo hoy · [F] prohibido hoy · A/B/C apoyo · NO / E0–E3 escala. NO ≠ E0. Lectura en vivo: cero MP3 y cero TTS.</div>
+
+    <h2>00 · Preparación rápida y matriz cerrada [P] / [N] / [F]</h2>
+    <p><strong>Outcome:</strong> el alumno describe acciones en curso, las contrasta con la rutina y pregunta qué hace otra persona. Evidencia: reporte de estado desde fotos, tablero o lectura en vivo.</p>
+    <table>
+      <thead><tr><th>[P] Asumido</th><th>[N] Hoy</th><th>[F] Stop</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>U01–U04: Present Simple, frecuencia, <em>be</em>, rutinas, horarios, citas y contactos. <em>like</em> solo como vocabulario ya conocido, no como sistema nuevo.</td>
+          <td>Present Continuous afirmativo, negativo y preguntas. Marcadores <em>now / right now / today</em>. Ortografía <em>-ing</em> de la lista cerrada. Contraste Simple vs Continuous.</td>
+          <td>Continuous para planes futuros; pasado; <em>can</em> de habilidad; <em>some/any</em>; condicionales; comparativos; vocabulario fuera de lista.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Lista cerrada: work/working, meet/meeting, check/checking, send/sending, call/calling, wait/waiting, fix/fixing, write/writing + now, right now, today, busy, free.</p>
+    <p>Chunks: <em>What's happening now? · She is in a meeting. · I'm working on [task]. · He isn't free right now.</em></p>
+
+    <h2>01 · Plan de clase paso a paso (60 min)</h2>
+    <table>
+      <thead><tr><th>Módulo</th><th>Propósito, guion y clics</th><th>Apoyos A / B / C</th><th>Error L1 / Señal / No hacer</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>01 Warm-up</strong><br>8 min</td>
+          <td>Solo [P]. Foto A piso, Foto B sala. Pregunta: Is the office open? Are people at desks? Is the team in the meeting room? No introduzcas <em>-ing</em>.</td>
+          <td>A: señala la foto. B: modelo <em>Yes, it is.</em> C: una frase extra con <em>be</em>.</td>
+          <td>L1: omitir <em>is/are</em>. No uses <em>can</em>.</td>
+        </tr>
+        <tr>
+          <td><strong>02 Vocabulary</strong><br>8 min</td>
+          <td>8 Flip Cards. Luego Photo Tap: mira la foto y elige la acción. Lee tú la palabra; no hay audio.</td>
+          <td>A: foto + palabra. B: gesto. C: el alumno nombra 3 acciones sin opciones.</td>
+          <td>Ortografía: write → writing. No abras <em>can</em>.</td>
+        </tr>
+        <tr>
+          <td><strong>03 Listening</strong><br>10 min</td>
+          <td>Lee 03A–03C de la sección 04. El alumno responde Q1–Q6. Submit abre la transcripción.</td>
+          <td>A: segunda lectura. B: repetir la línea de la pregunta. C: el alumno resume ahora vs cada mañana.</td>
+          <td>Cada contraste debe salir del estímulo oído. Claves en 03.</td>
+        </tr>
+        <tr>
+          <td><strong>04 Key Formulas</strong><br>7 min</td>
+          <td>4 chunks. Spot in Use: tú dices la situación; el alumno dice la línea.</td>
+          <td>A: chunk visible. B: inicio de la línea. C: cambio de persona.</td>
+          <td>No desgloses gramática aquí.</td>
+        </tr>
+        <tr>
+          <td><strong>05 Grammar</strong><br>12 min</td>
+          <td>Notice → cuadro → tablero Routine / Right now → Repair the line. No marques el error en la hoja del alumno.</td>
+          <td>A: tablero visible. B: marcador now vs every. C: el alumno produce 2 contrastes propios.</td>
+          <td>L1: <em>She checking</em>. No enseñes futuro ni <em>can</em>.</td>
+        </tr>
+        <tr>
+          <td><strong>06 Speaking</strong><br>10 min</td>
+          <td>Tablero en vivo. El alumno reporta 2 personas, contrasta rutina y pregunta <em>What are you doing?</em></td>
+          <td>A: checklist. B: señala la fila. C: cambia a otra persona del tablero.</td>
+          <td>Cada contraste debe verse en el tablero.</td>
+        </tr>
+        <tr>
+          <td><strong>07 Exit</strong><br>5 min</td>
+          <td>3 fotos. Oral + 3 líneas escritas. Luego Can-Do y Explore.</td>
+          <td>A: fotos. B: un inicio. C: sin apoyo.</td>
+          <td>No aceptes solo un clic. Recoge evidencia oral.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>02 · Board Plan y Stop List [F]</h2>
+    <div class="callout">
+      <strong>Pizarra:</strong> I am / She is / They are + verb-ing · isn't / aren't · What are you doing? · Is she working now? · now / right now / today · every morning / every day.<br>
+      Contraste visible: <em>Mariana checks reports every morning. / Mariana is checking reports now.</em>
+    </div>
+    <div class="stop-box"><strong>NUNCA escribir ni evaluar hoy [F]:</strong> Present Continuous para planes futuros; Past Simple / Past Continuous; <em>can/can't</em> de habilidad; <em>some/any</em>; condicionales; comparativos; vocabulario fuera de la lista cerrada.</div>
+
+    <h2>03 · Claves completas (Experience + Explore)</h2>
+    <p><strong>Photo Tap:</strong> calling · meeting · fixing · writing · waiting · checking.</p>
+    <p><strong>Listening:</strong> Q1 checking the reports · Q2 Yes, she does. · Q3 No, he isn't. · Q4 writing an email · Q5 Yes, she is. · Q6 fixing the printer.</p>
+    <p><strong>Sort:</strong> every morning / every day = Routine. now / right now / today = Right now.</p>
+    <p><strong>Repair:</strong> She is checking the reports now. · They are waiting now. · Is she working now?</p>
+    <p><strong>Explore 01:</strong> working · calling · writing · fixing. <strong>02:</strong> checking the reports · Yes, she does. · No, he isn't. · writing an email. <strong>03:</strong> is checking · isn't · are you doing · checks. <strong>04:</strong> producción abierta con contraste now / every day / isn't free right now.</p>
+
+    <h2>04 · Guion maestro de lectura en vivo</h2>
+    <p>Ritmo: una línea, pausa de 2 segundos, segunda lectura si el grupo lo pide. Voces distintas por personaje. El alumno no ve el texto antes de Submit.</p>
+    <div class="script"><strong>03A</strong><br>
+      <strong>Paola:</strong> Mariana, what's happening now?<br>
+      <strong>Mariana:</strong> I'm checking the reports right now. I check the reports every morning. Today I am checking the Celaya reports.<br>
+      <strong>Paola:</strong> Is Diego free right now?<br>
+      <strong>Mariana:</strong> No. Diego is calling a client right now. He isn't free right now.
+    </div>
+    <div class="script"><strong>03B</strong><br>
+      <strong>Jorge:</strong> What are you doing, Paola?<br>
+      <strong>Paola:</strong> I'm writing an email. I write emails every day. Today I am writing to the CDMX office.<br>
+      <strong>Jorge:</strong> Is Mariana in a meeting?<br>
+      <strong>Paola:</strong> Yes. She is in a meeting now.
+    </div>
+    <div class="script"><strong>03C</strong><br>
+      <strong>Diego:</strong> I am waiting for Jorge. He isn't free right now.<br>
+      <strong>Jorge:</strong> I'm fixing the printer. I fix the printer on Mondays. Today I am fixing it now.
+    </div>
+    <div class="script"><strong>04 Spot in Use (solo docente)</strong><br>
+      S1 Ask for a live status. → What's happening now?<br>
+      S2 Mariana is in the meeting room. → She is in a meeting.<br>
+      S3 You check reports now. → I'm working on the reports.<br>
+      S4 Diego is on a call. → He isn't free right now.
+    </div>
+
+    <h2>05 · Hoja imprimible de observación (NO / E0–E3 + Apoyo A/B/C)</h2>
+    <p>Alumno ______________________ Fecha ____________ Observador ____________</p>
+    <table>
+      <thead><tr><th>Dimensión</th><th>NO</th><th>E0</th><th>E1</th><th>E2</th><th>E3</th><th>Apoyo A / B / C</th></tr></thead>
+      <tbody>
+        <tr><td>D1 Present Continuous afirmativo</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td>A ☐ &nbsp; B ☐ &nbsp; C ☐</td></tr>
+        <tr><td>D2 Negativo isn't / aren't + -ing</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td>A ☐ &nbsp; B ☐ &nbsp; C ☐</td></tr>
+        <tr><td>D3 Preguntas What are you doing? / Is she… now?</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td>A ☐ &nbsp; B ☐ &nbsp; C ☐</td></tr>
+        <tr><td>D4 Contraste rutina vs right now desde el estímulo</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td>A ☐ &nbsp; B ☐ &nbsp; C ☐</td></tr>
+        <tr><td>D5 Chunks de estado en vivo</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td>A ☐ &nbsp; B ☐ &nbsp; C ☐</td></tr>
+        <tr><td>D6 Reporte oral desde fotos o tablero</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td>A ☐ &nbsp; B ☐ &nbsp; C ☐</td></tr>
+      </tbody>
+    </table>
+    <p>Notas: ________________________________________________________________</p>
+    <p style="font-size:12px;color:#475569;">NO = no observado. A = máximo apoyo visual · B = apoyo medio · C = extensión sin apoyo.</p>
+  </main>
+
+  <script>
+    (function () {
+      const TEACHER_PIN_HASHES = ['d21f960d', '745058e0'], KEY = 'ld-coordinator-auth';
+      function isValidTeacherPin(pin) {
+        let h = 2166136261;
+        for (let i = 0; i < pin.length; i++) { h ^= pin.charCodeAt(i); h = Math.imul(h, 16777619); }
+        return TEACHER_PIN_HASHES.includes((h >>> 0).toString(16));
+      }
+      if (sessionStorage.getItem(KEY) === 'granted') document.body.classList.add('auth-unlocked');
+      document.getElementById('gateBtn').addEventListener('click', function () {
+        if (isValidTeacherPin((document.getElementById('gatePin').value || '').trim())) {
+          sessionStorage.setItem(KEY, 'granted');
+          document.body.classList.add('auth-unlocked');
+        } else {
+          document.getElementById('gateErr').style.display = 'block';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -661,7 +661,8 @@
             desc: 'Report what is happening right now versus routine tasks, discuss team skills, and ask for help with office work.',
             pills: ['Present Continuous', 'Simple vs. Continuous', 'Can / Can\'t'],
             photo: 'photo-1522071820081-009f0129c71c',
-            live: false
+            href: './u05/index.html',
+            live: true
           }
         ]
       },
@@ -824,7 +825,9 @@
             </div>
             <div class="units-grid">
               ${stage.units.map(u => {
-                const targetHref = u.live ? (isExplore ? `${u.href}?mode=explore` : u.href) : '';
+                let targetHref = u.live ? (isExplore ? `${u.href}?mode=explore` : u.href) : '';
+                const studentName = (new URLSearchParams(window.location.search).get('name') || '').trim();
+                if (u.live && studentName) targetHref += (targetHref.includes('?') ? '&' : '?') + 'name=' + encodeURIComponent(studentName);
                 return `
                   <article class="unit-card ${u.live ? '' : 'is-soon'}">
                     <div class="card-visual">

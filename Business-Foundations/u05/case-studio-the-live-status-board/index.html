@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BF-U05-CASE · The Live Status Board | English Hub · L&amp;D Studio</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="../../../assets/favicon.png">
+  <style>
+    @font-face { font-family: 'Plus Jakarta Sans'; src: url('../fonts/PlusJakartaSans-Variable.ttf') format('truetype'); font-weight: 100 800; font-display: swap; }
+    @font-face { font-family: 'IBM Plex Mono'; src: url('../fonts/IBMPlexMono-Regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+    @font-face { font-family: 'IBM Plex Mono'; src: url('../fonts/IBMPlexMono-SemiBold.ttf') format('truetype'); font-weight: 600 700; font-display: swap; }
+    :root {
+      --navy-950:#071527; --navy-900:#001F54; --navy-700:#133E68;
+      --teal-800:#0F766E; --teal-700:#007A87; --teal-50:#F0FDFA; --teal-300:#4DD0E1;
+      --gold-500:#D4A843; --gold-400:#E5A922; --gold-100:#FEF8EB; --gold-border:rgba(212,168,67,.35);
+      --white:#fff; --slate-50:#F8FAFC; --slate-100:#F1F5F9; --slate-200:#E2E8F0; --slate-300:#CBD5E1; --slate-600:#475569; --slate-900:#0A192F;
+      --danger-600:#DC2626;
+      --radius-sm:8px; --radius-md:12px; --radius-lg:18px;
+      --shadow-sm:0 2px 6px rgba(10,25,47,.05); --shadow-md:0 10px 26px -6px rgba(10,25,47,.09);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{max-width:100%;overflow-x:hidden}
+    body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--slate-50);color:var(--slate-900);line-height:1.6;min-height:100vh;display:flex;flex-direction:column}
+    [hidden]{display:none!important}
+    button,input,textarea,select{font:inherit}
+    img{max-width:100%;display:block}
+    .font-mono{font-family:'IBM Plex Mono',monospace}
+    .site-header{background:var(--navy-950);border-bottom:1px solid var(--gold-border);color:#fff;position:sticky;top:0;z-index:40}
+    .header-inner{max-width:1120px;margin:0 auto;padding:0 24px;min-height:68px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .brand-lockup{display:inline-flex;align-items:center;gap:14px;text-decoration:none;color:inherit}
+    .brand-logo-wrap{display:inline-flex;align-items:center;height:46px;overflow:hidden}
+    .brand-logo-white{height:84px;width:auto;object-fit:contain;margin:-19px 0;display:block}
+    .brand-divider{width:1px;height:20px;background:rgba(255,255,255,.18)}
+    .brand-course-label{font-size:13px;font-weight:600;color:#E2E8F0;white-space:nowrap}
+    .header-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+    .header-action{background:none;border:0;padding:4px 0;cursor:pointer;color:#E2E8F0;font-size:13px;font-weight:600;min-height:44px}
+    .header-action.teacher{color:var(--gold-500);font-weight:700}
+    .page-container{max-width:1120px;width:100%;margin:0 auto;padding:28px 24px 56px;flex:1}
+    .hero{min-height:215px;border-radius:18px;overflow:hidden;display:flex;align-items:flex-end;padding:36px 40px;margin-bottom:22px;position:relative;background:var(--navy-900);color:#fff;border:1px solid var(--gold-border)}
+    .hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(120deg,rgba(7,21,39,.94),rgba(0,31,84,.72) 55%,rgba(19,62,104,.38)),url('images/hero.jpg');background-position:center;background-size:cover}
+    .hero-content{position:relative;z-index:1}
+    .hero-kicker{font-family:'IBM Plex Mono',monospace;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal-300);margin-bottom:8px}
+    .hero h1{font-size:clamp(1.7rem,3.2vw,2.3rem);font-weight:800;margin:0 0 10px}
+    .hero h1 span{color:var(--gold-500)}
+    .hero p{color:#E2E8F0;max-width:64ch}
+    .module-nav{display:flex;gap:4px;background:var(--slate-100);border:1px solid var(--slate-200);padding:5px;border-radius:12px;margin-bottom:12px;overflow-x:auto;position:sticky;top:76px;z-index:30}
+    .module-tab{flex:1 0 auto;display:inline-flex;align-items:center;gap:7px;background:transparent;border:1px solid transparent;border-radius:8px;padding:10px 12px;font-weight:600;color:var(--slate-600);cursor:pointer;white-space:nowrap;min-height:44px}
+    .module-tab .tab-num{font-family:'IBM Plex Mono',monospace;font-size:.74rem;font-weight:700;color:#64748B}
+    .module-tab.active{background:#fff;color:var(--navy-900);box-shadow:var(--shadow-sm);border-color:var(--slate-200);font-weight:700}
+    .module-tab.active .tab-num{color:var(--teal-700)}
+    .section-card{background:#fff;border:1px solid var(--slate-200);border-radius:18px;padding:30px;box-shadow:var(--shadow-sm);margin-bottom:20px}
+    .section-kicker{font-family:'IBM Plex Mono',monospace;font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal-700);margin-bottom:6px}
+    .section-title{font-size:1.42rem;font-weight:800;color:var(--navy-900);margin-bottom:4px}
+    .section-lead{font-size:.94rem;color:var(--slate-600);margin-bottom:18px}
+    .teacher-note{display:none;background:var(--gold-100);border:1px solid var(--gold-border);border-radius:12px;padding:14px 16px;margin-bottom:18px;font-size:.85rem}
+    body.teacher-on .teacher-note{display:block}
+    .teacher-bar{display:none;background:var(--navy-950);color:#fff;border:1px solid var(--gold-border);border-radius:12px;padding:12px 16px;margin-bottom:16px;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    body.teacher-on .teacher-bar{display:flex}
+    .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:8px;font-size:.86rem;font-weight:700;padding:10px 16px;border:1px solid transparent;cursor:pointer;text-decoration:none;background:#fff;color:var(--navy-900)}
+    .btn-primary{background:var(--navy-900);color:#fff}
+    .btn-teal{background:var(--teal-700);color:#fff}
+    .btn-outline{border-color:var(--slate-300)}
+    .btn-gold{background:var(--gold-500);color:var(--navy-950)}
+    .btn-row,.step-footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:20px}
+    .choice-btn{background:#fff;border:1px solid var(--slate-300);border-radius:999px;padding:8px 14px;font-weight:600;cursor:pointer}
+    .choice-btn.selected{background:var(--navy-900);color:#fff;border-color:var(--navy-900)}
+    .fb{font-weight:800;margin-left:8px}.fb.ok{color:var(--teal-800)}.fb.bad{color:var(--danger-600)}
+    .log-wrap{overflow-x:auto}
+    table{width:100%;border-collapse:collapse;font-size:.86rem}
+    th,td{border:1px solid var(--slate-200);padding:10px 12px;text-align:left;vertical-align:top}
+    th{background:var(--navy-950);color:#fff;font-family:'IBM Plex Mono',monospace;font-size:.76rem}
+    .profile-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+    .profile{border:1px solid var(--slate-200);border-radius:12px;overflow:hidden;background:#fff}
+    .profile img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 18%}
+    .profile div{padding:12px}
+    .listen-card{background:var(--navy-950);color:#fff;border:1px solid var(--gold-border);border-radius:12px;padding:18px;margin-bottom:16px}
+    .q-block{background:var(--slate-50);border:1px solid var(--slate-200);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+    .q-stem{font-weight:700;color:var(--navy-900);margin-bottom:8px}
+    .choices-wrap{display:flex;gap:8px;flex-wrap:wrap}
+    .transcript-box{display:none;background:var(--slate-50);border:1px solid var(--slate-200);border-radius:12px;padding:16px;margin-top:16px}
+    .transcript-box.open{display:block}
+    .mode-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+    .text-input,textarea,select{width:100%;border:1px solid var(--slate-300);border-radius:8px;padding:8px 10px;background:#fff}
+    .builder-row{background:var(--slate-50);border:1px solid var(--slate-200);border-radius:8px;padding:12px 14px;margin-bottom:10px}
+    .checklist{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:14px}
+    .check-item{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--slate-200);border-radius:8px;padding:10px 12px;font-weight:600}
+    .dialog{border:0;border-radius:16px;padding:0;max-width:420px;width:calc(100% - 32px)}
+    .dialog form{padding:24px}
+    .dialog::backdrop{background:rgba(7,21,39,.7)}
+    .studio-footer{background:var(--navy-950);border-top:1px solid var(--gold-border);color:#E2E8F0;padding:22px 24px;font-size:.82rem}
+    .footer-inner{max-width:1120px;margin:0 auto;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .footer-links{display:flex;gap:14px;flex-wrap:wrap}
+    .footer-links button,.footer-links a{background:none;border:0;color:#E2E8F0;cursor:pointer;font-weight:600;text-decoration:none}
+    .photo{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;border:1px solid var(--slate-200);margin-bottom:12px}
+    @media (max-width:800px){
+      .header-inner,.page-container{padding-left:16px;padding-right:16px}
+      .hero{padding:28px 20px}
+      .section-card{padding:20px}
+      .brand-course-label,.brand-divider{display:none}
+      .module-nav{top:108px}
+    }
+    @media print{
+      .site-header,.studio-footer,.module-nav,.btn,.no-print,.teacher-bar{display:none!important}
+      .section-card{box-shadow:none}
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-lockup" href="#menu" id="brandHome">
+        <span class="brand-logo-wrap"><img src="../../../assets/logo-white-lockup.webp" alt="L&amp;D Studio" class="brand-logo-white"></span>
+        <span class="brand-divider"></span>
+        <span class="brand-course-label">Business Foundations · U05 Case</span>
+      </a>
+      <div class="header-actions">
+        <button class="header-action" id="studentBtn" type="button">Student · Guest</button>
+        <button class="header-action teacher" id="teacherBtn" type="button">Teacher's Version ↗</button>
+        <button class="header-action" id="menuBtn" type="button">← Back to Menu</button>
+      </div>
+    </div>
+  </header>
+  <main class="page-container">
+    <header class="hero">
+      <div class="hero-content">
+        <div class="hero-kicker">BF-U05-CASE · Case Studio</div>
+        <h1>The Live <span>Status Board</span></h1>
+        <p>Three urgent tasks are open. The board is old. The team needs a live update now.</p>
+      </div>
+    </header>
+    <div class="teacher-bar" id="teacherBar">
+      <span><strong>Teacher's Version</strong> · Private review copy.</span>
+      <button type="button" class="btn btn-gold" id="portalQuick">Teacher's Portal</button>
+    </div>
+    <nav class="module-nav" id="nav" aria-label="Case Studio stations"></nav>
+    <div id="view"></div>
+    <div class="step-footer no-print" id="moduleActions">
+      <button type="button" class="btn btn-outline" id="prev">← Previous</button>
+      <button type="button" class="btn btn-primary" id="next">Next →</button>
+    </div>
+  </main>
+  <footer class="studio-footer">
+    <div class="footer-inner">
+      <div>Educate • Design • Grow · English Hub · The Live Status Board (Business Foundations)</div>
+      <div class="footer-links">
+        <button type="button" id="experienceLink">Experience</button>
+        <a href="../../../teacher-hub/Business-Foundations/case-studio-the-live-status-board/index.html">Teacher's Portal &amp; Printable Version ↗</a>
+      </div>
+    </div>
+  </footer>
+  <dialog class="dialog" id="studentDialog">
+    <form method="dialog">
+      <h2>Welcome</h2>
+      <p>What's your name?</p>
+      <input id="studentInput" maxlength="28" class="text-input" style="margin:8px 0 14px">
+      <div class="btn-row"><button type="button" class="btn btn-primary" id="saveName">Continue</button><button class="btn btn-outline" value="cancel">Cancel</button></div>
+    </form>
+  </dialog>
+  <dialog class="dialog" id="teacherDialog">
+    <form method="dialog">
+      <h2>Teacher's Version</h2>
+      <p>Enter your teacher PIN to continue.</p>
+      <input id="pin" type="password" inputmode="numeric" maxlength="12" class="text-input" style="margin:8px 0">
+      <div id="pinFeedback" class="fb bad"></div>
+      <div class="btn-row"><button type="button" class="btn btn-primary" id="unlock">Open</button><button class="btn btn-outline" value="cancel">Cancel</button></div>
+    </form>
+  </dialog>
+  <script>
+  (function () {
+    const TEACHER_PIN_HASHES = ['d21f960d', '745058e0'];
+    const titles = ['Board','Profiles','Listen','Check','Builder','Briefing','Memo'];
+    const $ = (id) => document.getElementById(id);
+    let view = 'menu', teacher = false, goal = 'menu', transcriptOpen = false, mode = 'A';
+    let checkAnswers = {};
+    function isValidPin(pin) {
+      let h = 2166136261;
+      for (let i = 0; i < pin.length; i++) { h ^= pin.charCodeAt(i); h = Math.imul(h, 16777619); }
+      return TEACHER_PIN_HASHES.includes((h >>> 0).toString(16));
+    }
+    function studentName() { return ($('studentInput').value || '').trim().slice(0, 28); }
+    function setStudentPill() { $('studentBtn').textContent = 'Student · ' + (studentName() || 'Guest'); }
+    function note(html) { return '<div class="teacher-note">' + html + '</div>'; }
+    const checks = [
+      ['C1','What is Mariana doing right now?',['checking reports','calling a client','organizing files'],'checking reports'],
+      ['C2','What does Mariana do every morning?',['checks reports','fixes the printer','drives to a client'],'checks reports'],
+      ['C3','Who can fix the printer?',['Diego','Jorge','Paola'],'Diego'],
+      ['C4','Who likes checking invoices?',['Jorge','Diego','Mariana'],'Jorge'],
+      ['C5','Who can speak English with the client?',['Paola','Jorge','Diego'],'Paola'],
+      ['C6','Is Diego free right now?',['Yes, he is.','No, he isn\'t.'],'No, he isn\'t.']
+    ];
+
+    function boardTable() {
+      return '<div class="log-wrap"><table><thead><tr><th>Person</th><th>Usual work</th><th>Right now</th><th>Status</th></tr></thead><tbody><tr><td>Mariana Torres · Operations</td><td>Checks reports every morning</td><td>Checking reports</td><td>busy</td></tr><tr><td>Diego Ramírez · Sales</td><td>Calls clients every day</td><td>Calling a client</td><td>busy</td></tr><tr><td>Jorge Salinas · Finance</td><td>Checks invoices every day</td><td>Waiting for a file</td><td>busy</td></tr><tr><td>Paola Núñez · HR</td><td>Writes emails every day</td><td>Free at her desk</td><td>free</td></tr></tbody></table></div>';
+    }
+    function profiles() {
+      return '<div class="profile-grid"><article class="profile"><img src="images/person-mariana.jpg" alt="Mariana"><div><strong>Mariana Torres</strong><p>Can organize files. Can write reports. Doesn\'t mind organizing files. Can\'t fix computers.</p></div></article><article class="profile"><img src="images/person-diego.jpg" alt="Diego"><div><strong>Diego Ramírez</strong><p>Can fix computers. Can drive. Doesn\'t mind fixing the printer. Can\'t use Excel.</p></div></article><article class="profile"><img src="images/person-jorge.jpg" alt="Jorge"><div><strong>Jorge Salinas</strong><p>Can use Excel. Likes checking invoices. Can\'t drive.</p></div></article><article class="profile"><img src="images/person-paola.jpg" alt="Paola"><div><strong>Paola Núñez</strong><p>Can speak English. Likes calling clients. Can\'t fix computers.</p></div></article></div>';
+    }
+    function tasks() {
+      return '<div class="q-block"><strong>Urgent tasks now</strong><p>1. Fix the printer. 2. Check the invoices today. 3. Speak English with a client.</p></div>';
+    }
+
+    function menuView() {
+      return '<section class="section-card"><h2 class="section-title">The Live Status Board</h2><p class="section-lead">NorteBajío Logística · Celaya Office</p><img class="photo" src="images/team.jpg" alt="Office team"><p>Three urgent tasks are open. The board is old. The team needs a live update now.</p><div class="btn-row"><button type="button" class="btn btn-primary" data-go="m01">Begin Case Studio</button></div></section>';
+    }
+    function v01() {
+      return '<section class="section-card">' + note('01 Board: el alumno lee el tablero. Distingue usual vs right now con la tabla visible.') + '<div class="section-kicker">01 · BOARD</div><h2 class="section-title">Old Board, Live Office</h2><p class="section-lead">Read the board. Look at the photos.</p><img class="photo" src="images/status-board.jpg" alt="Team board">' + boardTable() + tasks() + '</section>';
+    }
+    function v02() {
+      return '<section class="section-card">' + note('02 Profiles: capacidades y preferencias cerradas. No añadas ranking.') + '<div class="section-kicker">02 · PROFILES</div><h2 class="section-title">Team Skills</h2><p class="section-lead">Read what each person can do and likes doing.</p>' + profiles() + '</section>';
+    }
+    function v03() {
+      const qs = checks.slice(0,3).map(function (q) {
+        return '<div class="q-block"><div class="q-stem">' + q[0] + ' · ' + q[1] + ' <span class="fb" id="fb' + q[0] + '"></span></div><div class="choices-wrap">' + q[2].map(function (o) {
+          return '<button type="button" class="choice-btn" data-q="' + q[0] + '" data-val="' + o.replace(/'/g,'&#39;') + '">' + o + '</button>';
+        }).join('') + '</div></div>';
+      }).join('');
+      return '<section class="section-card">' + note('03 Listen: lectura en vivo del briefing. Claves C1 checking reports · C2 checks reports · C3 Diego.') + '<div class="section-kicker">03 · LISTEN</div><h2 class="section-title">Team Briefing</h2><p class="section-lead">Listen to your teacher. Then answer.</p><div class="listen-card"><p class="font-mono" style="color:var(--gold-400);font-size:.75rem;font-weight:700">LIVE TEACHER READING</p><p>Your teacher reads the live office briefing. Listen. Do not read a script yet.</p></div>' + qs + '<button type="button" class="btn btn-primary" id="submitListen">Submit</button><div class="transcript-box' + ((transcriptOpen || teacher) ? ' open' : '') + '" id="transcript"><p><strong>Mariana:</strong> I\'m checking reports right now. I check reports every morning.</p><p><strong>Diego:</strong> I\'m calling a client. I can fix the printer. I don\'t mind fixing the printer.</p><p><strong>Jorge:</strong> I\'m waiting for a file. I like checking invoices. I can\'t drive.</p><p><strong>Paola:</strong> I\'m free right now. I can speak English. I like calling clients.</p></div></section>';
+    }
+    function v04() {
+      const qs = checks.map(function (q) {
+        return '<div class="q-block"><div class="q-stem">' + q[0] + ' · ' + q[1] + ' <span class="fb" id="cfb' + q[0] + '"></span></div><div class="choices-wrap">' + q[2].map(function (o) {
+          return '<button type="button" class="choice-btn" data-c="' + q[0] + '" data-val="' + o.replace(/'/g,'&#39;') + '">' + o + '</button>';
+        }).join('') + '</div></div>';
+      }).join('');
+      return '<section class="section-card">' + note('04 Check: claves C1 checking reports · C2 checks reports · C3 Diego · C4 Jorge · C5 Paola · C6 No, he isn\'t.') + '<div class="section-kicker">04 · CHECK</div><h2 class="section-title">Match the Sources</h2><p class="section-lead">Use the board, the profiles, and the briefing.</p>' + qs + '<button type="button" class="btn btn-primary" id="checkBtn">Check</button></section>';
+    }
+    function v05() {
+      const modeA = '<div class="builder-row"><strong>Mode A · NorteBajío Logística</strong><p>Update the live board from the sources.</p><label>1. Mariana now / every morning</label><input class="text-input" id="a1" placeholder="Mariana is checking reports now. She checks reports every morning."><label>2. Who can fix the printer?</label><input class="text-input" id="a2" placeholder="Ask Diego."><label>3. Who likes checking invoices?</label><input class="text-input" id="a3" placeholder="Jorge likes checking invoices."><label>4. Who can speak English with the client?</label><input class="text-input" id="a4" placeholder="Ask Paola."></div>';
+      const modeB = '<div class="builder-row"><strong>Mode B · My office</strong><p>Use a real or fictional office. Write your own board.</p><label>1. What is happening right now?</label><textarea class="text-input" id="b1" rows="3"></textarea><label>2. What normally happens?</label><textarea class="text-input" id="b2" rows="3"></textarea><label>3. Who can handle each pending task?</label><textarea class="text-input" id="b3" rows="3"></textarea><label>4. Who likes or doesn\'t mind the task?</label><textarea class="text-input" id="b4" rows="3"></textarea></div>';
+      return '<section class="section-card">' + note('05 Builder: Mode A claves cerradas. Mode B oficina propia. Cero gramática nueva.') + '<div class="section-kicker">05 · BUILDER</div><h2 class="section-title">Update the Board</h2><div class="mode-tabs"><button type="button" class="choice-btn' + (mode==='A'?' selected':'') + '" id="modeA">Mode A · Fictional company</button><button type="button" class="choice-btn' + (mode==='B'?' selected':'') + '" id="modeB">Mode B · My office</button></div>' + (mode === 'A' ? modeA : modeB) + '</section>';
+    }
+    function v06() {
+      return '<section class="section-card">' + note('06 Briefing oral. El alumno presenta ahora vs usual, quién puede, y quién likes/doesn\'t mind.') + '<div class="section-kicker">06 · BRIEFING</div><h2 class="section-title">Oral Board Briefing</h2><p class="section-lead">Present the live board to your teacher.</p>' + boardTable() + tasks() + '<div class="checklist"><label class="check-item"><input type="checkbox"> I say what is happening now.</label><label class="check-item"><input type="checkbox"> I say what normally happens.</label><label class="check-item"><input type="checkbox"> I say who can do each task.</label><label class="check-item"><input type="checkbox"> I say who likes or doesn\'t mind the task.</label></div></section>';
+    }
+    function v07() {
+      return '<section class="section-card">' + note('07 Memo escrito. Evalúa con NO / E0–E3 por dimensión en el portal.') + '<div class="section-kicker">07 · MEMO</div><h2 class="section-title">Written Status Memo</h2><p class="section-lead">Write the live status board memo.</p><textarea id="memo" rows="8" class="text-input" placeholder="Write the memo here."></textarea><div class="btn-row"><button type="button" class="btn btn-outline no-print" onclick="print()">Print memo</button></div></section>';
+    }
+    function portalView() {
+      return '<article class="section-card"><h2 class="section-title">Teacher notes stay in the portal</h2><a class="btn btn-primary" href="../../../teacher-hub/Business-Foundations/case-studio-the-live-status-board/index.html">Open Teacher Portal</a></article>';
+    }
+
+    function renderNav() {
+      const show = view.indexOf('m0') === 0;
+      $('nav').hidden = !show;
+      $('moduleActions').hidden = !show;
+      if (!show) return;
+      const n = Number(view.slice(2));
+      $('nav').innerHTML = titles.map(function (t, i) {
+        const id = 'm0' + (i + 1);
+        return '<button type="button" class="module-tab' + (view === id ? ' active' : '') + '" data-go="' + id + '"><span class="tab-num">0' + (i + 1) + '</span> ' + t + '</button>';
+      }).join('');
+      $('prev').disabled = n === 1;
+      $('next').textContent = n === 7 ? 'Menu →' : 'Next →';
+      const active = $('nav').querySelector('.module-tab.active');
+      if (active) active.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+    }
+    function render() {
+      document.body.classList.toggle('teacher-on', teacher);
+      $('teacherBtn').textContent = teacher ? "Student's Version" : "Teacher's Version ↗";
+      const map = { menu: menuView, m01: v01, m02: v02, m03: v03, m04: v04, m05: v05, m06: v06, m07: v07, portal: portalView };
+      $('view').innerHTML = (map[view] || menuView)();
+      renderNav();
+      window.scrollTo(0, 0);
+    }
+    function go(next) {
+      if (next === 'portal' && !teacher) { goal = 'portal'; $('teacherDialog').showModal(); return; }
+      view = next;
+      history.replaceState(null, '', location.pathname + location.search + (next === 'menu' ? '#menu' : ''));
+      render();
+    }
+    document.addEventListener('click', function (e) {
+      const goBtn = e.target.closest('[data-go]');
+      if (goBtn) { go(goBtn.getAttribute('data-go')); return; }
+      const q = e.target.closest('[data-q]');
+      if (q) { checkAnswers[q.getAttribute('data-q')] = q.getAttribute('data-val'); q.parentElement.querySelectorAll('.choice-btn').forEach(function (b) { b.classList.remove('selected'); }); q.classList.add('selected'); return; }
+      const c = e.target.closest('[data-c]');
+      if (c) { checkAnswers[c.getAttribute('data-c')] = c.getAttribute('data-val'); c.parentElement.querySelectorAll('.choice-btn').forEach(function (b) { b.classList.remove('selected'); }); c.classList.add('selected'); return; }
+      if (e.target.id === 'submitListen') {
+        checks.slice(0,3).forEach(function (item) {
+          const ok = checkAnswers[item[0]] === item[3];
+          $('fb' + item[0]).textContent = ok ? '✓' : '✕';
+          $('fb' + item[0]).className = 'fb ' + (ok ? 'ok' : 'bad');
+        });
+        transcriptOpen = true; $('transcript').classList.add('open');
+      }
+      if (e.target.id === 'checkBtn') {
+        checks.forEach(function (item) {
+          const ok = checkAnswers[item[0]] === item[3];
+          $('cfb' + item[0]).textContent = ok ? '✓' : '✕';
+          $('cfb' + item[0]).className = 'fb ' + (ok ? 'ok' : 'bad');
+        });
+      }
+      if (e.target.id === 'modeA') { mode = 'A'; render(); }
+      if (e.target.id === 'modeB') { mode = 'B'; render(); }
+    });
+    $('prev').onclick = function () { const n = Number(view.slice(2)); if (n > 1) go('m0' + (n - 1)); };
+    $('next').onclick = function () { const n = Number(view.slice(2)); if (n < 7) go('m0' + (n + 1)); else go('menu'); };
+    $('experienceLink').onclick = function () { go('m01'); };
+    $('portalQuick').onclick = function () { go('portal'); };
+    $('studentBtn').onclick = function () { $('studentDialog').showModal(); };
+    $('saveName').onclick = function () {
+      setStudentPill();
+      const u = new URL(location.href);
+      const n = studentName();
+      if (n) u.searchParams.set('name', n); else u.searchParams.delete('name');
+      history.replaceState(null, '', u.pathname + u.search + u.hash);
+      $('studentDialog').close();
+    };
+    $('teacherBtn').onclick = function () {
+      if (teacher) { teacher = false; go(view === 'portal' ? 'm01' : view); }
+      else { goal = view; $('teacherDialog').showModal(); }
+    };
+    $('unlock').onclick = function () {
+      if (isValidPin(($('pin').value || '').trim())) {
+        teacher = true; $('teacherDialog').close(); go(goal === 'portal' ? 'portal' : goal);
+        if (view === 'm03') { transcriptOpen = true; render(); }
+      } else $('pinFeedback').textContent = '✕';
+    };
+    function backToMenu(e) {
+      if (e) e.preventDefault();
+      const back = new URL('../index.html', location.href);
+      const n = studentName();
+      if (n) back.searchParams.set('name', n);
+      location.href = back.href;
+    }
+    $('menuBtn').onclick = backToMenu;
+    $('brandHome').onclick = function (e) { e.preventDefault(); go('menu'); };
+    const initial = (new URLSearchParams(location.search).get('name') || '').trim().slice(0, 28);
+    if (initial) { $('studentInput').value = initial; setStudentPill(); }
+    view = 'menu';
+    render();
+  })();
+  </script>
+</body>
+</html>

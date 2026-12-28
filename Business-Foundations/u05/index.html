@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BF-U05 · Capabilities &amp; Right Now Status | English Hub · L&amp;D Studio</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="../../assets/favicon.png">
+  <style>
+    @font-face { font-family: 'Plus Jakarta Sans'; src: url('fonts/PlusJakartaSans-Variable.ttf') format('truetype'); font-weight: 100 800; font-display: swap; }
+    @font-face { font-family: 'IBM Plex Mono'; src: url('fonts/IBMPlexMono-Regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+    @font-face { font-family: 'IBM Plex Mono'; src: url('fonts/IBMPlexMono-SemiBold.ttf') format('truetype'); font-weight: 600 700; font-display: swap; }
+    :root {
+      --navy-950: #071527; --navy-900: #001F54; --navy-700: #133E68;
+      --teal-800: #0F766E; --teal-700: #007A87; --teal-300: #4DD0E1; --teal-50: #F0FDFA;
+      --gold-500: #D4A843; --gold-400: #E5A922; --gold-border: rgba(212, 168, 67, 0.35);
+      --white: #FFFFFF; --slate-50: #F8FAFC; --slate-100: #F1F5F9; --slate-200: #E2E8F0; --slate-300: #CBD5E1; --slate-500: #64748B; --slate-600: #475569; --slate-900: #0A192F;
+      --radius-sm: 8px; --radius-md: 12px; --radius-lg: 18px; --radius-full: 9999px;
+      --shadow-sm: 0 2px 6px rgba(10, 25, 47, 0.05); --shadow-md: 0 10px 26px -6px rgba(10, 25, 47, 0.09);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { max-width: 100%; overflow-x: hidden; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: var(--slate-50); color: var(--slate-900); line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; }
+    img { max-width: 100%; display: block; }
+    .font-mono { font-family: 'IBM Plex Mono', monospace; }
+    .site-header { background: var(--navy-950); border-bottom: 1px solid rgba(212, 168, 67, 0.25); color: var(--white); position: sticky; top: 0; z-index: 100; }
+    .header-inner { max-width: 1120px; margin: 0 auto; padding: 0 24px; height: 68px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .brand-lockup { display: inline-flex; align-items: center; gap: 14px; text-decoration: none; color: inherit; }
+    .brand-logo-wrap { display: inline-flex; align-items: center; height: 46px; overflow: hidden; }
+    .brand-logo-white { height: 84px; width: auto; object-fit: contain; margin: -19px 0; display: block; }
+    .brand-divider { width: 1px; height: 20px; background: rgba(255, 255, 255, 0.18); }
+    .brand-course-label { font-size: 13px; font-weight: 600; color: var(--slate-200); }
+    .header-link { color: var(--slate-200); text-decoration: none; font-size: 13px; font-weight: 600; }
+    .page-container { max-width: 1120px; width: 100%; margin: 0 auto; padding: 28px 24px 64px; flex: 1; }
+    .hero-banner {
+      border-radius: var(--radius-lg); padding: 36px 40px; margin-bottom: 24px; color: var(--white);
+      background: linear-gradient(125deg, rgba(7, 21, 39, 0.9) 0%, rgba(0, 31, 84, 0.78) 60%, rgba(19, 62, 104, 0.65) 100%), url('hero-u05.jpg') center/cover no-repeat;
+      border: 1px solid rgba(212, 168, 67, 0.28); box-shadow: var(--shadow-md);
+    }
+    .hero-kicker { font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal-300); margin-bottom: 8px; }
+    .hero-title { font-size: clamp(1.75rem, 3.2vw, 2.35rem); font-weight: 800; line-height: 1.15; margin-bottom: 8px; }
+    .hero-title span { color: var(--gold-500); }
+    .hero-subtitle { font-size: 0.96rem; color: var(--slate-200); max-width: 62ch; }
+    .lesson-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .lesson-card { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-lg); overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow-sm); }
+    .card-top { height: 140px; background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-700) 100%); background-size: cover; background-position: center; position: relative; display: flex; align-items: flex-end; justify-content: space-between; padding: 14px; }
+    .card-top::before { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7,21,39,0.2) 0%, rgba(7,21,39,0.72) 100%); }
+    .card-top > * { position: relative; z-index: 1; }
+    .code-tag { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; font-weight: 700; color: var(--white); background: rgba(7,21,39,0.7); border: 1px solid rgba(255,255,255,0.22); padding: 3px 9px; border-radius: var(--radius-full); }
+    .status-tag { font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; font-weight: 700; padding: 3px 9px; border-radius: var(--radius-full); text-transform: uppercase; }
+    .status-ready { background: var(--teal-50); color: var(--teal-800); border: 1px solid rgba(15,118,110,0.3); }
+    .card-body { padding: 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .card-title { font-size: 1.08rem; font-weight: 800; color: var(--navy-900); line-height: 1.3; }
+    .card-desc { font-size: 0.87rem; color: var(--slate-600); flex: 1; }
+    .card-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-family: inherit; font-size: 0.83rem; font-weight: 700; padding: 9px 14px; border-radius: var(--radius-sm); border: 1px solid transparent; text-decoration: none; cursor: pointer; }
+    .btn-primary { background: var(--navy-900); color: var(--white); flex: 1; }
+    .btn-primary:hover { background: var(--teal-700); }
+    .btn-outline { background: var(--white); color: var(--navy-900); border-color: var(--slate-300); }
+    .studio-footer { background: var(--navy-950); border-top: 1px solid rgba(212, 168, 67, 0.28); color: var(--slate-200); padding: 22px 24px; font-size: 0.82rem; }
+    .footer-inner { max-width: 1120px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    @media (max-width: 720px) {
+      .header-inner { height: auto; padding: 12px 16px; flex-wrap: wrap; }
+      .hero-banner { padding: 28px 22px; }
+      .brand-course-label, .brand-divider { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../../business-foundations_workspace.html" class="brand-lockup" id="backBrand">
+        <span class="brand-logo-wrap"><img src="../../assets/logo-white-lockup.webp" alt="L&amp;D Studio" class="brand-logo-white"></span>
+        <span class="brand-divider"></span>
+        <span class="brand-course-label">Business Foundations · BF-U05</span>
+      </a>
+      <a href="../../business-foundations_workspace.html" class="header-link" id="backLink">← Back to Workspace</a>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <section class="hero-banner">
+      <div class="hero-kicker">Stage 1 · A1.2 · BF-U05</div>
+      <h1 class="hero-title">Capabilities &amp; <span>Right Now Status</span></h1>
+      <p class="hero-subtitle">NorteBajío Logística · Celaya Office · The team needs a live status and the right person for each task.</p>
+    </section>
+
+    <section class="lesson-grid">
+      <article class="lesson-card">
+        <div class="card-top" style="background-image:url('card-l01.jpg');">
+          <span class="code-tag">BF-U05-L01</span>
+          <span class="status-tag status-ready">Ready</span>
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">Live Status: What's Happening Now?</h2>
+          <p class="card-desc">Say what is happening now and contrast it with the usual office work.</p>
+          <div class="card-actions">
+            <a href="./live-status-whats-happening-now/index.html" class="btn btn-primary" id="l01exp">Experience</a>
+            <a href="./live-status-whats-happening-now/index.html#explore" class="btn btn-outline" id="l01expl">Explore</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="lesson-card">
+        <div class="card-top" style="background-image:url('card-l02.jpg');">
+          <span class="code-tag">BF-U05-L02</span>
+          <span class="status-tag status-ready">Ready</span>
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">The Office Go-To Person</h2>
+          <p class="card-desc">Say who can do a task, who likes the task, and ask that person for help.</p>
+          <div class="card-actions">
+            <a href="./the-office-go-to-person/index.html" class="btn btn-primary" id="l02exp">Experience</a>
+            <a href="./the-office-go-to-person/index.html#explore" class="btn btn-outline" id="l02expl">Explore</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="lesson-card">
+        <div class="card-top" style="background-image:url('card-case.jpg');">
+          <span class="code-tag">BF-U05-CASE</span>
+          <span class="status-tag status-ready">Ready</span>
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">The Live Status Board</h2>
+          <p class="card-desc">Update the live board: now vs usual work, who can do each task, and who likes it.</p>
+          <div class="card-actions">
+            <a href="./case-studio-the-live-status-board/index.html" class="btn btn-primary" id="caseexp">Experience</a>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="studio-footer">
+    <div class="footer-inner">
+      <span>Educate • Design • Grow · English Hub · Capabilities &amp; Right Now Status (Business Foundations)</span>
+      <span class="font-mono">BF-U05 · Workplace Foundations</span>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var params = new URLSearchParams(location.search);
+      var name = (params.get('name') || '').trim().slice(0, 28);
+      var explore = params.get('mode') === 'explore';
+      function withName(url) {
+        var u = new URL(url, location.href);
+        if (name) u.searchParams.set('name', name);
+        return u.pathname.split('/u05/')[1] ? './' + u.pathname.split('/u05/')[1] + u.search + u.hash : url;
+      }
+      var q = name ? '?name=' + encodeURIComponent(name) : '';
+      document.getElementById('l01exp').href = './live-status-whats-happening-now/index.html' + q;
+      document.getElementById('l01expl').href = './live-status-whats-happening-now/index.html' + q + '#explore';
+      document.getElementById('l02exp').href = './the-office-go-to-person/index.html' + q;
+      document.getElementById('l02expl').href = './the-office-go-to-person/index.html' + q + '#explore';
+      document.getElementById('caseexp').href = './case-studio-the-live-status-board/index.html' + q;
+      var back = '../../business-foundations_workspace.html' + (name ? '?name=' + encodeURIComponent(name) : '') + (explore ? (name ? '&' : '?') + 'mode=explore' : '');
+      document.getElementById('backBrand').href = back;
+      document.getElementById('backLink').href = back;
+      if (explore) {
+        document.getElementById('l01exp').href = document.getElementById('l01expl').href;
+        document.getElementById('l02exp').href = document.getElementById('l02expl').href;
+      }
+    })();
+  </script>
+</body>
+</html>
