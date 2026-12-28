@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BE-03-L01 · De-escalating Unhappy Enterprise Accounts | English Hub · Learning &amp; Development Studio</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="../../../assets/favicon.png">
+  <style>
+
+
+
+@font-face{font-family:'Plus Jakarta Sans';src:url('../../assets/fonts/PlusJakartaSans-Variable.ttf') format('truetype');font-weight:300 800;font-display:swap}
+@font-face{font-family:'IBM Plex Mono';src:url('../../assets/fonts/IBMPlexMono-SemiBold.ttf') format('truetype');font-weight:600;font-display:swap}
+:root{--navy-950:#071527;--navy-900:#001F54;--navy-800:#0B2545;--navy-700:#133E68;--teal-800:#0F766E;--teal-700:#007A87;--teal-500:#14B8A6;--teal-300:#4DD0E1;--teal-50:#F0FDFA;--gold-600:#B57C00;--gold-500:#D4A843;--gold-400:#E5A922;--gold-100:#FEF8EB;--gold-border:rgba(212,168,67,.35);--white:#fff;--slate-50:#F8FAFC;--slate-100:#F1F5F9;--slate-200:#E2E8F0;--slate-300:#CBD5E1;--slate-400:#94A3B8;--slate-500:#64748B;--slate-600:#475569;--slate-700:#334155;--slate-900:#0A192F;--danger-600:#DC2626;--danger-50:#FEF2F2;--radius-sm:8px;--radius-md:12px;--radius-lg:18px;--shadow-sm:0 2px 6px rgba(10,25,47,.05);--shadow-md:0 10px 26px -6px rgba(10,25,47,.09)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{max-width:100%;overflow-x:hidden}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--slate-50);color:var(--slate-900);line-height:1.6;min-height:100vh;display:flex;flex-direction:column}
+[hidden]{display:none!important}
+button,input,select,textarea{font:inherit}
+button{touch-action:manipulation}
+img{max-width:100%;display:block}
+a{color:var(--navy-900)}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--teal-500);outline-offset:3px}
+.font-mono{font-family:'IBM Plex Mono',monospace}
+.site-header{background:var(--navy-950);color:var(--white);border-bottom:1px solid var(--gold-border);position:sticky;top:0;z-index:40}
+.header-inner{max-width:1120px;margin:0 auto;padding:0 24px;min-height:68px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.brand-lockup{display:flex;align-items:center;gap:14px;min-width:0;color:inherit;text-decoration:none}
+.brand-logo-wrap{height:46px;display:inline-flex;align-items:center;flex-shrink:0}
+.brand-logo-white{height:46px;width:auto;object-fit:contain}
+.brand-divider{height:20px;width:1px;background:rgba(255,255,255,.2);flex-shrink:0}
+.brand-course-label{font-size:13px;font-weight:600;color:var(--slate-200);white-space:nowrap}
+.header-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.header-action{background:none;border:0;padding:8px 10px;cursor:pointer;color:var(--slate-200);font-size:13px;font-weight:600;min-height:44px;min-width:44px;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center}
+.header-action.teacher{color:var(--gold-500);font-weight:700}
+.header-action.teacher.active{color:var(--teal-300)}
+.page-container{max-width:1120px;width:100%;margin:0 auto;padding:28px 24px 56px;flex:1}
+.hero{min-height:215px;border-radius:var(--radius-lg);overflow:hidden;display:flex;align-items:center;padding:36px 40px;margin-bottom:24px;position:relative;background:var(--navy-900);color:var(--white);border:1px solid var(--gold-border);box-shadow:var(--shadow-md)}
+.hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(120deg,rgba(7,21,39,.94),rgba(0,31,84,.72) 55%,rgba(19,62,104,.38)),var(--hero-photo);background-position:center 42%;background-size:cover;z-index:0}
+.hero-content{position:relative;max-width:780px;z-index:1}
+.hero h1{font-size:clamp(1.9rem,3.3vw,2.45rem);line-height:1.18;letter-spacing:-.02em;font-weight:800;margin:0 0 10px}
+.hero h1 span{color:var(--gold-500)}
+.hero p{color:var(--slate-200);font-size:.98rem;max-width:64ch}
+.teacher-bar{display:none;border:1px solid var(--gold-border);background:var(--gold-100);border-radius:10px;padding:14px 16px;margin-bottom:16px;color:var(--navy-900);font-weight:700}
+body.teacher-on .teacher-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.module-nav-grid{display:flex;gap:4px;background:var(--slate-100);border:1px solid var(--slate-200);padding:5px;border-radius:var(--radius-md);margin-bottom:24px;overflow-x:auto;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.module-tab{flex:1 0 auto;display:flex;justify-content:center;align-items:center;gap:8px;background:transparent;border:1px solid transparent;border-radius:var(--radius-sm);padding:10px 14px;font-size:.85rem;font-weight:600;color:var(--slate-600);cursor:pointer;white-space:nowrap;min-height:44px}
+.module-tab.active{background:#fff;color:var(--navy-900);box-shadow:var(--shadow-sm);border-color:var(--slate-200);font-weight:700}
+.module-tab .num{font-family:'IBM Plex Mono',monospace;font-size:.76rem;color:var(--slate-500)}
+.module-tab.active .num{color:var(--teal-700)}
+.module-panel{display:none}
+.module-panel.active{display:block;animation:reveal .18s ease-out}
+@keyframes reveal{from{opacity:.7;transform:translateY(3px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.module-panel.active{animation:none}}
+.section-card{background:#fff;border:1px solid var(--slate-200);border-radius:18px;padding:32px;box-shadow:var(--shadow-sm);margin-bottom:22px}
+.section-header{margin-bottom:22px}
+.section-title{font-size:1.45rem;font-weight:800;color:var(--navy-900);line-height:1.25;margin-bottom:6px}
+.section-lead{font-size:.95rem;color:var(--slate-600)}
+.section-kicker{font:600 .75rem 'IBM Plex Mono',monospace;letter-spacing:.065em;text-transform:uppercase;color:var(--teal-700);margin-bottom:8px}
+h3{color:var(--navy-900);font-size:1.12rem;line-height:1.32;margin-bottom:8px;font-weight:800}
+p{margin:.35rem 0}
+.subtle{font-size:.86rem;color:var(--slate-600)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border-radius:8px;font-size:.86rem;font-weight:700;padding:10px 18px;border:1px solid transparent;cursor:pointer;text-decoration:none;background:#fff;color:var(--navy-900);line-height:1.3;text-align:center}
+.btn-primary{background:var(--navy-900);color:#fff}
+.btn-primary:hover{background:var(--navy-700)}
+.btn-teal{background:var(--teal-700);color:#fff}
+.btn-teal:hover{background:var(--teal-800)}
+.btn-outline{border-color:var(--slate-300);background:#fff;color:var(--navy-900)}
+.btn-outline:hover{border-color:var(--navy-900);background:var(--slate-50)}
+.btn[aria-pressed="true"],.btn.selected,.react-btn.selected{border-color:var(--teal-700);background:var(--teal-50);color:var(--teal-800)}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.module-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.surface{border:1px solid var(--slate-200);border-radius:12px;background:#fff;padding:18px}
+.feedback{margin:12px 0 0;padding:11px 14px;border-radius:8px;background:var(--slate-50);border:1px solid var(--slate-200);font-size:.88rem;min-height:44px;color:var(--slate-700)}
+.feedback.ok{color:var(--teal-800);background:var(--teal-50);border-color:#99d8d5}
+.feedback.bad{color:#B91C1C;background:var(--danger-50);border-color:#fecaca}
+.feedback:empty{display:none}
+.vocab-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.vocab-card{border:1px solid var(--slate-200);border-radius:12px;background:#fff;overflow:hidden;display:grid}
+.vocab-front,.vocab-back{grid-area:1/1;min-width:0;padding:16px}
+.vocab-back{display:flex;align-items:center;justify-content:center;text-align:center;flex-direction:column;background:var(--navy-900);color:#fff}
+.vocab-card:not(.flipped) .vocab-back,.vocab-card.flipped .vocab-front{visibility:hidden;pointer-events:none}
+.word-row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.word{font-size:1.12rem;font-weight:800;color:var(--navy-900)}
+.type{font-size:.72rem;color:var(--slate-500);font-family:'IBM Plex Mono',monospace;background:var(--slate-100);border:1px solid var(--slate-200);border-radius:999px;padding:3px 8px}
+.pron{font-size:.84rem;color:var(--slate-600);margin-top:2px}
+.example{font-size:.88rem;margin:12px 0;color:var(--slate-700);text-align:center}
+.back-word{font-size:1.35rem;font-weight:800;margin:8px 0}
+.back-meaning{font-size:.95rem;color:#e2e8f0}
+.activity-box{border:1px solid var(--slate-200);border-radius:12px;padding:18px;margin-top:20px;background:var(--slate-50)}
+.activity-title{font-size:1.04rem;font-weight:800;color:var(--navy-900);margin-bottom:8px}
+.choice-btn,.react-btn{min-height:44px;border:1px solid var(--slate-300);background:#fff;border-radius:8px;padding:8px 12px;font-weight:700;cursor:pointer;color:var(--navy-900)}
+.choice-btn.is-correct,.react-btn.selected{background:var(--teal-50);border-color:var(--teal-700);color:var(--teal-800)}
+.choice-btn.is-wrong{background:var(--danger-50);border-color:#fecaca;color:#B91C1C}
+.prompt-card{border:1px solid var(--slate-200);border-radius:12px;padding:16px;background:#fff}
+.prompt-num{font:600 .72rem 'IBM Plex Mono',monospace;color:var(--teal-700);margin-bottom:6px}
+.grammar-table{border-collapse:collapse;width:100%;font-size:.9rem}
+.grammar-table th,.grammar-table td{padding:12px;text-align:left;border-bottom:1px solid var(--slate-200);vertical-align:top}
+.grammar-table th{background:var(--navy-900);color:#fff}
+.table-wrap{overflow-x:auto;border:1px solid var(--slate-200);border-radius:12px}
+.quiz-row{padding:16px;border:1px solid var(--slate-200);border-radius:12px;margin:12px 0;background:#fff}
+.checklist{display:grid;gap:10px;margin:14px 0}
+.checklist label,.cando-item{display:flex;gap:10px;align-items:flex-start;cursor:pointer;padding:12px;border:1px solid var(--slate-200);border-radius:10px;background:#fff;min-height:44px}
+.checklist input,.cando-item input{width:20px;height:20px;accent-color:var(--teal-700);margin-top:2px;flex-shrink:0}
+textarea,input[type=text],input[type=password],select{border:1px solid var(--slate-300);background:#fff;border-radius:8px;padding:10px 12px;width:100%;font-size:.92rem;color:var(--slate-900);min-height:44px}
+textarea{resize:vertical;min-height:110px;line-height:1.6}
+.teacher-note{display:none;border:1px solid var(--gold-border);background:var(--gold-100);border-radius:10px;padding:14px;margin-bottom:16px;font-size:.88rem}
+.teacher-note summary{cursor:pointer;color:var(--navy-900);font-weight:800;min-height:44px;display:flex;align-items:center}
+body.teacher-on .teacher-note{display:block}
+.teacher-steps{display:grid;gap:8px;margin-top:10px}
+.reading-box,.memo,.brief{border:1px solid var(--slate-200);border-radius:12px;padding:18px;background:#fff;margin-top:12px}
+.transcript{margin-top:16px;border:1px solid var(--slate-200);border-radius:12px;padding:16px}
+.role-card,.constraint-card,.plan-card,.clue-card{border:1px solid var(--slate-200);border-radius:12px;padding:18px;background:var(--slate-50)}
+.studio-footer{background:var(--navy-950);border-top:1px solid var(--gold-border);color:var(--slate-200);padding:26px 24px}
+.footer-inner{max-width:1072px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:.82rem}
+.footer-brand{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.footer-logo-wrap{display:inline-flex;align-items:center;height:36px;overflow:hidden}
+.footer-logo-white{height:36px;width:auto}
+.footer-links{display:flex;gap:8px;flex-wrap:wrap}
+.footer-links button{border:0;background:none;color:var(--gold-500);cursor:pointer;font:inherit;font-weight:700;min-height:44px;padding:8px 10px}
+.dialog{border:1px solid var(--slate-200);border-radius:18px;background:#fff;padding:26px;max-width:420px;width:calc(100% - 32px);color:var(--navy-900);margin:auto;box-shadow:var(--shadow-md)}
+.dialog::backdrop{background:rgba(7,21,39,.55)}
+.dialog h2{font-size:1.35rem;font-weight:800;margin-bottom:8px}
+.rate-set{border:1px solid var(--slate-200);border-radius:12px;padding:14px;margin:10px 0}
+.rate-set legend{font-weight:800;color:var(--navy-900);padding:0 6px}
+.rate-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.rate-row label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 12px;border:1px solid var(--slate-200);border-radius:8px;background:#fff;cursor:pointer}
+.teacher-doc h2{color:var(--navy-900);font-size:1.25rem;margin:18px 0 10px}
+.teacher-doc table{width:100%;border-collapse:collapse;margin:10px 0}
+.teacher-doc th,.teacher-doc td{border:1px solid var(--slate-200);padding:8px;text-align:left;font-size:.84rem;vertical-align:top}
+.teacher-doc th{background:var(--navy-900);color:#fff}
+.unscramble-row,.clinic-row{border:1px solid var(--slate-200);border-radius:12px;padding:14px;margin:10px 0;background:#fff}
+.token-bank{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.scene-photo{width:100%;max-height:280px;object-fit:cover;border-radius:12px;border:1px solid var(--slate-200);margin-bottom:16px}
+.live-read{border:1px solid var(--slate-200);border-radius:12px;padding:14px 16px;background:var(--gold-100);margin:12px 0;font-weight:600;color:var(--navy-900)}
+.video-shell{border:1px solid var(--slate-200);border-radius:12px;overflow:hidden;background:#fff;margin-top:12px}
+.video-meta-bar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 16px;background:var(--navy-950);color:#fff}
+.video-title{font-size:1rem;font-weight:800}
+.video-speaker{font-size:.82rem;color:var(--gold-400);font-weight:600}
+.video-wrapper{position:relative;padding-bottom:56.25%;height:0;overflow:hidden;background:#000}
+.video-wrapper iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.light-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.light{border:1px solid var(--slate-200);border-radius:12px;padding:14px;background:#fff}
+.light strong{display:block;margin-bottom:6px}
+.callout-gold{background:var(--gold-100);border:1px solid var(--gold-border);border-radius:10px;padding:12px 14px;margin:10px 0}
+.stop-box{background:var(--danger-50);border:1px solid #fecaca;border-radius:10px;padding:12px 14px;margin:10px 0;color:#B91C1C}
+label.field-label{display:block;margin:12px 0 6px;font-weight:700;color:var(--navy-900)}
+@media(max-width:900px){.vocab-cards,.grid3,.light-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){
+  .header-inner{height:auto;min-height:68px;padding:10px 16px 8px;flex-wrap:wrap;gap:6px}
+  .brand-logo-wrap,.brand-logo-white{height:40px}
+  .brand-divider,.brand-course-label{display:none}
+  .header-actions{gap:4px;justify-content:space-between;width:100%;flex-wrap:nowrap}
+  .header-action{font-size:12px;min-height:44px;padding:8px 6px;flex:0 0 auto}
+  #studentBtn{flex:1 1 auto;min-width:0;max-width:46%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left;padding-left:0}
+  .page-container{padding:20px 16px 40px}
+  .hero{padding:24px 22px;min-height:185px}
+  .hero h1{font-size:1.7rem}
+  .section-card{padding:22px 16px}
+  .grid2,.grid3,.vocab-cards,.light-row{grid-template-columns:1fr}
+  .module-actions{flex-wrap:wrap}
+}
+@media print{
+  body{background:#fff;color:#000}
+  .site-header,.studio-footer,.module-nav-grid,.module-actions,.no-print,.dialog,.teacher-bar{display:none!important}
+  .page-container{max-width:none;padding:0}
+  .section-card{border:0;box-shadow:none}
+  .hero{min-height:0;background:#fff!important;color:#000;border:0;box-shadow:none}
+  .hero::before{display:none}
+  .hero h1,.hero h1 span,.hero p{color:#000}
+  body:not(.teacher-on) #portalView{display:none!important}
+}
+
+
+:root { --hero-photo: url('img/hero.jpg'); }
+
+.heat-board,.pair-board,.sow-board,.order-board,.temp-board,.deal-board,.fork-board,.qbr-board{border:1px solid var(--slate-200);border-radius:12px;padding:18px;background:#fff;margin-top:12px}
+.thread-line,.pair-card,.sow-card,.kpi-card,.path-card,.slide-card{border:1px solid var(--slate-200);border-radius:12px;padding:14px;margin:10px 0;background:var(--slate-50)}
+.thread-line.picked,.pair-card.picked,.sow-card.picked,.kpi-card.picked,.path-card.picked,.slide-card.picked{border-color:var(--teal-700);background:var(--teal-50)}
+.choice-btn.selected{border-color:var(--teal-700);background:var(--teal-50);color:var(--teal-800)}
+.pair-card{display:block;width:100%;text-align:left;cursor:pointer;font:inherit;color:inherit}
+#giveList,#getList{display:grid;gap:10px}
+.tag-row,.pair-row,.order-controls,.temp-steps,.deal-toggles,.path-row,.slide-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.tag-row button,.pair-row button,.order-controls button,.temp-steps button,.deal-toggles button,.path-row button,.slide-row button{min-height:44px}
+.temp-meter,.margin-meter{font-family:'IBM Plex Mono',monospace;font-weight:600;color:var(--navy-900);background:var(--slate-50);border:1px solid var(--slate-200);border-radius:10px;padding:12px 14px;margin:10px 0}
+.temp-meter.high{color:#B91C1C}
+.temp-meter.mid{color:var(--gold-600)}
+.temp-meter.low{color:var(--teal-800)}
+.margin-fill,.temp-fill{height:12px;border-radius:999px;background:var(--teal-700);width:32%;transition:width .2s ease}
+.margin-track,.temp-track{height:12px;border-radius:999px;background:var(--slate-200);overflow:hidden;margin-top:8px}
+.margin-fill.drop{background:var(--gold-600)}
+.margin-fill.risk{background:#B91C1C}
+.sow-box,.kpi-pack{border:1px solid var(--slate-200);border-radius:12px;padding:16px;background:#fff;margin:12px 0}
+.client-push{border:1px solid var(--slate-200);border-radius:12px;padding:14px;background:var(--gold-100);margin-top:12px}
+.deal-stat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:720px){.deal-stat{grid-template-columns:1fr}}
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../index.html" class="brand-lockup" data-back="../index.html">
+        <span class="brand-logo-wrap"><img src="../../../assets/logo-white-lockup.webp" alt="Learning &amp; Development Studio" class="brand-logo-white"></span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-course-label">English Hub · Executive Business</span>
+      </a>
+      <div class="header-actions">
+        <button type="button" class="header-action" id="studentBtn">Student · Guest</button>
+        <button type="button" class="header-action teacher" id="teacherBtn">Teacher's Version ↗</button>
+        <a href="../index.html" class="header-action" data-back="../index.html">← Back to Menu</a>
+      </div>
+    </div>
+  </header>
+  <main class="page-container">
+    <header class="hero">
+      <div class="hero-content">
+        <h1>De-escalating Unhappy <span>Enterprise Accounts</span></h1>
+        <p>Northstar Retail cannot close sales in 14 stores. Validate the impact, isolate the facts, and propose a recovery plan without a vague promise.</p>
+      </div>
+    </header>
+    <div class="teacher-bar" id="teacherBar" hidden>
+      <span>Teacher's Version · Private review copy with inline notes and the printable Spanish portal.</span>
+      <button type="button" class="btn btn-outline no-print" id="portalQuick">Open Teacher's Portal</button>
+    </div>
+    <nav class="module-nav-grid" id="moduleNav" role="tablist" aria-label="Lesson modules"><button type="button" class="module-tab active" data-tab="m1" role="tab" aria-selected="true"><span class="num">01</span> Warm-up</button><button type="button" class="module-tab" data-tab="m2" role="tab" aria-selected="false"><span class="num">02</span> Vocabulary</button><button type="button" class="module-tab" data-tab="m3" role="tab" aria-selected="false"><span class="num">03</span> Chunks</button><button type="button" class="module-tab" data-tab="m4" role="tab" aria-selected="false"><span class="num">04</span> TED Talk</button><button type="button" class="module-tab" data-tab="m5" role="tab" aria-selected="false"><span class="num">05</span> Grammar</button><button type="button" class="module-tab" data-tab="m6" role="tab" aria-selected="false"><span class="num">06</span> Speaking</button><button type="button" class="module-tab" data-tab="m7" role="tab" aria-selected="false"><span class="num">07</span> Exit Ticket</button></nav>
+    <div id="experienceView">
+
+<section class="module-panel active" id="m1">
+  <div class="section-card">
+    <details class="teacher-note"><summary>Teacher Sequence · 01 Warm-up: Client Escalation Heat-Map</summary><div class="teacher-steps"><div><strong>1. Setup</strong> Abre el hilo de Northstar Retail. Tres líneas, sin marcar la categoría.</div><div><strong>2. Modeling</strong> El alumno clasifica cada línea: Factual issue, Emotional trigger o Commercial leverage.</div><div><strong>3. Check</strong> Elige qué línea atender primero y defiende el orden en voz alta.</div><div><strong>4. Keys</strong> L1 factual · L2 emotional · L3 commercial. Un primer movimiento defendible es bajar la temperatura emocional y pasar de inmediato a los hechos.</div></div></details>
+    <div class="section-header">
+      <div class="section-kicker">01 · WARM-UP</div>
+      <h2 class="section-title">Client Escalation Heat-Map</h2>
+      <p class="section-lead">Northstar Retail sent a three-line escalation overnight. Classify each line, then choose which signal you will address first. Defend that first move aloud.</p>
+    </div>
+    <div class="heat-board">
+      <p class="subtle">Thread · Daniel Cho, VP Client Operations · 07:14</p>
+      <div id="heatLines"></div>
+      <label class="field-label" for="firstMove">Which line will you address first, and why?</label>
+      <select id="firstMove">
+        <option value="">Choose the first signal...</option>
+        <option value="1">Line 1 · overnight batch failure</option>
+        <option value="2">Line 2 · frustration with updates</option>
+        <option value="3">Line 3 · renewal pause threat</option>
+      </select>
+      <div class="btn-row">
+        <button type="button" class="btn btn-teal" onclick="lockHeatMap()">Lock the triage</button>
+      </div>
+      <div class="feedback" id="heatFb"></div>
+      <label class="field-label" for="heatDefend">Defend your first move</label>
+      <textarea id="heatDefend" placeholder="Say which signal you take first, and how you will keep the other two visible."></textarea>
+    </div>
+  </div>
+</section>
+
+<section class="module-panel" id="m2">
+  <div class="section-card">
+    <details class="teacher-note"><summary>Teacher Sequence · 02 Vocabulary: 6 Collocations</summary><div class="teacher-steps"><div><strong>1. Setup</strong> Lee cada colocación y el ejemplo. El alumno voltea con Turn the card.</div><div><strong>2. Modeling</strong> Usa dos colocaciones en una frase tuya.</div><div><strong>3. Check</strong> Unscramble + una oración oral.</div><div><strong>4. Keys</strong> acknowledge the impact · isolate the facts · propose a recovery plan · restore service confidence · name the next checkpoint · close the escalation</div></div></details>
+    <div class="section-header">
+      <div class="section-kicker">02 · VOCABULARY</div>
+      <h2 class="section-title">Six Executive Collocations</h2>
+      <p class="section-lead">Open each card with Turn the card. Your teacher will read the expression and the example. Then rebuild each collocation.</p>
+    </div>
+    <div class="live-read">Live class reading · Your teacher will read each collocation. There is no audio player on this page.</div>
+    <div class="vocab-cards" id="vocabGrid"></div>
+    <div class="activity-box">
+      <div class="activity-title">Unscramble the Collocation</div>
+      <p class="subtle">Rebuild each executive collocation, then say one workplace sentence with it.</p>
+      <div id="unscrambleList"></div>
+    </div>
+  </div>
+</section>
+
+<section class="module-panel" id="m3">
+  <div class="section-card">
+    <details class="teacher-note"><summary>Teacher Sequence · 03 Executive Chunks + Live Contrast</summary><div class="teacher-steps"><div><strong>1. Setup</strong> Presenta los 4 bloques como frases fijas.</div><div><strong>2. Modeling</strong> Lee el contraste tenso y luego el ejecutivo.</div><div><strong>3. Check</strong> Pide repetir cada chunk con tono calmado.</div><div><strong>4. Keys</strong> Hear you loud and clear / Make this right / Regain your trust / Immediate priority</div></div></details>
+    <div class="section-header">
+      <div class="section-kicker">03 · EXECUTIVE CHUNKS</div>
+      <h2 class="section-title">Four Blocks for a Recovery Call</h2>
+      <p class="section-lead">Learn these expressions as complete spoken blocks. Your teacher will read a tense version and a calm executive version.</p>
+    </div>
+    <div class="vocab-cards" id="chunksGrid"></div>
+    <div class="activity-box">
+      <div class="activity-title">Intelligibility Focus: Tense vs. Calm Delivery</div>
+      <p class="subtle">Your teacher will read both versions. Repeat the calm line.</p>
+      <div class="grid2">
+        <div class="prompt-card"><div class="prompt-num">TENSE</div><p>That is not our fault. You should have called earlier.</p></div>
+        <div class="prompt-card"><div class="prompt-num">CALM EXECUTIVE</div><p>I hear you loud and clear. While I completely understand the frustration, what we can do is isolate the facts and name the next checkpoint.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="module-panel" id="m4">
+  <div class="section-card">
+    <details class="teacher-note"><summary>Teacher Sequence · 04 TED Talk: Frances Frei</summary><div class="teacher-steps"><div><strong>1. Setup</strong> Presenta a Frances Frei, TED2018, 14:56. How to build (and rebuild) trust.</div><div><strong>2. Modeling</strong> Tres pilares: authenticity, logic, empathy. El wobble más común es empathy.</div><div><strong>3. Check</strong> 3 preguntas TED. Claves 1-B, 2-A, 3-C.</div><div><strong>4. Keys</strong> Conecta empathy + logic con la llamada de recuperación. Luego diálogo corto Elena Vargas + Daniel Cho, 6 turnos.</div></div></details>
+    <div class="section-header">
+      <div class="section-kicker">04 · TED TALK</div>
+      <h2 class="section-title">Rebuild Trust Before You Defend the Team</h2>
+      <p class="section-lead">Watch Frances Frei's TED Talk. Note the three parts of trust, and what wobbles first when a relationship is under strain. Then answer the questions.</p>
+    </div>
+    <div class="video-shell">
+      <div class="video-meta-bar">
+        <div class="video-title">TED · How to build (and rebuild) trust</div>
+        <div class="video-speaker">Speaker: Frances Frei · 14:56</div>
+      </div>
+      <div class="video-wrapper">
+        <iframe src="https://www.youtube.com/embed/pVeq-0dIqpk" title="How to build (and rebuild) trust | Frances Frei | TED" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+    </div>
+    <p class="subtle" style="margin-top:10px">Official talk: <a href="https://www.ted.com/talks/frances_frei_how_to_build_and_rebuild_trust" target="_blank" rel="noopener">Frances Frei: How to build (and rebuild) trust</a></p>
+    <div id="listenQuiz"></div>
+    <div class="live-read">After the talk · Your teacher will read a short recovery exchange. Keep the transcript closed during the first reading.</div>
+    <div class="btn-row"><button type="button" class="btn btn-outline" onclick="revealTranscript('l01Transcript')">Show transcript after the first reading</button></div>
+    <article class="transcript reading-box" id="l01Transcript" hidden>
+      <p><strong>Daniel Cho:</strong> Elena, 14 stores could not close sales. I need more than "we are looking into it."</p>
+      <p><strong>Elena Vargas:</strong> I hear you loud and clear. While I completely understand the impact, I will not guess at a cause on this call.</p>
+      <p><strong>Daniel Cho:</strong> Then what can you actually confirm this morning?</p>
+      <p><strong>Elena Vargas:</strong> We can isolate the facts: the overnight batch failed at 02:10, and 14 stores missed close-of-day.</p>
+      <p><strong>Daniel Cho:</strong> If this is still unstable on Friday, we pause the renewal conversation.</p>
+      <p><strong>Elena Vargas:</strong> The immediate priority is a clean batch tonight. I will propose a recovery plan and name the next checkpoint for 09:00 tomorrow.</p>
+    </article>
+  </div>
+</section>
+
+<section class="module-panel" id="m5">
+  <div class="section-card">
+    <details class="teacher-note"><summary>Teacher Sequence · 05 Grammar</summary><div class="teacher-steps"><div><strong>1. Setup</strong> Una sola estructura: Empathy + Contrast Clauses. While I completely understand..., what we can do is...</div><div><strong>2. Modeling</strong> Lee dos ejemplos de la tabla.</div><div><strong>3. Check</strong> Error Clinic sin marcar el error.</div><div><strong>4. Keys</strong> While I completely understand the impact, what we can do is isolate the facts. / While I hear the frustration, what we can do is name the next checkpoint. / While I cannot confirm a cause yet, what we can do is propose a recovery plan.</div></div></details>
+    <div class="section-header">
+      <div class="section-kicker">05 · GRAMMAR</div>
+      <h2 class="section-title">Empathy + Contrast Clauses</h2>
+      <p class="section-lead">Validate the client first. Then pivot with a contrast clause to the action you can actually take.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="grammar-table">
+        <thead><tr><th>Form</th><th>Example</th><th>Use</th></tr></thead>
+        <tbody>
+          <tr><td>Empathy clause</td><td>While I completely understand the impact on your stores, ...</td><td>Show that the concern has landed.</td></tr>
+          <tr><td>Contrast pivot</td><td>... what we can do is isolate the facts.</td><td>Move from feeling to a controlled next step.</td></tr>
+          <tr><td>Limit</td><td>While I cannot confirm a cause yet, what we can do is name a checkpoint.</td><td>Stay honest without sounding evasive.</td></tr>
+          <tr><td>Recovery</td><td>While I understand the renewal risk, what we can do is propose a recovery plan today.</td><td>Hold commercial pressure without a vague promise.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="activity-box">
+      <div class="activity-title">Error Clinic: Find &amp; Fix</div>
+      <p class="subtle">Each line has one problem. Rewrite the full corrected sentence. The error is not marked.</p>
+      <div id="grammarClinic"></div>
+      <button type="button" class="btn btn-teal" onclick="checkGrammarClinic()">Check corrections</button>
+      <div class="feedback" id="grammarClinicScore"></div>
+    </div>
+  </div>
+</section>
+
+<section class="module-panel" id="m6">
+  <div class="section-card">
+    <details class="teacher-note"><summary>Teacher Sequence · 06 Speaking: De-Escalation Temperature Meter</summary><div class="teacher-steps"><div><strong>1. Setup</strong> El medidor arranca en High Tension. Tres movimientos orales en vivo.</div><div><strong>2. Modeling</strong> Move 1 acknowledge without admitting legal fault. Move 2 isolate facts. Move 3 propose recovery plan.</div><div><strong>3. Check</strong> Cada clic baja la temperatura solo después de hablar.</div><div><strong>4. Keys</strong> High Tension → Constructive → Aligned. Checklist real.</div></div></details>
+    <div class="section-header">
+      <div class="section-kicker">06 · SPEAKING</div>
+      <h2 class="section-title">De-Escalation Temperature Meter</h2>
+      <p class="section-lead">You are Elena Vargas on a live call with Daniel Cho. Complete three spoken moves. The client temperature steps down only after you deliver each move aloud.</p>
+    </div>
+    <div class="temp-board">
+      <div class="temp-meter high" id="tempMeter">Client temperature: High Tension</div>
+      <div class="temp-track"><div class="temp-fill" id="tempFill" style="width:92%"></div></div>
+      <div class="role-card" style="margin-top:12px">
+        <h3>Daniel Cho, live</h3>
+        <p id="clientLine">"14 stores could not close sales. If I do not hear a real plan, we pause the renewal."</p>
+      </div>
+      <div class="temp-steps" id="tempSteps"></div>
+      <div class="feedback" id="tempFb"></div>
+    </div>
+    <h3 style="margin-top:18px">Speaking Checklist</h3>
+    <div class="checklist">
+      <label><input type="checkbox"> I acknowledged the impact without admitting legal fault.</label>
+      <label><input type="checkbox"> I isolated confirmed facts.</label>
+      <label><input type="checkbox"> I proposed a recovery plan with a named checkpoint.</label>
+      <label><input type="checkbox"> I used one empathy + contrast clause and one executive chunk.</label>
+    </div>
+  </div>
+</section>
+
+<section class="module-panel" id="m7">
+  <div class="section-card">
+    <details class="teacher-note"><summary>Teacher Sequence · 07 Exit Ticket</summary><div class="teacher-steps"><div><strong>1. Setup</strong> Cuadro en blanco. 2 o 3 líneas reales.</div><div><strong>2. Modeling</strong> Sin modelo para copiar.</div><div><strong>3. Check</strong> Busca la estructura de hoy y un chunk.</div><div><strong>4. Keys</strong> El CTA abre Explore para el correo de Service Recovery.</div></div></details>
+    <div class="section-header">
+      <div class="section-kicker">07 · EXIT TICKET</div>
+      <h2 class="section-title">Exit Ticket</h2>
+      <p class="section-lead">Write 2 to 3 lines you could say on this recovery call. Validate the impact, then pivot to the next checkpoint.</p>
+    </div>
+    <textarea id="exitTicketInput" placeholder="Write your 2–3 lines here..."></textarea>
+    <div id="candoBlock"></div>
+    <label for="practiseInput" class="subtle">One thing I want to practise</label>
+    <input type="text" id="practiseInput" placeholder="Write one skill you want to practise next.">
+    <div class="btn-row">
+      <button type="button" class="btn btn-teal" onclick="showView('explore')">Open Explore →</button>
+    </div>
+  </div>
+</section>
+
+    </div>
+    <div id="exploreView" hidden>
+
+<section class="section-card">
+  <div class="section-header">
+    <div class="section-kicker">EXPLORE · AUTONOMOUS CONSOLIDATION</div>
+    <h2 class="section-title">De-escalating Unhappy Enterprise Accounts</h2>
+    <p class="section-lead">Recall the language, repair four lines, and write a Service Recovery email.</p>
+  </div>
+  <button type="button" class="btn btn-outline no-print" onclick="window.print()">Print worksheet</button>
+</section>
+<section class="section-card">
+  <div class="section-kicker">EXPLORE · 01</div>
+  <h2 class="section-title">Choose the Exact Expression</h2>
+  <div id="exploreRecall"></div>
+  <button type="button" class="btn btn-teal" onclick="checkExploreRecall()">Check answers</button>
+  <div class="feedback" id="exploreRecallScore"></div>
+</section>
+<section class="section-card">
+  <div class="section-kicker">EXPLORE · 02</div>
+  <h2 class="section-title">Spot &amp; Fix</h2>
+  <p class="section-lead">Each sentence has one problem. Rewrite the full corrected sentence. The error is not marked.</p>
+  <div id="exploreClinic"></div>
+  <button type="button" class="btn btn-teal" onclick="checkExploreClinic()">Verify corrections</button>
+  <div class="feedback" id="exploreClinicScore"></div>
+</section>
+<section class="section-card">
+  <div class="section-kicker">EXPLORE · 03</div>
+  <h2 class="section-title">Service Recovery Email</h2>
+  <p class="section-lead">Write the full recovery email. Use at least two collocations, one empathy + contrast clause, and one executive chunk.</p>
+  <label class="field-label" for="exTo">To and subject</label><input type="text" id="exTo" data-explore>
+  <label class="field-label" for="exImpact">Impact you acknowledge</label><textarea id="exImpact" data-explore></textarea>
+  <label class="field-label" for="exMail">Full Service Recovery email</label><textarea id="exMail" data-explore></textarea>
+  <div class="btn-row">
+    <button type="button" class="btn btn-teal" onclick="persistExplore(); document.getElementById('exploreSave').textContent='Draft saved.'">Save draft</button>
+    <button type="button" class="btn btn-outline no-print" onclick="window.print()">Print draft</button>
+    <span class="subtle" id="exploreSave"></span>
+  </div>
+</section>
+
+    </div>
+    <div id="portalView" hidden>
+
+<article class="section-card teacher-doc">
+  <div class="section-kicker">Portal docente · BE-03-L01</div>
+  <h2>De-escalating Unhappy Enterprise Accounts</h2>
+  <p>Track 03 · Client Relations &amp; Diplomatic Pushback · B1+ / B2+ · Sesión oral TBLT de 60 minutos.</p>
+  <button type="button" class="btn btn-outline no-print" onclick="window.print()">Imprimir portal</button>
+  <div class="callout-gold"><strong>Siglas:</strong> [P] previo · [N] nuevo hoy · [L] chunks · [F] prohibido hoy · A/B/C apoyos · L1 interferencia del español · E0–E3 escala · NO = no observado (NO ≠ E0).</div>
+  <h2>00 · Preparación rápida y matriz cerrada</h2>
+  <p>Esta sesión opera con <strong>lectura en vivo del docente</strong>. No hay archivos MP3, no hay botones de play, no hay reproductores y hay <strong>cero TTS del navegador</strong> (cero síntesis de voz automática). El docente lee vocabulario, ejemplos, chunks, contrastes de pronunciación y diálogos desde la sección 04. <strong>[N]:</strong> Empathy + Contrast Clauses (While I completely understand..., what we can do is...).<br><strong>[L]:</strong> Hear you loud and clear · Make this right · Regain your trust · Immediate priority<br><strong>[F]:</strong> No promesas absolutas sin autorización ni lenguaje sumiso. Una sola estructura gramatical nueva. Incluye TED Talk verificado de Frances Frei.</p>
+  <p>Material: HTML abierto, widgets interactivos de warm-up y speaking y el video TED embebido. El acceso docente es solo por PIN. No hay atajo de URL.</p>
+  <h2>01 · Plan de clase paso a paso (60 min reales)</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Módulo</th><th>Propósito, guion literal y clics</th><th>Apoyos A / B / C</th><th>Error L1 / Señal / No hacer</th></tr></thead>
+    <tbody>
+      <tr><td><strong>M01</strong><br>Warm-up<br>(6 min)</td><td>Heat-map de 3 líneas. El alumno clasifica Factual issue / Emotional trigger / Commercial leverage, elige la primera señal y defiende el orden. Guion: «Which signal do you take first, and why?»</td><td>A: lee la línea. B: pide la categoría. C: defiende el orden sin mirar el hilo.</td><td>No pre-marques las categorías. No abras aún While I understand.</td></tr>
+      <tr><td><strong>M02</strong><br>Vocabulary<br>(8 min)</td><td>Lee cada colocación y el ejemplo desde la sección 04. Turn the card. Unscramble + una oración oral.</td><td>A: deja la tarjeta abierta. B: da la primera palabra. C: oración sin mirar.</td><td>L1: «isolate facts» sin the. Avance: 5/6 + 1 oración.</td></tr>
+      <tr><td><strong>M03</strong><br>Chunks<br>(7 min)</td><td>4 bloques fijos. Contraste tenso vs ejecutivo.</td><td>A: eco. B: solo el chunk. C: inserta el chunk en la llamada.</td><td>L1: «I hear you loud and clearly». No traduzcas palabra por palabra.</td></tr>
+      <tr><td><strong>M04</strong><br>TED Talk<br>(12 min)</td><td>Frances Frei, TED2018, 14:56. Embed verificado. 3 preguntas. Claves: 1-B, 2-A, 3-C. Luego diálogo de 6 turnos (Elena Vargas + Daniel Cho).</td><td>A: preguntas con video en pausa. B: segunda mirada. C: conecta empathy con la llamada.</td><td>No muestres el transcript en la primera lectura. No uses audio grabado.</td></tr>
+      <tr><td><strong>M05</strong><br>Grammar<br>(9 min)</td><td>Tabla Empathy + Contrast. Error Clinic: el error NO está marcado.</td><td>A: tabla visible. B: cubre ejemplos. C: 2 oraciones nuevas.</td><td>L1: «While I understand, but what we can do». No introduzcas promesas absolutas.</td></tr>
+      <tr><td><strong>M06</strong><br>Speaking<br>(13 min)</td><td>De-Escalation Temperature Meter. 3 movimientos orales. High Tension → Constructive → Aligned.</td><td>A: deja visibles chunks. B: solo el rol. C: una pregunta extra del VP.</td><td>Señal: validar, acotar, proponer. No aceptes «it was not our fault» como primer movimiento.</td></tr>
+      <tr><td><strong>M07</strong><br>Exit Ticket<br>(5 min)</td><td>2–3 líneas. Can-Do + una práctica. CTA a Explore: correo Service Recovery.</td><td>A: recuerda While..., what we can do is... B: pide un chunk. C: sin apoyo.</td><td>No ofrezcas un modelo para copiar.</td></tr>
+    </tbody>
+  </table></div>
+  <h2>02 · Board Plan y Stop List [F]</h2>
+  <div class="callout-gold"><strong>Board Plan:</strong> WHILE I COMPLETELY UNDERSTAND..., WHAT WE CAN DO IS... · acknowledge the impact · isolate the facts · name the next checkpoint · hear you loud and clear.</div>
+  <div class="stop-box"><strong>NUNCA escribir ni evaluar hoy [F]:</strong> No promesas absolutas sin autorización ni lenguaje sumiso. Una sola estructura gramatical nueva.</div>
+  <h2>03 · Claves completas (Experience + Explore)</h2>
+  <p><strong>Warm-up:</strong> Line 1 Factual issue · Line 2 Emotional trigger · Line 3 Commercial leverage. Un primer movimiento defendible es la línea 2, seguido de inmediato por los hechos de la línea 1.</p>
+  <p><strong>Unscramble:</strong> acknowledge the impact · isolate the facts · propose a recovery plan · restore service confidence · name the next checkpoint · close the escalation.</p>
+  <p><strong>TED:</strong> 1-B Authenticity, logic, and empathy · 2-A Empathy is the most common wobble · 3-C Frei tells the audience to put away the cell phone.</p>
+  <p><strong>Grammar clinic:</strong> While I completely understand the impact, what we can do is isolate the facts. / While I hear the frustration, what we can do is name the next checkpoint. / While I cannot confirm a cause yet, what we can do is propose a recovery plan.</p>
+  <p><strong>Explore clinic:</strong> While I completely understand the overnight miss, what we can do is restore service confidence. / While I hear you loud and clear, what we can do is name the next checkpoint. / While I cannot close the escalation today, what we can do is propose a recovery plan. / While I understand the renewal risk, what we can do is isolate the facts first.</p>
+  <p><strong>Explore recall:</strong> acknowledge the impact · isolate the facts · hear you loud and clear · name the next checkpoint.</p>
+  <h2>04 · Guion maestro de scripts completos (lectura en vivo)</h2>
+  <p><strong>Conteo exacto cerrado:</strong> 6 palabras + 6 ejemplos + 4 chunks + 4 ejemplos de chunk + 2 contrastes de pronunciación + 6 turnos de diálogo = 28 lecturas en vivo. El TED Talk se ve en video; no se lee como guion de diálogo.</p>
+  <p><strong>M02 vocabulario (palabra / ejemplo):</strong><br>
+  1. acknowledge the impact. «Before we discuss next steps, I want to acknowledge the impact on your stores.»<br>
+  2. isolate the facts. «Let us isolate the facts: 14 stores could not close sales overnight.»<br>
+  3. propose a recovery plan. «I will propose a recovery plan with a named owner and a Friday checkpoint.»<br>
+  4. restore service confidence. «A written checkpoint will help restore service confidence this week.»<br>
+  5. name the next checkpoint. «Can we name the next checkpoint for 09:00 tomorrow?»<br>
+  6. close the escalation. «We close the escalation only when the overnight batch is stable.»</p>
+  <p><strong>M03 chunks (expresión / ejemplo):</strong><br>
+  1. Hear you loud and clear. «I hear you loud and clear: Friday stability is the immediate priority.»<br>
+  2. Make this right. «Our job now is to make this right with a plan you can audit.»<br>
+  3. Regain your trust. «We will regain your trust with facts, a checkpoint, and no vague promises.»<br>
+  4. Immediate priority. «The immediate priority is a clean overnight batch, not a long debate.»</p>
+  <p><strong>M03 contraste de pronunciación (2 lecturas):</strong><br>
+  Tensa: «That is not our fault. You should have called earlier.»<br>
+  Ejecutiva: «I hear you loud and clear. While I completely understand the frustration, what we can do is isolate the facts and name the next checkpoint.»</p>
+  <p><strong>M04 TED Talk (no es lectura en vivo):</strong> Frances Frei, <em>How to build (and rebuild) trust</em>, TED2018, 14:56. Embed: https://www.youtube.com/embed/pVeq-0dIqpk. Página oficial: https://www.ted.com/talks/frances_frei_how_to_build_and_rebuild_trust.</p>
+  <p><strong>M04 diálogo (6 turnos · Elena Vargas, Account Director · Daniel Cho, VP Client Operations):</strong><br>
+  <strong>Daniel Cho:</strong> Elena, 14 stores could not close sales. I need more than "we are looking into it."<br>
+  <strong>Elena Vargas:</strong> I hear you loud and clear. While I completely understand the impact, I will not guess at a cause on this call.<br>
+  <strong>Daniel Cho:</strong> Then what can you actually confirm this morning?<br>
+  <strong>Elena Vargas:</strong> We can isolate the facts: the overnight batch failed at 02:10, and 14 stores missed close-of-day.<br>
+  <strong>Daniel Cho:</strong> If this is still unstable on Friday, we pause the renewal conversation.<br>
+  <strong>Elena Vargas:</strong> The immediate priority is a clean batch tonight. I will propose a recovery plan and name the next checkpoint for 09:00 tomorrow.</p>
+  <p><strong>M06 movimientos (lectura en vivo si el alumno lo pide):</strong><br>
+  1. Acknowledge without admitting legal fault.<br>
+  2. Isolate the confirmed facts.<br>
+  3. Propose a recovery plan and name the next checkpoint.</p>
+  <h2>05 · Hoja imprimible de observación (Dimensiones · E0–E3 + NO · Apoyo A/B/C)</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Dimensión</th><th>E0</th><th>E1</th><th>E2</th><th>E3</th><th>NO</th><th>Apoyo A / B / C</th></tr></thead>
+    <tbody>
+      <tr><td>D1 Collocations de recuperación (6)</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>A &#9744; &nbsp; B &#9744; &nbsp; C &#9744;</td></tr>
+      <tr><td>D2 Chunks ejecutivos (4)</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>A &#9744; &nbsp; B &#9744; &nbsp; C &#9744;</td></tr>
+      <tr><td>D3 Empathy + Contrast Clauses</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>A &#9744; &nbsp; B &#9744; &nbsp; C &#9744;</td></tr>
+      <tr><td>D4 TED Talk + diálogo de recuperación</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>A &#9744; &nbsp; B &#9744; &nbsp; C &#9744;</td></tr>
+      <tr><td>D5 De-escalation Temperature Meter</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>A &#9744; &nbsp; B &#9744; &nbsp; C &#9744;</td></tr>
+      <tr><td>D6 Exit Ticket 2–3 líneas</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>A &#9744; &nbsp; B &#9744; &nbsp; C &#9744;</td></tr>
+    </tbody>
+  </table></div>
+  <p class="subtle">NO = no observado, distinto de E0. Marca el apoyo usado: A máximo visual, B medio, C sin apoyo.</p>
+</article>
+
+    </div>
+    <div class="module-actions" id="moduleActions">
+      <button type="button" class="btn btn-outline" id="prevBtn">← Previous</button>
+      <button type="button" class="btn btn-primary" id="nextBtn">Next →</button>
+    </div>
+  </main>
+  <footer class="studio-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="footer-logo-wrap"><img src="../../../assets/logo-white-lockup.webp" alt="Learning &amp; Development Studio" class="footer-logo-white"></span>
+        <span>Educate • Design • Grow · English Hub · De-escalating Unhappy Enterprise Accounts (Executive Business)</span>
+      </div>
+      <div class="footer-links">
+        <button type="button" id="experienceLink">Experience</button>
+        <button type="button" id="exploreLink">Explore</button>
+        <button type="button" id="portalLink">Teacher's Portal &amp; Printable Version</button>
+      </div>
+    </div>
+  </footer>
+  <dialog class="dialog" id="studentDialog">
+    <form method="dialog">
+      <h2>Welcome</h2>
+      <p>What is your name?</p>
+      <label for="studentInput" class="subtle">Name</label>
+      <input id="studentInput" maxlength="40" autocomplete="name">
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" id="saveName">Continue</button>
+        <button class="btn btn-outline" value="cancel">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog class="dialog" id="teacherDialog">
+    <form method="dialog">
+      <h2>Teacher's Version</h2>
+      <p>Enter your authorized faculty PIN to continue.</p>
+      <label for="pinInput" class="subtle">Faculty PIN</label>
+      <input id="pinInput" type="password" inputmode="numeric" autocomplete="off" maxlength="12">
+      <div class="feedback" id="pinFeedback" role="status"></div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" id="unlockBtn">Open</button>
+        <button class="btn btn-outline" value="cancel">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+  <script>
+  const LESSON = {"store": "ld_be_u03_l01", "tabs": ["m1", "m2", "m3", "m4", "m5", "m6", "m7"], "vocab": [{"word": "acknowledge the impact", "pos": "verb phrase", "ipa": "/əkˈnɒl.ɪdʒ ði ˈɪm.pækt/", "example": "Before we discuss next steps, I want to acknowledge the impact on your stores.", "meaning": "To name the real business effect without rushing to defend the team."}, {"word": "isolate the facts", "pos": "verb phrase", "ipa": "/ˈaɪ.sə.leɪt ðə fækts/", "example": "Let us isolate the facts: 14 stores could not close sales overnight.", "meaning": "To separate confirmed events from emotion, rumour, or blame."}, {"word": "propose a recovery plan", "pos": "verb phrase", "ipa": "/prəˈpəʊz ə rɪˈkʌv.ər.i plæn/", "example": "I will propose a recovery plan with a named owner and a Friday checkpoint.", "meaning": "To offer a concrete path back to stable service."}, {"word": "restore service confidence", "pos": "verb phrase", "ipa": "/rɪˈstɔː ˈsɜː.vɪs ˈkɒn.fɪ.dəns/", "example": "A written checkpoint will help restore service confidence this week.", "meaning": "To rebuild the client's belief that the service is reliable again."}, {"word": "name the next checkpoint", "pos": "verb phrase", "ipa": "/neɪm ðə nekst ˈtʃek.pɔɪnt/", "example": "Can we name the next checkpoint for 09:00 tomorrow?", "meaning": "To set a specific time when both sides will review progress."}, {"word": "close the escalation", "pos": "verb phrase", "ipa": "/kləʊz ði ˌes.kəˈleɪ.ʃən/", "example": "We close the escalation only when the overnight batch is stable.", "meaning": "To end a formal complaint path after the issue is under control."}], "chunks": [{"word": "Hear you loud and clear", "pos": "Acknowledgement", "ipa": "/hɪə juː laʊd ənd klɪə/", "example": "I hear you loud and clear: Friday stability is the immediate priority.", "meaning": "To show the client that the concern has landed fully."}, {"word": "Make this right", "pos": "Recovery", "ipa": "/meɪk ðɪs raɪt/", "example": "Our job now is to make this right with a plan you can audit.", "meaning": "To commit to repairing the outcome, not only explaining it."}, {"word": "Regain your trust", "pos": "Relationship", "ipa": "/rɪˈɡeɪn jɔː trʌst/", "example": "We will regain your trust with facts, a checkpoint, and no vague promises.", "meaning": "To rebuild confidence after a service miss."}, {"word": "Immediate priority", "pos": "Focus", "ipa": "/ɪˈmiː.di.ət praɪˈɒr.ə.ti/", "example": "The immediate priority is a clean overnight batch, not a long debate.", "meaning": "The first action that protects the client now."}], "cando": ["I can acknowledge a client escalation without admitting legal fault.", "I can isolate facts and propose a recovery plan with a checkpoint.", "I can use empathy plus a contrast clause on a live de-escalation call."]};
+const VALID_PINS = ['2064', '0410'];
+const STORE = LESSON.store;
+let teacher = false;
+let currentView = 'experience';
+let currentTab = 'm1';
+
+function persistStudentName(name) {
+  const clean = (name || '').trim();
+  try {
+    if (clean) localStorage.setItem('ld_student_name', clean);
+    else localStorage.removeItem('ld_student_name');
+    if (clean) localStorage.setItem('ld-english-hub.name', clean);
+    else localStorage.removeItem('ld-english-hub.name');
+    const raw = localStorage.getItem('ld-english-hub');
+    const data = raw ? JSON.parse(raw) : {};
+    if (clean) data.name = clean;
+    else delete data.name;
+    delete data.studentName;
+    localStorage.setItem('ld-english-hub', JSON.stringify(data));
+  } catch (_) {}
+  return clean;
+}
+function getStudentName() {
+  const params = new URLSearchParams(window.location.search);
+  const urlParam = (params.get('name') || '').trim();
+  if (urlParam) return persistStudentName(urlParam);
+  try {
+    const simpleName = (localStorage.getItem('ld_student_name') || '').trim();
+    if (simpleName) return simpleName;
+    const dotted = (localStorage.getItem('ld-english-hub.name') || '').trim();
+    if (dotted) return dotted;
+    const stored = localStorage.getItem('ld-english-hub');
+    if (stored) {
+      const parsed = JSON.parse(stored);
+      const hubName = ((parsed.name || parsed.studentName || '') + '').trim();
+      if (hubName) return hubName;
+    }
+  } catch (_) {}
+  return '';
+}
+function withParams(path) {
+  const next = new URL(path, window.location.href);
+  const name = getStudentName();
+  if (name) next.searchParams.set('name', name);
+  next.searchParams.delete('role');
+  if (new URLSearchParams(window.location.search).get('mode') === 'explore' || location.hash === '#explore') {
+    next.searchParams.set('mode', 'explore');
+  }
+  return path.split('?')[0].split('#')[0] + next.search + next.hash;
+}
+function syncNameUi() {
+  const name = getStudentName();
+  const btn = document.getElementById('studentBtn');
+  const mobile = window.matchMedia('(max-width: 720px)').matches;
+  btn.textContent = mobile ? (name || 'Guest') : ('Student · ' + (name || 'Guest'));
+  btn.title = name || 'Guest';
+  const teacherBtn = document.getElementById('teacherBtn');
+  if (teacherBtn && !teacher) teacherBtn.textContent = mobile ? 'Teacher ↗' : "Teacher's Version ↗";
+  if (teacherBtn && teacher) teacherBtn.textContent = mobile ? 'Teacher · On' : "Teacher's Version · On";
+  const back = document.querySelector('a.header-action');
+  if (back) back.textContent = mobile ? '← Back' : '← Back to Menu';
+  document.getElementById('studentInput').value = name;
+  document.querySelectorAll('[data-back]').forEach((a) => {
+    a.href = withParams(a.getAttribute('data-back'));
+  });
+  const url = new URL(window.location.href);
+  if (name) url.searchParams.set('name', name);
+  else url.searchParams.delete('name');
+  url.searchParams.delete('role');
+  history.replaceState({}, '', url.pathname.split('/').pop() + url.search + url.hash);
+}
+function openNameDialog() {
+  document.getElementById('studentDialog').showModal();
+  setTimeout(() => document.getElementById('studentInput').focus(), 40);
+}
+function saveStudentName() {
+  persistStudentName(document.getElementById('studentInput').value);
+  document.getElementById('studentDialog').close();
+  syncNameUi();
+}
+function setTeacherMode(on) {
+  teacher = !!on;
+  document.body.classList.toggle('teacher-on', teacher);
+  const btn = document.getElementById('teacherBtn');
+  btn.classList.toggle('active', teacher);
+  const mobile = window.matchMedia('(max-width: 720px)').matches;
+  btn.textContent = teacher ? (mobile ? 'Teacher · On' : "Teacher's Version · On") : (mobile ? 'Teacher ↗' : "Teacher's Version ↗");
+  document.getElementById('teacherBar').hidden = !teacher;
+}
+function openTeacherDialog() {
+  if (teacher) {
+    setTeacherMode(false);
+    if (currentView === 'portal') showView('experience');
+    return;
+  }
+  document.getElementById('pinFeedback').textContent = '';
+  document.getElementById('pinInput').value = '';
+  document.getElementById('teacherDialog').showModal();
+  setTimeout(() => document.getElementById('pinInput').focus(), 40);
+}
+function unlockTeacher() {
+  const val = (document.getElementById('pinInput').value || '').trim();
+  if (VALID_PINS.includes(val)) {
+    setTeacherMode(true);
+    document.getElementById('teacherDialog').close();
+    if (window.__pendingPortal) {
+      window.__pendingPortal = false;
+      showView('portal');
+    }
+  } else {
+    document.getElementById('pinFeedback').textContent = 'Incorrect PIN. Please try again.';
+  }
+}
+function renderFlipCards(items, gridId) {
+  const grid = document.getElementById(gridId);
+  grid.innerHTML = items.map((item, i) => `
+    <article class="vocab-card" id="${gridId}-card-${i}">
+      <div class="vocab-front">
+        <div class="word-row">
+          <div>
+            <div class="word">${item.word}</div>
+            <div class="pron font-mono">${item.ipa}</div>
+          </div>
+          <span class="type">${item.pos}</span>
+        </div>
+        <p class="example">"${item.example}"</p>
+        <p class="subtle">Your teacher will read the expression and the example.</p>
+        <div class="btn-row">
+          <button type="button" class="btn btn-outline" aria-pressed="false" onclick="turnCard('${gridId}', ${i}, this)">Turn the card</button>
+        </div>
+      </div>
+      <div class="vocab-back">
+        <div class="back-word">${item.word}</div>
+        <div class="back-meaning">${item.meaning}</div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-outline" aria-pressed="true" onclick="turnCard('${gridId}', ${i}, this)">Turn the card</button>
+        </div>
+      </div>
+    </article>
+  `).join('');
+}
+function turnCard(gridId, i, btn) {
+  const card = document.getElementById(gridId + '-card-' + i);
+  const flipped = card.classList.toggle('flipped');
+  card.querySelectorAll('button[aria-pressed]').forEach((b) => b.setAttribute('aria-pressed', flipped ? 'true' : 'false'));
+}
+function scrollActiveTab() {
+  const nav = document.getElementById('moduleNav');
+  const active = nav.querySelector('.module-tab.active');
+  if (active) active.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+}
+function goTab(id) {
+  currentTab = id;
+  document.querySelectorAll('.module-panel').forEach((p) => p.classList.toggle('active', p.id === id));
+  document.querySelectorAll('.module-tab').forEach((t) => {
+    const on = t.dataset.tab === id;
+    t.classList.toggle('active', on);
+    t.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  const order = LESSON.tabs;
+  const idx = order.indexOf(id);
+  document.getElementById('prevBtn').disabled = idx <= 0;
+  document.getElementById('nextBtn').textContent = idx === order.length - 1 ? 'Open Explore →' : 'Next →';
+  scrollActiveTab();
+  window.scrollTo(0, 0);
+}
+function goPrev() {
+  const idx = LESSON.tabs.indexOf(currentTab);
+  if (idx > 0) goTab(LESSON.tabs[idx - 1]);
+}
+function goNext() {
+  const idx = LESSON.tabs.indexOf(currentTab);
+  if (idx === LESSON.tabs.length - 1) showView('explore');
+  else goTab(LESSON.tabs[idx + 1]);
+}
+function showView(view) {
+  if (view === 'portal' && !teacher) {
+    window.__pendingPortal = true;
+    openTeacherDialog();
+    return;
+  }
+  currentView = view;
+  document.getElementById('experienceView').hidden = view !== 'experience';
+  document.getElementById('exploreView').hidden = view !== 'explore';
+  document.getElementById('portalView').hidden = view !== 'portal';
+  document.getElementById('moduleNav').hidden = view !== 'experience';
+  document.getElementById('moduleActions').hidden = view !== 'experience';
+  const url = new URL(window.location.href);
+  if (view === 'explore') {
+    url.hash = 'explore';
+    url.searchParams.set('mode', 'explore');
+  } else if (view === 'portal') {
+    url.hash = 'portal';
+    url.searchParams.delete('mode');
+  } else {
+    url.hash = '';
+    url.searchParams.delete('mode');
+  }
+  const name = getStudentName();
+  if (name) url.searchParams.set('name', name);
+  history.replaceState({}, '', url.pathname.split('/').pop() + url.search + url.hash);
+  window.scrollTo(0, 0);
+}
+function normalizeAnswer(value) {
+  return (value || '')
+    .toLowerCase()
+    .replace(/[’‘]/g, "'")
+    .replace(/\bi'm\b/g, 'i am')
+    .replace(/\bi'd\b/g, 'i would')
+    .replace(/\bi've\b/g, 'i have')
+    .replace(/\bi'll\b/g, 'i will')
+    .replace(/\bwe're\b/g, 'we are')
+    .replace(/\bwe've\b/g, 'we have')
+    .replace(/\bwe'll\b/g, 'we will')
+    .replace(/\bthey're\b/g, 'they are')
+    .replace(/\bthat's\b/g, 'that is')
+    .replace(/\bit's\b/g, 'it is')
+    .replace(/\bdon't\b/g, 'do not')
+    .replace(/\bcan't\b/g, 'cannot')
+    .replace(/\bwon't\b/g, 'will not')
+    .replace(/\bunless\b/g, 'unless')
+    .replace(/[^a-z0-9'\s]/g, ' ')
+    .replace(/'/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+function matchesExpected(input, answers) {
+  const got = normalizeAnswer(input);
+  return (answers || []).some((item) => got === normalizeAnswer(item));
+}
+function saveStore(key, value) {
+  try { localStorage.setItem(STORE + '_' + key, JSON.stringify(value)); } catch (_) {}
+}
+function loadStore(key, fallback) {
+  try {
+    const raw = localStorage.getItem(STORE + '_' + key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch (_) { return fallback; }
+}
+function persistExit() {
+  const payload = {
+    text: document.getElementById('exitTicketInput').value,
+    practise: document.getElementById('practiseInput').value,
+    rates: LESSON.cando.map((_, i) => {
+      const picked = document.querySelector('input[name="rate' + i + '"]:checked');
+      return picked ? picked.value : '';
+    })
+  };
+  saveStore('exit', payload);
+}
+function restoreExit() {
+  const saved = loadStore('exit', null);
+  if (!saved) return;
+  if (saved.text) document.getElementById('exitTicketInput').value = saved.text;
+  if (saved.practise) document.getElementById('practiseInput').value = saved.practise;
+  (saved.rates || []).forEach((val, i) => {
+    if (!val) return;
+    const el = document.querySelector('input[name="rate' + i + '"][value="' + val + '"]');
+    if (el) el.checked = true;
+  });
+}
+function persistExplore() {
+  const payload = {};
+  document.querySelectorAll('[data-explore]').forEach((el) => { payload[el.id] = el.value; });
+  saveStore('explore', payload);
+}
+function restoreExplore() {
+  const saved = loadStore('explore', {});
+  Object.keys(saved || {}).forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.value = saved[id];
+  });
+}
+function renderCando() {
+  document.getElementById('candoBlock').innerHTML = LESSON.cando.map((text, i) => `
+    <fieldset class="rate-set"><legend>${text}</legend><div class="rate-row">
+      <label><input type="radio" name="rate${i}" value="own"> On my own</label>
+      <label><input type="radio" name="rate${i}" value="help"> With help</label>
+      <label><input type="radio" name="rate${i}" value="practice"> I need practice</label>
+    </div></fieldset>`).join('');
+}
+function bindChrome() {
+  document.getElementById('studentBtn').onclick = openNameDialog;
+  document.getElementById('saveName').onclick = saveStudentName;
+  document.getElementById('teacherBtn').onclick = openTeacherDialog;
+  document.getElementById('unlockBtn').onclick = unlockTeacher;
+  document.getElementById('pinInput').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { e.preventDefault(); unlockTeacher(); }
+  });
+  document.getElementById('prevBtn').onclick = goPrev;
+  document.getElementById('nextBtn').onclick = goNext;
+  document.getElementById('experienceLink').onclick = () => showView('experience');
+  document.getElementById('exploreLink').onclick = () => showView('explore');
+  document.getElementById('portalLink').onclick = () => showView('portal');
+  document.getElementById('portalQuick').onclick = () => showView('portal');
+  window.addEventListener('resize', syncNameUi);
+  document.querySelectorAll('.module-tab').forEach((tab) => {
+    tab.addEventListener('click', () => goTab(tab.dataset.tab));
+  });
+  ['exitTicketInput', 'practiseInput'].forEach((id) => {
+    document.getElementById(id).addEventListener('input', persistExit);
+  });
+  document.addEventListener('change', (e) => {
+    if (e.target && e.target.name && e.target.name.indexOf('rate') === 0) persistExit();
+  });
+  document.querySelectorAll('[data-explore]').forEach((el) => el.addEventListener('input', persistExplore));
+}
+function bootLesson() {
+  renderFlipCards(LESSON.vocab, 'vocabGrid');
+  renderFlipCards(LESSON.chunks, 'chunksGrid');
+  renderCando();
+  if (typeof initLesson === 'function') initLesson();
+  restoreExit();
+  restoreExplore();
+  bindChrome();
+  syncNameUi();
+  goTab('m1');
+  const params = new URLSearchParams(location.search);
+  if (location.hash === '#explore' || params.get('mode') === 'explore') showView('explore');
+  else if (location.hash === '#portal') showView('portal');
+}
+
+
+
+
+function pickWarm(btn, fbId, msg) {
+  btn.parentElement.querySelectorAll('.react-btn').forEach((b) => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  document.getElementById(fbId).textContent = msg;
+}
+function renderUnscramble(listId, data) {
+  document.getElementById(listId).innerHTML = data.map((item, i) => `
+    <div class="unscramble-row">
+      <div class="token-bank">${item.tiles.map((t) => `<button type="button" class="choice-btn" onclick="addTile('${listId}', ${i}, '${t}', this)">${t}</button>`).join('')}</div>
+      <input type="text" id="${listId}-un${i}" readonly placeholder="Build the collocation">
+      <div class="btn-row">
+        <button type="button" class="btn btn-outline" onclick="resetTiles('${listId}', ${i})">Reset</button>
+        <button type="button" class="btn btn-teal" onclick="checkTile('${listId}', ${i}, dataUnscramble)">Check</button>
+      </div>
+      <div class="feedback" id="${listId}-fb${i}"></div>
+    </div>`).join('');
+}
+function addTile(listId, i, tile, btn) {
+  const input = document.getElementById(listId + '-un' + i);
+  input.value = (input.value ? input.value + ' ' : '') + tile;
+  btn.disabled = true;
+}
+function resetTiles(listId, i) {
+  document.getElementById(listId + '-un' + i).value = '';
+  document.querySelectorAll('#' + listId + ' .unscramble-row')[i].querySelectorAll('.choice-btn').forEach((b) => { b.disabled = false; });
+}
+function checkTile(listId, i, data) {
+  const ok = normalizeAnswer(document.getElementById(listId + '-un' + i).value) === normalizeAnswer(data[i].ans);
+  const fb = document.getElementById(listId + '-fb' + i);
+  fb.className = 'feedback ' + (ok ? 'ok' : 'bad');
+  fb.textContent = ok ? 'Correct. Now say one workplace sentence.' : 'Rebuild the collocation and try again.';
+}
+function renderQuiz(elId, data, handler) {
+  document.getElementById(elId).innerHTML = data.map((item, qi) => `
+    <div class="quiz-row"><div>${item.q}</div><div class="btn-row">${item.opts.map((opt, oi) => `<button type="button" class="choice-btn" onclick="${handler}(${qi}, ${oi}, this)">${opt}</button>`).join('')}</div><div class="feedback" id="${elId}${qi}"></div></div>`).join('');
+}
+function answerQuiz(data, elId, qi, oi, btn) {
+  const row = btn.parentElement;
+  row.querySelectorAll('.choice-btn').forEach((b) => b.classList.remove('is-correct', 'is-wrong'));
+  const ok = oi === data[qi].ans;
+  btn.classList.add(ok ? 'is-correct' : 'is-wrong');
+  document.getElementById(elId + qi).textContent = ok ? 'Correct.' : 'Review the input and try another option.';
+}
+function renderClinic(elId, data, prefix) {
+  document.getElementById(elId).innerHTML = data.map((item, i) => `
+    <div class="clinic-row"><p>${item.bad}</p><input type="text" id="${prefix}${i}" ${prefix.indexOf('e')===0?'data-explore':''} placeholder="Rewrite the full sentence"><div class="feedback" id="${prefix}Fb${i}"></div></div>`).join('');
+}
+function checkClinic(data, prefix, scoreId) {
+  let ok = 0;
+  data.forEach((item, i) => {
+    const good = matchesExpected(document.getElementById(prefix + i).value, item.answers);
+    const fb = document.getElementById(prefix + 'Fb' + i);
+    fb.className = 'feedback ' + (good ? 'ok' : 'bad');
+    fb.textContent = good ? 'Accurate fix.' : 'Rewrite the full sentence and try again.';
+    if (good) ok++;
+  });
+  document.getElementById(scoreId).textContent = ok + ' / ' + data.length + ' corrected';
+  if (prefix.indexOf('e') === 0) persistExplore();
+}
+function renderSelects(elId, data) {
+  document.getElementById(elId).innerHTML = data.map((item, i) => `
+    <div class="quiz-row"><p>${item.s}</p><select id="er${i}" data-explore><option value="">Choose...</option>${item.opts.map((o) => `<option value="${o}">${o}</option>`).join('')}</select><div class="feedback" id="erFb${i}"></div></div>`).join('');
+}
+function checkSelects(data, scoreId) {
+  let ok = 0;
+  data.forEach((item, i) => {
+    const good = document.getElementById('er' + i).value === item.ans;
+    document.getElementById('erFb' + i).className = 'feedback ' + (good ? 'ok' : 'bad');
+    document.getElementById('erFb' + i).textContent = good ? 'Correct.' : 'Check the context and try again.';
+    if (good) ok++;
+  });
+  document.getElementById(scoreId).textContent = ok + ' / ' + data.length + ' correct';
+  persistExplore();
+}
+function revealTranscript(id) {
+  const box = document.getElementById(id);
+  box.hidden = !box.hidden;
+}
+
+
+
+
+
+const HEAT = [
+  {id:1, text:"The overnight batch failed and 14 stores could not close sales.", key:"factual"},
+  {id:2, text:"Frankly, I am tired of hearing that your team is looking into it.", key:"emotional"},
+  {id:3, text:"If this is not stable by Friday, we will pause the renewal conversation.", key:"commercial"}
+];
+const HEAT_TAGS = [
+  ["factual","Factual issue"],
+  ["emotional","Emotional trigger"],
+  ["commercial","Commercial leverage"]
+];
+let heatPick = {1:"",2:"",3:""};
+function renderHeat(){
+  document.getElementById('heatLines').innerHTML = HEAT.map((line)=>`
+    <div class="thread-line" id="heat${line.id}">
+      <div class="prompt-num">LINE ${line.id}</div>
+      <p>${line.text}</p>
+      <div class="tag-row">${HEAT_TAGS.map(([val,label])=>`<button type="button" class="choice-btn" onclick="tagHeat(${line.id}, '${val}', this)">${label}</button>`).join('')}</div>
+    </div>`).join('');
+}
+function tagHeat(id, val, btn){
+  heatPick[id] = val;
+  btn.parentElement.querySelectorAll('.choice-btn').forEach((b)=>b.classList.remove('is-correct','selected'));
+  btn.classList.add('selected');
+  document.getElementById('heat'+id).classList.add('picked');
+}
+function lockHeatMap(){
+  const fb = document.getElementById('heatFb');
+  if(!heatPick[1] || !heatPick[2] || !heatPick[3]){
+    fb.className='feedback bad'; fb.textContent='Classify all three lines before you lock the triage.'; return;
+  }
+  const first = document.getElementById('firstMove').value;
+  if(!first){ fb.className='feedback bad'; fb.textContent='Choose which line you will address first.'; return; }
+  const ok = heatPick[1]==='factual' && heatPick[2]==='emotional' && heatPick[3]==='commercial';
+  fb.className = 'feedback ' + (ok ? 'ok' : 'bad');
+  fb.textContent = ok
+    ? 'Triage locked. Now defend why that first signal comes before the other two.'
+    : 'Review the three signals. One line is a fact, one is emotion, and one is commercial leverage.';
+}
+const TEMP_MOVES = [
+  {label:"Move 1 · Acknowledge without admitting legal fault", line:"Daniel is still hot. Validate the store impact. Do not accept legal fault.", next:"Constructive", width:"58%", cls:"mid", client:"\"Fine. Then tell me what you actually know.\""},
+  {label:"Move 2 · Isolate the facts", line:"Stay with confirmed facts: batch time, store count, what is still unknown.", next:"Constructive", width:"40%", cls:"mid", client:"\"And Friday? What happens if this repeats?\""},
+  {label:"Move 3 · Propose a recovery plan", line:"Name the overnight fix, the owner, and the 09:00 checkpoint.", next:"Aligned", width:"18%", cls:"low", client:"\"Send the checkpoint in writing. I will hold the renewal conversation until then.\""}
+];
+let tempStep = 0;
+function renderTemp(){
+  document.getElementById('tempSteps').innerHTML = TEMP_MOVES.map((m,i)=>`
+    <button type="button" class="btn btn-outline" id="tempBtn${i}" onclick="completeTemp(${i})" ${i===0?'':'disabled'}>${m.label}</button>`).join('');
+}
+function completeTemp(i){
+  if(i !== tempStep) return;
+  const move = TEMP_MOVES[i];
+  const meter = document.getElementById('tempMeter');
+  meter.textContent = 'Client temperature: ' + move.next;
+  meter.className = 'temp-meter ' + move.cls;
+  document.getElementById('tempFill').style.width = move.width;
+  document.getElementById('clientLine').textContent = move.client;
+  document.getElementById('tempFb').className = 'feedback ok';
+  document.getElementById('tempFb').textContent = i===2 ? 'The call is aligned. Close with the written checkpoint.' : 'Temperature moved. Deliver the next spoken move.';
+  document.getElementById('tempBtn'+i).disabled = true;
+  tempStep += 1;
+  const next = document.getElementById('tempBtn'+tempStep);
+  if(next) next.disabled = false;
+}
+const dataUnscramble = [
+  { tiles:['impact','the','acknowledge'], ans:'acknowledge the impact' },
+  { tiles:['facts','the','isolate'], ans:'isolate the facts' },
+  { tiles:['plan','recovery','a','propose'], ans:'propose a recovery plan' },
+  { tiles:['confidence','service','restore'], ans:'restore service confidence' },
+  { tiles:['checkpoint','next','the','name'], ans:'name the next checkpoint' },
+  { tiles:['escalation','the','close'], ans:'close the escalation' }
+];
+const LISTEN_QS = [
+  { q:'1. What three parts of trust does Frances Frei name?', opts:['Price, speed, and brand','Authenticity, logic, and empathy','Authority, urgency, and control'], ans:1 },
+  { q:'2. Which wobble does Frei call the most common?', opts:['Empathy','Logic','Authenticity'], ans:0 },
+  { q:'3. What does Frei tell the audience to put away?', opts:['The printed agenda','The meeting recording','The cell phone'], ans:2 }
+];
+const GRAMMAR_CLINIC = [
+  { bad:'While I completely understand the impact, but what we can do is isolate the facts.', answers:['While I completely understand the impact, what we can do is isolate the facts.'] },
+  { bad:'While I hear the frustration, what we can do naming the next checkpoint.', answers:['While I hear the frustration, what we can do is name the next checkpoint.'] },
+  { bad:'While I cannot confirm a cause yet, we can to propose a recovery plan.', answers:['While I cannot confirm a cause yet, what we can do is propose a recovery plan.'] }
+];
+const EXPLORE_RECALL = [
+  { s:'Before we discuss next steps, I want to ____ on your stores.', ans:'acknowledge the impact', opts:['acknowledge the impact','close the escalation','make this right'] },
+  { s:'Let us ____ : 14 stores could not close sales overnight.', ans:'isolate the facts', opts:['isolate the facts','regain your trust','restore service confidence'] },
+  { s:'I ____ : Friday stability is the immediate priority.', ans:'hear you loud and clear', opts:['hear you loud and clear','name the next checkpoint','propose a recovery plan'] },
+  { s:'Can we ____ for 09:00 tomorrow?', ans:'name the next checkpoint', opts:['name the next checkpoint','acknowledge the impact','close the escalation'] }
+];
+const EXPLORE_CLINIC = [
+  { bad:'While I completely understand the overnight miss, but what we can do is restore service confidence.', answers:['While I completely understand the overnight miss, what we can do is restore service confidence.'] },
+  { bad:'While I hear you loud and clear, what we can do naming the next checkpoint.', answers:['While I hear you loud and clear, what we can do is name the next checkpoint.'] },
+  { bad:'While I cannot close the escalation today, we can to propose a recovery plan.', answers:['While I cannot close the escalation today, what we can do is propose a recovery plan.'] },
+  { bad:'While I understand the renewal risk what we can do is isolate the facts first.', answers:['While I understand the renewal risk, what we can do is isolate the facts first.'] }
+];
+function initLesson(){
+  renderHeat();
+  renderTemp();
+  renderUnscramble('unscrambleList', dataUnscramble);
+  renderQuiz('listenQuiz', LISTEN_QS, 'answerListen');
+  renderClinic('grammarClinic', GRAMMAR_CLINIC, 'gc');
+  renderSelects('exploreRecall', EXPLORE_RECALL);
+  renderClinic('exploreClinic', EXPLORE_CLINIC, 'ec');
+}
+function checkGrammarClinic(){ checkClinic(GRAMMAR_CLINIC, 'gc', 'grammarClinicScore'); }
+function checkExploreClinic(){ checkClinic(EXPLORE_CLINIC, 'ec', 'exploreClinicScore'); }
+function checkExploreRecall(){ checkSelects(EXPLORE_RECALL, 'exploreRecallScore'); }
+function answerListen(qi, oi, btn){ answerQuiz(LISTEN_QS, 'listenQuiz', qi, oi, btn); }
+
+bootLesson();
+  </script>
+</body>
+</html>
