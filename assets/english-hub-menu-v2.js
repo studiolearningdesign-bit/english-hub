@@ -198,12 +198,12 @@
         "photo": "A1.1/u03/the-junk-drawer/img/f09-messy.jpg",
         "tagline": "The Junk Drawer · The Sanctuary · The Impulse Buy on My Desk",
         "pill1": "3 planned",
-        "pill2": "2 available",
+        "pill2": "3 available",
         "action": "Open Unit",
         "url": "./A1.1/u03/index.html",
         "live": true,
         "v2Menu": true,
-        "available": 2
+        "available": 3
       },
       {
         "unit": "A11-U04",
@@ -256,12 +256,12 @@
         "photo": "A1.1/u03/the-junk-drawer/img/f09-messy.jpg",
         "tagline": "The Junk Drawer · The Sanctuary · The Impulse Buy on My Desk",
         "pill1": "3 planned",
-        "pill2": "2 available",
+        "pill2": "3 available",
         "action": "Open Explore",
         "url": "./A1.1/u03/index.html?mode=explore",
         "live": true,
         "v2Menu": true,
-        "available": 2
+        "available": 3
       },
       {
         "unit": "A11-U04",
