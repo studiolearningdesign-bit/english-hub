@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BF-U04-L04 · The Reception Contact Card | English Hub · L&amp;D Studio</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="../../../assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-950:#071527; --navy-900:#001F54; --navy-800:#0B2545; --navy-700:#133E68;
+      --teal-800:#0F766E; --teal-700:#007A87; --teal-500:#14B8A6; --teal-300:#4DD0E1; --teal-50:#F0FDFA;
+      --gold-600:#B57C00; --gold-500:#D4A843; --gold-400:#E5A922; --gold-100:#FEF8EB; --gold-border:rgba(212,168,67,.35);
+      --white:#fff; --slate-50:#F8FAFC; --slate-100:#F1F5F9; --slate-200:#E2E8F0; --slate-300:#CBD5E1; --slate-500:#64748B; --slate-600:#475569; --slate-700:#334155; --slate-900:#0A192F;
+      --danger-600:#DC2626; --danger-50:#FEF2F2;
+      --radius-sm:8px; --radius-md:12px; --radius-lg:18px; --radius-full:9999px;
+      --shadow-sm:0 2px 6px rgba(10,25,47,.05); --shadow-md:0 10px 26px -6px rgba(10,25,47,.09);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--slate-50);color:var(--slate-900);line-height:1.6;min-height:100vh;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+    [hidden]{display:none!important}
+    button,input,textarea{font:inherit}
+    img{max-width:100%;display:block}
+    .font-mono{font-family:'IBM Plex Mono',monospace}
+    .svg-ico{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+    .site-header{background:var(--navy-950);border-bottom:1px solid var(--gold-border);color:var(--white);position:sticky;top:0;z-index:40}
+    .header-inner{max-width:1120px;margin:0 auto;padding:0 24px;min-height:68px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+    .brand-lockup{display:inline-flex;align-items:center;gap:14px;text-decoration:none;color:inherit;min-width:0}
+    .brand-logo-wrap{display:inline-flex;align-items:center;height:46px;overflow:hidden;flex-shrink:0}
+    .brand-logo-white{height:84px;width:auto;object-fit:contain;margin:-19px 0;display:block}
+    .brand-divider{width:1px;height:20px;background:rgba(255,255,255,.18)}
+    .brand-course-label{font-size:13px;font-weight:600;color:var(--slate-200);white-space:nowrap}
+    .header-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+    .header-action{background:none;border:0;padding:4px 0;cursor:pointer;color:var(--slate-200);font-size:13px;font-weight:600;min-height:44px;white-space:nowrap}
+    .header-action.teacher{color:var(--gold-500);font-weight:700}
+    .header-action.teacher.active{color:var(--teal-300)}
+    .page-container{max-width:1120px;width:100%;margin:0 auto;padding:28px 24px 56px;flex:1}
+    .hero{min-height:215px;border-radius:var(--radius-lg);overflow:hidden;display:flex;align-items:flex-end;padding:36px 40px;margin-bottom:22px;position:relative;background:var(--navy-900);color:var(--white);border:1px solid var(--gold-border);box-shadow:var(--shadow-md)}
+    .hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(120deg,rgba(7,21,39,.94),rgba(0,31,84,.72) 55%,rgba(19,62,104,.38)),url('img/hero-reception-contact-card.jpg');background-position:center 42%;background-size:cover;z-index:0}
+    .hero-content{position:relative;z-index:1;max-width:780px}
+    .hero-kicker{font-family:'IBM Plex Mono',monospace;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal-300);margin-bottom:8px}
+    .hero h1{font-size:clamp(1.7rem,3.2vw,2.4rem);line-height:1.18;font-weight:800;margin:0 0 10px}
+    .hero h1 span{color:var(--gold-500)}
+    .hero p{color:var(--slate-200);font-size:.98rem;max-width:64ch}
+    .module-nav{display:flex;gap:4px;background:var(--slate-100);border:1px solid var(--slate-200);padding:5px;border-radius:var(--radius-md);margin-bottom:12px;overflow-x:auto;position:sticky;top:76px;z-index:30}
+    .module-tab{flex:1 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:7px;background:transparent;border:1px solid transparent;border-radius:var(--radius-sm);padding:10px 12px;font-size:.84rem;font-weight:600;color:var(--slate-600);cursor:pointer;white-space:nowrap;min-height:44px}
+    .module-tab .tab-num{font-family:'IBM Plex Mono',monospace;font-size:.74rem;font-weight:700;color:var(--slate-500)}
+    .module-tab.active{background:#fff;color:var(--navy-900);box-shadow:var(--shadow-sm);border-color:var(--slate-200);font-weight:700}
+    .module-tab.active .tab-num{color:var(--teal-700)}
+    .audio-status{font-family:'IBM Plex Mono',monospace;font-size:.75rem;color:var(--gold-600);font-weight:600;min-height:20px;margin-bottom:12px}
+    .section-card{background:#fff;border:1px solid var(--slate-200);border-radius:18px;padding:30px;box-shadow:var(--shadow-sm);margin-bottom:20px}
+    .section-kicker{font-family:'IBM Plex Mono',monospace;font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal-700);margin-bottom:6px}
+    .section-title{font-size:1.42rem;font-weight:800;color:var(--navy-900);line-height:1.25;margin-bottom:4px}
+    .section-lead{font-size:.94rem;color:var(--slate-600);margin-bottom:18px}
+    .teacher-note{display:none;background:var(--gold-100);border:1px solid var(--gold-border);border-radius:var(--radius-md);padding:14px 16px;margin-bottom:18px;font-size:.85rem;color:var(--slate-700)}
+    body.teacher-on .teacher-note{display:block}
+    .teacher-bar{display:none;background:var(--navy-950);color:#fff;border:1px solid var(--gold-border);border-radius:var(--radius-md);padding:12px 16px;margin-bottom:16px;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+    body.teacher-on .teacher-bar{display:flex}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border-radius:8px;font-size:.86rem;font-weight:700;padding:10px 16px;border:1px solid transparent;cursor:pointer;text-decoration:none;background:#fff;color:var(--navy-900)}
+    .btn-primary{background:var(--navy-900);color:#fff}
+    .btn-teal{background:var(--teal-700);color:#fff}
+    .btn-outline{border-color:var(--slate-300)}
+    .btn-gold{background:var(--gold-500);color:var(--navy-950)}
+    .btn-row,.step-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:20px}
+    .audio-btn{display:inline-flex;align-items:center;gap:6px;background:var(--teal-50);color:var(--teal-800);border:1px solid rgba(15,118,110,.25);border-radius:var(--radius-full);padding:6px 12px;font-size:.78rem;font-weight:700;cursor:pointer;min-height:36px}
+    .choice-btn{background:#fff;border:1px solid var(--slate-300);border-radius:var(--radius-full);padding:8px 14px;font-size:.85rem;font-weight:600;color:var(--slate-700);cursor:pointer}
+    .choice-btn.selected{background:var(--navy-900);color:#fff;border-color:var(--navy-900)}
+    .fb{font-weight:800;margin-left:8px}
+    .fb.ok{color:var(--teal-800)} .fb.bad{color:var(--danger-600)}
+    .photo{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;background:var(--slate-100)}
+    .object-photo{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:#f7f5f0}
+    .prompt-list{display:grid;gap:10px;margin-top:16px}
+    .prompt-item{background:var(--slate-50);border:1px solid var(--slate-200);border-radius:8px;padding:12px 14px;font-weight:600;color:var(--navy-900)}
+    .flip-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-bottom:20px}
+    .flip-card{perspective:800px;height:210px;cursor:pointer}
+    .flip-inner{position:relative;width:100%;height:100%;transition:transform .35s ease;transform-style:preserve-3d}
+    .flip-card.is-flipped .flip-inner{transform:rotateY(180deg)}
+    .flip-face{position:absolute;inset:0;backface-visibility:hidden;border:1px solid var(--slate-200);border-radius:12px;padding:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:#fff;text-align:center}
+    .flip-back{transform:rotateY(180deg);background:var(--teal-50);border-color:var(--teal-700)}
+    .flip-word{font-size:1.05rem;font-weight:800;color:var(--navy-900)}
+    .map-photo{width:100%;border-radius:12px;border:1px solid var(--slate-200);margin-bottom:12px}
+    .map-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:0 0 16px}
+    .map-item{border:1px solid var(--slate-200);border-radius:12px;overflow:hidden;background:#fff;text-align:center}
+    .map-item img{width:100%;aspect-ratio:4/3;object-fit:cover}
+    .map-item span{display:block;padding:8px;font-size:.8rem;font-weight:700;color:var(--navy-900)}
+    .q-block{background:var(--slate-50);border:1px solid var(--slate-200);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+    .q-stem{font-weight:700;color:var(--navy-900);margin-bottom:8px}
+    .choices-wrap{display:flex;gap:8px;flex-wrap:wrap}
+    .people{display:grid;grid-template-columns:repeat(2,minmax(0,320px));gap:14px;margin-bottom:16px;justify-content:start}
+    .person{background:var(--slate-50);border:1px solid var(--slate-200);border-radius:12px;overflow:hidden}
+    .person img,.visitor-portrait{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 18%;display:block;background:var(--slate-100)}
+    .person div{padding:10px 12px;font-weight:700;color:var(--navy-900)}
+    .listen-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(260px,.9fr);gap:16px;align-items:start;margin-bottom:16px}
+    .audio-row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}
+    .dialogue-play{margin:10px 0 16px}
+    .dialogue-play h3{margin:0 0 8px}
+    .dialogue-block{background:#fff;border:1px solid var(--slate-200);border-radius:12px;padding:14px 16px;margin:8px 0 14px}
+    .dialogue-block h3{margin:0 0 10px;color:var(--navy-900)}
+    .dialogue-line{margin:0 0 8px;line-height:1.5;color:var(--slate-900)}
+    .dialogue-line:last-child{margin-bottom:0}
+    .dialogue-line strong{color:var(--navy-900)}
+    .transcript-box{display:none;background:var(--slate-50);border:1px solid var(--slate-200);border-radius:12px;padding:16px;margin-top:16px}
+    .transcript-box.open{display:block}
+    .notice-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-bottom:16px}
+    .notice-item{background:var(--teal-50);border:1px solid rgba(15,118,110,.25);border-radius:8px;padding:12px 14px;font-weight:700;color:var(--navy-900)}
+    .grammar-table{width:100%;border-collapse:collapse;font-size:.88rem;margin-bottom:16px}
+    .grammar-table th,.grammar-table td{border:1px solid var(--slate-200);padding:10px 12px;text-align:left;vertical-align:top}
+    .grammar-table th{background:var(--navy-950);color:#fff;font-family:'IBM Plex Mono',monospace;font-size:.78rem}
+    .look-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+    .look-card{border:1px solid var(--slate-200);border-radius:12px;overflow:hidden;background:#fff}
+    .look-card img{width:100%;aspect-ratio:4/3;object-fit:cover}
+    .look-card p{padding:10px 12px;font-weight:700;color:var(--navy-900);font-size:.88rem}
+    .sound-focus{background:var(--navy-950);color:#fff;border:1px solid var(--gold-border);border-radius:12px;padding:18px;margin-top:18px}
+    .sound-focus h3{color:var(--gold-400);font-family:'IBM Plex Mono',monospace;font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px}
+    .sf-row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:8px 0;border-top:1px solid rgba(255,255,255,.12)}
+    .sf-row:first-of-type{border-top:none}
+    .echo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+    .echo-card{background:var(--slate-50);border:1px solid var(--slate-200);border-radius:12px;padding:14px}
+    .moment-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+    .moment-card{border:1px solid var(--slate-200);border-radius:12px;overflow:hidden;background:#fff;cursor:pointer;padding:0}
+    .moment-card img{width:100%;aspect-ratio:16/10;object-fit:cover}
+    .moment-card.selected{outline:3px solid var(--teal-700)}
+    .checklist{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:14px}
+    .check-item{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--slate-200);border-radius:8px;padding:10px 12px;font-weight:600;color:var(--navy-900)}
+    .check-item .svg-ico{color:var(--teal-700);width:18px;height:18px}
+    .cando{display:none;margin-top:18px}
+    .cando.open{display:block}
+    .cando-row{background:var(--slate-50);border:1px solid var(--slate-200);border-radius:10px;padding:12px;margin-bottom:10px}
+    .cando-row p{font-weight:700;color:var(--navy-900);margin-bottom:8px}
+    .text-input,textarea{width:100%;border:1px solid var(--slate-300);border-radius:8px;padding:8px 10px;background:#fff;color:var(--navy-900)}
+    .menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .menu-card{border:1px solid var(--slate-200);border-radius:14px;overflow:hidden;background:#fff}
+    .menu-card img{width:100%;height:160px;object-fit:cover}
+    .menu-card div{padding:16px}
+    .dialog{border:0;border-radius:16px;padding:0;max-width:420px;width:calc(100% - 32px)}
+    .dialog form{padding:24px}
+    .dialog::backdrop{background:rgba(7,21,39,.7)}
+    .studio-footer{background:var(--navy-950);border-top:1px solid var(--gold-border);color:var(--slate-200);padding:22px 24px;font-size:.82rem}
+    .footer-inner{max-width:1120px;margin:0 auto;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .footer-links{display:flex;gap:14px;flex-wrap:wrap}
+    .footer-links button{background:none;border:0;color:var(--slate-200);cursor:pointer;font-weight:600}
+    .key-panel{display:none;background:var(--gold-100);border:1px solid var(--gold-border);border-radius:14px;padding:18px;margin-bottom:16px}
+    body.key-on .key-panel{display:block}
+    .audio-table{width:100%;border-collapse:collapse;font-size:.8rem;margin:8px 0 16px}
+    .audio-table th,.audio-table td{border:1px solid var(--slate-200);padding:7px 9px;text-align:left;vertical-align:top}
+    .audio-table th{background:var(--navy-950);color:#fff}
+    .warm-grid,.desk-grid,.pair-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:16px}
+    .contact-card{background:#fff;border:1px solid var(--slate-200);border-radius:12px;padding:16px 18px}
+    .contact-card h3{font-size:.95rem;color:var(--navy-900);margin-bottom:10px}
+    .cc-row{display:grid;grid-template-columns:120px 1fr;gap:8px;padding:6px 0;border-top:1px solid var(--slate-100);font-size:.9rem}
+    .cc-row:first-of-type{border-top:0}
+    .cc-label{font-family:'IBM Plex Mono',monospace;font-size:.72rem;font-weight:600;color:var(--slate-600);text-transform:uppercase;letter-spacing:.04em}
+    .cc-value{font-weight:600;color:var(--navy-900)}
+    .cc-value.mono,.mono{font-family:'IBM Plex Mono',monospace;font-weight:500}
+    .blank-card .cc-value{min-height:22px;border-bottom:1px solid var(--slate-200);color:var(--slate-500);font-weight:500}
+    .build-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px;margin-top:12px}
+    .build-slot{border:1px solid var(--slate-200);border-radius:12px;background:#fff;min-height:88px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;color:var(--navy-900);padding:10px}
+    .build-slot.selected{outline:3px solid var(--teal-700)}
+    .build-slot .svg-ico{width:28px;height:28px}
+    .alpha-strip{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+    .alpha-strip span{font-family:'IBM Plex Mono',monospace;font-size:.78rem;font-weight:700;border:1px solid var(--slate-200);border-radius:6px;padding:4px 7px;background:#fff;color:var(--navy-900)}
+    .desk-photo{border:1px solid var(--slate-200);border-radius:12px;overflow:hidden;background:#fff}
+    .desk-photo img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 18%}
+    .desk-photo div{padding:10px 12px;font-weight:700;color:var(--navy-900)}
+    .field-stack{display:grid;gap:8px;margin-top:10px}
+    .field-stack label{font-family:'IBM Plex Mono',monospace;font-size:.72rem;font-weight:600;color:var(--slate-600);text-transform:uppercase}
+    @media (max-width:900px){
+      .people,.menu-grid,.moment-grid,.warm-grid,.desk-grid,.pair-grid,.listen-layout{grid-template-columns:1fr}
+      .people{grid-template-columns:minmax(0,360px)}
+      .header-inner,.page-container{padding-left:16px;padding-right:16px}
+      .hero{padding:28px 20px;min-height:190px}
+      .module-nav{top:108px}
+      .section-card{padding:20px}
+      .brand-course-label{display:none}
+      .cc-row{grid-template-columns:1fr}
+    }
+    @media print{
+      .site-header,.studio-footer,.module-nav,.audio-status,.btn,.audio-btn,.no-print,.teacher-bar{display:none!important}
+      body{background:#fff}
+      .section-card{box-shadow:none;border:0;padding:0}
+      .hero{min-height:0;background:#fff!important;color:#000;border:0}
+      .hero::before{display:none}
+      .hero h1,.hero p{color:#000}
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-lockup" href="#menu" id="brandHome">
+        <span class="brand-logo-wrap"><img src="../../../assets/logo-white-lockup.webp" alt="L&amp;D Studio" class="brand-logo-white"></span>
+        <span class="brand-divider"></span>
+        <span class="brand-course-label">Business Foundations · U04</span>
+      </a>
+      <div class="header-actions">
+        <button class="header-action" id="studentBtn" type="button">Student · Guest</button>
+        <button class="header-action teacher" id="teacherBtn" type="button">Teacher's Version ↗</button>
+        <button class="header-action" id="menuBtn" type="button">← Back to Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <header class="hero">
+      <div class="hero-content">
+        <div class="hero-kicker">BF-U04-L04 · A1.2</div>
+        <h1>The Reception <span>Contact Card</span></h1>
+        <p>Welcome to NorteBajío Logística. Please sign in at reception.</p>
+      </div>
+    </header>
+
+    <div class="teacher-bar" id="teacherBar">
+      <span><strong>Teacher's Version</strong> · Private review copy.</span>
+      <button type="button" class="btn btn-gold" id="portalQuick">Teacher's Portal</button>
+    </div>
+
+    <nav class="module-nav" id="nav" aria-label="Lesson modules"></nav>
+    <div class="audio-status" id="audioStatus" aria-live="polite"></div>
+    <div id="view"></div>
+    <div class="step-footer no-print" id="moduleActions">
+      <button type="button" class="btn btn-outline" id="prev">← Previous</button>
+      <button type="button" class="btn btn-primary" id="next">Next →</button>
+    </div>
+  </main>
+
+  <footer class="studio-footer">
+    <div class="footer-inner">
+      <div>Learning &amp; Development Studio · Educate • Design • Grow<br>English Hub · The Reception Contact Card (BF-U04)</div>
+      <div class="footer-links">
+        <button type="button" id="experienceLink">Experience</button>
+        <button type="button" id="exploreLink">Explore</button>
+        <button type="button" id="portalLink">Teacher's Portal &amp; Printable Version ↗</button>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="dialog" id="studentDialog">
+    <form method="dialog">
+      <h2>Welcome</h2>
+      <p>What's your name?</p>
+      <label for="studentInput">Name</label>
+      <input id="studentInput" maxlength="28" autocomplete="off" class="text-input" style="margin:8px 0 14px">
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" id="saveName">Continue</button>
+        <button class="btn btn-outline" value="cancel">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="dialog" id="teacherDialog">
+    <form method="dialog">
+      <h2>Teacher's Version</h2>
+      <p>Enter your teacher PIN to continue.</p>
+      <label for="pin">Teacher PIN</label>
+      <input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="12" class="text-input" style="margin:8px 0">
+      <div id="pinFeedback" class="fb bad" role="status"></div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" id="unlock">Open</button>
+        <button class="btn btn-outline" value="cancel">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <audio id="player" preload="none"></audio>
+
+  <script>
+  (function () {
+    const TEACHER_PIN_HASHES = ['d21f960d', '745058e0'];
+    const titles = ['Warm-up','Vocabulary','Listening','Key Formulas','Language Practice','Speaking','Exit Ticket'];
+    const $ = (id) => document.getElementById(id);
+    const player = $('player');
+    let view = 'menu';
+    let teacher = false;
+    let goal = 'menu';
+    let transcriptOpen = false;
+    let spokenDone = false;
+    let listenAnswers = {};
+    let buildIndex = 0;
+    let lineIndex = 0;
+    let visitorIndex = 0;
+    let deskDraft = {};
+    let deskChecked = false;
+    let exitDraft = { name:'', email:'', phone:'' };
+    let exitRegistered = false;
+
+    const FERNANDA = {
+      first:'Fernanda', last:'Ríos', company:'Transportes del Bajío',
+      email:'fernanda_rios@transportes-bajio.com', phone:'461 208 7355',
+      host:'Lucía Herrera', appointment:'Wednesday, May 13 · 10:00 · meeting room'
+    };
+    const GABRIELA = {
+      first:'Gabriela', last:'Pineda', company:'Pineda Express',
+      email:'gabriela_pineda@pineda-express.com', phone:'461 770 3826',
+      host:'Lucía Herrera', appointment:'Wednesday, May 13 · 11:00 · meeting room',
+      img:'img/exit-gabriela.jpg'
+    };
+    const visitors = [
+      { first:'Fernanda', last:'Ríos', company:'Transportes del Bajío', email:'fernanda_rios@transportes-bajio.com', phone:'461 208 7355', host:'Lucía Herrera', appointment:'Wednesday, May 13 · 10:00 · meeting room', img:'img/visitor-01-fernanda.jpg' },
+      { first:'Beatriz', last:'Vega', company:'Empaques Vega', email:'beatriz.vega@empaquesvega.com', phone:'461 317 2840', host:'Lucía Herrera', appointment:'Wednesday, May 13 · 10:00 · meeting room', img:'img/visitor-02-beatriz.jpg' },
+      { first:'Iván', last:'Reyes', company:'Reyes y Asociados', email:'ivan.reyes@reyesyasociados.com', phone:'477 520 9136', host:'Andrés Molina', appointment:'Wednesday, May 13 · 10:00 · meeting room', img:'img/visitor-03-ivan.jpg' },
+      { first:'Jimena', last:'Gil', company:'Grupo Gil', email:'jimena.gil@grupogil.com', phone:'461 802 4471', host:'Lucía Herrera', appointment:'Wednesday, May 13 · 10:00 · meeting room', img:'img/visitor-04-jimena.jpg' },
+      { first:'Óscar', last:'Benítez', company:'Benítez Logística', email:'oscar_benitez@benitez-logistica.com', phone:'415 633 2085', host:'Andrés Molina', appointment:'Wednesday, May 13 · 10:00 · meeting room', img:'img/visitor-05-oscar.jpg' },
+      { first:'Valeria', last:'Jiménez', company:'Jiménez Transportes', email:'valeria.jimenez@jimenez-transportes.com', phone:'461 955 0138', host:'Lucía Herrera', appointment:'Wednesday, May 13 · 10:00 · meeting room', img:'img/visitor-06-valeria.jpg' }
+    ];
+
+    function isValidPin(pin) {
+      let h = 2166136261;
+      for (let i = 0; i < pin.length; i++) { h ^= pin.charCodeAt(i); h = Math.imul(h, 16777619); }
+      return TEACHER_PIN_HASHES.includes((h >>> 0).toString(16));
+    }
+    function stopAudio() {
+      player.pause();
+      player.removeAttribute('src');
+      player.load();
+      $('audioStatus').textContent = '';
+    }
+    function playAudio(src) {
+      stopAudio();
+      player.src = src;
+      $('audioStatus').textContent = 'Playing…';
+      player.play().catch(function () { $('audioStatus').textContent = 'Audio unavailable.'; });
+    }
+    player.addEventListener('ended', function () { $('audioStatus').textContent = ''; });
+    player.addEventListener('error', function () { $('audioStatus').textContent = 'Audio unavailable.'; });
+
+    function studentName() { return ($('studentInput').value || '').trim().slice(0, 28); }
+    function setStudentPill() { $('studentBtn').textContent = 'Student · ' + (studentName() || 'Guest'); }
+    function norm(s) { return String(s || '').toLowerCase().replace(/[.\s-]/g, ''); }
+    function digits(s) { return String(s || '').replace(/\D/g, ''); }
+
+    const notes = {
+      m01: `<strong>01 · Warm-up</strong><p><strong>Propósito:</strong> retomar la cita de L03 y abrir la llegada de Fernanda a recepción, con día, hora, lugar y anfitriona, sin enseñar todavía deletreo, símbolos, chunks ni fórmulas de contacto.</p><p><strong>Do:</strong> 1. Mostrar la tarjeta de la cita y la foto de la llegada. 2. Una pregunta a la vez. 3. Aceptar que señale el dato en la tarjeta. 4. No modelar deletreo ni chunks de recepción todavía.</p><p><strong>Say:</strong> Look at the appointment card. What day is the appointment? Who is Fernanda's host?</p><p><strong>Check:</strong> 1. Wednesday. / Wednesday, May 13. 2. At 10:00. 3. In the meeting room. 4. Lucía Herrera.</p><p><strong>Transition:</strong> Look at the words at reception.</p><p><strong>Si se atasca:</strong> señalar el campo de la tarjeta. <strong>Si termina rápido:</strong> preguntar Where is Fernanda now? y aceptar At reception. / In the lobby.</p><p><strong>Error probable:</strong> in Wednesday. No corregirlo todavía; se retoma solo si aparece en la cita.</p><p><strong>Señal de paso:</strong> lee la tarjeta y responde dos preguntas con el dato correcto.</p>`,
+      m02: `<strong>02 · Vocabulary</strong><p><strong>Propósito:</strong> presentar el vocabulario nuevo de recepción y los nombres en inglés de los símbolos del correo y del teléfono.</p><p><strong>Do:</strong> 1. Abrir una tarjeta. 2. Audio. 3. Repetición. 4. Mapa de la tarjeta de contacto. 5. Listen and build the contact card. 6. El alumno dice la palabra.</p><p><strong>Say:</strong> Listen. Repeat. This is the receptionist.</p><p><strong>Check:</strong> el campo sale de lo que se oye y del ícono, no de una palabra escrita. Los campos no llevan etiqueta escrita.</p><p><strong>Transition:</strong> Now listen to Diego and Fernanda.</p><p><strong>Si se atasca:</strong> volver a la foto y al audio. <strong>Si termina rápido:</strong> pedir que diga un símbolo más y lo señale en el mapa.</p><p><strong>Error probable:</strong> confundir underscore con hyphen, o first name con last name. Volver a los dos íconos.</p><p><strong>Señal de paso:</strong> toca al menos nueve de los once campos y dice la palabra.</p><p><strong>Significados:</strong> receptionist = recepcionista; form = formulario; first name = nombre; last name = apellido; signature = firma; waiting area = sala o área de espera; at = arroba (@); dot = punto (.); underscore = guion bajo (_); hyphen = guion (-); double = doble, dos veces el mismo dígito; contact details = datos de contacto.</p><p>Claves: V1 persona al mostrador · V2 raya baja · V3 personas · V4 punto · V5 sillones · V6 raya corta · V7 firma · V8 dos dígitos iguales · V9 persona · V10 @ · V11 hoja.</p>`,
+      m03: `<strong>03 · Listening</strong><p><strong>Propósito:</strong> encontrar en uso la bienvenida, la presentación, el registro, la tarjeta, el deletreo de apellido y correo, la verificación de letras, el teléfono dígito por dígito y la invitación a tomar asiento.</p><p><strong>Do:</strong> 1. Mostrar a Diego y Fernanda, con el encuadre 4:5. 2. Reproducir cada diálogo completo, sin transcripción. 3. Responder. 4. Submit. 5. Abrir la transcripción y señalar los 4 chunks y las fórmulas de contacto, sin explicar fill in, sign in ni take a seat como phrasal verbs.</p><p><strong>Say:</strong> Listen. How do you spell Ríos? What's Fernanda's phone number?</p><p><strong>Check:</strong> Q4 se verifica contra 03B: R-I-O-S. Q9 se verifica contra la corrección de 03C y la tarjeta: 461 208 7355, dicho dígito por dígito. Q8 pide notar el dígito cambiado.</p><p><strong>Transition:</strong> You heard Diego and Fernanda. Now use the words.</p><p><strong>Si se atasca:</strong> repetir el diálogo de esa pregunta. <strong>Si termina rápido:</strong> pedir que deletree Fernanda en voz alta.</p><p><strong>Error probable:</strong> quedarse con el teléfono que Diego repite primero (7365) y no notar la corrección de Fernanda.</p><p><strong>Señal de paso:</strong> responde con la fuente oída y puede señalar fill in the form o reach me at en la transcripción.</p><p>Claves: Q1 Lucía Herrera · Q2 10:00 · Q3 Please sign in at reception. · Q4 R-I-O-S · Q5 E · Q6 underscore · Q7 hyphen · Q8 461 208 7365 · Q9 461 208 7355 · Q10 in the waiting area.</p>`,
+      m04: `<strong>04 · Key Formulas</strong><p><strong>Propósito:</strong> practicar los 4 chunks como bloques, en el orden de la llegada a recepción.</p><p><strong>Do:</strong> 1. Recordar el momento de 03. 2. Reproducir la línea. 3. El alumno la coloca. 4. Echo Check: el alumno dice el chunk. 5. No desglosar fill in, sign in ni take a seat.</p><p><strong>Say:</strong> Listen. Where is this? Say it.</p><p><strong>Check:</strong> sign in at reception abre el registro. fill in the form pide la tarjeta. reach me at… da un contacto. take a seat cierra la recepción.</p><p><strong>Transition:</strong> Now spell and check the contact card.</p><p><strong>Si se atasca:</strong> repetir el fragmento de 03. <strong>Si termina rápido:</strong> pedir que use reach me at… con el correo de la tarjeta de Fernanda: You can reach me at fernanda_rios@transportes-bajio.com, dicho con símbolos.</p><p><strong>Error probable:</strong> usar take a seat para pedir el registro. Volver al momento final de 03C.</p><p><strong>Señal de paso:</strong> coloca al menos tres líneas y produce al menos tres de los cuatro chunks.</p>`,
+      m05: `<strong>05 · Language Practice &amp; Sound Focus</strong><p><strong>Propósito:</strong> practicar las fórmulas de contacto como bloques y reparar errores fosilizados de transferencia: símbolos del correo dichos en español, teléfono leído como número grande, be delante de spell, y pregunta de deletreo sin do. Trabajar los nombres de letras A / E / I, B / V y G / J.</p><p><strong>Do:</strong> 1. Notice. 2. Cuadro. 3. Look at the contact card. Spell and check. 4. Calibración: decir la forma fosilizada una vez, esperar la reparación, confirmar con la tarjeta. 5. Sound Focus: escuchar, repetir, señalar la letra.</p><p><strong>Say:</strong> Look at the contact card. Is it the same? Spell it. Say the phone number.</p><p><strong>Check:</strong> el dato reparado coincide con la tarjeta fuente. El teléfono se dice dígito por dígito. Los símbolos se dicen en inglés: at, dot, underscore, hyphen.</p><p><strong>Calibración oral (solo docente):</strong> C1 fernanda arroba transportes → fernanda, at, transportes · C2 bajio punto com → bajio, dot, com · C3 fernanda guion bajo rios → fernanda, underscore, rios · C4 My phone number is four hundred sixty-one… → Four six one… · C5 I am spell Ríos. → Ríos. R-I-O-S. · C6 How you spell your last name? → How do you spell your last name?</p><p><strong>Transition:</strong> Now work at the reception desk.</p><p><strong>Si se atasca:</strong> señalar el campo de la tarjeta fuente y dar el inicio No. It's… <strong>Si termina rápido:</strong> pedir que deletree el correo completo de Fernanda con símbolos.</p><p><strong>Error probable:</strong> los de la tabla de calibración, y decir E como la i española.</p><p><strong>Señal de paso:</strong> repara al menos cuatro de las seis tarjetas y al menos tres de las seis calibraciones, y distingue E / I y B / V al repetir.</p><p><strong>CCQ:</strong> ¿Cómo se dice @ en inglés? at. ¿Cómo se dice un teléfono, como un número grande o dígito por dígito? Dígito por dígito. ¿Qué letra suena /iː/, E o I? E.</p><p>Modelos: G1 That's correct. R-I-O-S. · G2 No. It's E. B-E-A-T-R-I-Z. · G3 No. It's dot, not underscore. · G4 No. It's V, V as in visitor. V-E-G-A. · G5 No. Five, not six. Four six one, two zero eight, seven three five five. · G6 No. Double five. Four seven seven, three zero five, double five, two one.</p>`,
+      m06: `<strong>06 · Speaking</strong><p><strong>Propósito:</strong> recibir visitantes en voz alta: dar la bienvenida, pedir el registro y la tarjeta, pedir y verificar el deletreo y el teléfono, resolver la fricción y completar la tarjeta de contacto.</p><p><strong>Do:</strong> 1. El alumno pulsa Next visitor. 2. Da la bienvenida y pide el registro y la tarjeta. 3. Usted, como visitante, se presenta. 4. El alumno pide deletreo y teléfono. 5. Usted responde, con la fricción de la tabla cuando la hay. 6. El alumno verifica contra la tarjeta fuente. 7. Completa la tarjeta en voz alta y la registra. 8. Cierra con Please take a seat. 9. Otro visitante.</p><p><strong>Say:</strong> A visitor is at reception. Welcome the visitor. Fill in the contact card.</p><p><strong>Check:</strong> el deletreo y el teléfono registrados coinciden con la tarjeta fuente. El alumno verifica antes de registrar. Reparar arroba, punto, teléfono como número grande y How you spell…? si aparecen.</p><p><strong>Fricción (docente como visitante):</strong> 1 ninguna · 2 dice Bega: B-E-G-A · 3 deletrea ivan, underscore, reyes · 4 deletrea Gil como G-I-L; teléfono con double · 5 da el teléfono sin un dígito: four one five, six three three, two zero eight · 6 dice E en Jiménez y pronuncia Valeria empezando con B.</p><p><strong>Tarjetas esperadas:</strong> 1 Fernanda Ríos · fernanda_rios@transportes-bajio.com · 461 208 7355 · 2 Vega, V-E-G-A · beatriz.vega@empaquesvega.com · 461 317 2840 · 3 ivan.reyes@reyesyasociados.com, con dot · 477 520 9136 · 4 Gil, J-I-L · jimena.gil@grupogil.com · 461 802 4471 · 5 oscar_benitez@benitez-logistica.com · 415 633 2085 · 6 Valeria, V · Jiménez, I · valeria.jimenez@jimenez-transportes.com · 461 955 0138.</p><p><strong>Transition:</strong> Now welcome one new visitor yourself.</p><p>Sin tarjetas de rol. El botón de verificación se usa solo después de la confirmación oral.</p>`,
+      m07: `<strong>07 · Exit Ticket</strong><p><strong>Propósito:</strong> micro-producción oral nueva y registro breve de la tarjeta antes del Can-Do.</p><p><strong>Do:</strong> 1. Mostrar al visitante final y su tarjeta fuente. 2. El alumno habla sin leer un modelo. 3. Responder como Gabriela, con la fricción. 4. Revisar el registro. 5. Registrar evidencia por dimensión. 6. Abrir Can-Do. 7. Ofrecer Explore.</p><p><strong>Say:</strong> A new visitor is at reception. Welcome the visitor. Fill in the contact card.</p><p><strong>Check:</strong> da la bienvenida, pide registro y tarjeta, verifica underscore y double seven, y registra Gabriela Pineda · gabriela_pineda@pineda-express.com · 461 770 3826. El botón no demuestra desempeño.</p><p><strong>Gabriela:</strong> deletrea el correo con punto en lugar de guion bajo (gabriela, dot, pineda) y dice el teléfono sin double: four six one, seven seven zero, three eight two six.</p><p><strong>Transition:</strong> Take the same contact card to Explore.</p>`
+    };
+
+    const vocab = [
+      ['receptionist','img/receptionist.jpg','audio/bf_u04_l04_vocab_01.mp3'],
+      ['form','img/form.jpg','audio/bf_u04_l04_vocab_02.mp3'],
+      ['first name','img/first-name.jpg','audio/bf_u04_l04_vocab_03.mp3'],
+      ['last name','img/last-name.jpg','audio/bf_u04_l04_vocab_04.mp3'],
+      ['signature','img/signature.jpg','audio/bf_u04_l04_vocab_05.mp3'],
+      ['waiting area','img/waiting-area.jpg','audio/bf_u04_l04_vocab_06.mp3']
+    ];
+    const cardMap = [
+      ['at','img/symbol-at.jpg','audio/bf_u04_l04_vocab_07.mp3'],
+      ['dot','img/symbol-dot.jpg','audio/bf_u04_l04_vocab_08.mp3'],
+      ['underscore','img/symbol-underscore.jpg','audio/bf_u04_l04_vocab_09.mp3'],
+      ['hyphen','img/symbol-hyphen.jpg','audio/bf_u04_l04_vocab_10.mp3'],
+      ['double','img/double-digits.jpg','audio/bf_u04_l04_vocab_11.mp3'],
+      ['contact details','img/contact-details.jpg','audio/bf_u04_l04_vocab_12.mp3']
+    ];
+    const ICO = {
+      desk: '<svg class="svg-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="3"></circle><path d="M5 20v-2a7 7 0 0 1 14 0v2"></path><path d="M3 14h18"></path></svg>',
+      paper: '<svg class="svg-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"></path><path d="M14 3v5h5"></path></svg>',
+      person: '<svg class="svg-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3"></circle><path d="M6 20v-1a6 6 0 0 1 12 0v1"></path></svg>',
+      people: '<svg class="svg-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="2.4"></circle><circle cx="16" cy="9" r="2"></circle><path d="M4 19v-1a5 5 0 0 1 10 0v1"></path><path d="M14 19v-1a4 4 0 0 1 6 0v1"></path></svg>',
+      sign: '<svg class="svg-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18c4-8 6 2 10-4 2-3 4 1 6-1"></path></svg>',
+      seats: '<svg class="svg-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h14v6H5z"></path><path d="M7 17v3M17 17v3M4 11V8h16v3"></path></svg>',
+      at: '<svg class="svg-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M16 12v1.5a2.5 2.5 0 0 0 5 0V12a9 9 0 1 0-3 6.7"></path></svg>',
+      dot: '<svg class="svg-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="16" r="2.2" fill="currentColor" stroke="none"></circle></svg>',
+      under: '<svg class="svg-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 18h14"></path></svg>',
+      hyphen: '<svg class="svg-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12h10"></path></svg>',
+      twice: '<svg class="svg-ico" viewBox="0 0 24 24" aria-hidden="true"><text x="4" y="16" font-size="11" fill="currentColor" stroke="none" font-family="IBM Plex Mono, monospace">55</text></svg>'
+    };
+    const buildItems = [
+      { audio:'audio/bf_u04_l04_vocab_01.mp3', key:'desk', slots:['desk','paper','sign','seats'] },
+      { audio:'audio/bf_u04_l04_vocab_09.mp3', key:'under', slots:['at','dot','under','hyphen'] },
+      { audio:'audio/bf_u04_l04_vocab_04.mp3', key:'people', slots:['person','people','sign','paper'] },
+      { audio:'audio/bf_u04_l04_vocab_08.mp3', key:'dot', slots:['at','dot','under','hyphen'] },
+      { audio:'audio/bf_u04_l04_vocab_06.mp3', key:'seats', slots:['desk','paper','sign','seats'] },
+      { audio:'audio/bf_u04_l04_vocab_10.mp3', key:'hyphen', slots:['at','dot','under','hyphen'] },
+      { audio:'audio/bf_u04_l04_vocab_05.mp3', key:'sign', slots:['desk','paper','sign','seats'] },
+      { audio:'audio/bf_u04_l04_vocab_11.mp3', key:'twice', slots:['twice','dot','under','at'] },
+      { audio:'audio/bf_u04_l04_vocab_03.mp3', key:'person', slots:['person','people','sign','paper'] },
+      { audio:'audio/bf_u04_l04_vocab_07.mp3', key:'at', slots:['at','dot','under','hyphen'] },
+      { audio:'audio/bf_u04_l04_vocab_02.mp3', key:'paper', slots:['desk','paper','sign','seats'] }
+    ];
+    const listenQs = [
+      ['Q1','In 03A, who is Fernanda\'s appointment with?',['Lucía Herrera','Diego Morales','Andrés Molina'],'Lucía Herrera'],
+      ['Q2','In 03A, what time is the appointment?',['9:00','10:00','3:00'],'10:00'],
+      ['Q3','In 03A, what does Diego say?',['Please sign in at reception.','Please take a seat.','Please fill in the form.'],'Please sign in at reception.'],
+      ['Q5','In 03B, what is the letter in Fernanda, E or I?',['E','I'],'E'],
+      ['Q6','In 03B, what is between fernanda and rios in the email?',['underscore','dot','hyphen'],'underscore'],
+      ['Q7','In 03B, what is between transportes and bajio in the email?',['hyphen','underscore','dot'],'hyphen'],
+      ['Q8','In 03C, what phone number does Diego say first?',['461 208 7365','461 208 7355','461 208 7356'],'461 208 7365'],
+      ['Q10','In 03C, where does Diego say Please take a seat?',['in the waiting area','in the meeting room','in the lobby'],'in the waiting area']
+    ];
+    const callLines = [
+      { id:'S1', audio:'audio/bf_u04_l04_line_01.mp3', key:'signin' },
+      { id:'S2', audio:'audio/bf_u04_l04_line_02.mp3', key:'form' },
+      { id:'S3', audio:'audio/bf_u04_l04_line_03.mp3', key:'contact' },
+      { id:'S4', audio:'audio/bf_u04_l04_line_04.mp3', key:'seat' }
+    ];
+    const moments = [
+      ['signin','img/reception-signin.jpg'],
+      ['form','img/reception-form.jpg'],
+      ['contact','img/reception-contact.jpg'],
+      ['seat','img/reception-seat.jpg']
+    ];
+    const spellItems = [
+      ['G1', { label:'Last name', value:'Ríos' }, { label:'Last name', value:'Ríos' }],
+      ['G2', { label:'First name', value:'Beatriz' }, { label:'First name', value:'BeatrIz' }],
+      ['G3', { label:'Email', value:'ivan.reyes@reyesyasociados.com' }, { label:'Email', value:'ivan_reyes@reyesyasociados.com' }],
+      ['G4', { label:'Last name', value:'Vega' }, { label:'Last name', value:'Bega' }],
+      ['G5', { label:'Phone', value:'461 208 7355' }, { label:'Phone', value:'461 208 7365' }],
+      ['G6', { label:'Phone', value:'477 305 5521' }, { label:'Phone', value:'477 305 521' }]
+    ];
+
+    const audioRows = [
+      ['bf_u04_l04_vocab_01.mp3','Narrador','receptionist'],
+      ['bf_u04_l04_vocab_02.mp3','Narrador','form'],
+      ['bf_u04_l04_vocab_03.mp3','Narrador','first name'],
+      ['bf_u04_l04_vocab_04.mp3','Narrador','last name'],
+      ['bf_u04_l04_vocab_05.mp3','Narrador','signature'],
+      ['bf_u04_l04_vocab_06.mp3','Narrador','waiting area'],
+      ['bf_u04_l04_vocab_07.mp3','Narrador','at'],
+      ['bf_u04_l04_vocab_08.mp3','Narrador','dot'],
+      ['bf_u04_l04_vocab_09.mp3','Narrador','underscore'],
+      ['bf_u04_l04_vocab_10.mp3','Narrador','hyphen'],
+      ['bf_u04_l04_vocab_11.mp3','Narrador','double'],
+      ['bf_u04_l04_vocab_12.mp3','Narrador','contact details'],
+      ['bf_u04_l04_line_01.mp3','Diego Morales · hombre, inglés mexicano claro','Please sign in at reception.'],
+      ['bf_u04_l04_line_02.mp3','Diego Morales · hombre, inglés mexicano claro','Please fill in the form.'],
+      ['bf_u04_l04_line_03.mp3','Fernanda Ríos · mujer, inglés mexicano claro','You can reach me at four six one, two zero eight, seven three five five.'],
+      ['bf_u04_l04_line_04.mp3','Diego Morales · hombre, inglés mexicano claro','Please take a seat in the waiting area.'],
+      ['bf_u04_l04_echo_01.mp3','Diego Morales · hombre, inglés mexicano claro','Please sign in at reception?'],
+      ['bf_u04_l04_echo_02.mp3','Diego Morales · hombre, inglés mexicano claro','Please fill in the form?'],
+      ['bf_u04_l04_echo_03.mp3','Fernanda Ríos · mujer, inglés mexicano claro','You can reach me at four six one?'],
+      ['bf_u04_l04_echo_04.mp3','Diego Morales · hombre, inglés mexicano claro','Please take a seat?'],
+      ['bf_u04_l04_sf_01.mp3','Narrador · voz neutra','A. E. I.'],
+      ['bf_u04_l04_sf_02.mp3','Narrador · voz neutra','B. V.'],
+      ['bf_u04_l04_sf_03.mp3','Narrador · voz neutra','G. J.'],
+      ['bf_u04_l04_sf_04.mp3','Narrador · voz neutra','at, dot, underscore, hyphen'],
+      ['bf_u04_l04_sf_05.mp3','Narrador · voz neutra','zero, oh, double five'],
+      ['bf_u04_l04_sf_06.mp3','Narrador · voz neutra','Is that E or I?']
+    ];
+
+    const dialogues = [
+      {
+        id: '03A',
+        file: 'bf_u04_l04_03a.mp3',
+        src: 'audio/bf_u04_l04_03a.mp3',
+        voices: 'Diego Morales + Fernanda Ríos',
+        lines: [
+          ['Diego', 'Good morning. Welcome to NorteBajío Logística.'],
+          ['Fernanda', 'Good morning. I\'m Fernanda Ríos. I have an appointment with Lucía Herrera at 10:00.'],
+          ['Diego', 'Yes, Ms. Ríos. Please sign in at reception.'],
+          ['Fernanda', 'Of course.']
+        ]
+      },
+      {
+        id: '03B',
+        file: 'bf_u04_l04_03b.mp3',
+        src: 'audio/bf_u04_l04_03b.mp3',
+        voices: 'Diego Morales + Fernanda Ríos',
+        lines: [
+          ['Diego', 'Please fill in the form. How do you spell your last name?'],
+          ['Fernanda', 'Ríos. R-I-O-S.'],
+          ['Diego', 'R-I-O-S. And your email?'],
+          ['Fernanda', 'fernanda_rios@transportes-bajio.com'],
+          ['Diego', 'Please spell your email.'],
+          ['Fernanda', 'F-E-R-N-A-N-D-A, underscore, R-I-O-S, at, T-R-A-N-S-P-O-R-T-E-S, hyphen, B-A-J-I-O, dot, C-O-M.'],
+          ['Diego', 'Is that E or I in Fernanda?'],
+          ['Fernanda', 'It\'s E. F-E-R-N-A-N-D-A.'],
+          ['Diego', 'Thank you. That\'s correct.']
+        ]
+      },
+      {
+        id: '03C',
+        file: 'bf_u04_l04_03c.mp3',
+        src: 'audio/bf_u04_l04_03c.mp3',
+        voices: 'Diego Morales + Fernanda Ríos',
+        lines: [
+          ['Diego', 'What\'s your phone number?'],
+          ['Fernanda', 'Four six one, two zero eight, seven three five five.'],
+          ['Diego', 'Four six one, two zero eight, seven three six five?'],
+          ['Fernanda', 'No. Seven three five five. Five, not six.'],
+          ['Diego', 'Four six one, two zero eight, seven three five five. That\'s correct.'],
+          ['Fernanda', 'Yes. You can reach me at four six one, two zero eight, seven three five five.'],
+          ['Diego', 'Thank you. Please take a seat in the waiting area. Lucía Herrera is in the meeting room.'],
+          ['Fernanda', 'Thank you.']
+        ]
+      }
+    ];
+
+    function dialogueLinesHtml(lines) {
+      return lines.map(function (l) {
+        return '<p class="dialogue-line"><strong>' + l[0] + ':</strong> ' + l[1] + '</p>';
+      }).join('');
+    }
+    function dialogueBlockHtml(d, withTitle) {
+      return '<div class="dialogue-block">' + (withTitle ? '<h3>' + d.id + '</h3>' : '') + dialogueLinesHtml(d.lines) + '</div>';
+    }
+    function teacherNote(id) { return '<div class="teacher-note">' + notes[id] + '</div>'; }
+    function playBtn(src, label) { return '<button type="button" class="audio-btn" data-play="' + src + '">' + (label || 'Play') + '</button>'; }
+    function lineIco() { return '<svg class="svg-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><path d="M8.5 12.2l2.3 2.3 4.7-5"></path></svg>'; }
+
+    function cardHtml(data, opts) {
+      opts = opts || {};
+      const blank = !!opts.blank;
+      const rows = [
+        ['First name', blank ? (opts.draft && opts.draft.first) || '' : data.first],
+        ['Last name', blank ? (opts.draft && opts.draft.last) || '' : data.last],
+        ['Company', blank ? (opts.draft && opts.draft.company) || '' : data.company],
+        ['Email', blank ? (opts.draft && opts.draft.email) || '' : data.email],
+        ['Phone number', blank ? (opts.draft && opts.draft.phone) || '' : data.phone],
+        ['Host', data.host || ''],
+        ['Appointment', data.appointment || '']
+      ];
+      return '<article class="contact-card' + (blank ? ' blank-card' : '') + '"><h3>' + (opts.title || 'Contact card') + '</h3>' + rows.map(function (r) {
+        const mono = r[0] === 'Email' || r[0] === 'Phone number';
+        return '<div class="cc-row"><span class="cc-label">' + r[0] + '</span><span class="cc-value' + (mono ? ' mono' : '') + '">' + (r[1] || (blank ? '—' : '')) + '</span></div>';
+      }).join('') + '</article>';
+    }
+    function listenCardHtml() {
+      return '<article class="contact-card blank-card"><h3>Contact card</h3><div class="cc-row"><span class="cc-label">First name</span><span class="cc-value">—</span></div><div class="cc-row"><span class="cc-label">Last name</span><span class="cc-value">—</span></div><div class="cc-row"><span class="cc-label">Company</span><span class="cc-value">—</span></div><div class="cc-row"><span class="cc-label">Email</span><span class="cc-value">—</span></div><div class="cc-row"><span class="cc-label">Phone number</span><span class="cc-value">—</span></div><div class="cc-row"><span class="cc-label">Host</span><span class="cc-value">Lucía Herrera</span></div><div class="cc-row"><span class="cc-label">Appointment</span><span class="cc-value">Wednesday, May 13 · 10:00 · meeting room</span></div></article>';
+    }
+    function miniCard(title, field) {
+      const mono = field.label === 'Email' || field.label === 'Phone';
+      return '<article class="contact-card"><h3>' + title + '</h3><div class="cc-row"><span class="cc-label">' + field.label + '</span><span class="cc-value' + (mono ? ' mono' : '') + '">' + field.value + '</span></div></article>';
+    }
+
+    function menuView() {
+      return '<section class="section-card"><h2 class="section-title">Choose your experience</h2><p class="section-lead">NorteBajío Logística · Celaya Office</p><div class="menu-grid"><article class="menu-card"><img src="img/hero-reception-contact-card.jpg" alt="Reception desk"><div><h3>Experience</h3><p>Welcome to NorteBajío Logística. Please sign in at reception.</p><button type="button" class="btn btn-primary" data-go="m01">Begin</button></div></article><article class="menu-card"><img src="img/fernanda-contact-card.jpg" alt="Contact card"><div><h3>Explore</h3><p>Practice the same contact card on paper.</p><button type="button" class="btn btn-teal" data-go="explore">Open</button></div></article></div></section>';
+    }
+
+    function warmView() {
+      return '<section class="section-card">' + teacherNote('m01') + '<div class="section-kicker">Module 01 · Warm-up</div><h2 class="section-title">Fernanda\'s Appointment</h2><p class="section-lead">Look at the appointment card.</p><div class="warm-grid"><img class="map-photo" src="img/appointment-card.jpg" alt="Appointment card"><img class="map-photo" src="img/fernanda-arrival.jpg" alt="Fernanda at reception"></div><article class="contact-card"><h3>Appointment · Fernanda Ríos</h3><div class="cc-row"><span class="cc-label">Host</span><span class="cc-value">Lucía Herrera</span></div><div class="cc-row"><span class="cc-label">Day</span><span class="cc-value">Wednesday, May 13</span></div><div class="cc-row"><span class="cc-label">Time</span><span class="cc-value">10:00</span></div><div class="cc-row"><span class="cc-label">Place</span><span class="cc-value">meeting room</span></div></article><div class="prompt-list"><div class="prompt-item">1. What day is the appointment?</div><div class="prompt-item">2. What time is the appointment?</div><div class="prompt-item">3. Where is the meeting?</div><div class="prompt-item">4. Who is Fernanda\'s host?</div></div></section>';
+    }
+
+    function vocabView() {
+      const cards = vocab.map(function (v) {
+        return '<article class="flip-card" data-flip><div class="flip-inner"><div class="flip-face"><img class="object-photo" src="' + v[1] + '" alt=""><div class="flip-word">' + v[0] + '</div>' + playBtn(v[2]) + '</div><div class="flip-face flip-back"><div class="flip-word">' + v[0] + '</div>' + playBtn(v[2], 'Listen') + '</div></div></article>';
+      }).join('');
+      const mapGrid = cardMap.map(function (item) {
+        return '<article class="map-item"><img src="' + item[1] + '" alt=""><span>' + item[0] + '</span>' + playBtn(item[2]) + '</article>';
+      }).join('');
+      return '<section class="section-card">' + teacherNote('m02') + '<div class="section-kicker">Module 02 · Vocabulary</div><h2 class="section-title">At Reception</h2><p class="section-lead">Look, listen and repeat.</p><div class="flip-grid">' + cards + '</div><h3>Contact card</h3><img class="map-photo" src="img/fernanda-contact-card.jpg" alt="Contact card"><div class="map-grid">' + mapGrid + '</div><h3>Listen and build the contact card</h3><p class="section-lead">Listen. Touch the field or the symbol. Then say the word.</p><div id="buildBox"></div></section>';
+    }
+
+    function renderBuild() {
+      const box = $('buildBox');
+      if (!box) return;
+      if (buildIndex >= buildItems.length) {
+        box.innerHTML = '<p class="prompt-item">Listen and build · complete</p>';
+        return;
+      }
+      const t = buildItems[buildIndex];
+      box.innerHTML = '<div class="q-block"><div class="q-stem">V' + (buildIndex + 1) + ' · Listen and build. <span class="fb" id="buildFb"></span></div>' + playBtn(t.audio, 'Listen') + '<div class="build-grid">' + t.slots.map(function (s) {
+        return '<button type="button" class="build-slot" data-slot="' + s + '">' + ICO[s] + '</button>';
+      }).join('') + '</div><p class="section-lead" id="sayWord" hidden>Say the word.</p></div>';
+    }
+
+    function listeningView() {
+      const early = listenQs.slice(0, 3).map(choiceBlock).join('');
+      const mid = listenQs.slice(3, 7).map(choiceBlock).join('');
+      const last = choiceBlock(listenQs[7]);
+      const plays = dialogues.map(function (d) {
+        return '<div class="dialogue-play"><h3>' + d.id + '</h3><div class="audio-row">' + playBtn(d.src, 'Play ' + d.id) + '</div></div>';
+      }).join('');
+      return '<section class="section-card">' + teacherNote('m03') + '<div class="section-kicker">Module 03 · Listening</div><h2 class="section-title">Fernanda at Reception</h2><p class="section-lead">Listen to Diego and Fernanda.</p><div class="listen-layout"><div class="people"><article class="person"><img src="img/diego.jpg" alt="Diego Morales"><div>Diego Morales · Receptionist</div></article><article class="person"><img src="img/fernanda.jpg" alt="Fernanda Ríos"><div>Fernanda Ríos · Client</div></article></div>' + listenCardHtml() + '</div>' + plays + early + '<div class="q-block"><div class="q-stem">Q4 · In 03B, how does Fernanda spell Ríos? <span class="fb" id="fbQ4"></span></div><input class="text-input" id="q4Spell" placeholder="letters" value="' + (listenAnswers.Q4 || '') + '"></div>' + mid + '<div class="q-block"><div class="q-stem">Q9 · What is Fernanda\'s phone number? <span class="fb" id="fbQ9"></span></div><input class="text-input" id="q9Phone" placeholder="digits" value="' + (listenAnswers.Q9 || '') + '"></div>' + last + '<div class="btn-row"><button type="button" class="btn btn-primary" id="submitListen">Submit</button></div><div class="transcript-box' + ((transcriptOpen || teacher) ? ' open' : '') + '" id="transcript"><h3>Transcript</h3>' + dialogues.map(function (d) { return dialogueBlockHtml(d, true); }).join('') + '</div></section>';
+    }
+    function choiceBlock(q) {
+      return '<div class="q-block"><div class="q-stem">' + q[0] + ' · ' + q[1] + ' <span class="fb" id="fb' + q[0] + '"></span></div><div class="choices-wrap">' + q[2].map(function (o) {
+        return '<button type="button" class="choice-btn' + (listenAnswers[q[0]] === o ? ' selected' : '') + '" data-q="' + q[0] + '" data-val="' + o.replace(/'/g, '&#39;') + '">' + o + '</button>';
+      }).join('') + '</div></div>';
+    }
+
+    function formulasView() {
+      return '<section class="section-card">' + teacherNote('m04') + '<div class="section-kicker">Module 04 · Key Formulas</div><h2 class="section-title">Sign In at Reception</h2><p class="section-lead">Listen. Then put the visit in order.</p><h3>Reception Line</h3><p class="section-lead">Listen. Place the line on the photo.</p><div id="lineBox"></div><h3 style="margin-top:18px">Echo Check</h3><div class="echo-grid"><div class="echo-card">' + playBtn('audio/bf_u04_l04_echo_01.mp3', 'E1') + '<p>Say the formula.</p></div><div class="echo-card">' + playBtn('audio/bf_u04_l04_echo_02.mp3', 'E2') + '<p>Say the formula.</p></div><div class="echo-card">' + playBtn('audio/bf_u04_l04_echo_03.mp3', 'E3') + '<p>Say the formula.</p></div><div class="echo-card">' + playBtn('audio/bf_u04_l04_echo_04.mp3', 'E4') + '<p>Say the formula.</p></div></div></section>';
+    }
+
+    function renderLine() {
+      const box = $('lineBox');
+      if (!box) return;
+      if (lineIndex >= callLines.length) {
+        box.innerHTML = '<p class="prompt-item">Reception Line · complete</p>';
+        return;
+      }
+      const t = callLines[lineIndex];
+      box.innerHTML = '<div class="q-block"><div class="q-stem">' + t.id + ' · Listen. Where is this? <span class="fb" id="lineFb"></span></div>' + playBtn(t.audio, 'Listen') + '<div class="moment-grid">' + moments.map(function (m) {
+        return '<button type="button" class="moment-card" data-moment="' + m[0] + '"><img src="' + m[1] + '" alt=""></button>';
+      }).join('') + '</div></div>';
+    }
+
+    function practiceView() {
+      const notice = ['Good morning. Welcome to NorteBajío Logística.','I\'m Fernanda Ríos.','Please sign in at reception.','Please fill in the form.','How do you spell your last name?','R-I-O-S.','Please spell your email.','Is that E or I in Fernanda?','It\'s E.','What\'s your phone number?','No. Five, not six.','You can reach me at four six one, two zero eight, seven three five five.','Please take a seat in the waiting area.'];
+      return '<section class="section-card">' + teacherNote('m05') + '<div class="section-kicker">Module 05 · Language Practice</div><h2 class="section-title">How Do You Spell It?</h2><p class="section-lead">Look at the contact card. What do you hear?</p><h3>Notice</h3><div class="notice-list">' + notice.map(function (n) { return '<div class="notice-item">' + n + '</div>'; }).join('') + '</div><h3>Understand</h3><table class="grammar-table"><thead><tr><th></th><th>Contact formula</th></tr></thead><tbody><tr><td>Welcome</td><td>Good morning. Welcome to + company.</td></tr><tr><td>Name</td><td>I\'m + name. · My name is + name.</td></tr><tr><td>Reception</td><td>Please sign in at reception. · Please fill in the form.</td></tr><tr><td>Spell</td><td>How do you spell your last name? · Please spell your email.</td></tr><tr><td>Letters</td><td class="mono">R-I-O-S · F-E-R-N-A-N-D-A</td></tr><tr><td>Check a letter</td><td>Is that E or I? · It\'s E. · Is that B or V? · It\'s V.</td></tr><tr><td>Email</td><td>at (@) · dot (.) · underscore (_) · hyphen (-)</td></tr><tr><td>Phone</td><td>What\'s your phone number? · four six one, two zero eight, seven three five five</td></tr><tr><td>Double and zero</td><td>double five · zero · oh</td></tr><tr><td>Check the phone</td><td>That\'s correct. · No. Five, not six.</td></tr><tr><td>Contact</td><td>You can reach me at + phone number / email.</td></tr><tr><td>Waiting</td><td>Please take a seat.</td></tr></tbody></table><h3>Look at the contact card. Spell and check.</h3><p class="section-lead">Look at the source card. Then look at the card from reception. Say the contact detail.</p>' + spellItems.map(function (g) {
+        return '<div class="q-block"><div class="q-stem">' + g[0] + '</div><div class="pair-grid">' + miniCard('Source card', g[1]) + miniCard('Reception card', g[2]) + '</div><p class="section-lead">Say the contact detail.</p></div>';
+      }).join('') + '<h3>Say the natural form</h3><p class="section-lead">Your teacher says a line. You say the natural form and point to the contact card.</p><div class="look-grid"><article class="look-card"><img src="img/fernanda-contact-card.jpg" alt=""><p>C1 · Say the natural form.</p></article><article class="look-card"><img src="img/fernanda-contact-card.jpg" alt=""><p>C2 · Say the natural form.</p></article><article class="look-card"><img src="img/fernanda-contact-card.jpg" alt=""><p>C3 · Say the natural form.</p></article><article class="look-card"><img src="img/fernanda-contact-card.jpg" alt=""><p>C4 · Say the natural form.</p></article><article class="look-card"><img src="img/fernanda-contact-card.jpg" alt=""><p>C5 · Say the natural form.</p></article><article class="look-card"><img src="img/fernanda-contact-card.jpg" alt=""><p>C6 · Say the natural form.</p></article></div><div class="sound-focus"><h3>Sound Focus</h3><div class="sf-row"><span>A. E. I.</span>' + playBtn('audio/bf_u04_l04_sf_01.mp3') + '</div><div class="sf-row"><span>B. V.</span>' + playBtn('audio/bf_u04_l04_sf_02.mp3') + '</div><div class="sf-row"><span>G. J.</span>' + playBtn('audio/bf_u04_l04_sf_03.mp3') + '</div><div class="sf-row"><span>at, dot, underscore, hyphen</span>' + playBtn('audio/bf_u04_l04_sf_04.mp3') + '</div><div class="sf-row"><span>zero, oh, double five</span>' + playBtn('audio/bf_u04_l04_sf_05.mp3') + '</div><div class="sf-row"><span>Is that E or I?</span>' + playBtn('audio/bf_u04_l04_sf_06.mp3') + '</div><div class="alpha-strip">' + 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(function (ch) { return '<span>' + ch + '</span>'; }).join('') + '</div></div></section>';
+    }
+
+    function speakingView() {
+      const v = visitors[visitorIndex];
+      return '<section class="section-card">' + teacherNote('m06') + '<div class="section-kicker">Module 06 · Speaking</div><h2 class="section-title">The Reception Desk</h2><p class="section-lead">A visitor is at reception. Welcome the visitor. Fill in the contact card.</p><div class="desk-grid"><article class="desk-photo"><img class="visitor-portrait" src="' + v.img + '" alt="' + v.first + ' ' + v.last + '"><div>' + v.first + ' ' + v.last + ' · ' + v.company + '</div></article><div>' + cardHtml(v, { title:'Visitor card' }) + '</div></div><div class="pair-grid"><div>' + cardHtml(v, { title:'Contact card', blank:true, draft: deskChecked ? deskDraft : {} }) + '</div><div class="field-stack"><label for="deskFirst">First name</label><input class="text-input" id="deskFirst" value="' + (deskDraft.first || '') + '"><label for="deskLast">Last name</label><input class="text-input" id="deskLast" value="' + (deskDraft.last || '') + '"><label for="deskEmail">Email</label><input class="text-input mono" id="deskEmail" value="' + (deskDraft.email || '') + '"><label for="deskPhone">Phone number</label><input class="text-input mono" id="deskPhone" value="' + (deskDraft.phone || '') + '"><div class="btn-row"><button type="button" class="btn btn-teal" id="checkDesk">Check the contact card</button><span class="fb" id="deskFb"></span></div></div></div><div class="btn-row"><button type="button" class="btn btn-primary" id="nextVisitor">Next visitor</button></div><h3 style="margin-top:18px">Speaking Checklist</h3><div class="checklist"><label class="check-item"><input type="checkbox">' + lineIco() + ' Good morning. Welcome to NorteBajío Logística.</label><label class="check-item"><input type="checkbox">' + lineIco() + ' Please sign in at reception.</label><label class="check-item"><input type="checkbox">' + lineIco() + ' Please fill in the form.</label><label class="check-item"><input type="checkbox">' + lineIco() + ' How do you spell your last name? / Please spell your email.</label><label class="check-item"><input type="checkbox">' + lineIco() + ' Is that E or I?</label><label class="check-item"><input type="checkbox">' + lineIco() + ' What\'s your phone number?</label><label class="check-item"><input type="checkbox">' + lineIco() + ' You can reach me at…</label><label class="check-item"><input type="checkbox">' + lineIco() + ' Please take a seat.</label></div></section>';
+    }
+
+    function exitView() {
+      const goals = [
+        'I can welcome a visitor: Welcome to NorteBajío Logística.',
+        'I can ask a visitor to sign in at reception and fill in the form.',
+        'I can ask for spelling: How do you spell your last name?',
+        'I can spell an email: gabriela, underscore, pineda, at, pineda, hyphen, express, dot, com.',
+        'I can check a phone number: four six one, double seven zero, three eight two six.',
+        'I can fill in the contact card and say: Please take a seat.'
+      ];
+      return '<section class="section-card">' + teacherNote('m07') + '<div class="section-kicker">Module 07 · Exit Ticket</div><h2 class="section-title">My Contact Card</h2><p class="section-lead">A new visitor is at reception.</p><div class="desk-grid"><article class="desk-photo"><img class="visitor-portrait" src="' + GABRIELA.img + '" alt="Gabriela Pineda"><div>Gabriela Pineda · Pineda Express</div></article>' + cardHtml(GABRIELA, { title:'Visitor card' }) + '</div><ol class="prompt-list"><li class="prompt-item">Welcome the visitor. Ask the visitor to sign in at reception and fill in the form.</li><li class="prompt-item">Ask for the last name and the email. Check the spelling.</li><li class="prompt-item">Ask for the phone number. Check it.</li><li class="prompt-item">Fill in the contact card: name, email and phone number.</li><li class="prompt-item">Ask the visitor to take a seat.</li></ol><div class="field-stack"><label for="exitName">Name</label><input class="text-input" id="exitName" value="' + (exitDraft.name || '') + '"><label for="exitEmail">Email</label><input class="text-input mono" id="exitEmail" value="' + (exitDraft.email || '') + '"><label for="exitPhone">Phone number</label><input class="text-input mono" id="exitPhone" value="' + (exitDraft.phone || '') + '"></div><div class="btn-row"><button type="button" class="btn btn-primary" id="spokenBtn">I\'ve filled in the contact card.</button><span class="fb" id="exitFb"></span></div><div class="cando' + (spokenDone ? ' open' : '') + '" id="candoBox"><h3>Can-Do</h3>' + goals.map(function (g, i) {
+        return '<div class="cando-row"><p>' + g + '</p><div class="choices-wrap"><button type="button" class="choice-btn" data-cando="' + i + '">On my own</button><button type="button" class="choice-btn" data-cando="' + i + '">With help</button><button type="button" class="choice-btn" data-cando="' + i + '">I need practice</button></div></div>';
+      }).join('') + '<label for="practiceNote">One thing I want to practice.</label><textarea id="practiceNote" rows="3" class="text-input" style="margin-top:8px"></textarea><div class="btn-row"><button type="button" class="btn btn-teal" data-go="explore">Explore →</button></div></div></section>';
+    }
+
+    function exploreView() {
+      return '<article class="section-card"><div class="section-kicker">BF-U04-L04 · Explore</div><h2 class="section-title">The Reception Contact Card</h2><p class="section-lead">Name ______________________ Date ____________</p><button type="button" class="btn btn-outline no-print" onclick="print()">Print worksheet</button> <button type="button" class="btn btn-outline no-print" id="keyBtn">Answer Key</button><div class="key-panel" id="keyPanel"><h3>Answer Key</h3><p><strong>Part 01</strong> 1. receptionist · 2. form · 3. signature · 4. waiting area · 5. underscore · 6. double</p><p><strong>Part 02</strong> 1. Please sign in at reception. · 2. Please fill in the form. · 3. You can reach me at four six one, two zero eight, seven three five five. · 4. Please take a seat in the waiting area.</p><p><strong>Part 03</strong> 1. How do you spell your last name? · 2. R-I-O-S · 3. It\'s E. · 4. fernanda, underscore, rios, at, transportes, hyphen, bajio, dot, com · 5. No. It\'s underscore, not dot.</p><p><strong>Part 04</strong> 1. What\'s your phone number? · 2. four six one, two zero eight, seven three five five · 3. No. Five, not six. · 4. four six one, eight zero two, double four, seven one · 5. Fernanda Ríos · fernanda_rios@transportes-bajio.com · 461 208 7355</p></div><h3>Part 01 · At Reception</h3><div class="look-grid"><article class="look-card"><img src="img/receptionist.jpg" alt=""><p>1. Write the word.</p><input class="text-input" style="margin:0 12px 12px"></article><article class="look-card"><img src="img/form.jpg" alt=""><p>2. Write the word.</p><input class="text-input" style="margin:0 12px 12px"></article><article class="look-card"><img src="img/signature.jpg" alt=""><p>3. Write the word.</p><input class="text-input" style="margin:0 12px 12px"></article><article class="look-card"><img src="img/waiting-area.jpg" alt=""><p>4. Write the word.</p><input class="text-input" style="margin:0 12px 12px"></article><article class="look-card"><img src="img/symbol-underscore.jpg" alt=""><p>5. Write the word.</p><input class="text-input" style="margin:0 12px 12px"></article><article class="look-card"><img src="img/double-digits.jpg" alt=""><p>6. Write the word.</p><input class="text-input" style="margin:0 12px 12px"></article></div><h3 style="margin-top:18px">Part 02 · Reception chunks</h3><div class="prompt-list"><div class="prompt-item">1. Diego asks Fernanda to register at reception. <input class="text-input" style="margin-top:8px"></div><div class="prompt-item">2. Diego asks Fernanda to complete the contact card. <input class="text-input" style="margin-top:8px"></div><div class="prompt-item">3. Fernanda gives her phone number as her contact. <input class="text-input" style="margin-top:8px"></div><div class="prompt-item">4. Diego asks Fernanda to wait. <input class="text-input" style="margin-top:8px"></div></div><h3 style="margin-top:18px">Part 03 · Spell and check</h3>' + cardHtml(FERNANDA, { title:'Fernanda Ríos · contact card' }) + '<div class="prompt-list"><div class="prompt-item">1. Diego asks for the spelling of Fernanda\'s last name. <input class="text-input" style="margin-top:8px"></div><div class="prompt-item">2. Fernanda spells Ríos. <input class="text-input" style="margin-top:8px"></div><div class="prompt-item">3. Diego checks the letter in Fernanda. Fernanda says it is E. <input class="text-input" style="margin-top:8px"></div><div class="prompt-item">4. Write the email of Fernanda with symbols, as it is said. <input class="text-input" style="margin-top:8px"></div><div class="prompt-item">5. The email is written fernanda.rios@transportes-bajio.com. Is it the same as the contact card? <input class="text-input" style="margin-top:8px"></div></div><h3 style="margin-top:18px">Part 04 · Phone number and the contact card</h3>' + cardHtml(FERNANDA, { title:'Fernanda Ríos · contact card' }) + '<div class="prompt-list"><div class="prompt-item">1. Diego asks for Fernanda\'s phone number. <input class="text-input" style="margin-top:8px"></div><div class="prompt-item">2. Write Fernanda\'s phone number as it is said, digit by digit. <input class="text-input" style="margin-top:8px"></div><div class="prompt-item">3. Diego says 461 208 7365. Is it correct? <input class="text-input" style="margin-top:8px"></div><div class="prompt-item">4. Write the phone number 461 802 4471 as it is said. <input class="text-input" style="margin-top:8px"></div><div class="prompt-item">5. Fill in the contact card of Fernanda: name, email and phone number. <input class="text-input" style="margin-top:8px"></div></div><div class="btn-row no-print"><button type="button" class="btn btn-outline" data-go="m01">← Experience</button></div></article>';
+    }
+
+    function portalView() {
+      function audioRow(r) {
+        return '<tr><td><code>' + r[0] + '</code></td><td>' + r[1] + '</td><td>' + r[2] + '</td></tr>';
+      }
+      const vocabRows = audioRows.slice(0, 12).map(audioRow).join('');
+      const laterRows = audioRows.slice(12).map(audioRow).join('');
+      const dialogueRows = dialogues.map(function (d) {
+        return '<tr><td><code>' + d.file + '</code></td><td>' + d.voices + '</td><td>' + dialogueLinesHtml(d.lines) + '</td></tr>';
+      }).join('');
+      const reuse = [
+        ['V1','bf_u04_l04_vocab_01.mp3','Narrador','receptionist'],
+        ['V2','bf_u04_l04_vocab_09.mp3','Narrador','underscore'],
+        ['V3','bf_u04_l04_vocab_04.mp3','Narrador','last name'],
+        ['V4','bf_u04_l04_vocab_08.mp3','Narrador','dot'],
+        ['V5','bf_u04_l04_vocab_06.mp3','Narrador','waiting area'],
+        ['V6','bf_u04_l04_vocab_10.mp3','Narrador','hyphen'],
+        ['V7','bf_u04_l04_vocab_05.mp3','Narrador','signature'],
+        ['V8','bf_u04_l04_vocab_11.mp3','Narrador','double'],
+        ['V9','bf_u04_l04_vocab_03.mp3','Narrador','first name'],
+        ['V10','bf_u04_l04_vocab_07.mp3','Narrador','at'],
+        ['V11','bf_u04_l04_vocab_02.mp3','Narrador','form']
+      ].map(function (r) {
+        return '<tr><td>' + r[0] + '</td><td><code>' + r[1] + '</code></td><td>' + r[2] + '</td><td>' + r[3] + '</td></tr>';
+      }).join('');
+      return '<article class="section-card teacher-doc"><div class="section-kicker">Business Foundations · BF-U04 · L04</div><h2 class="section-title">The Reception Contact Card · Teacher\'s Portal</h2><button type="button" class="btn btn-outline no-print" onclick="print()">Print lesson plan</button><h3>Planeación didáctica · La tarjeta de contacto en recepción</h3><p>El miércoles 13 de mayo a las 10:00, Fernanda Ríos llega a NorteBajío Logística para la reunión de seguimiento con Lucía Herrera. Diego Morales la recibe, pide el registro y llena la tarjeta de contacto: deletreo del apellido y del correo, verificación de E / I, y teléfono dígito por dígito. Meta oral: recibir a un visitante, pedir el registro y la tarjeta, pedir y verificar el deletreo y el teléfono, y registrar la tarjeta de contacto.</p><p><strong>Reparación fosilizada, solo guía:</strong> “arroba” → at · “punto” → dot · “guion bajo” → underscore · “My phone number is four hundred sixty-one…” → four six one… · “I am spell Ríos” → R-I-O-S · “How you spell your last name?” → How do you spell your last name? · E dicho como la i española → E /iː/; I /aɪ/.</p><p><strong>No explicar:</strong> fill in, sign in ni take a seat como phrasal verbs. Son chunks fijos. No abrir gramática nueva: el contacto se trabaja como fórmulas. You can reach me at… es un bloque fijo. El alfabeto es herramienta. <strong>No evaluar:</strong> Could you…? / Would you…? como sistema, can de habilidad, Present Continuous, pasado, some/any, ordinales, llamadas telefónicas intermedias. <strong>Speaking:</strong> recepción en vivo con tarjeta de contacto del visitante y fricciones de recepción. No usar tarjetas de rol.</p><p><strong>Registro:</strong> nombre, apellido, correo y teléfono, derivados de la tarjeta fuente.</p><p><strong>Escala:</strong> NO / E0 / E1 / E2 / E3. A/B/C de apoyo, aparte.</p><h3>Ejemplos Flip Cards (solo docente)</h3><p>receptionist — Diego is the receptionist. · form — Please fill in the form. · first name — Fernanda is her first name. · last name — Ríos is her last name. · signature — Her signature is on the form. · waiting area — Please take a seat in the waiting area. Mapa: at (@) · dot (.) · underscore (_) · hyphen (-) · double · contact details.</p><h3>04 · Guion de audios</h3><p><strong>Conteo exacto cerrado:</strong> <strong>29 archivos MP3 únicos</strong>. 12 vocab + 3 diálogos continuos + 4 line + 4 echo + 6 sound focus = 29. Cada diálogo de Listening es un solo MP3, con Diego y Fernanda juntos. Las 11 líneas de Listen and build reutilizan el MP3 de vocabulario. Israel produce los MP3. Ninguna voz sintética del navegador.</p><table class="audio-table"><thead><tr><th>Archivo MP3</th><th>Voz / Personaje</th><th>Línea literal exacta</th></tr></thead><tbody>' + vocabRows + '</tbody></table><p><strong>Listening · un MP3 por diálogo</strong></p><table class="audio-table"><thead><tr><th>Archivo MP3</th><th>Voces</th><th>Diálogo literal</th></tr></thead><tbody>' + dialogueRows + '</tbody></table><table class="audio-table"><thead><tr><th>Archivo MP3</th><th>Voz / Personaje</th><th>Línea literal exacta</th></tr></thead><tbody>' + laterRows + '</tbody></table><p><strong>Listen and build · 11 líneas reutilizadas</strong></p><table class="audio-table"><thead><tr><th>#</th><th>Archivo MP3</th><th>Voz</th><th>Línea</th></tr></thead><tbody>' + reuse + '</tbody></table><h3>Claves</h3><p>Warm-up: Wednesday / Wednesday, May 13 · At 10:00 · In the meeting room · Lucía Herrera.</p><p>Listening: Lucía Herrera · 10:00 · Please sign in at reception. · R-I-O-S · E · underscore · hyphen · 461 208 7365 · 461 208 7355 · in the waiting area.</p><p>Explore: receptionist · form · signature · waiting area · underscore · double · Please sign in at reception. · Please fill in the form. · You can reach me at four six one, two zero eight, seven three five five. · Please take a seat in the waiting area. · How do you spell your last name? · R-I-O-S · It\'s E. · fernanda, underscore, rios, at, transportes, hyphen, bajio, dot, com · No. It\'s underscore, not dot. · What\'s your phone number? · four six one, two zero eight, seven three five five · No. Five, not six. · four six one, eight zero two, double four, seven one · Fernanda Ríos · fernanda_rios@transportes-bajio.com · 461 208 7355.</p><p>Exit Ticket: gabriela_pineda@pineda-express.com, con underscore · 461 770 3826, con double seven. Registro: Gabriela Pineda · gabriela_pineda@pineda-express.com · 461 770 3826.</p><h3>Rúbrica</h3><table class="grammar-table"><thead><tr><th>Dimensión</th><th>E0</th><th>E1</th><th>E2</th><th>E3</th><th>NO</th></tr></thead><tbody><tr><td>Recibir y pedir el registro</td><td>No recibe</td><td>Imita la bienvenida o un chunk</td><td>Da la bienvenida y pide sign in at reception y fill in the form</td><td>Encadena bienvenida, registro, tarjeta y asiento con naturalidad</td><td>Sin oportunidad</td></tr><tr><td>Deletrear y verificar nombre y correo</td><td>No deletrea</td><td>Deletrea con letras en español o dice los símbolos en español</td><td>Pide el deletreo, deletrea y dice at, dot, underscore, hyphen</td><td>Verifica además una letra confusa (Is that E or I?) y corrige contra la fuente</td><td>Sin oportunidad</td></tr><tr><td>Verificar el teléfono</td><td>No dice el teléfono</td><td>Lee el teléfono como número grande u omite un dígito</td><td>Dice y verifica el teléfono dígito por dígito</td><td>Usa double o oh cuando corresponde y corrige un dígito</td><td>Sin oportunidad</td></tr><tr><td>Registrar la tarjeta y cerrar</td><td>No registra</td><td>Omite nombre, correo o teléfono, o registra un dato distinto de la fuente</td><td>Registra nombre, correo y teléfono iguales a la tarjeta fuente y dice Please take a seat.</td><td>Registra la tarjeta completa y resuelve la fricción antes de registrar</td><td>Sin oportunidad</td></tr></tbody></table><p>Nombre __________________ Apoyos A/B/C __________ Nivel ___ Próximo paso ______________</p></article>';
+    }
+
+    function renderNav() {
+      const show = view.indexOf('m0') === 0;
+      $('nav').hidden = !show;
+      $('moduleActions').hidden = !show;
+      if (!show) return;
+      const n = Number(view.slice(2));
+      $('nav').innerHTML = titles.map(function (t, i) {
+        const id = 'm0' + (i + 1);
+        return '<button type="button" class="module-tab' + (view === id ? ' active' : '') + '" data-go="' + id + '"><span class="tab-num">0' + (i + 1) + '</span> ' + t + '</button>';
+      }).join('');
+      $('prev').disabled = n === 1;
+      $('next').textContent = n === 7 ? 'Explore →' : 'Next →';
+    }
+
+    function render() {
+      stopAudio();
+      document.body.classList.toggle('teacher-on', teacher);
+      $('teacherBtn').textContent = teacher ? "Student's Version" : "Teacher's Version ↗";
+      $('teacherBtn').classList.toggle('active', teacher);
+      const map = { menu: menuView, m01: warmView, m02: vocabView, m03: listeningView, m04: formulasView, m05: practiceView, m06: speakingView, m07: exitView, explore: exploreView, portal: portalView };
+      $('view').innerHTML = (map[view] || menuView)();
+      renderNav();
+      if (view === 'm02') renderBuild();
+      if (view === 'm04') renderLine();
+      window.scrollTo(0, 0);
+    }
+
+    function go(next) {
+      if (next === 'portal' && !teacher) { goal = 'portal'; $('teacherDialog').showModal(); return; }
+      view = next;
+      if (next === 'explore') history.replaceState(null, '', location.pathname + location.search + '#explore');
+      else if (next === 'menu') history.replaceState(null, '', location.pathname + location.search + '#menu');
+      else history.replaceState(null, '', location.pathname + location.search);
+      render();
+    }
+
+    function readDesk() {
+      deskDraft = {
+        first: (($('deskFirst') && $('deskFirst').value) || '').trim(),
+        last: (($('deskLast') && $('deskLast').value) || '').trim(),
+        email: (($('deskEmail') && $('deskEmail').value) || '').trim(),
+        phone: (($('deskPhone') && $('deskPhone').value) || '').trim()
+      };
+    }
+    function deskMatches(v) {
+      return norm(deskDraft.first) === norm(v.first) && norm(deskDraft.last) === norm(v.last) && String(deskDraft.email).toLowerCase() === v.email && digits(deskDraft.phone) === digits(v.phone);
+    }
+
+    document.addEventListener('click', function (e) {
+      const play = e.target.closest('[data-play]');
+      if (play) { e.preventDefault(); e.stopPropagation(); playAudio(play.getAttribute('data-play')); return; }
+      const flip = e.target.closest('[data-flip]');
+      if (flip && !e.target.closest('[data-play]')) { flip.classList.toggle('is-flipped'); return; }
+      const goBtn = e.target.closest('[data-go]');
+      if (goBtn) { go(goBtn.getAttribute('data-go')); return; }
+      const choice = e.target.closest('[data-q]');
+      if (choice) {
+        const q = choice.getAttribute('data-q');
+        listenAnswers[q] = choice.getAttribute('data-val');
+        choice.parentElement.querySelectorAll('.choice-btn').forEach(function (b) { b.classList.remove('selected'); });
+        choice.classList.add('selected');
+        return;
+      }
+      const slotBtn = e.target.closest('[data-slot]');
+      if (slotBtn && view === 'm02') {
+        const t = buildItems[buildIndex];
+        const ok = slotBtn.getAttribute('data-slot') === t.key;
+        const fb = $('buildFb');
+        fb.textContent = ok ? '✓' : '✕';
+        fb.className = 'fb ' + (ok ? 'ok' : 'bad');
+        slotBtn.classList.add('selected');
+        if (ok) {
+          const say = $('sayWord');
+          if (say) say.hidden = false;
+          setTimeout(function () { buildIndex++; renderBuild(); }, 700);
+        }
+        return;
+      }
+      const momentBtn = e.target.closest('[data-moment]');
+      if (momentBtn) {
+        const t = callLines[lineIndex];
+        const ok = momentBtn.getAttribute('data-moment') === t.key;
+        const fb = $('lineFb');
+        fb.textContent = ok ? '✓' : '✕';
+        fb.className = 'fb ' + (ok ? 'ok' : 'bad');
+        momentBtn.classList.add('selected');
+        if (ok) { setTimeout(function () { lineIndex++; renderLine(); }, 450); }
+        return;
+      }
+      const cando = e.target.closest('[data-cando]');
+      if (cando) {
+        cando.parentElement.querySelectorAll('.choice-btn').forEach(function (b) { b.classList.remove('selected'); });
+        cando.classList.add('selected');
+      }
+    });
+
+    document.addEventListener('click', function (e) {
+      if (e.target.id === 'submitListen') {
+        listenQs.forEach(function (q) {
+          const fb = $('fb' + q[0]);
+          const ok = listenAnswers[q[0]] === q[3];
+          fb.textContent = ok ? '✓' : '✕';
+          fb.className = 'fb ' + (ok ? 'ok' : 'bad');
+        });
+        const spell = (($('q4Spell') && $('q4Spell').value) || '').trim();
+        const phone = (($('q9Phone') && $('q9Phone').value) || '').trim();
+        listenAnswers.Q4 = spell;
+        listenAnswers.Q9 = phone;
+        const ok4 = /^r[\s-]*i[\s-]*o[\s-]*s$/i.test(spell.replace(/í/g, 'i'));
+        const ok9 = digits(phone) === '4612087355';
+        $('fbQ4').textContent = ok4 ? '✓' : '✕';
+        $('fbQ4').className = 'fb ' + (ok4 ? 'ok' : 'bad');
+        $('fbQ9').textContent = ok9 ? '✓' : '✕';
+        $('fbQ9').className = 'fb ' + (ok9 ? 'ok' : 'bad');
+        transcriptOpen = true;
+        $('transcript').classList.add('open');
+      }
+      if (e.target.id === 'checkDesk') {
+        readDesk();
+        const v = visitors[visitorIndex];
+        const ok = deskMatches(v);
+        deskChecked = true;
+        render();
+        const fb = $('deskFb');
+        if (fb) { fb.textContent = ok ? '✓' : '✕'; fb.className = 'fb ' + (ok ? 'ok' : 'bad'); }
+      }
+      if (e.target.id === 'nextVisitor') {
+        visitorIndex = (visitorIndex + 1) % visitors.length;
+        deskDraft = {};
+        deskChecked = false;
+        render();
+      }
+      if (e.target.id === 'spokenBtn') {
+        exitDraft = {
+          name: (($('exitName') && $('exitName').value) || '').trim(),
+          email: (($('exitEmail') && $('exitEmail').value) || '').trim(),
+          phone: (($('exitPhone') && $('exitPhone').value) || '').trim()
+        };
+        const written = exitDraft.name && exitDraft.email && exitDraft.phone;
+        const ok = /gabriela\s+pineda/i.test(exitDraft.name) && exitDraft.email.toLowerCase() === GABRIELA.email && digits(exitDraft.phone) === digits(GABRIELA.phone);
+        const fb = $('exitFb');
+        if (!written) {
+          if (fb) { fb.textContent = '✕'; fb.className = 'fb bad'; }
+          return;
+        }
+        exitRegistered = true;
+        spokenDone = true;
+        if (fb) { fb.textContent = ok ? '✓' : '✕'; fb.className = 'fb ' + (ok ? 'ok' : 'bad'); }
+        $('candoBox').classList.add('open');
+        $('candoBox').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      if (e.target.id === 'keyBtn') {
+        if (teacher || document.body.classList.contains('key-on')) {
+          document.body.classList.toggle('key-on');
+        } else {
+          goal = 'explore-key';
+          $('teacherDialog').showModal();
+        }
+      }
+    });
+
+    $('prev').onclick = function () {
+      const n = Number(view.slice(2));
+      if (n > 1) go('m0' + (n - 1));
+    };
+    $('next').onclick = function () {
+      const n = Number(view.slice(2));
+      if (n < 7) go('m0' + (n + 1));
+      else go('explore');
+    };
+    $('experienceLink').onclick = function () { go('m01'); };
+    $('exploreLink').onclick = function () { go('explore'); };
+    $('portalLink').onclick = $('portalQuick').onclick = function () { go('portal'); };
+    $('studentBtn').onclick = function () { $('studentDialog').showModal(); };
+    $('saveName').onclick = function () {
+      $('studentInput').value = studentName();
+      setStudentPill();
+      const u = new URL(location.href);
+      const n = studentName();
+      if (n) u.searchParams.set('name', n); else u.searchParams.delete('name');
+      history.replaceState(null, '', u.pathname + u.search + u.hash);
+      $('studentDialog').close();
+    };
+    $('teacherBtn').onclick = function () {
+      if (teacher) { teacher = false; document.body.classList.remove('key-on'); go(view === 'portal' ? 'm01' : view); }
+      else { goal = view; $('teacherDialog').showModal(); }
+    };
+    $('unlock').onclick = function () {
+      if (isValidPin(($('pin').value || '').trim())) {
+        teacher = true;
+        $('teacherDialog').close();
+        if (goal === 'explore-key') { document.body.classList.add('key-on'); go('explore'); }
+        else go(goal === 'portal' ? 'portal' : goal);
+        if (view === 'm03') { transcriptOpen = true; render(); }
+      } else $('pinFeedback').textContent = '✕';
+    };
+    $('teacherDialog').addEventListener('close', function () { $('pin').value = ''; $('pinFeedback').textContent = ''; });
+    function backToMenu(e) {
+      if (e) e.preventDefault();
+      const back = new URL('../index.html', location.href);
+      const n = studentName();
+      if (n) back.searchParams.set('name', n);
+      if (view === 'explore') back.searchParams.set('mode', 'explore');
+      location.href = back.href;
+    }
+    $('menuBtn').onclick = backToMenu;
+    $('brandHome').onclick = function (e) { e.preventDefault(); go('menu'); };
+
+    const initial = (new URLSearchParams(location.search).get('name') || '').trim().slice(0, 28);
+    if (initial) { $('studentInput').value = initial; setStudentPill(); }
+    if (location.hash === '#explore') view = 'explore';
+    else if (location.hash === '#menu') view = 'menu';
+    else view = 'menu';
+    window.addEventListener('hashchange', function () {
+      if (location.hash === '#explore' && view !== 'explore') go('explore');
+      else if ((location.hash === '#menu' || location.hash === '') && view !== 'menu' && view.indexOf('m0') !== 0) go('menu');
+    });
+    render();
+  })();
+  </script>
+</body>
+</html>
