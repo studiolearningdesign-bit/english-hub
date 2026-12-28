@@ -131,6 +131,11 @@ body.teacher-on .teacher-note{display:block}
 .teacher-doc table{width:100%;border-collapse:collapse;margin:10px 0}
 .teacher-doc th,.teacher-doc td{border:1px solid var(--slate-200);padding:8px;text-align:left;font-size:.84rem;vertical-align:top}
 .teacher-doc th{background:var(--navy-900);color:#fff}
+.teacher-doc .callout{background:var(--gold-100);border:1px solid var(--gold-border);border-radius:10px;padding:12px 14px;margin:10px 0;font-size:.9rem}
+.teacher-doc .stop-box{background:var(--danger-50);border:1px solid #fecaca;border-radius:10px;padding:12px 14px;margin:10px 0;color:#B91C1C;font-size:.9rem}
+.teacher-doc h2{font-size:1.15rem;margin:22px 0 8px}
+.live-note{border:1px solid var(--slate-200);border-radius:12px;padding:14px 16px;background:var(--slate-50);margin-top:12px}
+
 .unscramble-row,.place-row,.clinic-row{border:1px solid var(--slate-200);border-radius:12px;padding:14px;margin:10px 0;background:#fff}
 .token-bank{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .scene-photo{width:100%;max-height:280px;object-fit:cover;border-radius:12px;border:1px solid var(--slate-200);margin-bottom:16px}
@@ -231,11 +236,10 @@ body.teacher-on .teacher-note{display:block}
     <div class="section-header">
       <div class="section-kicker">02 · Vocabulary</div>
       <h2 class="section-title">Six Town Hall Collocations</h2>
-      <p class="section-lead">Open each card with Turn the card. Play the studio audio for the expression and the example.</p>
+      <p class="section-lead">Open each card with Turn the card. Your teacher will read the expression and the example aloud.</p>
     </div>
     <div class="vocab-cards" id="vocabGrid"></div>
-    <div class="audio-status" id="vocabAudioStatus"></div>
-    <div class="activity-box">
+        <div class="activity-box">
       <div class="activity-title">Match the Collocation to the Town Hall Moment</div>
       <div id="vocabMatch"></div>
     </div>
@@ -244,21 +248,17 @@ body.teacher-on .teacher-note{display:block}
 
 <section class="module-panel" id="m3">
   <div class="section-card">
-    <details class="teacher-note"><summary>Teacher Sequence · 03 Executive Chunks + Calm Delivery</summary><div class="teacher-steps"><div><strong>1. Setup</strong> 4 bloques fijos.</div><div><strong>2. Modeling</strong> Contrasta un audio alarmista con un audio calmado.</div><div><strong>3. Check</strong> Repetir cada chunk con pausa.</div><div><strong>4. Keys</strong> Stay the course · Transparent about · Weather the storm · Align around.</div></div></details>
+    <details class="teacher-note"><summary>Teacher Sequence · 03 Executive Chunks + Calm Delivery</summary><div class="teacher-steps"><div><strong>1. Setup</strong> 4 bloques fijos.</div><div><strong>2. Modeling</strong> Lee en vivo la versión alarmista y la versión calmada. Cero TTS.</div><div><strong>3. Check</strong> Repetir cada chunk con pausa.</div><div><strong>4. Keys</strong> Stay the course · Transparent about · Weather the storm · Align around.</div></div></details>
     <div class="section-header">
       <div class="section-kicker">03 · Executive Chunks</div>
       <h2 class="section-title">Four Blocks for a Calm Town Hall</h2>
       <p class="section-lead">Learn these expressions as complete spoken blocks. Then compare an alarmist tone with a calm executive tone.</p>
     </div>
     <div class="vocab-cards" id="chunksGrid"></div>
-    <div class="audio-status" id="chunksAudioStatus"></div>
-    <div class="activity-box">
+        <div class="activity-box">
       <div class="activity-title">Intelligibility Focus: Alarmist vs. Calm Delivery</div>
-      <div class="btn-row">
-        <button type="button" class="audio-chip" onclick="playStudioAudio('audio/pron_alarm.mp3','pronAudioStatus', this)">▶ Play Alarmist</button>
-        <button type="button" class="audio-chip" onclick="playStudioAudio('audio/pron_calm.mp3','pronAudioStatus', this)">▶ Play Calm</button>
-      </div>
-      <div class="audio-status" id="pronAudioStatus"></div>
+      <p class="subtle">Your teacher will read two versions aloud: an alarmist version and a calm version.</p>
+      <div class="live-note">Live reading · Alarmist delivery, then calm delivery. No recording is played in this lesson.</div>
     </div>
   </div>
 </section>
@@ -421,52 +421,108 @@ body.teacher-on .teacher-note{display:block}
 
 <article class="section-card teacher-doc">
   <div class="section-kicker">Portal docente · BE-06-L03</div>
-  <h2>Executive Town Halls: Leading in Uncertainty</h2>
+  <h2>Executive Town Halls: Leading in Uncertainty — Guía Docente</h2>
   <p>Track 06 · Boardroom Strategy &amp; Executive Vision · B1+ / B2+ · Sesión oral TBLT.</p>
   <button type="button" class="btn btn-outline no-print" onclick="window.print()">Imprimir portal</button>
-  <h3>1. Delimitación curricular</h3>
-  <p><strong>P:</strong> presente perfecto básico, lenguaje de liderazgo y comunicación interna.<br>
-  <strong>N:</strong> Inversion &amp; rhetorical emphasis (accesible): Not only have we... / What matters most is...<br>
-  <strong>L:</strong> Stay the course · Transparent about · Weather the storm · Align around.<br>
-  <strong>F:</strong> oratoria arcaica y exceso de figuras retóricas. Una sola familia gramatical nueva.</p>
-  <h3>2. Plan de clase</h3>
-  <ol>
-    <li>01 Warm-up · Questions from the Floor (8 min).</li>
-    <li>02 Vocabulary · 6 colocaciones + Match (10 min).</li>
-    <li>03 Executive Chunks · 4 bloques + contraste de tono (8 min).</li>
-    <li>04 TED Talk · Amy C. Edmondson, How to lead in a crisis, The Way We Work, 4:34. YouTube Cxf_SRCcaGo. Claves 1-B, 2-A, 3-C.</li>
-    <li>05 Grammar · inversión y énfasis (10 min). Wordbox + Match.</li>
-    <li>06 Speaking · 2-Minute Town Hall Address (12 min).</li>
-    <li>07 Exit Ticket · 2–3 líneas + Can-Do (5 min). Explore: guion de comunicado interno.</li>
-  </ol>
-  <h3>3. Guiones de audio para ElevenLabs</h3>
+  <div class="callout"><strong>Siglas:</strong> [P] = previo reciclado · [N] = nuevo hoy · [F] = prohibido hoy · A/B/C = niveles de apoyo · L1 = interferencia del español · E0–E3 = escala · NO = no observado (NO ≠ E0).</div>
+
+  <h2>00 · Preparación rápida y matriz cerrada</h2>
+  <p>Esta sesión opera con <strong>lectura en vivo del docente</strong> para vocabulario, chunks y contraste de tono. No hay archivos MP3, no hay botones de play y hay <strong>cero TTS del navegador</strong>. El input de video es el TED Talk verificado de Amy C. Edmondson, <em>How to lead in a crisis</em> (The Way We Work, 4:34; YouTube Cxf_SRCcaGo). [N] de hoy: <em>Not only have we… / What matters most is…</em>. El alumno abre un town hall con hechos, un propósito estable y una fecha de actualización.</p>
+
+  <h2>01 · Plan de clase paso a paso (60 min reales)</h2>
   <table>
-    <thead><tr><th>Archivo</th><th>Texto exacto</th></tr></thead>
+    <thead><tr><th>Módulo</th><th>Propósito, guion literal y clics</th><th>Apoyos A / B / C</th><th>Error L1 / Señal / No hacer</th></tr></thead>
     <tbody>
-      <tr><td>vocab_01_word.mp3 / vocab_01_ex.mp3</td><td>Stay the course. / We will stay the course on customer safety while we reset the timeline.</td></tr>
-      <tr><td>vocab_02_word.mp3 / vocab_02_ex.mp3</td><td>Be transparent about. / Leaders must be transparent about what they know and what they do not know.</td></tr>
-      <tr><td>vocab_03_word.mp3 / vocab_03_ex.mp3</td><td>Weather the storm. / Clear weekly updates will help the night shift weather the storm.</td></tr>
-      <tr><td>vocab_04_word.mp3 / vocab_04_ex.mp3</td><td>Align around a priority. / Tomorrow we align around a priority: protect service, then reset cost.</td></tr>
-      <tr><td>vocab_05_word.mp3 / vocab_05_ex.mp3</td><td>Name what we know. / Open the town hall and name what we know before you take questions.</td></tr>
-      <tr><td>vocab_06_word.mp3 / vocab_06_ex.mp3</td><td>Hold the purpose steady. / Plans can change, but we still hold the purpose steady.</td></tr>
-      <tr><td>chunk_01_word.mp3 / chunk_01_ex.mp3</td><td>Stay the course. / Stay the course on safety. We will update the timeline on Friday.</td></tr>
-      <tr><td>chunk_02_word.mp3 / chunk_02_ex.mp3</td><td>Transparent about. / I will be transparent about the delay and the next decision date.</td></tr>
-      <tr><td>chunk_03_word.mp3 / chunk_03_ex.mp3</td><td>Weather the storm. / If we align around one priority, we can weather the storm together.</td></tr>
-      <tr><td>chunk_04_word.mp3 / chunk_04_ex.mp3</td><td>Align around. / Please align around the Friday service target.</td></tr>
-      <tr><td>pron_alarm.mp3</td><td>(Alarmist, fast) Everything is uncertain and nobody knows what will happen.</td></tr>
-      <tr><td>pron_calm.mp3</td><td>(Calm, pause) What matters most is customer safety... We will update you on Friday.</td></tr>
+      <tr>
+        <td><strong>M01</strong><br>Questions from the Floor<br>(7 min)</td>
+        <td>Activar [P]. 1) Muestra las 3 preguntas del personal. 2) Guion literal: “Which question is hardest to answer calmly?” 3) Discusión de las 3 preguntas.</td>
+        <td>A: lee las preguntas en voz alta. B: el alumno elige sin releer. C: responde una pregunta en 20 segundos.</td>
+        <td>L1: promete certeza falsa. <strong>No adelantes Not only have we.</strong></td>
+      </tr>
+      <tr>
+        <td><strong>M02</strong><br>Six Town Hall Collocations<br>(9 min)</td>
+        <td>1) Turn the card. 2) Lectura en vivo; ejemplos en la sección 04. 3) Match con el momento del town hall.</td>
+        <td>A: opciones visibles. B: sin releer la tarjeta. C: usar la colocación en una línea propia.</td>
+        <td>L1: “be transparent of”. Avance: 4/4 match.</td>
+      </tr>
+      <tr>
+        <td><strong>M03</strong><br>Four Blocks + tono<br>(7 min)</td>
+        <td>1) 4 chunks fijos. 2) Lectura en vivo del contraste alarmista vs calmado. 3) El alumno repite la versión calmada con pausa.</td>
+        <td>A: el docente marca la pausa. B: segunda lectura. C: el alumno abre el town hall en una línea.</td>
+        <td>L1: tono alarmista. <strong>No uses TTS.</strong></td>
+      </tr>
+      <tr>
+        <td><strong>M04</strong><br>TED Talk<br>(10 min)</td>
+        <td>1) Presenta a Amy C. Edmondson. 2) Reproducir el embed oficial (4:34). Subtítulos en inglés si hace falta. 3) 3 preguntas. Claves: 1-B, 2-A, 3-C. 4) Una idea para el town hall de Northline.</td>
+        <td>A: pausa el video tras la primera idea. B: ver sin pausa. C: conectar una idea con una pregunta del M01.</td>
+        <td>L1: resume el video sin aplicarlo. <strong>No sustituyas el TED por una lectura del docente.</strong></td>
+      </tr>
+      <tr>
+        <td><strong>M05</strong><br>Inversion &amp; emphasis<br>(10 min)</td>
+        <td>Una sola familia accesible. Modelar: “What matters most is customer safety.” Wordbox + Match form to intention.</td>
+        <td>A: fichas visibles. B: construir sin mirar el modelo. C: una línea propia para el town hall.</td>
+        <td>L1: “Not only we have”. Avance: 2/2 wordbox.</td>
+      </tr>
+      <tr>
+        <td><strong>M06</strong><br>2-Minute Town Hall<br>(13 min)</td>
+        <td>El alumno es Nadine Brooks. Discurso de 2 minutos + 1 pregunta del público. Guion de la pregunta en la sección 04.</td>
+        <td>A: ruta del discurso visible. B: solo la pregunta. C: una segunda pregunta del público.</td>
+        <td>L1: alarma o certeza falsa. Señal: hechos + un énfasis + fecha de actualización.</td>
+      </tr>
+      <tr>
+        <td><strong>M07</strong><br>Exit Ticket<br>(4 min)</td>
+        <td>2–3 líneas de apertura. Can-Do. CTA a Explore.</td>
+        <td>A: recuerda “what we know / what matters most”. B: una palabra. C: sin apoyo.</td>
+        <td><strong>No ofrezcas un modelo para copiar.</strong></td>
+      </tr>
     </tbody>
   </table>
-  <h3>4. Claves</h3>
-  <p>TED: 1-B share what they know and admit what they do not know · 2-A communicate when you do not have the answers · 3-C hold purpose and values steady.<br>
-  Wordbox: Not only have we protected service, we have also kept the night shift. / What matters most is customer safety.<br>
-  Explore clinic: Not only have we protected service, we have also kept the night shift. / What matters most is customer safety. / Not only have we named the delay, we have also set a Friday update. / What matters most is that we stay transparent.</p>
-  <h3>5. Rúbrica NO y E0–E3</h3>
-  <p><strong>NO:</strong> no hubo discurso oral de town hall.<br>
-  <strong>E0:</strong> promete certeza falsa o alarma al público.<br>
-  <strong>E1:</strong> nombra el cambio pero no admite el vacío ni usa énfasis.<br>
-  <strong>E2:</strong> es transparente, usa una forma de énfasis y un chunk, y da fecha de actualización.<br>
-  <strong>E3:</strong> responde la pregunta del público con calma y alinea a la sala alrededor de una prioridad.</p>
+
+  <h2>02 · Board Plan y Stop List [F]</h2>
+  <p><strong>Board Plan:</strong> Not only have we… · What matters most is… · stay the course · transparent about · weather the storm · align around · Friday update.</p>
+  <div class="stop-box"><strong>NUNCA escribir ni evaluar hoy [F]:</strong> oratoria arcaica (Never have we… como figura literaria; inversión negativa rara); exceso de figuras retóricas. Una sola familia nueva.</div>
+
+  <h2>03 · Claves completas (Experience + Explore)</h2>
+  <p><strong>Match vocabulario:</strong> name what we know · be transparent about · align around a priority · hold the purpose steady.<br>
+  <strong>TED:</strong> 1-B share what they know and admit what they do not know · 2-A communicate when you do not have the answers · 3-C hold purpose and values steady.<br>
+  <strong>Wordbox:</strong> Not only have we protected service, we have also kept the night shift. / What matters most is customer safety.<br>
+  <strong>Match intención:</strong> 1 add a second fact · 2 name the priority · 3 alarmist line.<br>
+  <strong>Explore 01:</strong> be transparent about · align around · Stay the course on · is.<br>
+  <strong>Explore 02:</strong> Not only have we protected service, we have also kept the night shift. / What matters most is customer safety. / Not only have we named the delay, we have also set a Friday update. / What matters most is that we stay transparent.</p>
+
+  <h2>04 · Guion maestro de scripts completos (lectura en vivo)</h2>
+  <p><strong>Conteo exacto:</strong> 6 colocaciones + 6 ejemplos + 4 chunks + 4 ejemplos de chunk + 2 contrastes de tono = <strong>22 lecturas en vivo</strong>. El TED Talk no se lee: se reproduce el embed verificado. Cero MP3. Cero TTS.</p>
+  <p><strong>M02 colocaciones y ejemplos:</strong><br>
+  1. Stay the course. “We will stay the course on customer safety while we reset the timeline.”<br>
+  2. Be transparent about. “Leaders must be transparent about what they know and what they do not know.”<br>
+  3. Weather the storm. “Clear weekly updates will help the night shift weather the storm.”<br>
+  4. Align around a priority. “Tomorrow we align around a priority: protect service, then reset cost.”<br>
+  5. Name what we know. “Open the town hall and name what we know before you take questions.”<br>
+  6. Hold the purpose steady. “Plans can change, but we still hold the purpose steady.”</p>
+  <p><strong>M03 chunks y ejemplos:</strong><br>
+  1. Stay the course. “Stay the course on safety. We will update the timeline on Friday.”<br>
+  2. Transparent about. “I will be transparent about the delay and the next decision date.”<br>
+  3. Weather the storm. “If we align around one priority, we can weather the storm together.”<br>
+  4. Align around. “Please align around the Friday service target.”</p>
+  <p><strong>M03 contraste de tono (2 lecturas):</strong><br>
+  Alarmista, rápida: “Everything is uncertain and nobody knows what will happen.”<br>
+  Calmada, con pausa: “What matters most is customer safety… We will update you on Friday.”</p>
+  <p><strong>M04 TED Talk (no es lectura en vivo):</strong> Amy C. Edmondson, <em>How to lead in a crisis</em>, The Way We Work, 4:34. Embed: https://www.youtube.com/embed/Cxf_SRCcaGo. Página oficial: https://www.ted.com/talks/amy_c_edmondson_how_to_lead_in_a_crisis.</p>
+  <p><strong>M06 pregunta del público:</strong> “If you do not have the full answer, why should we stay calm?”</p>
+
+  <h2>05 · Hoja imprimible de observación (Dimensiones · E0–E3 + NO · Apoyo A/B/C)</h2>
+  <table>
+    <thead><tr><th>Dimensión</th><th>E0</th><th>E1</th><th>E2</th><th>E3</th><th>NO</th><th>Apoyo A / B / C</th></tr></thead>
+    <tbody>
+      <tr><td>D1 Transparencia: qué sabemos y qué no</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td>A ☐ &nbsp; B ☐ &nbsp; C ☐</td></tr>
+      <tr><td>D2 Colocaciones de town hall</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td>A ☐ &nbsp; B ☐ &nbsp; C ☐</td></tr>
+      <tr><td>D3 Ideas del TED de Amy C. Edmondson</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td>A ☐ &nbsp; B ☐ &nbsp; C ☐</td></tr>
+      <tr><td>D4 Inversión y énfasis: Not only have we / What matters most is</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td>A ☐ &nbsp; B ☐ &nbsp; C ☐</td></tr>
+      <tr><td>D5 Chunks: stay the course, transparent about, weather the storm, align around</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td>A ☐ &nbsp; B ☐ &nbsp; C ☐</td></tr>
+      <tr><td>D6 Discurso de 2 minutos y pregunta del público</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td>A ☐ &nbsp; B ☐ &nbsp; C ☐</td></tr>
+    </tbody>
+  </table>
+  <p class="subtle"><em>NO = no observado (distinto de E0). E0 promete certeza falsa. E2 es transparente, usa un énfasis y un chunk. E3 responde la pregunta del público con calma.</em></p>
 </article>
 
     </div>
@@ -513,9 +569,8 @@ body.teacher-on .teacher-note{display:block}
       </div>
     </form>
   </dialog>
-  <audio id="player" preload="none"></audio>
   <script>
-  const LESSON = {"store": "ld_be_u06_l03", "tabs": ["m1", "m2", "m3", "m4", "m5", "m6", "m7"], "vocab": [{"word": "stay the course", "pos": "verb phrase", "ipa": "/steɪ ðə kɔːs/", "example": "We will stay the course on customer safety while we reset the timeline.", "meaning": "To keep the agreed direction when conditions are unstable.", "wAudio": "audio/vocab_01_word.mp3", "eAudio": "audio/vocab_01_ex.mp3"}, {"word": "be transparent about", "pos": "verb phrase", "ipa": "/bi trænˈspær.ənt əˈbaʊt/", "example": "Leaders must be transparent about what they know and what they do not know.", "meaning": "To share the facts, including uncertainty, without hiding the gap.", "wAudio": "audio/vocab_02_word.mp3", "eAudio": "audio/vocab_02_ex.mp3"}, {"word": "weather the storm", "pos": "verb phrase", "ipa": "/ˈweð.ə ðə stɔːm/", "example": "Clear weekly updates will help the night shift weather the storm.", "meaning": "To keep operating through a difficult period without losing control.", "wAudio": "audio/vocab_03_word.mp3", "eAudio": "audio/vocab_03_ex.mp3"}, {"word": "align around a priority", "pos": "verb phrase", "ipa": "/əˈlaɪn əˈraʊnd ə praɪˈɒr.ə.ti/", "example": "Tomorrow we align around a priority: protect service, then reset cost.", "meaning": "To get people moving toward the same first goal.", "wAudio": "audio/vocab_04_word.mp3", "eAudio": "audio/vocab_04_ex.mp3"}, {"word": "name what we know", "pos": "verb phrase", "ipa": "/neɪm wɒt wi nəʊ/", "example": "Open the town hall and name what we know before you take questions.", "meaning": "To state the confirmed facts before discussing uncertainty.", "wAudio": "audio/vocab_05_word.mp3", "eAudio": "audio/vocab_05_ex.mp3"}, {"word": "hold the purpose steady", "pos": "verb phrase", "ipa": "/həʊld ðə ˈpɜː.pəs ˈsted.i/", "example": "Plans can change, but we still hold the purpose steady.", "meaning": "To keep the core reason for the work even when goals move.", "wAudio": "audio/vocab_06_word.mp3", "eAudio": "audio/vocab_06_ex.mp3"}], "chunks": [{"word": "Stay the course", "pos": "Keep direction", "ipa": "/steɪ ðə kɔːs/", "example": "Stay the course on safety. We will update the timeline on Friday.", "meaning": "Keep the agreed direction.", "wAudio": "audio/chunk_01_word.mp3", "eAudio": "audio/chunk_01_ex.mp3"}, {"word": "Transparent about", "pos": "Open with facts", "ipa": "/trænˈspær.ənt əˈbaʊt/", "example": "I will be transparent about the delay and the next decision date.", "meaning": "Share what is known and what is still open.", "wAudio": "audio/chunk_02_word.mp3", "eAudio": "audio/chunk_02_ex.mp3"}, {"word": "Weather the storm", "pos": "Get through pressure", "ipa": "/ˈweð.ə ðə stɔːm/", "example": "If we align around one priority, we can weather the storm together.", "meaning": "Keep the organization steady through disruption.", "wAudio": "audio/chunk_03_word.mp3", "eAudio": "audio/chunk_03_ex.mp3"}, {"word": "Align around", "pos": "Share one focus", "ipa": "/əˈlaɪn əˈraʊnd/", "example": "Please align around the Friday service target.", "meaning": "Move people toward the same priority.", "wAudio": "audio/chunk_04_word.mp3", "eAudio": "audio/chunk_04_ex.mp3"}], "cando": ["I can summarize Amy C. Edmondson's advice on leading through upheaval.", "I can use inversion and emphasis such as Not only have we... and What matters most is...", "I can deliver a calm 2-minute town hall address and answer one hard question."]};
+  const LESSON = {"store": "ld_be_u06_l03", "tabs": ["m1", "m2", "m3", "m4", "m5", "m6", "m7"], "vocab": [{"word": "stay the course", "pos": "verb phrase", "ipa": "/steɪ ðə kɔːs/", "example": "We will stay the course on customer safety while we reset the timeline.", "meaning": "To keep the agreed direction when conditions are unstable."}, {"word": "be transparent about", "pos": "verb phrase", "ipa": "/bi trænˈspær.ənt əˈbaʊt/", "example": "Leaders must be transparent about what they know and what they do not know.", "meaning": "To share the facts, including uncertainty, without hiding the gap."}, {"word": "weather the storm", "pos": "verb phrase", "ipa": "/ˈweð.ə ðə stɔːm/", "example": "Clear weekly updates will help the night shift weather the storm.", "meaning": "To keep operating through a difficult period without losing control."}, {"word": "align around a priority", "pos": "verb phrase", "ipa": "/əˈlaɪn əˈraʊnd ə praɪˈɒr.ə.ti/", "example": "Tomorrow we align around a priority: protect service, then reset cost.", "meaning": "To get people moving toward the same first goal."}, {"word": "name what we know", "pos": "verb phrase", "ipa": "/neɪm wɒt wi nəʊ/", "example": "Open the town hall and name what we know before you take questions.", "meaning": "To state the confirmed facts before discussing uncertainty."}, {"word": "hold the purpose steady", "pos": "verb phrase", "ipa": "/həʊld ðə ˈpɜː.pəs ˈsted.i/", "example": "Plans can change, but we still hold the purpose steady.", "meaning": "To keep the core reason for the work even when goals move."}], "chunks": [{"word": "Stay the course", "pos": "Keep direction", "ipa": "/steɪ ðə kɔːs/", "example": "Stay the course on safety. We will update the timeline on Friday.", "meaning": "Keep the agreed direction."}, {"word": "Transparent about", "pos": "Open with facts", "ipa": "/trænˈspær.ənt əˈbaʊt/", "example": "I will be transparent about the delay and the next decision date.", "meaning": "Share what is known and what is still open."}, {"word": "Weather the storm", "pos": "Get through pressure", "ipa": "/ˈweð.ə ðə stɔːm/", "example": "If we align around one priority, we can weather the storm together.", "meaning": "Keep the organization steady through disruption."}, {"word": "Align around", "pos": "Share one focus", "ipa": "/əˈlaɪn əˈraʊnd/", "example": "Please align around the Friday service target.", "meaning": "Move people toward the same priority."}], "cando": ["I can summarize Amy C. Edmondson's advice on leading through upheaval.", "I can use inversion and emphasis such as Not only have we... and What matters most is...", "I can deliver a calm 2-minute town hall address and answer one hard question."]};
 
 function pickQ(btn) {
   document.querySelectorAll('#m1 .react-btn').forEach((b) => b.classList.remove('selected'));
@@ -667,8 +722,6 @@ const STORE = LESSON.store;
 let teacher = false;
 let currentView = 'experience';
 let currentTab = 'm1';
-let activeAudioBtn = null;
-const player = document.getElementById('player');
 
 function persistStudentName(name) {
   const clean = (name || '').trim();
@@ -768,37 +821,8 @@ function unlockTeacher() {
   }
 }
 
-function stopAudio() {
-  player.pause();
-  if (activeAudioBtn) {
-    activeAudioBtn.classList.remove('playing');
-    activeAudioBtn = null;
-  }
-}
-function playStudioAudio(src, statusId, btn) {
-  stopAudio();
-  const status = document.getElementById(statusId);
-  if (btn) {
-    btn.classList.add('playing');
-    activeAudioBtn = btn;
-  }
-  player.src = src;
-  const fail = () => {
-    if (status) status.textContent = 'Studio audio queued';
-    if (btn) btn.classList.remove('playing');
-    if (activeAudioBtn === btn) activeAudioBtn = null;
-  };
-  player.onended = () => {
-    if (btn) btn.classList.remove('playing');
-    if (activeAudioBtn === btn) activeAudioBtn = null;
-  };
-  player.onerror = fail;
-  player.play().then(() => {
-    if (status) status.textContent = 'Playing studio audio';
-  }).catch(fail);
-}
 
-function renderFlipCards(items, gridId, statusId, isChunk) {
+function renderFlipCards(items, gridId, isChunk) {
   const grid = document.getElementById(gridId);
   grid.innerHTML = items.map((item, i) => `
     <article class="vocab-card" id="${gridId}-card-${i}">
@@ -811,10 +835,7 @@ function renderFlipCards(items, gridId, statusId, isChunk) {
           <span class="type">${item.pos}</span>
         </div>
         <p class="example">"${item.example}"</p>
-        <div class="audio-row">
-          <button type="button" class="audio-chip" onclick="playStudioAudio('${item.wAudio}','${statusId}', this)">▶ ${isChunk ? 'Expression' : 'Word'}</button>
-          <button type="button" class="audio-chip" onclick="playStudioAudio('${item.eAudio}','${statusId}', this)">▶ Example</button>
-        </div>
+        <p class="subtle">Your teacher will read this aloud.</p>
         <div class="btn-row">
           <button type="button" class="btn btn-outline" aria-pressed="false" onclick="turnCard('${gridId}', ${i}, this)">Turn the card</button>
         </div>
@@ -979,8 +1000,8 @@ document.querySelectorAll('.module-tab').forEach((tab) => {
 document.querySelectorAll('input[name^="rate"]').forEach((el) => el.addEventListener('change', persistExit));
 document.querySelectorAll('[data-explore]').forEach((el) => el.addEventListener('input', persistExplore));
 
-renderFlipCards(LESSON.vocab, 'vocabGrid', 'vocabAudioStatus', false);
-renderFlipCards(LESSON.chunks, 'chunksGrid', 'chunksAudioStatus', true);
+renderFlipCards(LESSON.vocab, 'vocabGrid', false);
+renderFlipCards(LESSON.chunks, 'chunksGrid', true);
 if (typeof initLesson === 'function') initLesson();
 restoreExit();
 restoreExplore();

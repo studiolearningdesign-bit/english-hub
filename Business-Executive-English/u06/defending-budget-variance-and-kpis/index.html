@@ -131,6 +131,11 @@ body.teacher-on .teacher-note{display:block}
 .teacher-doc table{width:100%;border-collapse:collapse;margin:10px 0}
 .teacher-doc th,.teacher-doc td{border:1px solid var(--slate-200);padding:8px;text-align:left;font-size:.84rem;vertical-align:top}
 .teacher-doc th{background:var(--navy-900);color:#fff}
+.teacher-doc .callout{background:var(--gold-100);border:1px solid var(--gold-border);border-radius:10px;padding:12px 14px;margin:10px 0;font-size:.9rem}
+.teacher-doc .stop-box{background:var(--danger-50);border:1px solid #fecaca;border-radius:10px;padding:12px 14px;margin:10px 0;color:#B91C1C;font-size:.9rem}
+.teacher-doc h2{font-size:1.15rem;margin:22px 0 8px}
+.live-note{border:1px solid var(--slate-200);border-radius:12px;padding:14px 16px;background:var(--slate-50);margin-top:12px}
+
 .unscramble-row,.place-row,.clinic-row{border:1px solid var(--slate-200);border-radius:12px;padding:14px;margin:10px 0;background:#fff}
 .token-bank{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .scene-photo{width:100%;max-height:280px;object-fit:cover;border-radius:12px;border:1px solid var(--slate-200);margin-bottom:16px}
@@ -238,15 +243,14 @@ body.teacher-on .teacher-note{display:block}
 
 <section class="module-panel" id="m2">
   <div class="section-card">
-    <details class="teacher-note"><summary>Teacher Sequence · 02 Vocabulary: 6 Finance Collocations + Unscramble</summary><div class="teacher-steps"><div><strong>1. Setup</strong> Voltear las 6 tarjetas con Turn the card y escuchar audio de estudio.</div><div><strong>2. Modeling</strong> Modela defend a variance y justify the spend con la tabla Q3.</div><div><strong>3. Check</strong> En Unscramble, el alumno reconstruye cada colocación y dice una oración con un número.</div><div><strong>4. Keys</strong> 1 defend a variance · 2 flag an overrun · 3 protect the bottom line · 4 justify the spend · 5 track a KPI · 6 close the gap.</div></div></details>
+    <details class="teacher-note"><summary>Teacher Sequence · 02 Vocabulary: 6 Finance Collocations + Unscramble</summary><div class="teacher-steps"><div><strong>1. Setup</strong> Voltear las 6 tarjetas con Turn the card. Lectura en vivo del docente; cero TTS.</div><div><strong>2. Modeling</strong> Modela defend a variance y justify the spend con la tabla Q3.</div><div><strong>3. Check</strong> En Unscramble, el alumno reconstruye cada colocación y dice una oración con un número.</div><div><strong>4. Keys</strong> 1 defend a variance · 2 flag an overrun · 3 protect the bottom line · 4 justify the spend · 5 track a KPI · 6 close the gap.</div></div></details>
     <div class="section-header">
       <div class="section-kicker">02 · Vocabulary</div>
       <h2 class="section-title">Six Finance Collocations</h2>
-      <p class="section-lead">Open each card with Turn the card. Play the studio audio for the expression and the example.</p>
+      <p class="section-lead">Open each card with Turn the card. Your teacher will read the expression and the example aloud.</p>
     </div>
     <div class="vocab-cards" id="vocabGrid"></div>
-    <div class="audio-status" id="vocabAudioStatus"></div>
-    <div class="activity-box">
+        <div class="activity-box">
       <div class="activity-title">Unscramble the Collocation</div>
       <p class="subtle">Rebuild each executive collocation, then say one sentence with a number from the Q3 pack.</p>
       <div id="unscrambleList"></div>
@@ -256,43 +260,35 @@ body.teacher-on .teacher-note{display:block}
 
 <section class="module-panel" id="m3">
   <div class="section-card">
-    <details class="teacher-note"><summary>Teacher Sequence · 03 Executive Chunks + Number Delivery</summary><div class="teacher-steps"><div><strong>1. Setup</strong> Presenta los 4 bloques como frases fijas.</div><div><strong>2. Modeling</strong> Contrasta un audio vago con un audio que dice la cifra y la causa.</div><div><strong>3. Check</strong> Pide repetir cada chunk con la cifra de 12% o $300,000.</div><div><strong>4. Keys</strong> Bottom line · Variance · Overhead · Return on investment (ROI).</div></div></details>
+    <details class="teacher-note"><summary>Teacher Sequence · 03 Executive Chunks + Number Delivery</summary><div class="teacher-steps"><div><strong>1. Setup</strong> Presenta los 4 bloques como frases fijas.</div><div><strong>2. Modeling</strong> Lee en vivo la versión vaga y la versión precisa. Cero TTS.</div><div><strong>3. Check</strong> Pide repetir cada chunk con la cifra de 12% o $300,000.</div><div><strong>4. Keys</strong> Bottom line · Variance · Overhead · Return on investment (ROI).</div></div></details>
     <div class="section-header">
       <div class="section-kicker">03 · Executive Chunks</div>
       <h2 class="section-title">Four Blocks for a Finance Defense</h2>
       <p class="section-lead">Learn these expressions as complete spoken blocks. Then compare a vague delivery with a precise executive delivery.</p>
     </div>
     <div class="vocab-cards" id="chunksGrid"></div>
-    <div class="audio-status" id="chunksAudioStatus"></div>
-    <div class="activity-box">
+        <div class="activity-box">
       <div class="activity-title">Intelligibility Focus: Vague vs. Precise Numbers</div>
-      <p class="subtle">Listen to both versions. Notice the pause before the number in the precise version.</p>
-      <div class="btn-row">
-        <button type="button" class="audio-chip" onclick="playStudioAudio('audio/pron_vague.mp3','pronAudioStatus', this)">▶ Play Vague</button>
-        <button type="button" class="audio-chip" onclick="playStudioAudio('audio/pron_precise.mp3','pronAudioStatus', this)">▶ Play Precise</button>
-      </div>
-      <div class="audio-status" id="pronAudioStatus"></div>
+      <p class="subtle">Your teacher will read two versions aloud: a vague version and a precise version. Notice the pause before the number in the precise version.</p>
+      <div class="live-note">Live reading · Vague delivery, then precise delivery. No recording is played in this lesson.</div>
     </div>
   </div>
 </section>
 
 <section class="module-panel" id="m4">
   <div class="section-card">
-    <details class="teacher-note"><summary>Teacher Sequence · 04 Reading: Q3 Variance Brief</summary><div class="teacher-steps"><div><strong>1. Setup</strong> Lectura en silencio del brief de Helena Ward. Audio opcional después.</div><div><strong>2. Modeling</strong> Señala Driven by, accounting for y resulting in sin sistematizar aún [N].</div><div><strong>3. Check</strong> 3 preguntas. Claves: 1-B, 2-A, 3-C.</div><div><strong>4. Keys</strong> Pide marcar variance, overhead, bottom line y ROI.</div></div></details>
+    <details class="teacher-note"><summary>Teacher Sequence · 04 Reading: Q3 Variance Brief</summary><div class="teacher-steps"><div><strong>1. Setup</strong> Lectura en silencio del brief de Helena Ward. Después, lectura en vivo del docente.</div><div><strong>2. Modeling</strong> Señala Driven by, accounting for y resulting in sin sistematizar aún [N].</div><div><strong>3. Check</strong> 3 preguntas. Claves: 1-B, 2-A, 3-C.</div><div><strong>4. Keys</strong> Pide marcar variance, overhead, bottom line y ROI.</div></div></details>
     <div class="section-header">
       <div class="section-kicker">04 · Reading</div>
       <h2 class="section-title">Q3 Variance Brief · Northline Logistics</h2>
-      <p class="section-lead">Read this finance brief from Helena Ward, Chief Financial Officer. Then answer the questions. You may listen after you read.</p>
+      <p class="section-lead">Read this finance brief from Helena Ward, Chief Financial Officer. Then answer the questions. After you read, your teacher will read the brief aloud.</p>
     </div>
     <article class="reading-box">
       <p><strong>Board pack · Q3 operating review</strong></p>
       <p>Operating spend closed at $2.80 million against a plan of $2.50 million. The variance is +$300,000, or 12%. Driven by a delayed exit from the legacy warehouse vendor, contractor fees added $180,000. That line is accounting for 60% of the overrun. Port delays then required overtime of $72,000, and client recovery travel added $48,000.</p>
       <p>Revenue finished 3% below plan, and on-time delivery fell from 96% to 91%, resulting in two service credits. The automation program still shows a return on investment of 1.6 times over 24 months. I need Daniel Cho to defend a variance, justify the spend, and show how Operations will close the gap without cutting the recovery team that protects the bottom line.</p>
     </article>
-    <div class="btn-row">
-      <button type="button" class="audio-chip" onclick="playStudioAudio('audio/reading_brief.mp3','readingAudioStatus', this)">▶ Listen after reading</button>
-    </div>
-    <div class="audio-status" id="readingAudioStatus"></div>
+    <div class="live-note">Live reading · After you read in silence, your teacher will read the brief aloud.</div>
     <div id="readingQuiz"></div>
   </div>
 </section>
@@ -423,53 +419,112 @@ body.teacher-on .teacher-note{display:block}
 
 <article class="section-card teacher-doc">
   <div class="section-kicker">Portal docente · BE-06-L01</div>
-  <h2>Defending Budget Variance &amp; KPIs</h2>
+  <h2>Defending Budget Variance &amp; KPIs — Guía Docente</h2>
   <p>Track 06 · Boardroom Strategy &amp; Executive Vision · B1+ / B2+ · Sesión oral TBLT.</p>
   <button type="button" class="btn btn-outline no-print" onclick="window.print()">Imprimir portal</button>
-  <h3>1. Delimitación curricular</h3>
-  <p><strong>P:</strong> cifras, porcentajes, pasado simple, lenguaje de juntas y KPIs básicos.<br>
-  <strong>N:</strong> Participle clauses &amp; cause-result precision: Driven by..., accounting for..., resulting in...<br>
-  <strong>L:</strong> Bottom line · Variance · Overhead · Return on investment (ROI).<br>
-  <strong>F:</strong> jerga contable oscura. Una sola estructura gramatical nueva.</p>
-  <h3>2. Plan de clase</h3>
-  <ol>
-    <li>01 Warm-up · The 12% Line (8 min). Tabla Q3. Sin adelantar [N].</li>
-    <li>02 Vocabulary · 6 colocaciones + Unscramble (10 min).</li>
-    <li>03 Executive Chunks · 4 bloques + contraste de cifras (8 min).</li>
-    <li>04 Reading · brief de Helena Ward (8 min). Lectura primero; audio después. Claves 1-B, 2-A, 3-C.</li>
-    <li>05 Grammar · cláusulas de participio (10 min). Clinic + Decision Matrix.</li>
-    <li>06 Speaking · CFO Q&amp;A Defense (12 min).</li>
-    <li>07 Exit Ticket · 2–3 líneas + Can-Do de 3 niveles (5 min). Explore: resumen ejecutivo de variación.</li>
-  </ol>
-  <h3>3. Guiones de audio para ElevenLabs</h3>
+  <div class="callout"><strong>Siglas:</strong> [P] = previo reciclado · [N] = nuevo hoy · [F] = prohibido hoy · A/B/C = niveles de apoyo · L1 = interferencia del español · E0–E3 = escala · NO = no observado (NO ≠ E0).</div>
+
+  <h2>00 · Preparación rápida y matriz cerrada</h2>
+  <p>Esta sesión opera con <strong>lectura en vivo del docente</strong>. No hay archivos MP3, no hay botones de play y hay <strong>cero TTS del navegador</strong>. El docente lee en voz alta las colocaciones, los ejemplos, el contraste de tono y el brief de Helena Ward. Los guiones literales están solo en la sección 04. [N] de hoy: <em>Driven by… / accounting for… / resulting in…</em>. El alumno defiende una variación del 12% ($300,000) sin ocultar el overrun.</p>
+
+  <h2>01 · Plan de clase paso a paso (60 min reales)</h2>
   <table>
-    <thead><tr><th>Archivo</th><th>Texto exacto</th></tr></thead>
+    <thead><tr><th>Módulo</th><th>Propósito, guion literal y clics</th><th>Apoyos A / B / C</th><th>Error L1 / Señal / No hacer</th></tr></thead>
     <tbody>
-      <tr><td>vocab_01_word.mp3 / vocab_01_ex.mp3</td><td>Defend a variance. / In the finance review, defend a variance with the cause and the next control.</td></tr>
-      <tr><td>vocab_02_word.mp3 / vocab_02_ex.mp3</td><td>Flag an overrun. / Please flag an overrun as soon as a line moves more than 5% above plan.</td></tr>
-      <tr><td>vocab_03_word.mp3 / vocab_03_ex.mp3</td><td>Protect the bottom line. / We can protect the bottom line without cutting the client recovery team.</td></tr>
-      <tr><td>vocab_04_word.mp3 / vocab_04_ex.mp3</td><td>Justify the spend. / The board will ask you to justify the spend on contractor support.</td></tr>
-      <tr><td>vocab_05_word.mp3 / vocab_05_ex.mp3</td><td>Track a KPI. / Each Monday we track a KPI for on-time delivery and cost per order.</td></tr>
-      <tr><td>vocab_06_word.mp3 / vocab_06_ex.mp3</td><td>Close the gap. / A two-week vendor exit plan will help close the gap before quarter end.</td></tr>
-      <tr><td>chunk_01_word.mp3 / chunk_01_ex.mp3</td><td>Bottom line. / The bottom line is that the overrun protected service, not comfort.</td></tr>
-      <tr><td>chunk_02_word.mp3 / chunk_02_ex.mp3</td><td>Variance. / The variance is 12%, or $300,000 above the operating plan.</td></tr>
-      <tr><td>chunk_03_word.mp3 / chunk_03_ex.mp3</td><td>Overhead. / Most of the overhead increase came from the delayed vendor exit.</td></tr>
-      <tr><td>chunk_04_word.mp3 / chunk_04_ex.mp3</td><td>Return on investment. / The automation still shows a return on investment of 1.6 times over 24 months.</td></tr>
-      <tr><td>pron_vague.mp3</td><td>(Vague, fast) We spent a bit more than planned, but it was necessary.</td></tr>
-      <tr><td>pron_precise.mp3</td><td>(Precise, pause) The variance is 12%... Driven by the delayed vendor exit, contractor fees added $180,000.</td></tr>
-      <tr><td>reading_brief.mp3</td><td>Operating spend closed at $2.80 million against a plan of $2.50 million. The variance is +$300,000, or 12%. Driven by a delayed exit from the legacy warehouse vendor, contractor fees added $180,000. That line is accounting for 60% of the overrun. Port delays then required overtime of $72,000, and client recovery travel added $48,000. Revenue finished 3% below plan, and on-time delivery fell from 96% to 91%, resulting in two service credits. The automation program still shows a return on investment of 1.6 times over 24 months. I need Daniel Cho to defend a variance, justify the spend, and show how Operations will close the gap without cutting the recovery team that protects the bottom line.</td></tr>
+      <tr>
+        <td><strong>M01</strong><br>The 12% Line<br>(8 min)</td>
+        <td>Activar [P] sin adelantar [N]. 1) Muestra la tabla Q3. 2) Guion literal: “Look at the Q3 pack. Which line will finance challenge first?” 3) El alumno elige una línea y responde las 3 preguntas con cifras.</td>
+        <td>A: señala la fila de operating spend. B: pide solo la cifra. C: pide causa y consecuencia sin apoyo.</td>
+        <td>L1: “the budget is more expensive”. Señal: nombra 12% o $300,000. <strong>No adelantes Driven by.</strong></td>
+      </tr>
+      <tr>
+        <td><strong>M02</strong><br>Six Finance Collocations<br>(10 min)</td>
+        <td>1) Turn the card. 2) Lee en vivo SOLO la colocación; el ejemplo está en la sección 04. 3) Unscramble: el alumno reconstruye y dice una oración con un número de Q3.</td>
+        <td>A: primera palabra visible. B: eco si duda. C: oración propia con cifra.</td>
+        <td>L1: “defend the variance of 12 percent” sin causa. Avance: 5–6/6 colocaciones.</td>
+      </tr>
+      <tr>
+        <td><strong>M03</strong><br>Four Blocks + contraste<br>(8 min)</td>
+        <td>1) Enseña los 4 chunks como bloques fijos. 2) Lee en vivo las dos versiones de la sección 04: vaga y precisa. 3) El alumno repite la versión precisa con pausa antes de la cifra.</td>
+        <td>A: el docente marca la pausa con la mano. B: segunda lectura sin pausa marcada. C: el alumno produce su propia cifra.</td>
+        <td>L1: lectura plana sin pausa. <strong>No uses TTS ni un botón de play.</strong></td>
+      </tr>
+      <tr>
+        <td><strong>M04</strong><br>Q3 Variance Brief<br>(8 min)</td>
+        <td>1) Lectura en silencio primero. 2) Después, lectura en vivo del brief completo (sección 04). 3) 3 preguntas. Claves: 1-B, 2-A, 3-C. 4) Pedir marcar variance, overhead, bottom line y ROI.</td>
+        <td>A: el alumno sigue el texto mientras oye. B: segunda lectura sin mirar. C: resume el brief en 3 líneas.</td>
+        <td>L1: confunde revenue miss con operating variance. <strong>No sistematizar aún Driven by.</strong></td>
+      </tr>
+      <tr>
+        <td><strong>M05</strong><br>Participle clauses<br>(10 min)</td>
+        <td>Una sola familia. Modelar: “Driven by the delayed vendor exit, contractor fees rose by $180,000.” Error Clinic sin marcar el error. Luego Decision Matrix.</td>
+        <td>A: tabla visible. B: ocultar la tabla en el ítem 3. C: producir una línea propia con la cifra Q3.</td>
+        <td>L1: “Driven the vendor exit”. Avance: 3/3 clinic + 3/3 matrix.</td>
+      </tr>
+      <tr>
+        <td><strong>M06</strong><br>CFO Q&amp;A Defense<br>(12 min)</td>
+        <td>El alumno es Daniel Cho. El docente es Helena Ward. Guion de las 3 preguntas en la sección 04. Checklist visible.</td>
+        <td>A: el alumno puede mirar la tabla. B: solo las 3 preguntas. C: una cuarta repregunta del CFO.</td>
+        <td>L1: oculta el 12%. Señal: cifra + causa + un participio + un control.</td>
+      </tr>
+      <tr>
+        <td><strong>M07</strong><br>Exit Ticket<br>(4 min)</td>
+        <td>Cuadro en blanco. 2–3 líneas reales. Can-Do de 3 niveles. CTA a Explore.</td>
+        <td>A: recuerda “name the number, the cause, the control”. B: una palabra clave. C: sin apoyo.</td>
+        <td><strong>No ofrezcas un modelo para copiar.</strong></td>
+      </tr>
     </tbody>
   </table>
-  <h3>4. Claves</h3>
-  <p>Reading: 1-B contractor fees of $180,000 · 2-A 60% of the overrun · 3-C defend a variance, justify the spend, and close the gap.<br>
-  Grammar clinic: Driven by the delayed vendor exit, contractor fees rose by $180,000. / Accounting for 60% of the overrun, that line needs a control. / On-time delivery fell to 91%, resulting in two service credits.<br>
-  Explore clinic: Driven by the delayed vendor exit, contractor fees added $180,000. / Accounting for 60% of the overrun, that line needs a weekly control. / Revenue finished 3% below plan, resulting in a tighter cash review. / Not driven by volume, the overrun came from the vendor exit.</p>
-  <h3>5. Rúbrica NO y E0–E3</h3>
-  <p><strong>NO:</strong> no hubo oportunidad válida de defensa oral ante finanzas.<br>
-  <strong>E0:</strong> oculta la cifra o no nombra la causa.<br>
-  <strong>E1:</strong> da el 12% pero no usa participio ni propone un control.<br>
-  <strong>E2:</strong> defiende la variación con cifra, causa, un participio y un chunk.<br>
-  <strong>E3:</strong> responde las tres preguntas del CFO, protege el ROI y cierra con dueño y fecha.</p>
+
+  <h2>02 · Board Plan y Stop List [F]</h2>
+  <p><strong>Board Plan:</strong> 12% · $300,000 · Driven by… · accounting for… · resulting in… · variance · overhead · ROI · close the gap.</p>
+  <div class="stop-box"><strong>NUNCA escribir ni evaluar hoy [F]:</strong> jerga contable oscura (accruals, EBITDA bridges, deferred tax); third conditional; oratoria de town hall. Una sola estructura nueva.</div>
+
+  <h2>03 · Claves completas (Experience + Explore)</h2>
+  <p><strong>Unscramble:</strong> defend a variance · flag an overrun · protect the bottom line · justify the spend · track a KPI · close the gap.<br>
+  <strong>Reading:</strong> 1-B contractor fees of $180,000 · 2-A 60% of the overrun · 3-C defend a variance, justify the spend, and close the gap.<br>
+  <strong>Grammar clinic:</strong> Driven by the delayed vendor exit, contractor fees rose by $180,000. / Accounting for 60% of the overrun, that line needs a control. / On-time delivery fell to 91%, resulting in two service credits.<br>
+  <strong>Decision Matrix:</strong> 1 cause · 2 result · 3 weight of one cause.<br>
+  <strong>Explore 01:</strong> defend a variance · flag an overrun · variance · return on investment.<br>
+  <strong>Explore 02:</strong> Driven by the delayed vendor exit, contractor fees added $180,000. / Accounting for 60% of the overrun, that line needs a weekly control. / Revenue finished 3% below plan, resulting in a tighter cash review. / Not driven by volume, the overrun came from the vendor exit.</p>
+
+  <h2>04 · Guion maestro de scripts completos (lectura en vivo)</h2>
+  <p><strong>Conteo exacto:</strong> 6 colocaciones + 6 ejemplos + 4 chunks + 4 ejemplos de chunk + 2 contrastes de tono + 1 brief = <strong>23 lecturas en vivo</strong>. Cero MP3. Cero TTS.</p>
+  <p><strong>M02 colocaciones y ejemplos (el docente lee; el alumno repite):</strong><br>
+  1. Defend a variance. “In the finance review, defend a variance with the cause and the next control.”<br>
+  2. Flag an overrun. “Please flag an overrun as soon as a line moves more than 5% above plan.”<br>
+  3. Protect the bottom line. “We can protect the bottom line without cutting the client recovery team.”<br>
+  4. Justify the spend. “The board will ask you to justify the spend on contractor support.”<br>
+  5. Track a KPI. “Each Monday we track a KPI for on-time delivery and cost per order.”<br>
+  6. Close the gap. “A two-week vendor exit plan will help close the gap before quarter end.”</p>
+  <p><strong>M03 chunks y ejemplos:</strong><br>
+  1. Bottom line. “The bottom line is that the overrun protected service, not comfort.”<br>
+  2. Variance. “The variance is 12%, or $300,000 above the operating plan.”<br>
+  3. Overhead. “Most of the overhead increase came from the delayed vendor exit.”<br>
+  4. Return on investment. “The automation still shows a return on investment of 1.6 times over 24 months.”</p>
+  <p><strong>M03 contraste de tono (2 lecturas):</strong><br>
+  Vaga, rápida: “We spent a bit more than planned, but it was necessary.”<br>
+  Precisa, con pausa: “The variance is 12%… Driven by the delayed vendor exit, contractor fees added $180,000.”</p>
+  <p><strong>M04 brief completo (Helena Ward, 1 lectura; el alumno ya leyó en silencio):</strong><br>
+  “Operating spend closed at $2.80 million against a plan of $2.50 million. The variance is +$300,000, or 12%. Driven by a delayed exit from the legacy warehouse vendor, contractor fees added $180,000. That line is accounting for 60% of the overrun. Port delays then required overtime of $72,000, and client recovery travel added $48,000. Revenue finished 3% below plan, and on-time delivery fell from 96% to 91%, resulting in two service credits. The automation program still shows a return on investment of 1.6 times over 24 months. I need Daniel Cho to defend a variance, justify the spend, and show how Operations will close the gap without cutting the recovery team that protects the bottom line.”</p>
+  <p><strong>M06 preguntas del CFO (Helena Ward):</strong><br>
+  1. “Why is overhead 12% over plan?”<br>
+  2. “Why should we keep the automation spend if ROI slipped from 1.8x to 1.6x?”<br>
+  3. “What will you cut if revenue stays 3% below plan next quarter?”</p>
+
+  <h2>05 · Hoja imprimible de observación (Dimensiones · E0–E3 + NO · Apoyo A/B/C)</h2>
+  <table>
+    <thead><tr><th>Dimensión</th><th>E0</th><th>E1</th><th>E2</th><th>E3</th><th>NO</th><th>Apoyo A / B / C</th></tr></thead>
+    <tbody>
+      <tr><td>D1 Cifra y variación (12% / $300,000)</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td>A ☐ &nbsp; B ☐ &nbsp; C ☐</td></tr>
+      <tr><td>D2 Colocaciones de finanzas</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td>A ☐ &nbsp; B ☐ &nbsp; C ☐</td></tr>
+      <tr><td>D3 Participle clauses Driven by / accounting for / resulting in</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td>A ☐ &nbsp; B ☐ &nbsp; C ☐</td></tr>
+      <tr><td>D4 Chunks: bottom line, variance, overhead, ROI</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td>A ☐ &nbsp; B ☐ &nbsp; C ☐</td></tr>
+      <tr><td>D5 Defensa oral ante el CFO</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td>A ☐ &nbsp; B ☐ &nbsp; C ☐</td></tr>
+      <tr><td>D6 Control con dueño y fecha</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td>A ☐ &nbsp; B ☐ &nbsp; C ☐</td></tr>
+    </tbody>
+  </table>
+  <p class="subtle"><em>NO = no observado (distinto de E0). E0 oculta la cifra. E2 defiende con cifra, causa, un participio y un chunk. E3 responde las tres preguntas y cierra con dueño y fecha.</em></p>
 </article>
 
     </div>
@@ -516,9 +571,8 @@ body.teacher-on .teacher-note{display:block}
       </div>
     </form>
   </dialog>
-  <audio id="player" preload="none"></audio>
   <script>
-  const LESSON = {"store": "ld_be_u06_l01", "tabs": ["m1", "m2", "m3", "m4", "m5", "m6", "m7"], "vocab": [{"word": "defend a variance", "pos": "verb phrase", "ipa": "/dɪˈfend ə ˈveə.ri.əns/", "example": "In the finance review, defend a variance with the cause and the next control.", "meaning": "To explain why actual spend moved away from plan, using facts.", "wAudio": "audio/vocab_01_word.mp3", "eAudio": "audio/vocab_01_ex.mp3"}, {"word": "flag an overrun", "pos": "verb phrase", "ipa": "/flæɡ ən ˈəʊ.və.rʌn/", "example": "Please flag an overrun as soon as a line moves more than 5% above plan.", "meaning": "To raise a spend that is higher than the approved budget.", "wAudio": "audio/vocab_02_word.mp3", "eAudio": "audio/vocab_02_ex.mp3"}, {"word": "protect the bottom line", "pos": "verb phrase", "ipa": "/prəˈtekt ðə ˈbɒt.əm laɪn/", "example": "We can protect the bottom line without cutting the client recovery team.", "meaning": "To keep profit and cash healthy while still funding essential work.", "wAudio": "audio/vocab_03_word.mp3", "eAudio": "audio/vocab_03_ex.mp3"}, {"word": "justify the spend", "pos": "verb phrase", "ipa": "/ˈdʒʌs.tɪ.faɪ ðə spend/", "example": "The board will ask you to justify the spend on contractor support.", "meaning": "To show why a cost was necessary and what result it protected.", "wAudio": "audio/vocab_04_word.mp3", "eAudio": "audio/vocab_04_ex.mp3"}, {"word": "track a KPI", "pos": "verb phrase", "ipa": "/træk ə ˌkeɪ.piːˈaɪ/", "example": "Each Monday we track a KPI for on-time delivery and cost per order.", "meaning": "To follow a key performance number against a clear target.", "wAudio": "audio/vocab_05_word.mp3", "eAudio": "audio/vocab_05_ex.mp3"}, {"word": "close the gap", "pos": "verb phrase", "ipa": "/kləʊz ðə ɡæp/", "example": "A two-week vendor exit plan will help close the gap before quarter end.", "meaning": "To reduce the difference between the plan and the actual result.", "wAudio": "audio/vocab_06_word.mp3", "eAudio": "audio/vocab_06_ex.mp3"}], "chunks": [{"word": "Bottom line", "pos": "Profit focus", "ipa": "/ˈbɒt.əm laɪn/", "example": "The bottom line is that the overrun protected service, not comfort.", "meaning": "The profit result that finance will judge.", "wAudio": "audio/chunk_01_word.mp3", "eAudio": "audio/chunk_01_ex.mp3"}, {"word": "Variance", "pos": "Plan vs actual", "ipa": "/ˈveə.ri.əns/", "example": "The variance is 12%, or $300,000 above the operating plan.", "meaning": "The difference between the planned number and the actual number.", "wAudio": "audio/chunk_02_word.mp3", "eAudio": "audio/chunk_02_ex.mp3"}, {"word": "Overhead", "pos": "Support cost", "ipa": "/ˈəʊ.və.hed/", "example": "Most of the overhead increase came from the delayed vendor exit.", "meaning": "The support costs of running the business, not the direct product cost.", "wAudio": "audio/chunk_03_word.mp3", "eAudio": "audio/chunk_03_ex.mp3"}, {"word": "Return on investment (ROI)", "pos": "Payback", "ipa": "/rɪˈtɜːn ɒn ɪnˈvest.mənt/", "example": "The automation still shows a return on investment of 1.6 times over 24 months.", "meaning": "The value returned compared with the money invested.", "wAudio": "audio/chunk_04_word.mp3", "eAudio": "audio/chunk_04_ex.mp3"}], "cando": ["I can explain a 12% budget variance with clear numbers and causes.", "I can use participle clauses such as Driven by... and resulting in... to defend a spend.", "I can answer CFO questions and protect the investment without hiding the overrun."]};
+  const LESSON = {"store": "ld_be_u06_l01", "tabs": ["m1", "m2", "m3", "m4", "m5", "m6", "m7"], "vocab": [{"word": "defend a variance", "pos": "verb phrase", "ipa": "/dɪˈfend ə ˈveə.ri.əns/", "example": "In the finance review, defend a variance with the cause and the next control.", "meaning": "To explain why actual spend moved away from plan, using facts."}, {"word": "flag an overrun", "pos": "verb phrase", "ipa": "/flæɡ ən ˈəʊ.və.rʌn/", "example": "Please flag an overrun as soon as a line moves more than 5% above plan.", "meaning": "To raise a spend that is higher than the approved budget."}, {"word": "protect the bottom line", "pos": "verb phrase", "ipa": "/prəˈtekt ðə ˈbɒt.əm laɪn/", "example": "We can protect the bottom line without cutting the client recovery team.", "meaning": "To keep profit and cash healthy while still funding essential work."}, {"word": "justify the spend", "pos": "verb phrase", "ipa": "/ˈdʒʌs.tɪ.faɪ ðə spend/", "example": "The board will ask you to justify the spend on contractor support.", "meaning": "To show why a cost was necessary and what result it protected."}, {"word": "track a KPI", "pos": "verb phrase", "ipa": "/træk ə ˌkeɪ.piːˈaɪ/", "example": "Each Monday we track a KPI for on-time delivery and cost per order.", "meaning": "To follow a key performance number against a clear target."}, {"word": "close the gap", "pos": "verb phrase", "ipa": "/kləʊz ðə ɡæp/", "example": "A two-week vendor exit plan will help close the gap before quarter end.", "meaning": "To reduce the difference between the plan and the actual result."}], "chunks": [{"word": "Bottom line", "pos": "Profit focus", "ipa": "/ˈbɒt.əm laɪn/", "example": "The bottom line is that the overrun protected service, not comfort.", "meaning": "The profit result that finance will judge."}, {"word": "Variance", "pos": "Plan vs actual", "ipa": "/ˈveə.ri.əns/", "example": "The variance is 12%, or $300,000 above the operating plan.", "meaning": "The difference between the planned number and the actual number."}, {"word": "Overhead", "pos": "Support cost", "ipa": "/ˈəʊ.və.hed/", "example": "Most of the overhead increase came from the delayed vendor exit.", "meaning": "The support costs of running the business, not the direct product cost."}, {"word": "Return on investment (ROI)", "pos": "Payback", "ipa": "/rɪˈtɜːn ɒn ɪnˈvest.mənt/", "example": "The automation still shows a return on investment of 1.6 times over 24 months.", "meaning": "The value returned compared with the money invested."}], "cando": ["I can explain a 12% budget variance with clear numbers and causes.", "I can use participle clauses such as Driven by... and resulting in... to defend a spend.", "I can answer CFO questions and protect the investment without hiding the overrun."]};
 
 function pickLine(btn) {
   document.querySelectorAll('#m1 .react-btn').forEach((b) => b.classList.remove('selected'));
@@ -673,8 +727,6 @@ const STORE = LESSON.store;
 let teacher = false;
 let currentView = 'experience';
 let currentTab = 'm1';
-let activeAudioBtn = null;
-const player = document.getElementById('player');
 
 function persistStudentName(name) {
   const clean = (name || '').trim();
@@ -774,37 +826,8 @@ function unlockTeacher() {
   }
 }
 
-function stopAudio() {
-  player.pause();
-  if (activeAudioBtn) {
-    activeAudioBtn.classList.remove('playing');
-    activeAudioBtn = null;
-  }
-}
-function playStudioAudio(src, statusId, btn) {
-  stopAudio();
-  const status = document.getElementById(statusId);
-  if (btn) {
-    btn.classList.add('playing');
-    activeAudioBtn = btn;
-  }
-  player.src = src;
-  const fail = () => {
-    if (status) status.textContent = 'Studio audio queued';
-    if (btn) btn.classList.remove('playing');
-    if (activeAudioBtn === btn) activeAudioBtn = null;
-  };
-  player.onended = () => {
-    if (btn) btn.classList.remove('playing');
-    if (activeAudioBtn === btn) activeAudioBtn = null;
-  };
-  player.onerror = fail;
-  player.play().then(() => {
-    if (status) status.textContent = 'Playing studio audio';
-  }).catch(fail);
-}
 
-function renderFlipCards(items, gridId, statusId, isChunk) {
+function renderFlipCards(items, gridId, isChunk) {
   const grid = document.getElementById(gridId);
   grid.innerHTML = items.map((item, i) => `
     <article class="vocab-card" id="${gridId}-card-${i}">
@@ -817,10 +840,7 @@ function renderFlipCards(items, gridId, statusId, isChunk) {
           <span class="type">${item.pos}</span>
         </div>
         <p class="example">"${item.example}"</p>
-        <div class="audio-row">
-          <button type="button" class="audio-chip" onclick="playStudioAudio('${item.wAudio}','${statusId}', this)">▶ ${isChunk ? 'Expression' : 'Word'}</button>
-          <button type="button" class="audio-chip" onclick="playStudioAudio('${item.eAudio}','${statusId}', this)">▶ Example</button>
-        </div>
+        <p class="subtle">Your teacher will read this aloud.</p>
         <div class="btn-row">
           <button type="button" class="btn btn-outline" aria-pressed="false" onclick="turnCard('${gridId}', ${i}, this)">Turn the card</button>
         </div>
@@ -985,8 +1005,8 @@ document.querySelectorAll('.module-tab').forEach((tab) => {
 document.querySelectorAll('input[name^="rate"]').forEach((el) => el.addEventListener('change', persistExit));
 document.querySelectorAll('[data-explore]').forEach((el) => el.addEventListener('input', persistExplore));
 
-renderFlipCards(LESSON.vocab, 'vocabGrid', 'vocabAudioStatus', false);
-renderFlipCards(LESSON.chunks, 'chunksGrid', 'chunksAudioStatus', true);
+renderFlipCards(LESSON.vocab, 'vocabGrid', false);
+renderFlipCards(LESSON.chunks, 'chunksGrid', true);
 if (typeof initLesson === 'function') initLesson();
 restoreExit();
 restoreExplore();
