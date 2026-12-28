@@ -101,6 +101,13 @@
     .person div{padding:10px 12px;font-weight:700;color:var(--navy-900)}
     .listen-layout{display:grid;grid-template-columns:1fr;gap:16px;align-items:start;margin-bottom:16px}
     .audio-row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}
+    .dialogue-play{margin:10px 0 16px}
+    .dialogue-play h3{margin:0 0 8px}
+    .dialogue-block{background:#fff;border:1px solid var(--slate-200);border-radius:12px;padding:14px 16px;margin:8px 0 14px}
+    .dialogue-block h3{margin:0 0 10px;color:var(--navy-900)}
+    .dialogue-line{margin:0 0 8px;line-height:1.5;color:var(--slate-900)}
+    .dialogue-line:last-child{margin-bottom:0}
+    .dialogue-line strong{color:var(--navy-900)}
     .transcript-box{display:none;background:var(--slate-50);border:1px solid var(--slate-200);border-radius:12px;padding:16px;margin-top:16px}
     .transcript-box.open{display:block}
     .notice-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-bottom:16px}
@@ -421,17 +428,6 @@
       ['bf_u04_l03_vocab_10.mp3','Narrador','next week'],
       ['bf_u04_l03_vocab_11.mp3','Narrador','in person'],
       ['bf_u04_l03_vocab_12.mp3','Narrador','online'],
-      ['bf_u04_l03_03a_1.mp3','Fernanda Ríos','Hello, Lucía. Let\'s set up a meeting.'],
-      ['bf_u04_l03_03a_2.mp3','Lucía Herrera','Of course. Let me check my calendar.'],
-      ['bf_u04_l03_03a_3.mp3','Lucía Herrera','I\'m free on Tuesday, May 12, in the afternoon.'],
-      ['bf_u04_l03_03b_1.mp3','Fernanda Ríos','What about Tuesday at 10:00?'],
-      ['bf_u04_l03_03b_2.mp3','Lucía Herrera','Sorry, I\'m busy on Tuesday at 10:00. How about Tuesday at 3:00?'],
-      ['bf_u04_l03_03b_3.mp3','Fernanda Ríos','Yes, Tuesday at 3:00 works for me.'],
-      ['bf_u04_l03_03b_4.mp3','Lucía Herrera','Good. Let\'s meet in the meeting room.'],
-      ['bf_u04_l03_03c_1.mp3','Fernanda Ríos','Sorry, Lucía. I\'m busy on Tuesday at 3:00. I have a plant visit.'],
-      ['bf_u04_l03_03c_2.mp3','Lucía Herrera','Why don\'t we meet on Wednesday? Let\'s move it to Wednesday, May 13, at 10:00.'],
-      ['bf_u04_l03_03c_3.mp3','Fernanda Ríos','Wednesday at 10:00 works for me.'],
-      ['bf_u04_l03_03c_4.mp3','Lucía Herrera','Good. The meeting is on Wednesday, May 13, at 10:00, in the meeting room.'],
       ['bf_u04_l03_line_01.mp3','Fernanda Ríos','Let\'s set up a meeting.'],
       ['bf_u04_l03_line_02.mp3','Lucía Herrera','Let me check my calendar.'],
       ['bf_u04_l03_line_03.mp3','Fernanda Ríos','Yes, Tuesday at 3:00 works for me.'],
@@ -444,6 +440,52 @@
       ['bf_u04_l03_sf_02.mp3','Narrador','Let\'s meet on Tuesday.'],
       ['bf_u04_l03_sf_03.mp3','Narrador','That works for me.']
     ];
+
+    const dialogues = [
+      {
+        id: '03A',
+        file: 'bf_u04_l03_03a.mp3',
+        src: 'audio/bf_u04_l03_03a.mp3',
+        voices: 'Fernanda Ríos + Lucía Herrera',
+        lines: [
+          ['Fernanda', 'Hello, Lucía. Let\'s set up a meeting.'],
+          ['Lucía', 'Of course. Let me check my calendar. I\'m free on Tuesday, May 12, in the afternoon.']
+        ]
+      },
+      {
+        id: '03B',
+        file: 'bf_u04_l03_03b.mp3',
+        src: 'audio/bf_u04_l03_03b.mp3',
+        voices: 'Fernanda Ríos + Lucía Herrera',
+        lines: [
+          ['Fernanda', 'What about Tuesday at 10:00?'],
+          ['Lucía', 'Sorry, I\'m busy on Tuesday at 10:00. How about Tuesday at 3:00?'],
+          ['Fernanda', 'Yes, Tuesday at 3:00 works for me.'],
+          ['Lucía', 'Good. Let\'s meet in the meeting room.']
+        ]
+      },
+      {
+        id: '03C',
+        file: 'bf_u04_l03_03c.mp3',
+        src: 'audio/bf_u04_l03_03c.mp3',
+        voices: 'Fernanda Ríos + Lucía Herrera',
+        lines: [
+          ['Fernanda', 'Sorry, Lucía. I\'m busy on Tuesday at 3:00. I have a plant visit.'],
+          ['Lucía', 'Why don\'t we meet on Wednesday? Let\'s move it to Wednesday, May 13, at 10:00.'],
+          ['Fernanda', 'Wednesday at 10:00 works for me.'],
+          ['Lucía', 'Good. The meeting is on Wednesday, May 13, at 10:00, in the meeting room.']
+        ]
+      }
+    ];
+
+    function dialogueLinesHtml(lines) {
+      return lines.map(function (l) {
+        return '<p class="dialogue-line"><strong>' + l[0] + ':</strong> ' + l[1] + '</p>';
+      }).join('');
+    }
+    function dialogueBlockHtml(d, withTitle) {
+      return '<div class="dialogue-block">' + (withTitle ? '<h3>' + d.id + '</h3>' : '') + dialogueLinesHtml(d.lines) + '</div>';
+    }
 
     function teacherNote(id) { return '<div class="teacher-note">' + notes[id] + '</div>'; }
     function playBtn(src, label) { return '<button type="button" class="audio-btn" data-play="' + src + '">' + (label || 'Play') + '</button>'; }
@@ -513,21 +555,15 @@
     }
 
     function listeningView() {
-      const linesA = [['Fernanda','Hello, Lucía. Let\'s set up a meeting.','audio/bf_u04_l03_03a_1.mp3'],['Lucía','Of course. Let me check my calendar.','audio/bf_u04_l03_03a_2.mp3'],['Lucía','I\'m free on Tuesday, May 12, in the afternoon.','audio/bf_u04_l03_03a_3.mp3']];
-      const linesB = [['Fernanda','What about Tuesday at 10:00?','audio/bf_u04_l03_03b_1.mp3'],['Lucía','Sorry, I\'m busy on Tuesday at 10:00. How about Tuesday at 3:00?','audio/bf_u04_l03_03b_2.mp3'],['Fernanda','Yes, Tuesday at 3:00 works for me.','audio/bf_u04_l03_03b_3.mp3'],['Lucía','Good. Let\'s meet in the meeting room.','audio/bf_u04_l03_03b_4.mp3']];
-      const linesC = [['Fernanda','Sorry, Lucía. I\'m busy on Tuesday at 3:00. I have a plant visit.','audio/bf_u04_l03_03c_1.mp3'],['Lucía','Why don\'t we meet on Wednesday? Let\'s move it to Wednesday, May 13, at 10:00.','audio/bf_u04_l03_03c_2.mp3'],['Fernanda','Wednesday at 10:00 works for me.','audio/bf_u04_l03_03c_3.mp3'],['Lucía','Good. The meeting is on Wednesday, May 13, at 10:00, in the meeting room.','audio/bf_u04_l03_03c_4.mp3']];
-      function block(title, lines) {
-        return '<h3>' + title + '</h3><div class="audio-row">' + lines.map(function (l, i) { return playBtn(l[2], title + ' · ' + (i + 1)); }).join('') + '</div>';
-      }
       const qs = listenQs.map(function (q) {
         return '<div class="q-block"><div class="q-stem">' + q[0] + ' · ' + q[1] + ' <span class="fb" id="fb' + q[0] + '"></span></div><div class="choices-wrap">' + q[2].map(function (o) {
           return '<button type="button" class="choice-btn' + (listenAnswers[q[0]] === o ? ' selected' : '') + '" data-q="' + q[0] + '" data-val="' + o.replace(/'/g, '&#39;') + '">' + o + '</button>';
         }).join('') + '</div></div>';
       }).join('');
-      const trans = function (title, lines) {
-        return '<p><strong>' + title + '</strong></p>' + lines.map(function (l) { return '<p><strong>' + l[0] + ':</strong> ' + l[1] + '</p>'; }).join('');
-      };
-      return '<section class="section-card">' + teacherNote('m03') + '<div class="section-kicker">Module 03 · Listening</div><h2 class="section-title">The Follow-Up Call</h2><p class="section-lead">Listen to Lucía and Fernanda.</p><div class="listen-layout"><div class="people"><article class="person"><img src="img/lucia.jpg" alt="Lucía Herrera"><div>Lucía Herrera · Office coordinator</div></article><article class="person"><img src="img/fernanda.jpg" alt="Fernanda Ríos"><div>Fernanda Ríos · Client</div></article></div>' + calendarHtml({ busy: LUCIA_BUSY, alwaysShow: true, interactive: false }) + '</div>' + block('03A', linesA) + block('03B', linesB) + block('03C', linesC) + qs + '<div class="q-block"><div class="q-stem">Q8 · What is the day and date of the meeting? <span class="fb" id="fbQ8"></span></div><input class="text-input" id="q8Date" placeholder="day, date" value="' + (listenAnswers.Q8 || '') + '"></div><div class="q-block"><div class="q-stem">Q9 · What time is the meeting? <span class="fb" id="fbQ9"></span></div><input class="text-input" id="q9Time" placeholder="time" value="' + (listenAnswers.Q9 || '') + '"></div><div class="btn-row"><button type="button" class="btn btn-primary" id="submitListen">Submit</button></div><div class="transcript-box' + ((transcriptOpen || teacher) ? ' open' : '') + '" id="transcript"><h3>Transcript</h3>' + trans('03A', linesA) + trans('03B', linesB) + trans('03C', linesC) + '</div></section>';
+      const plays = dialogues.map(function (d) {
+        return '<div class="dialogue-play"><h3>' + d.id + '</h3><div class="audio-row">' + playBtn(d.src, 'Play ' + d.id) + '</div></div>';
+      }).join('');
+      return '<section class="section-card">' + teacherNote('m03') + '<div class="section-kicker">Module 03 · Listening</div><h2 class="section-title">The Follow-Up Call</h2><p class="section-lead">Listen to Lucía and Fernanda.</p><div class="listen-layout"><div class="people"><article class="person"><img src="img/lucia.jpg" alt="Lucía Herrera"><div>Lucía Herrera · Office coordinator</div></article><article class="person"><img src="img/fernanda.jpg" alt="Fernanda Ríos"><div>Fernanda Ríos · Client</div></article></div>' + calendarHtml({ busy: LUCIA_BUSY, alwaysShow: true, interactive: false }) + '</div>' + plays + qs + '<div class="q-block"><div class="q-stem">Q8 · What is the day and date of the meeting? <span class="fb" id="fbQ8"></span></div><input class="text-input" id="q8Date" placeholder="day, date" value="' + (listenAnswers.Q8 || '') + '"></div><div class="q-block"><div class="q-stem">Q9 · What time is the meeting? <span class="fb" id="fbQ9"></span></div><input class="text-input" id="q9Time" placeholder="time" value="' + (listenAnswers.Q9 || '') + '"></div><div class="btn-row"><button type="button" class="btn btn-primary" id="submitListen">Submit</button></div><div class="transcript-box' + ((transcriptOpen || teacher) ? ' open' : '') + '" id="transcript"><h3>Transcript</h3>' + dialogues.map(function (d) { return dialogueBlockHtml(d, true); }).join('') + '</div></section>';
     }
 
     function formulasView() {
@@ -586,8 +622,13 @@
     }
 
     function portalView() {
-      const rows = audioRows.map(function (r) {
+      function audioRow(r) {
         return '<tr><td><code>' + r[0] + '</code></td><td>' + r[1] + '</td><td>' + r[2] + '</td></tr>';
+      }
+      const vocabRows = audioRows.slice(0, 12).map(audioRow).join('');
+      const laterRows = audioRows.slice(12).map(audioRow).join('');
+      const dialogueRows = dialogues.map(function (d) {
+        return '<tr><td><code>' + d.file + '</code></td><td>' + d.voices + '</td><td>' + dialogueLinesHtml(d.lines) + '</td></tr>';
       }).join('');
       const reuse = [
         ['V1','bf_u04_l03_vocab_02.mp3','Narrador','afternoon'],
@@ -603,7 +644,7 @@
       ].map(function (r) {
         return '<tr><td>' + r[0] + '</td><td><code>' + r[1] + '</code></td><td>' + r[2] + '</td><td>' + r[3] + '</td></tr>';
       }).join('');
-      return '<article class="section-card teacher-doc"><div class="section-kicker">Business Foundations · BF-U04 · L03</div><h2 class="section-title">Let\'s Meet on Tuesday · Teacher\'s Portal</h2><button type="button" class="btn btn-outline no-print" onclick="print()">Print lesson plan</button><h3>Planeación didáctica · La cita del martes</h3><p>Después de la comida de negocios, Lucía y Fernanda fijan la reunión de seguimiento. Fernanda propone el martes a las 10:00, pero Lucía está ocupada. Acuerdan el martes a las 3:00. Luego surge un conflicto y mueven la reunión al miércoles 13 de mayo a las 10:00, en la sala de juntas. Meta oral: proponer una cita, revisar el calendario, aceptar o cambiar el día y la hora, y registrar la cita con día, fecha, hora y lugar.</p><p><strong>Reparación fosilizada, solo guía:</strong> “Let\'s to meet” → Let\'s meet · “Why we don\'t meet?” → Why don\'t we meet? · “What about meet on Tuesday?” → What about Tuesday? · “in Tuesday” → on Tuesday · “I am busy in the Tuesday” → I\'m busy on Tuesday. · “How about to meet on Wednesday?” → How about Wednesday?</p><p><strong>No explicar:</strong> set up ni move como phrasal verbs. Son chunks fijos. No abrir el futuro ni el Present Continuous de planes. La fecha es un bloque; no enseñar meses ni ordinales como sistema. <strong>No evaluar:</strong> datos de contacto, deletreo, teléfono (L04), some/any, pasado, comparativos. <strong>Speaking:</strong> tablero semanal vivo con bloqueos y conflictos repentinos. No usar tarjetas de rol.</p><p><strong>Registro:</strong> día, fecha, hora y lugar, derivados del calendario fuente.</p><p><strong>Escala:</strong> NO / E0 / E1 / E2 / E3. A/B/C de apoyo, aparte.</p><h3>Ejemplos Flip Cards (solo docente)</h3><p>appointment — This is an appointment. · afternoon — Tuesday afternoon. · tomorrow — See you tomorrow. · video call — a video call · noon — at noon · lobby — in the lobby · supplier — the supplier · plant — a plant visit · evening — in the evening · next week — next week · in person — in person · online — online.</p><h3>04 · Guion de audios</h3><p><strong>Conteo exacto cerrado:</strong> 44 líneas · <strong>34 archivos MP3 únicos</strong>. Las 10 líneas de Listen and sort reutilizan el MP3 de vocabulario. Israel produce los MP3. Cero TTS del navegador.</p><table class="audio-table"><thead><tr><th>Archivo MP3</th><th>Voz / Personaje</th><th>Línea literal exacta</th></tr></thead><tbody>' + rows + '</tbody></table><p><strong>Listen and sort · 10 líneas reutilizadas</strong></p><table class="audio-table"><thead><tr><th>#</th><th>Archivo MP3</th><th>Voz</th><th>Línea</th></tr></thead><tbody>' + reuse + '</tbody></table><h3>Claves</h3><p>Listening: Tuesday · 10:00 · No, she isn\'t. · Tuesday at 3:00 · Yes, she does. · a plant visit · in the meeting room · Wednesday, May 13 · 10:00.</p><p>Explore: appointment · afternoon · video call · lobby · supplier · plant · Let\'s set up a meeting. · What about Tuesday at 10:00? · How about Tuesday at 3:00? · Why don\'t we meet on Wednesday? · Let me check my calendar. · Tuesday at 3:00 works for me. · Let\'s move it to Wednesday, May 13, at 10:00. · Friday at 3:00 works for me. · Tuesday, May 12 · Yes, she is. · No, she isn\'t. · Wednesday, May 13 · 10:00 · meeting room · How about Monday at 10:00?</p><p>Exit Ticket: Friday, May 15, at 10:00, meeting room.</p><h3>Rúbrica</h3><table class="grammar-table"><thead><tr><th>Dimensión</th><th>E0</th><th>E1</th><th>E2</th><th>E3</th><th>NO</th></tr></thead><tbody><tr><td>Proponer la cita</td><td>No propone</td><td>Imita una sugerencia o usa to después de Let\'s</td><td>Propone con Let\'s…, What about…?, How about…? o Why don\'t we…?</td><td>Usa dos sugerencias distintas según la situación</td><td>Sin oportunidad</td></tr><tr><td>Revisar el calendario</td><td>No revisa</td><td>Dice libre u ocupado sin mirar la fuente</td><td>Dice Let me check my calendar y la disponibilidad correcta</td><td>Compara dos espacios y elige el libre</td><td>Sin oportunidad</td></tr><tr><td>Aceptar o cambiar</td><td>No responde</td><td>Acepta un espacio ocupado o no cambia</td><td>Acepta con works for me o cambia con move it to… / una sugerencia a un espacio libre</td><td>Responde también al conflicto repentino</td><td>Sin oportunidad</td></tr><tr><td>Confirmar y registrar</td><td>No confirma</td><td>Omite día, fecha, hora o lugar</td><td>Confirma y registra día, fecha, hora y lugar de la fuente</td><td>Confirma la cita completa con la fecha como bloque</td><td>Sin oportunidad</td></tr></tbody></table><p>Nombre __________________ Apoyos A/B/C __________ Nivel ___ Próximo paso ______________</p></article>';
+      return '<article class="section-card teacher-doc"><div class="section-kicker">Business Foundations · BF-U04 · L03</div><h2 class="section-title">Let\'s Meet on Tuesday · Teacher\'s Portal</h2><button type="button" class="btn btn-outline no-print" onclick="print()">Print lesson plan</button><h3>Planeación didáctica · La cita del martes</h3><p>Después de la comida de negocios, Lucía y Fernanda fijan la reunión de seguimiento. Fernanda propone el martes a las 10:00, pero Lucía está ocupada. Acuerdan el martes a las 3:00. Luego surge un conflicto y mueven la reunión al miércoles 13 de mayo a las 10:00, en la sala de juntas. Meta oral: proponer una cita, revisar el calendario, aceptar o cambiar el día y la hora, y registrar la cita con día, fecha, hora y lugar.</p><p><strong>Reparación fosilizada, solo guía:</strong> “Let\'s to meet” → Let\'s meet · “Why we don\'t meet?” → Why don\'t we meet? · “What about meet on Tuesday?” → What about Tuesday? · “in Tuesday” → on Tuesday · “I am busy in the Tuesday” → I\'m busy on Tuesday. · “How about to meet on Wednesday?” → How about Wednesday?</p><p><strong>No explicar:</strong> set up ni move como phrasal verbs. Son chunks fijos. No abrir el futuro ni el Present Continuous de planes. La fecha es un bloque; no enseñar meses ni ordinales como sistema. <strong>No evaluar:</strong> datos de contacto, deletreo, teléfono (L04), some/any, pasado, comparativos. <strong>Speaking:</strong> tablero semanal vivo con bloqueos y conflictos repentinos. No usar tarjetas de rol.</p><p><strong>Registro:</strong> día, fecha, hora y lugar, derivados del calendario fuente.</p><p><strong>Escala:</strong> NO / E0 / E1 / E2 / E3. A/B/C de apoyo, aparte.</p><h3>Ejemplos Flip Cards (solo docente)</h3><p>appointment — This is an appointment. · afternoon — Tuesday afternoon. · tomorrow — See you tomorrow. · video call — a video call · noon — at noon · lobby — in the lobby · supplier — the supplier · plant — a plant visit · evening — in the evening · next week — next week · in person — in person · online — online.</p><h3>04 · Guion de audios</h3><p><strong>Conteo exacto cerrado:</strong> <strong>26 archivos MP3 únicos</strong>. 12 vocab + 3 diálogos continuos + 4 line + 4 echo + 3 sound focus = 26. Cada diálogo de Listening es un solo MP3, con Fernanda y Lucía juntas. Las 10 líneas de Listen and sort reutilizan el MP3 de vocabulario. Israel produce los MP3. Cero TTS del navegador.</p><table class="audio-table"><thead><tr><th>Archivo MP3</th><th>Voz / Personaje</th><th>Línea literal exacta</th></tr></thead><tbody>' + vocabRows + '</tbody></table><p><strong>Listening · un MP3 por diálogo</strong></p><table class="audio-table"><thead><tr><th>Archivo MP3</th><th>Voces</th><th>Diálogo literal</th></tr></thead><tbody>' + dialogueRows + '</tbody></table><table class="audio-table"><thead><tr><th>Archivo MP3</th><th>Voz / Personaje</th><th>Línea literal exacta</th></tr></thead><tbody>' + laterRows + '</tbody></table><p><strong>Listen and sort · 10 líneas reutilizadas</strong></p><table class="audio-table"><thead><tr><th>#</th><th>Archivo MP3</th><th>Voz</th><th>Línea</th></tr></thead><tbody>' + reuse + '</tbody></table><h3>Claves</h3><p>Listening: Tuesday · 10:00 · No, she isn\'t. · Tuesday at 3:00 · Yes, she does. · a plant visit · in the meeting room · Wednesday, May 13 · 10:00.</p><p>Explore: appointment · afternoon · video call · lobby · supplier · plant · Let\'s set up a meeting. · What about Tuesday at 10:00? · How about Tuesday at 3:00? · Why don\'t we meet on Wednesday? · Let me check my calendar. · Tuesday at 3:00 works for me. · Let\'s move it to Wednesday, May 13, at 10:00. · Friday at 3:00 works for me. · Tuesday, May 12 · Yes, she is. · No, she isn\'t. · Wednesday, May 13 · 10:00 · meeting room · How about Monday at 10:00?</p><p>Exit Ticket: Friday, May 15, at 10:00, meeting room.</p><h3>Rúbrica</h3><table class="grammar-table"><thead><tr><th>Dimensión</th><th>E0</th><th>E1</th><th>E2</th><th>E3</th><th>NO</th></tr></thead><tbody><tr><td>Proponer la cita</td><td>No propone</td><td>Imita una sugerencia o usa to después de Let\'s</td><td>Propone con Let\'s…, What about…?, How about…? o Why don\'t we…?</td><td>Usa dos sugerencias distintas según la situación</td><td>Sin oportunidad</td></tr><tr><td>Revisar el calendario</td><td>No revisa</td><td>Dice libre u ocupado sin mirar la fuente</td><td>Dice Let me check my calendar y la disponibilidad correcta</td><td>Compara dos espacios y elige el libre</td><td>Sin oportunidad</td></tr><tr><td>Aceptar o cambiar</td><td>No responde</td><td>Acepta un espacio ocupado o no cambia</td><td>Acepta con works for me o cambia con move it to… / una sugerencia a un espacio libre</td><td>Responde también al conflicto repentino</td><td>Sin oportunidad</td></tr><tr><td>Confirmar y registrar</td><td>No confirma</td><td>Omite día, fecha, hora o lugar</td><td>Confirma y registra día, fecha, hora y lugar de la fuente</td><td>Confirma la cita completa con la fecha como bloque</td><td>Sin oportunidad</td></tr></tbody></table><p>Nombre __________________ Apoyos A/B/C __________ Nivel ___ Próximo paso ______________</p></article>';
     }
 
     function renderNav() {

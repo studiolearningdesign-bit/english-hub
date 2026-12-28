@@ -31,6 +31,8 @@
     th { background:var(--navy-800); color:#fff; font-weight:700; }
     a { color:var(--teal-800); }
     code { font-family:'IBM Plex Mono',monospace; font-size:.92em; }
+    .dialogue-line { margin:0 0 6px; line-height:1.45; }
+    .dialogue-line:last-child { margin-bottom:0; }
     @media print {
       body:not(.auth-unlocked) #teacherContent, #teacherGate, .print-btn { display:none !important; }
       body.auth-unlocked #teacherContent { display:block !important; padding:0; }
@@ -75,7 +77,7 @@
     <p>Explore: appointment · afternoon · video call · lobby · supplier · plant · Let's set up a meeting. · What about Tuesday at 10:00? · How about Tuesday at 3:00? · Why don't we meet on Wednesday? · Let me check my calendar. · Tuesday at 3:00 works for me. · Let's move it to Wednesday, May 13, at 10:00. · Friday at 3:00 works for me. · Tuesday, May 12 · Yes, she is. · No, she isn't. · Wednesday, May 13 · 10:00 · meeting room · How about Monday at 10:00?</p>
     <h2>04 · Ejemplos Flip Cards (solo docente) y guion de audios</h2>
     <p><strong>Flip Cards, ejemplo solo docente:</strong> appointment — This is an appointment. · afternoon — Tuesday afternoon. · tomorrow — See you tomorrow. · video call — a video call. · noon — at noon. · lobby — in the lobby. Mapa: supplier · plant · evening · next week · in person · online.</p>
-    <p><strong>Conteo exacto cerrado:</strong> 44 líneas · <strong>34 archivos MP3 únicos</strong> en <code>Business-Foundations/u04/lets-meet-on-tuesday/audio/</code>. 12 vocab + 11 listening + 4 line + 4 echo + 3 sound focus = 34. Las 10 líneas de Listen and sort reutilizan el MP3 de vocabulario. Cada fila indica archivo, voz asignada y línea literal.</p>
+    <p><strong>Conteo exacto cerrado:</strong> <strong>26 archivos MP3 únicos</strong> en <code>Business-Foundations/u04/lets-meet-on-tuesday/audio/</code>. 12 vocab + 3 diálogos continuos + 4 line + 4 echo + 3 sound focus = 26. Cada diálogo de Listening es un solo MP3, con Fernanda y Lucía juntas. Las 10 líneas de Listen and sort reutilizan el MP3 de vocabulario.</p>
     <table>
       <thead><tr><th>Archivo MP3</th><th>Voz / Personaje</th><th>Línea literal exacta</th></tr></thead>
       <tbody>
@@ -91,17 +93,45 @@
         <tr><td><code>bf_u04_l03_vocab_10.mp3</code></td><td>Narrador</td><td>next week</td></tr>
         <tr><td><code>bf_u04_l03_vocab_11.mp3</code></td><td>Narrador</td><td>in person</td></tr>
         <tr><td><code>bf_u04_l03_vocab_12.mp3</code></td><td>Narrador</td><td>online</td></tr>
-        <tr><td><code>bf_u04_l03_03a_1.mp3</code></td><td>Fernanda Ríos · mujer, inglés mexicano claro, distinto de Lucía</td><td>Hello, Lucía. Let's set up a meeting.</td></tr>
-        <tr><td><code>bf_u04_l03_03a_2.mp3</code></td><td>Lucía Herrera · mujer, inglés mexicano claro</td><td>Of course. Let me check my calendar.</td></tr>
-        <tr><td><code>bf_u04_l03_03a_3.mp3</code></td><td>Lucía Herrera · mujer, inglés mexicano claro</td><td>I'm free on Tuesday, May 12, in the afternoon.</td></tr>
-        <tr><td><code>bf_u04_l03_03b_1.mp3</code></td><td>Fernanda Ríos · mujer, inglés mexicano claro, distinto de Lucía</td><td>What about Tuesday at 10:00?</td></tr>
-        <tr><td><code>bf_u04_l03_03b_2.mp3</code></td><td>Lucía Herrera · mujer, inglés mexicano claro</td><td>Sorry, I'm busy on Tuesday at 10:00. How about Tuesday at 3:00?</td></tr>
-        <tr><td><code>bf_u04_l03_03b_3.mp3</code></td><td>Fernanda Ríos · mujer, inglés mexicano claro, distinto de Lucía</td><td>Yes, Tuesday at 3:00 works for me.</td></tr>
-        <tr><td><code>bf_u04_l03_03b_4.mp3</code></td><td>Lucía Herrera · mujer, inglés mexicano claro</td><td>Good. Let's meet in the meeting room.</td></tr>
-        <tr><td><code>bf_u04_l03_03c_1.mp3</code></td><td>Fernanda Ríos · mujer, inglés mexicano claro, distinto de Lucía</td><td>Sorry, Lucía. I'm busy on Tuesday at 3:00. I have a plant visit.</td></tr>
-        <tr><td><code>bf_u04_l03_03c_2.mp3</code></td><td>Lucía Herrera · mujer, inglés mexicano claro</td><td>Why don't we meet on Wednesday? Let's move it to Wednesday, May 13, at 10:00.</td></tr>
-        <tr><td><code>bf_u04_l03_03c_3.mp3</code></td><td>Fernanda Ríos · mujer, inglés mexicano claro, distinto de Lucía</td><td>Wednesday at 10:00 works for me.</td></tr>
-        <tr><td><code>bf_u04_l03_03c_4.mp3</code></td><td>Lucía Herrera · mujer, inglés mexicano claro</td><td>Good. The meeting is on Wednesday, May 13, at 10:00, in the meeting room.</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Listening · un MP3 por diálogo</strong></p>
+    <table>
+      <thead><tr><th>Archivo MP3</th><th>Voces</th><th>Diálogo literal</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><code>bf_u04_l03_03a.mp3</code></td>
+          <td>Fernanda Ríos + Lucía Herrera</td>
+          <td>
+            <p class="dialogue-line"><strong>Fernanda:</strong> Hello, Lucía. Let's set up a meeting.</p>
+            <p class="dialogue-line"><strong>Lucía:</strong> Of course. Let me check my calendar. I'm free on Tuesday, May 12, in the afternoon.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><code>bf_u04_l03_03b.mp3</code></td>
+          <td>Fernanda Ríos + Lucía Herrera</td>
+          <td>
+            <p class="dialogue-line"><strong>Fernanda:</strong> What about Tuesday at 10:00?</p>
+            <p class="dialogue-line"><strong>Lucía:</strong> Sorry, I'm busy on Tuesday at 10:00. How about Tuesday at 3:00?</p>
+            <p class="dialogue-line"><strong>Fernanda:</strong> Yes, Tuesday at 3:00 works for me.</p>
+            <p class="dialogue-line"><strong>Lucía:</strong> Good. Let's meet in the meeting room.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><code>bf_u04_l03_03c.mp3</code></td>
+          <td>Fernanda Ríos + Lucía Herrera</td>
+          <td>
+            <p class="dialogue-line"><strong>Fernanda:</strong> Sorry, Lucía. I'm busy on Tuesday at 3:00. I have a plant visit.</p>
+            <p class="dialogue-line"><strong>Lucía:</strong> Why don't we meet on Wednesday? Let's move it to Wednesday, May 13, at 10:00.</p>
+            <p class="dialogue-line"><strong>Fernanda:</strong> Wednesday at 10:00 works for me.</p>
+            <p class="dialogue-line"><strong>Lucía:</strong> Good. The meeting is on Wednesday, May 13, at 10:00, in the meeting room.</p>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <table>
+      <thead><tr><th>Archivo MP3</th><th>Voz / Personaje</th><th>Línea literal exacta</th></tr></thead>
+      <tbody>
         <tr><td><code>bf_u04_l03_line_01.mp3</code></td><td>Fernanda Ríos · mujer, inglés mexicano claro, distinto de Lucía</td><td>Let's set up a meeting.</td></tr>
         <tr><td><code>bf_u04_l03_line_02.mp3</code></td><td>Lucía Herrera · mujer, inglés mexicano claro</td><td>Let me check my calendar.</td></tr>
         <tr><td><code>bf_u04_l03_line_03.mp3</code></td><td>Fernanda Ríos · mujer, inglés mexicano claro, distinto de Lucía</td><td>Yes, Tuesday at 3:00 works for me.</td></tr>
@@ -115,7 +145,7 @@
         <tr><td><code>bf_u04_l03_sf_03.mp3</code></td><td>Narrador · voz neutra</td><td>That works for me.</td></tr>
       </tbody>
     </table>
-    <p><strong>Listen and sort · 10 líneas reutilizadas (cuentan en las 44, no suman archivos nuevos)</strong></p>
+    <p><strong>Listen and sort · 10 líneas reutilizadas (no suman archivos nuevos)</strong></p>
     <table>
       <thead><tr><th>#</th><th>Archivo MP3</th><th>Voz</th><th>Línea literal exacta</th></tr></thead>
       <tbody>
