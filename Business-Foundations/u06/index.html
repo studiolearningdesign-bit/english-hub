@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BF-U06 · Quantities, Past Reports &amp; Incident Logs | English Hub · L&amp;D Studio</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="../../assets/favicon.png">
+  <style>
+    @font-face { font-family: 'Plus Jakarta Sans'; src: url('fonts/PlusJakartaSans-Variable.ttf') format('truetype'); font-weight: 100 800; font-display: swap; }
+    @font-face { font-family: 'IBM Plex Mono'; src: url('fonts/IBMPlexMono-Regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+    @font-face { font-family: 'IBM Plex Mono'; src: url('fonts/IBMPlexMono-SemiBold.ttf') format('truetype'); font-weight: 600 700; font-display: swap; }
+    :root {
+      --navy-950: #071527; --navy-900: #001F54; --navy-700: #133E68;
+      --teal-800: #0F766E; --teal-700: #007A87; --teal-300: #4DD0E1; --teal-50: #F0FDFA;
+      --gold-500: #D4A843; --gold-400: #E5A922; --gold-border: rgba(212, 168, 67, 0.35);
+      --white: #FFFFFF; --slate-50: #F8FAFC; --slate-100: #F1F5F9; --slate-200: #E2E8F0; --slate-300: #CBD5E1; --slate-500: #64748B; --slate-600: #475569; --slate-900: #0A192F;
+      --radius-sm: 8px; --radius-md: 12px; --radius-lg: 18px; --radius-full: 9999px;
+      --shadow-sm: 0 2px 6px rgba(10, 25, 47, 0.05); --shadow-md: 0 10px 26px -6px rgba(10, 25, 47, 0.09);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { max-width: 100%; overflow-x: hidden; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: var(--slate-50); color: var(--slate-900); line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; }
+    img { max-width: 100%; display: block; }
+    .font-mono { font-family: 'IBM Plex Mono', monospace; }
+    .svg-ico { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+    .site-header { background: var(--navy-950); border-bottom: 1px solid rgba(212, 168, 67, 0.25); color: var(--white); position: sticky; top: 0; z-index: 100; }
+    .header-inner { max-width: 1120px; margin: 0 auto; padding: 0 24px; height: 68px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .brand-lockup { display: inline-flex; align-items: center; gap: 14px; text-decoration: none; color: inherit; }
+    .brand-logo-wrap { display: inline-flex; align-items: center; height: 46px; overflow: hidden; }
+    .brand-logo-white { height: 84px; width: auto; object-fit: contain; margin: -19px 0; display: block; }
+    .brand-divider { width: 1px; height: 20px; background: rgba(255, 255, 255, 0.18); }
+    .brand-course-label { font-size: 13px; font-weight: 600; color: var(--slate-200); }
+    .header-link { color: var(--slate-200); text-decoration: none; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
+    .page-container { max-width: 1120px; width: 100%; margin: 0 auto; padding: 28px 24px 64px; flex: 1; }
+    .hero-banner {
+      border-radius: var(--radius-lg); padding: 36px 40px; margin-bottom: 24px; color: var(--white);
+      background: linear-gradient(125deg, rgba(7, 21, 39, 0.9) 0%, rgba(0, 31, 84, 0.78) 60%, rgba(19, 62, 104, 0.65) 100%), url('hero-u06.jpg') center/cover no-repeat;
+      border: 1px solid rgba(212, 168, 67, 0.28); box-shadow: var(--shadow-md);
+    }
+    .hero-kicker { font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal-300); margin-bottom: 8px; }
+    .hero-title { font-size: clamp(1.75rem, 3.2vw, 2.35rem); font-weight: 800; line-height: 1.15; margin-bottom: 8px; }
+    .hero-title span { color: var(--gold-500); }
+    .hero-subtitle { font-size: 0.96rem; color: var(--slate-200); max-width: 62ch; }
+    .lesson-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .lesson-card { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-lg); overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow-sm); }
+    .card-top { height: 140px; background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-700) 100%); background-size: cover; background-position: center; position: relative; display: flex; align-items: flex-end; justify-content: space-between; padding: 14px; }
+    .card-top::before { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7,21,39,0.2) 0%, rgba(7,21,39,0.72) 100%); }
+    .card-top > * { position: relative; z-index: 1; }
+    .code-tag { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; font-weight: 700; color: var(--white); background: rgba(7,21,39,0.7); border: 1px solid rgba(255,255,255,0.22); padding: 3px 9px; border-radius: var(--radius-full); }
+    .status-tag { font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; font-weight: 700; padding: 3px 9px; border-radius: var(--radius-full); text-transform: uppercase; }
+    .status-ready { background: var(--teal-50); color: var(--teal-800); border: 1px solid rgba(15,118,110,0.3); }
+    .card-body { padding: 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .card-title { font-size: 1.08rem; font-weight: 800; color: var(--navy-900); line-height: 1.3; }
+    .card-desc { font-size: 0.87rem; color: var(--slate-600); flex: 1; }
+    .card-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-family: inherit; font-size: 0.83rem; font-weight: 700; padding: 9px 14px; border-radius: var(--radius-sm); border: 1px solid transparent; text-decoration: none; cursor: pointer; }
+    .btn-primary { background: var(--navy-900); color: var(--white); flex: 1; }
+    .btn-primary:hover { background: var(--teal-700); }
+    .btn-outline { background: var(--white); color: var(--navy-900); border-color: var(--slate-300); }
+    .studio-footer { background: var(--navy-950); border-top: 1px solid rgba(212, 168, 67, 0.28); color: var(--slate-200); padding: 22px 24px; font-size: 0.82rem; }
+    .footer-inner { max-width: 1120px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    @media (max-width: 720px) {
+      .header-inner { height: auto; padding: 12px 16px; flex-wrap: wrap; }
+      .hero-banner { padding: 28px 22px; }
+      .brand-course-label, .brand-divider { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../../business-foundations_workspace.html" class="brand-lockup" id="backBrand">
+        <span class="brand-logo-wrap"><img src="../../assets/logo-white-lockup.webp" alt="L&amp;D Studio" class="brand-logo-white"></span>
+        <span class="brand-divider"></span>
+        <span class="brand-course-label">Business Foundations · BF-U06</span>
+      </a>
+      <a href="../../business-foundations_workspace.html" class="header-link" id="backLink">
+        <svg class="svg-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+        Back to Workspace
+      </a>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <section class="hero-banner">
+      <div class="hero-kicker">Stage 2 · A2.1 · BF-U06</div>
+      <h1 class="hero-title">Quantities, Past Reports &amp; <span>Incident Logs</span></h1>
+      <p class="hero-subtitle">NorteBajío Logística · Celaya Office · The supply room is short, and the team needs a clear report of yesterday and the afternoon outage.</p>
+    </section>
+
+    <section class="lesson-grid">
+      <article class="lesson-card">
+        <div class="card-top" style="background-image:url('card-l01.jpg');">
+          <span class="code-tag">BF-U06-L01</span>
+          <span class="status-tag status-ready">Ready</span>
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">The Supply Room Shortage</h2>
+          <p class="card-desc">Check office stock, say what is there and what is missing, and place a basic supply order.</p>
+          <div class="card-actions">
+            <a href="./the-supply-room-shortage/index.html" class="btn btn-primary" id="l01exp">Experience</a>
+            <a href="./the-supply-room-shortage/index.html#explore" class="btn btn-outline" id="l01expl">Explore</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="lesson-card">
+        <div class="card-top" style="background-image:url('card-l02.jpg');">
+          <span class="code-tag">BF-U06-L02</span>
+          <span class="status-tag status-ready">Ready</span>
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">Where Was the Team Yesterday?</h2>
+          <p class="card-desc">Report where the team was, what was in the rooms, and point to items from yesterday.</p>
+          <div class="card-actions">
+            <a href="./where-was-the-team-yesterday/index.html" class="btn btn-primary" id="l02exp">Experience</a>
+            <a href="./where-was-the-team-yesterday/index.html#explore" class="btn btn-outline" id="l02expl">Explore</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="lesson-card">
+        <div class="card-top" style="background-image:url('card-l03.jpg');">
+          <span class="code-tag">BF-U06-L03</span>
+          <span class="status-tag status-ready">Ready</span>
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">The System Outage Log</h2>
+          <p class="card-desc">Rebuild yesterday’s system outage step by step and ask what the team checked.</p>
+          <div class="card-actions">
+            <a href="./the-system-outage-log/index.html" class="btn btn-primary" id="l03exp">Experience</a>
+            <a href="./the-system-outage-log/index.html#explore" class="btn btn-outline" id="l03expl">Explore</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="lesson-card">
+        <div class="card-top" style="background-image:url('card-l04.jpg');">
+          <span class="code-tag">BF-U06-L04</span>
+          <span class="status-tag status-ready">Ready</span>
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">The Business Trip Debrief</h2>
+          <p class="card-desc">Tell the client visit in order, explain causes, and say what the team could resolve.</p>
+          <div class="card-actions">
+            <a href="./the-business-trip-debrief/index.html" class="btn btn-primary" id="l04exp">Experience</a>
+            <a href="./the-business-trip-debrief/index.html#explore" class="btn btn-outline" id="l04expl">Explore</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="lesson-card">
+        <div class="card-top" style="background-image:url('card-case.jpg');">
+          <span class="code-tag">BF-U06-CASE</span>
+          <span class="status-tag status-ready">Ready</span>
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">The Incident Report</h2>
+          <p class="card-desc">Audit the incident log, rebuild the timeline, and deliver an oral briefing and a written memo.</p>
+          <div class="card-actions">
+            <a href="./case-studio-the-incident-report/index.html" class="btn btn-primary" id="caseexp">Experience</a>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="studio-footer">
+    <div class="footer-inner">
+      <span>Educate • Design • Grow · English Hub · Quantities, Past Reports &amp; Incident Logs (Business Foundations)</span>
+      <span class="font-mono">BF-U06 · Workplace Foundations</span>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var params = new URLSearchParams(location.search);
+      var name = (params.get('name') || '').trim().slice(0, 28);
+      var explore = params.get('mode') === 'explore';
+      var q = name ? '?name=' + encodeURIComponent(name) : '';
+      document.getElementById('l01exp').href = './the-supply-room-shortage/index.html' + q;
+      document.getElementById('l01expl').href = './the-supply-room-shortage/index.html' + q + '#explore';
+      document.getElementById('l02exp').href = './where-was-the-team-yesterday/index.html' + q;
+      document.getElementById('l02expl').href = './where-was-the-team-yesterday/index.html' + q + '#explore';
+      document.getElementById('l03exp').href = './the-system-outage-log/index.html' + q;
+      document.getElementById('l03expl').href = './the-system-outage-log/index.html' + q + '#explore';
+      document.getElementById('l04exp').href = './the-business-trip-debrief/index.html' + q;
+      document.getElementById('l04expl').href = './the-business-trip-debrief/index.html' + q + '#explore';
+      document.getElementById('caseexp').href = './case-studio-the-incident-report/index.html' + q;
+      var back = '../../business-foundations_workspace.html' + (name ? '?name=' + encodeURIComponent(name) : '') + (explore ? (name ? '&' : '?') + 'mode=explore' : '');
+      document.getElementById('backBrand').href = back;
+      document.getElementById('backLink').href = back;
+      if (explore) {
+        document.getElementById('l01exp').href = document.getElementById('l01expl').href;
+        document.getElementById('l02exp').href = document.getElementById('l02expl').href;
+        document.getElementById('l03exp').href = document.getElementById('l03expl').href;
+        document.getElementById('l04exp').href = document.getElementById('l04expl').href;
+      }
+    })();
+  </script>
+</body>
+</html>

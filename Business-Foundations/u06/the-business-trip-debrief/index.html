@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BF-U06-L04 · The Business Trip Debrief | English Hub · L&amp;D Studio</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="../../../assets/favicon.png">
+  <style>
+    @font-face { font-family: 'Plus Jakarta Sans'; src: url('../fonts/PlusJakartaSans-Variable.ttf') format('truetype'); font-weight: 100 800; font-display: swap; }
+    @font-face { font-family: 'IBM Plex Mono'; src: url('../fonts/IBMPlexMono-Regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+    @font-face { font-family: 'IBM Plex Mono'; src: url('../fonts/IBMPlexMono-SemiBold.ttf') format('truetype'); font-weight: 600 700; font-display: swap; }
+    :root {
+      --navy-950:#071527; --navy-900:#001F54; --navy-800:#0B2545; --navy-700:#133E68;
+      --teal-800:#0F766E; --teal-700:#007A87; --teal-500:#14B8A6; --teal-300:#4DD0E1; --teal-50:#F0FDFA;
+      --gold-600:#B57C00; --gold-500:#D4A843; --gold-400:#E5A922; --gold-100:#FEF8EB; --gold-border:rgba(212,168,67,.35);
+      --white:#fff; --slate-50:#F8FAFC; --slate-100:#F1F5F9; --slate-200:#E2E8F0; --slate-300:#CBD5E1; --slate-500:#64748B; --slate-600:#475569; --slate-700:#334155; --slate-900:#0A192F;
+      --danger-600:#DC2626; --danger-50:#FEF2F2;
+      --radius-sm:8px; --radius-md:12px; --radius-lg:18px; --radius-full:9999px;
+      --shadow-sm:0 2px 6px rgba(10,25,47,.05); --shadow-md:0 10px 26px -6px rgba(10,25,47,.09);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{max-width:100%;overflow-x:hidden}
+    body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--slate-50);color:var(--slate-900);line-height:1.6;min-height:100vh;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+    [hidden]{display:none!important}
+    button,input,textarea,select{font:inherit}
+    img{max-width:100%;display:block}
+    .font-mono{font-family:'IBM Plex Mono',monospace}
+    .svg-ico{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+    .site-header{background:var(--navy-950);border-bottom:1px solid var(--gold-border);color:var(--white);position:sticky;top:0;z-index:40}
+    .header-inner{max-width:1120px;margin:0 auto;padding:0 24px;min-height:68px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .brand-lockup{display:inline-flex;align-items:center;gap:14px;text-decoration:none;color:inherit;min-width:0}
+    .brand-logo-wrap{display:inline-flex;align-items:center;height:46px;overflow:hidden;flex-shrink:0}
+    .brand-logo-white{height:84px;width:auto;object-fit:contain;margin:-19px 0;display:block}
+    .brand-divider{width:1px;height:20px;background:rgba(255,255,255,.18)}
+    .brand-course-label{font-size:13px;font-weight:600;color:var(--slate-200);white-space:nowrap}
+    .header-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+    .header-action{background:none;border:0;padding:4px 0;cursor:pointer;color:var(--slate-200);font-size:13px;font-weight:600;min-height:44px;white-space:nowrap}
+    .header-action.teacher{color:var(--gold-500);font-weight:700}
+    .header-action.teacher.active{color:var(--teal-300)}
+    .page-container{max-width:1120px;width:100%;margin:0 auto;padding:28px 24px 56px;flex:1}
+    .hero{min-height:215px;border-radius:var(--radius-lg);overflow:hidden;display:flex;align-items:flex-end;padding:36px 40px;margin-bottom:22px;position:relative;background:var(--navy-900);color:var(--white);border:1px solid var(--gold-border);box-shadow:var(--shadow-md)}
+    .hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(120deg,rgba(7,21,39,.94),rgba(0,31,84,.72) 55%,rgba(19,62,104,.38)),url('images/hero.jpg');background-position:center 46%;background-size:cover;z-index:0}
+    .hero-content{position:relative;z-index:1;max-width:780px}
+    .hero-kicker{font-family:'IBM Plex Mono',monospace;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal-300);margin-bottom:8px}
+    .hero h1{font-size:clamp(1.7rem,3.2vw,2.4rem);line-height:1.18;font-weight:800;margin:0 0 10px}
+    .hero h1 span{color:var(--gold-500)}
+    .hero p{color:var(--slate-200);font-size:.98rem;max-width:64ch}
+    .module-nav{display:flex;gap:4px;background:var(--slate-100);border:1px solid var(--slate-200);padding:5px;border-radius:var(--radius-md);margin-bottom:12px;overflow-x:auto;position:sticky;top:76px;z-index:30;-webkit-overflow-scrolling:touch}
+    .module-tab{flex:1 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:7px;background:transparent;border:1px solid transparent;border-radius:var(--radius-sm);padding:10px 12px;font-size:.84rem;font-weight:600;color:var(--slate-600);cursor:pointer;white-space:nowrap;min-height:44px}
+    .module-tab .tab-num{font-family:'IBM Plex Mono',monospace;font-size:.74rem;font-weight:700;color:var(--slate-500)}
+    .module-tab.active{background:#fff;color:var(--navy-900);box-shadow:var(--shadow-sm);border-color:var(--slate-200);font-weight:700}
+    .module-tab.active .tab-num{color:var(--teal-700)}
+    .section-card{background:#fff;border:1px solid var(--slate-200);border-radius:18px;padding:30px;box-shadow:var(--shadow-sm);margin-bottom:20px}
+    .section-kicker{font-family:'IBM Plex Mono',monospace;font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal-700);margin-bottom:6px}
+    .section-title{font-size:1.42rem;font-weight:800;color:var(--navy-900);line-height:1.25;margin-bottom:4px}
+    .section-lead{font-size:.94rem;color:var(--slate-600);margin-bottom:18px}
+    .teacher-note{display:none;background:var(--gold-100);border:1px solid var(--gold-border);border-radius:var(--radius-md);padding:14px 16px;margin-bottom:18px;font-size:.85rem;color:var(--slate-700)}
+    body.teacher-on .teacher-note{display:block}
+    .teacher-bar{display:none;background:var(--navy-950);color:#fff;border:1px solid var(--gold-border);border-radius:var(--radius-md);padding:12px 16px;margin-bottom:16px;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+    body.teacher-on .teacher-bar{display:flex}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border-radius:8px;font-size:.86rem;font-weight:700;padding:10px 16px;border:1px solid transparent;cursor:pointer;text-decoration:none;background:#fff;color:var(--navy-900)}
+    .btn-primary{background:var(--navy-900);color:#fff}
+    .btn-teal{background:var(--teal-700);color:#fff}
+    .btn-outline{border-color:var(--slate-300)}
+    .btn-gold{background:var(--gold-500);color:var(--navy-950)}
+    .btn-row,.step-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:20px}
+    .choice-btn{background:#fff;border:1px solid var(--slate-300);border-radius:var(--radius-full);padding:8px 14px;font-size:.85rem;font-weight:600;color:var(--slate-700);cursor:pointer}
+    .choice-btn.selected{background:var(--navy-900);color:#fff;border-color:var(--navy-900)}
+    .fb{font-weight:800;margin-left:8px}
+    .fb.ok{color:var(--teal-800)} .fb.bad{color:var(--danger-600)}
+    .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .photo{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;border:1px solid var(--slate-200);background:var(--slate-100)}
+    .prompt-list{display:grid;gap:10px;margin-top:16px}
+    .prompt-item{background:var(--slate-50);border:1px solid var(--slate-200);border-radius:8px;padding:12px 14px;font-weight:600;color:var(--navy-900)}
+    .flip-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-bottom:20px}
+    .flip-card{perspective:800px;height:210px;cursor:pointer}
+    .flip-inner{position:relative;width:100%;height:100%;transition:transform .35s ease;transform-style:preserve-3d}
+    .flip-card.is-flipped .flip-inner{transform:rotateY(180deg)}
+    .flip-face{position:absolute;inset:0;backface-visibility:hidden;border:1px solid var(--slate-200);border-radius:12px;padding:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:#fff;text-align:center}
+    .flip-back{transform:rotateY(180deg);background:var(--teal-50);border-color:var(--teal-700)}
+    .flip-word{font-size:1.02rem;font-weight:800;color:var(--navy-900)}
+    .object-photo{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:#f7f5f0}
+    .listen-card{background:var(--navy-950);color:#fff;border:1px solid var(--gold-border);border-radius:12px;padding:18px;margin-bottom:16px}
+    .listen-card p{color:var(--slate-200)}
+    .people{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+    .person{background:var(--slate-50);border:1px solid var(--slate-200);border-radius:12px;overflow:hidden}
+    .person img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 18%}
+    .person div{padding:8px 10px;font-weight:700;color:var(--navy-900);font-size:.82rem}
+    .q-block{background:var(--slate-50);border:1px solid var(--slate-200);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+    .q-stem{font-weight:700;color:var(--navy-900);margin-bottom:8px}
+    .choices-wrap{display:flex;gap:8px;flex-wrap:wrap}
+    .transcript-box{display:none;background:var(--slate-50);border:1px solid var(--slate-200);border-radius:12px;padding:16px;margin-top:16px}
+    .transcript-box.open{display:block}
+    .notice-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-bottom:16px}
+    .notice-item{background:var(--teal-50);border:1px solid rgba(15,118,110,.25);border-radius:8px;padding:12px 14px;font-weight:700;color:var(--navy-900)}
+    .grammar-table{width:100%;border-collapse:collapse;font-size:.88rem;margin-bottom:16px}
+    .grammar-table th,.grammar-table td{border:1px solid var(--slate-200);padding:10px 12px;text-align:left;vertical-align:top}
+    .grammar-table th{background:var(--navy-950);color:#fff;font-family:'IBM Plex Mono',monospace;font-size:.78rem}
+    .sort-board{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+    .sort-col{background:var(--slate-50);border:1px solid var(--slate-200);border-radius:12px;padding:12px;min-height:120px}
+    .sort-col h3{font-size:.9rem;margin-bottom:8px;color:var(--navy-900)}
+    .chip{display:inline-flex;margin:4px;padding:8px 10px;border:1px solid var(--slate-300);border-radius:8px;background:#fff;font-weight:600;cursor:pointer}
+    .chip.placed{background:var(--teal-50);border-color:var(--teal-700)}
+    .checklist{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:14px}
+    .check-item{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--slate-200);border-radius:8px;padding:10px 12px;font-weight:600;color:var(--navy-900)}
+    .cando{display:none;margin-top:18px}
+    .cando.open{display:block}
+    .cando-row{background:var(--slate-50);border:1px solid var(--slate-200);border-radius:10px;padding:12px;margin-bottom:10px}
+    .text-input,textarea,select{width:100%;border:1px solid var(--slate-300);border-radius:8px;padding:8px 10px;background:#fff;color:var(--navy-900)}
+    .menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .menu-card{border:1px solid var(--slate-200);border-radius:14px;overflow:hidden;background:#fff}
+    .menu-card img{width:100%;height:160px;object-fit:cover}
+    .menu-card div{padding:16px}
+    .dialog{border:0;border-radius:16px;padding:0;max-width:420px;width:calc(100% - 32px)}
+    .dialog form{padding:24px}
+    .dialog::backdrop{background:rgba(7,21,39,.7)}
+    .studio-footer{background:var(--navy-950);border-top:1px solid var(--gold-border);color:var(--slate-200);padding:22px 24px;font-size:.82rem}
+    .footer-inner{max-width:1120px;margin:0 auto;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .footer-links{display:flex;gap:14px;flex-wrap:wrap}
+    .footer-links button,.footer-links a{background:none;border:0;color:var(--slate-200);cursor:pointer;font-weight:600;text-decoration:none}
+    .key-panel{display:none;background:var(--gold-100);border:1px solid var(--gold-border);border-radius:14px;padding:18px;margin-bottom:16px}
+    body.key-on .key-panel{display:block}
+    .look-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+    .look-card{border:1px solid var(--slate-200);border-radius:12px;overflow:hidden;background:#fff}
+    .look-card img{width:100%;aspect-ratio:4/3;object-fit:cover}
+    .look-card p{padding:10px 12px;font-weight:700;color:var(--navy-900);font-size:.88rem}
+    .clinic-line{background:var(--slate-50);border:1px solid var(--slate-200);border-radius:10px;padding:12px;margin-bottom:10px}
+    .shelf-grid,.tile-grid,.month-strip,.pair-grid,.sound-board{display:grid;gap:10px}
+    .shelf-grid,.tile-grid{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+    .count-tile,.room-tile,.symptom-tile{border:1px solid var(--slate-200);border-radius:12px;overflow:hidden;background:#fff;cursor:pointer;text-align:left;padding:0}
+    .count-tile img,.room-tile img,.symptom-tile img{width:100%;aspect-ratio:4/3;object-fit:cover}
+    .count-tile span,.room-tile span,.symptom-tile span{display:block;padding:8px 10px;font-weight:700;color:var(--navy-900);font-size:.84rem}
+    .count-tile.tapped,.room-tile.tapped,.symptom-tile.tapped,.count-tile.selected{outline:2px solid var(--teal-700)}
+    .month-strip{grid-template-columns:repeat(auto-fit,minmax(92px,1fr));margin-bottom:14px}
+    .month-chip,.date-chip{border:1px solid var(--slate-300);border-radius:8px;background:#fff;padding:10px;font-weight:700;color:var(--navy-900);cursor:pointer;text-align:center}
+    .month-chip.selected,.date-chip.selected{background:var(--navy-900);color:#fff;border-color:var(--navy-900)}
+    .order-row,.log-row,.trip-row{display:grid;grid-template-columns:72px 1fr auto;gap:12px;align-items:center;background:var(--slate-50);border:1px solid var(--slate-200);border-radius:12px;padding:10px;margin-bottom:10px}
+    .order-row img,.log-row img,.trip-row img{width:72px;height:72px;object-fit:cover;border-radius:10px;border:1px solid var(--slate-200)}
+    .sound-board{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .pair-grid{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+    .pair-btn{border:1px solid var(--slate-300);border-radius:8px;background:#fff;padding:12px;font-weight:700;cursor:pointer}
+    .pair-btn.selected{background:var(--navy-900);color:#fff}
+    .pair-btn.matched{background:var(--teal-50);border-color:var(--teal-700)}
+    .slot-row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+    .mode-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+    .builder-row{background:var(--slate-50);border:1px solid var(--slate-200);border-radius:8px;padding:12px 14px;margin-bottom:10px}
+    .log-wrap{overflow-x:auto}
+    table{width:100%;border-collapse:collapse;font-size:.86rem}
+    th,td{border:1px solid var(--slate-200);padding:10px 12px;text-align:left;vertical-align:top}
+    th{background:var(--navy-950);color:#fff;font-family:'IBM Plex Mono',monospace;font-size:.76rem}
+    @media (max-width:800px){
+      .duo,.menu-grid,.sort-board,.sound-board{grid-template-columns:1fr}
+      .people{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .header-inner,.page-container{padding-left:16px;padding-right:16px}
+      .hero{padding:28px 20px;min-height:190px}
+      .module-nav{top:108px}
+      .section-card{padding:20px}
+      .brand-course-label,.brand-divider{display:none}
+      .order-row,.log-row,.trip-row{grid-template-columns:64px 1fr}
+    }
+    @media print{
+      .site-header,.studio-footer,.module-nav,.btn,.no-print,.teacher-bar{display:none!important}
+      body{background:#fff}
+      .section-card{box-shadow:none;border:0;padding:0}
+      .hero{min-height:0;background:#fff!important;color:#000;border:0}
+      .hero::before{display:none}
+      .hero h1,.hero p{color:#000}
+    }
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-lockup" href="#menu" id="brandHome">
+        <span class="brand-logo-wrap"><img src="../../../assets/logo-white-lockup.webp" alt="L&amp;D Studio" class="brand-logo-white"></span>
+        <span class="brand-divider"></span>
+        <span class="brand-course-label">Business Foundations · U06</span>
+      </a>
+      <div class="header-actions">
+        <button class="header-action" id="studentBtn" type="button">Student · Guest</button>
+        <button class="header-action teacher" id="teacherBtn" type="button">Teacher's Version ↗</button>
+        <button class="header-action" id="menuBtn" type="button">← Back to Menu</button>
+      </div>
+    </div>
+  </header>
+  <main class="page-container">
+    <header class="hero">
+      <div class="hero-content">
+        <div class="hero-kicker">BF-U06-L04 · A2.1</div>
+        <h1>The Business Trip <span>Debrief</span></h1>
+        <p>Diego is back from the León client site. The team needs a clear debrief of the visit.</p>
+      </div>
+    </header>
+    <div class="teacher-bar" id="teacherBar">
+      <span><strong>Teacher's Version</strong> · Private review copy.</span>
+      <button type="button" class="btn btn-gold" id="portalQuick">Teacher's Portal</button>
+    </div>
+    <nav class="module-nav" id="nav" aria-label="Lesson sections"></nav>
+    <div id="view"></div>
+    <div class="step-footer no-print" id="moduleActions">
+      <button type="button" class="btn btn-outline" id="prev">← Previous</button>
+      <button type="button" class="btn btn-primary" id="next">Next →</button>
+    </div>
+  </main>
+  <footer class="studio-footer">
+    <div class="footer-inner">
+      <div>Educate • Design • Grow · English Hub · The Business Trip Debrief (Business Foundations)</div>
+      <div class="footer-links">
+        <button type="button" id="experienceLink">Experience</button>
+        <button type="button" id="exploreLink">Explore</button>
+        <a href="../../../teacher-hub/Business-Foundations/the-business-trip-debrief/index.html" id="portalLink">Teacher's Portal &amp; Printable Version ↗</a>
+      </div>
+    </div>
+  </footer>
+  <dialog class="dialog" id="studentDialog">
+    <form method="dialog">
+      <h2>Welcome</h2>
+      <p>What's your name?</p>
+      <label for="studentInput">Name</label>
+      <input id="studentInput" maxlength="28" autocomplete="off" class="text-input" style="margin:8px 0 14px">
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" id="saveName">Continue</button>
+        <button class="btn btn-outline" value="cancel">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog class="dialog" id="teacherDialog">
+    <form method="dialog">
+      <h2>Teacher's Version</h2>
+      <p>Enter your teacher PIN to continue.</p>
+      <label for="pin">Teacher PIN</label>
+      <input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="12" class="text-input" style="margin:8px 0">
+      <div id="pinFeedback" class="fb bad" role="status"></div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" id="unlock">Open</button>
+        <button class="btn btn-outline" value="cancel">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+  <script>
+  (function () {
+    const TEACHER_PIN_HASHES = ['d21f960d', '745058e0'];
+    const titles = ['Warm-up','Vocabulary','Listening','Key Formulas','Grammar','Speaking','Exit Ticket'];
+    const $ = (id) => document.getElementById(id);
+    let view = 'menu';
+    let teacher = false;
+    let goal = 'menu';
+    let transcriptOpen = false;
+    let spokenDone = false;
+    let listenAnswers = {};
+    let photoStep = 0;
+    let pairLeft = null;
+    let pairMatched = {};
+    let chain = [];
+    let irrAnswers = {};
+
+    function isValidPin(pin) {
+      let h = 2166136261;
+      for (let i = 0; i < pin.length; i++) { h ^= pin.charCodeAt(i); h = Math.imul(h, 16777619); }
+      return TEACHER_PIN_HASHES.includes((h >>> 0).toString(16));
+    }
+    function studentName() { return ($('studentInput').value || '').trim().slice(0, 28); }
+    function setStudentPill() { $('studentBtn').textContent = 'Student · ' + (studentName() || 'Guest'); }
+    function teacherNote(html) { return '<div class="teacher-note">' + html + '</div>'; }
+
+    const tripPhotos = [
+      ['images/celaya.jpg','Celaya office · now'],
+      ['images/drive.jpg','Road to León'],
+      ['images/site.jpg','Client site'],
+      ['images/reception.jpg','Reception'],
+      ['images/meeting.jpg','Client meeting'],
+      ['images/hero.jpg','Visit close']
+    ];
+    const pairs = [
+      ['go','went'],['have','had'],['meet','met'],['send','sent'],
+      ['make','made'],['take','took'],['get','got'],['find','found'],
+      ['buy','bought'],['leave','left'],['come','came'],['say','said']
+    ];
+    const connectors = ['First','Then','After that','Suddenly','In the end'];
+    const chainKeys = [
+      'First, Diego went to León.',
+      'Then he met the client.',
+      'After that he sent the file.',
+      'Suddenly the file didn\'t open.',
+      'In the end he could print the badge at reception.'
+    ];
+    const listenQs = [
+      ['Q1','Where did Diego go?',['León','Celaya warehouse','CDMX office'],'León'],
+      ['Q2','Who did Diego meet?',['the client','Jorge','Paola'],'the client'],
+      ['Q3','Who called the supplier?',['Mariana','Diego','Jorge'],'Mariana'],
+      ['Q4','Why did the visit stop?',['because the file didn\'t open','because the printer was new','because the client left'],'because the file didn\'t open'],
+      ['Q5','Could Diego open the file?',['Yes, he could.','No, he couldn\'t.'],'No, he couldn\'t.'],
+      ['Q6','Could the team print the badge at reception?',['Yes, they could.','No, they couldn\'t.'],'Yes, they could.']
+    ];
+    const irrQs = [
+      ['i1','Diego _____ to León.',['went','go'],'went'],
+      ['i2','He _____ the client at reception.',['met','meet'],'met'],
+      ['i3','Who _____ the supplier?',['called','did call'],'called'],
+      ['i4','Who _____ you call?',['did','was'],'did'],
+      ['i5','I _____ open the file.',['couldn\'t','can\'t'],'couldn\'t'],
+      ['i6','We _____ print the badge at reception.',['could','can'],'could']
+    ];
+
+    function peopleHtml() {
+      return '<div class="people"><article class="person"><img src="images/person-mariana.jpg" alt="Mariana Torres"><div>Mariana Torres · Operations</div></article><article class="person"><img src="images/person-diego.jpg" alt="Diego Ramírez"><div>Diego Ramírez · Sales</div></article><article class="person"><img src="images/person-jorge.jpg" alt="Jorge Salinas"><div>Jorge Salinas · Finance</div></article><article class="person"><img src="images/person-paola.jpg" alt="Paola Núñez"><div>Paola Núñez · HR</div></article></div>';
+    }
+
+    function menuView() {
+      return '<section class="section-card"><h2 class="section-title">Choose your experience</h2><p class="section-lead">NorteBajío Logística · Celaya Office</p><div class="menu-grid"><article class="menu-card"><img src="images/hero.jpg" alt="Client visit"><div><h3>Experience</h3><p>Diego is back from the León client site. The team needs a clear debrief of the visit.</p><button type="button" class="btn btn-primary" data-go="m01">Begin</button></div></article><article class="menu-card"><img src="images/site.jpg" alt="Client site"><div><h3>Explore</h3><p>Practice the same trip debrief on paper.</p><button type="button" class="btn btn-teal" data-go="explore">Open</button></div></article></div></section>';
+    }
+
+    function warmView() {
+      const p = tripPhotos[photoStep];
+      return '<section class="section-card">' + teacherNote('<strong>01 · Warm-up</strong><p>Usa [P] y L01–L03. Foto a foto: Where is this? Is this the client site? Can Diego speak with the client? No introduzcas went/could todavía.</p>') + '<div class="section-kicker">01 · WARM-UP</div><h2 class="section-title">Photos from the Visit</h2><p class="section-lead">Move through the photos. Say what you see now.</p><img class="photo" src="' + p[0] + '" alt="' + p[1] + '"><p class="prompt-item">' + p[1] + ' · Photo ' + (photoStep + 1) + ' of ' + tripPhotos.length + '</p><div class="btn-row"><button type="button" class="btn btn-outline" id="prevPhoto">← Photo</button><button type="button" class="btn btn-primary" id="nextPhoto">Photo →</button></div><div class="prompt-list"><div class="prompt-item">1. Where is this place?</div><div class="prompt-item">2. Is this the client site?</div><div class="prompt-item">3. Is Diego at reception in this photo set?</div><div class="prompt-item">4. Can the team print a badge at reception?</div></div></section>';
+    }
+
+    function vocabView() {
+      const left = pairs.map(function (p) {
+        return '<button type="button" class="pair-btn' + (pairMatched[p[0]] ? ' matched' : '') + (pairLeft === p[0] ? ' selected' : '') + '" data-base="' + p[0] + '">' + p[0] + '</button>';
+      }).join('');
+      const right = pairs.map(function (p) {
+        return '<button type="button" class="pair-btn' + (pairMatched[p[0]] ? ' matched' : '') + '" data-past="' + p[1] + '" data-for="' + p[0] + '">' + p[1] + '</button>';
+      }).join('');
+      return '<section class="section-card">' + teacherNote('<strong>02 · Vocabulary</strong><p>Lista cerrada de irregulares. El alumno toca el verbo base y luego el pasado. 12 pares. No abras Past Continuous ni Present Perfect.</p>') + '<div class="section-kicker">02 · VOCABULARY</div><h2 class="section-title">Trip Verbs</h2><p class="section-lead">Tap a base verb, then tap the past form.</p><div class="duo"><div><h3>Base</h3><div class="pair-grid">' + left + '</div></div><div><h3>Past</h3><div class="pair-grid">' + right + '</div></div></div><p class="fb" id="pairFb"></p><div class="prompt-list"><div class="prompt-item">Closed list: go/went · have/had · meet/met · send/sent · make/made · take/took · get/got · find/found · buy/bought · leave/left · come/came · say/said</div></div></section>';
+    }
+
+    function listeningView() {
+      const qs = listenQs.map(function (q) {
+        return '<div class="q-block"><div class="q-stem">' + q[0] + ' · ' + q[1] + ' <span class="fb" id="fb' + q[0] + '"></span></div><div class="choices-wrap">' + q[2].map(function (o) {
+          return '<button type="button" class="choice-btn" data-q="' + q[0] + '" data-val="' + o.replace(/'/g, '&#39;') + '">' + o + '</button>';
+        }).join('') + '</div></div>';
+      }).join('');
+      return '<section class="section-card">' + teacherNote('<strong>03 · Listening</strong><p>Lee 03A–03C. Claves: Q1 León · Q2 the client · Q3 Mariana · Q4 because the file didn\'t open · Q5 No, he couldn\'t. · Q6 Yes, they could. Distingue Who called the supplier? vs Who did you call?</p>') + '<div class="section-kicker">03 · LISTENING</div><h2 class="section-title">The León Debrief Call</h2><p class="section-lead">Listen to your teacher. Then answer.</p>' + peopleHtml() + '<div class="listen-card"><p class="font-mono" style="color:var(--gold-400);font-size:.75rem;font-weight:700;margin-bottom:8px">LIVE TEACHER READING</p><p>Your teacher reads three short debrief talks. Listen. Do not read a script yet.</p></div>' + qs + '<div class="btn-row"><button type="button" class="btn btn-primary" id="submitListen">Submit</button></div><div class="transcript-box' + ((transcriptOpen || teacher) ? ' open' : '') + '" id="transcript"><h3>After you listen</h3><p><strong>03A · Mariana:</strong> Diego, where did you go yesterday?</p><p><strong>Diego:</strong> First, I went to León. Then I met the client at reception. I had the file, but I couldn\'t open it.</p><p><strong>03B · Paola:</strong> Who called the supplier?</p><p><strong>Mariana:</strong> I called the supplier. Diego, who did you call?</p><p><strong>Diego:</strong> I called Mariana. I said the file didn\'t open.</p><p><strong>03C · Jorge:</strong> Why did the visit stop?</p><p><strong>Diego:</strong> The visit stopped because the file didn\'t open. After that we came back to reception. In the end we could print the badge at reception. We couldn\'t send the file from the client site.</p></div></section>';
+    }
+
+    function formulasView() {
+      const chunks = [
+        ['Who called the supplier?','Ask who did the action.'],
+        ['Who did you call?','Ask who received the call.'],
+        ['I couldn\'t open the file.','Say a past action was not possible.'],
+        ['We could print the badge at reception.','Say a past action was possible.']
+      ];
+      const cards = chunks.map(function (c) {
+        return '<article class="flip-card" data-flip><div class="flip-inner"><div class="flip-face"><div class="flip-word">' + c[0] + '</div></div><div class="flip-face flip-back"><div class="flip-word">' + c[0] + '</div><p style="font-size:.82rem;color:#475569">' + c[1] + '</p></div></div></article>';
+      }).join('');
+      return '<section class="section-card">' + teacherNote('<strong>04 · Key Formulas</strong><p>S1 Who did the action → Who called the supplier? S2 Who received the call → Who did you call? S3 No file → I couldn\'t open the file. S4 Badge → We could print the badge at reception. No enseñes could/would de cortesía como sistema.</p>') + '<div class="section-kicker">04 · KEY FORMULAS</div><h2 class="section-title">Debrief Lines</h2><p class="section-lead">Open a card. Then listen to your teacher and say the line.</p><div class="flip-grid">' + cards + '</div><div class="look-grid"><article class="look-card"><img src="images/person-mariana.jpg" alt=""><p>S1 · Listen to your teacher. Say the line.</p></article><article class="look-card"><img src="images/person-diego.jpg" alt=""><p>S2 · Listen to your teacher. Say the line.</p></article><article class="look-card"><img src="images/file.jpg" alt=""><p>S3 · Listen to your teacher. Say the line.</p></article><article class="look-card"><img src="images/badge.jpg" alt=""><p>S4 · Listen to your teacher. Say the line.</p></article></div></section>';
+    }
+
+    function grammarView() {
+      const pool = chainKeys.filter(function (line) { return chain.indexOf(line) === -1; }).map(function (line) {
+        return '<button type="button" class="chip" data-chain="' + line.replace(/'/g, '&#39;') + '">' + line + '</button>';
+      }).join('') || '<p class="prompt-item">The debrief chain is complete.</p>';
+      const built = chain.map(function (line, i) {
+        return '<div class="trip-row"><img src="images/site.jpg" alt=""><div><strong>' + connectors[i] + '</strong><br>' + line + '</div></div>';
+      }).join('');
+      const rows = irrQs.map(function (q) {
+        return '<div class="q-block"><div class="q-stem">' + q[0] + ' · ' + q[1] + ' <span class="fb" id="ifb' + q[0] + '"></span></div><div class="choices-wrap">' + q[2].map(function (o) {
+          return '<button type="button" class="choice-btn' + (irrAnswers[q[0]] === o ? ' selected' : '') + '" data-irr="' + q[0] + '" data-val="' + o.replace(/'/g, '&#39;') + '">' + o + '</button>';
+        }).join('') + '</div></div>';
+      }).join('');
+      return '<section class="section-card">' + teacherNote('<strong>05 · Grammar</strong><p>Irregulares cerrados, subject questions, conectores, because/but, could/couldn\'t de habilidad pasada. El alumno arma la cadena. Clinic sin marcar: Diego went to León. / Who called the supplier? / I couldn\'t open the file.</p>') + '<div class="section-kicker">05 · GRAMMAR</div><h2 class="section-title">The Debrief Chain</h2><p class="section-lead">Look at the lines. What do you notice?</p><h3>Notice</h3><div class="notice-list"><div class="notice-item">Diego went to León.</div><div class="notice-item">Who called the supplier?</div><div class="notice-item">Who did you call?</div><div class="notice-item">I couldn\'t open the file.</div><div class="notice-item">The visit stopped because the file didn\'t open.</div><div class="notice-item">I had the file, but I couldn\'t open it.</div></div><h3>Understand</h3><table class="grammar-table"><thead><tr><th></th><th>Form</th></tr></thead><tbody><tr><td>Irregular past</td><td>go/went · have/had · meet/met · send/sent · make/made · take/took · get/got · find/found · buy/bought · leave/left · come/came · say/said</td></tr><tr><td>Subject question</td><td>Who called the supplier? (no did)</td></tr><tr><td>Object question</td><td>Who did you call?</td></tr><tr><td>Connectors</td><td>first, then, after that, suddenly, in the end</td></tr><tr><td>because / but</td><td>Why…? because… · I had the file, but I couldn\'t open it.</td></tr><tr><td>Past ability</td><td>could / couldn\'t + base verb</td></tr></tbody></table><h3>Build the debrief</h3><p class="section-lead">Tap the lines in order.</p><div class="prompt-list">' + pool + '</div>' + built + '<p class="fb" id="chainFb"></p><button type="button" class="btn btn-outline" id="resetChain">Reset chain</button><h3 style="margin-top:18px">Complete the debrief</h3>' + rows + '<button type="button" class="btn btn-primary" id="irrBtn">Check lines</button><h3 style="margin-top:18px">Repair the line</h3><p class="section-lead">Read each line. Write the natural office line.</p><div class="clinic-line"><p>1. Diego goed to León.</p><input class="text-input clinic" data-clinic="1" style="margin-top:8px"></div><div class="clinic-line"><p>2. Who did called the supplier?</p><input class="text-input clinic" data-clinic="2" style="margin-top:8px"></div><div class="clinic-line"><p>3. I couldn\'t opened the file.</p><input class="text-input clinic" data-clinic="3" style="margin-top:8px"></div><button type="button" class="btn btn-outline" id="clinicBtn">Check lines</button> <span class="fb" id="clinicFb"></span></section>';
+    }
+
+    function speakingView() {
+      return '<section class="section-card">' + teacherNote('<strong>06 · Speaking</strong><p>Debrief cronológico. El alumno usa conectores, because/but, Who…? y could/couldn\'t. No abras Past Continuous.</p>') + '<div class="section-kicker">06 · SPEAKING</div><h2 class="section-title">Give the Trip Debrief</h2><p class="section-lead">Look at the visit cards. Tell the story in order.</p><div class="trip-row"><img src="images/drive.jpg" alt=""><div><strong>First</strong><br>Diego went to León.</div></div><div class="trip-row"><img src="images/reception.jpg" alt=""><div><strong>Then</strong><br>He met the client at reception.</div></div><div class="trip-row"><img src="images/file.jpg" alt=""><div><strong>After that</strong><br>He sent the file, but he couldn\'t open it.</div></div><div class="trip-row"><img src="images/printer.jpg" alt=""><div><strong>In the end</strong><br>The team could print the badge at reception.</div></div><div class="prompt-list"><div class="prompt-item">1. Tell the visit with first, then, after that, in the end.</div><div class="prompt-item">2. Why did the visit stop?</div><div class="prompt-item">3. Who called the supplier? Who did Diego call?</div><div class="prompt-item">4. What could or couldn\'t the team do?</div></div><h3 style="margin-top:18px">Speaking Checklist</h3><div class="checklist"><label class="check-item"><input type="checkbox"> I use irregular past verbs from the list.</label><label class="check-item"><input type="checkbox"> I use first / then / after that / in the end.</label><label class="check-item"><input type="checkbox"> I use because / but and Why…?</label><label class="check-item"><input type="checkbox"> I use could / couldn\'t for past ability.</label></div></section>';
+    }
+
+    function exitView() {
+      const goals = ['I tell the trip in order.','I explain with because / but.','I say what I could or couldn\'t do.'];
+      return '<section class="section-card">' + teacherNote('<strong>07 · Exit Ticket</strong><p>Debrief oral y escrito. Ofrece Explore.</p>') + '<div class="section-kicker">07 · EXIT TICKET</div><h2 class="section-title">My Debrief Note</h2><p class="section-lead">Look at the photos. Give the trip debrief.</p><div class="look-grid"><article class="look-card"><img src="images/site.jpg" alt=""><p>León client site</p></article><article class="look-card"><img src="images/file.jpg" alt=""><p>The file</p></article><article class="look-card"><img src="images/badge.jpg" alt=""><p>Reception badge</p></article></div><ol class="prompt-list"><li class="prompt-item">Say where Diego went and who he met.</li><li class="prompt-item">Say why the visit stopped.</li><li class="prompt-item">Say what he could or couldn\'t do.</li><li class="prompt-item">Write five short debrief lines in order.</li></ol><textarea id="exitWrite" rows="4" class="text-input" placeholder="Write here."></textarea><div class="btn-row"><button type="button" class="btn btn-primary" id="spokenBtn">I gave the trip debrief.</button></div><div class="cando' + (spokenDone ? ' open' : '') + '" id="candoBox"><h3>Self-check</h3>' + goals.map(function (g, i) {
+        return '<div class="cando-row"><p>' + g + '</p><div class="choices-wrap"><button type="button" class="choice-btn" data-cando="' + i + '">On my own</button><button type="button" class="choice-btn" data-cando="' + i + '">With help</button><button type="button" class="choice-btn" data-cando="' + i + '">I need practice</button></div></div>';
+      }).join('') + '<label for="practiceNote">One thing I want to practice.</label><textarea id="practiceNote" rows="3" class="text-input" style="margin-top:8px"></textarea><div class="btn-row"><button type="button" class="btn btn-teal" data-go="explore">Explore →</button></div></div></section>';
+    }
+
+    function exploreView() {
+      return '<article class="section-card"><div class="section-kicker">BF-U06-L04 · EXPLORE</div><h2 class="section-title">The Business Trip Debrief</h2><p class="section-lead">Name ______________________ Date ____________</p><button type="button" class="btn btn-outline no-print" onclick="print()">Print worksheet</button> <button type="button" class="btn btn-outline no-print" id="keyBtn">Answer Key</button><div class="key-panel" id="keyPanel"><h3>Answer Key</h3><p><strong>Part 01</strong> 1. went · 2. met · 3. sent · 4. couldn\'t</p><p><strong>Part 02</strong> 1. León · 2. the client · 3. Mariana · 4. No, he couldn\'t.</p><p><strong>Part 03</strong> 1. went · 2. called · 3. did · 4. could</p><p><strong>Part 04</strong> Sample: First, Diego went to León. Then he met the client. He couldn\'t open the file because it didn\'t open. In the end the team could print the badge at reception.</p></div><h3>Part 01 · Past form</h3><div class="prompt-list"><div class="prompt-item">1. go → ________</div><div class="prompt-item">2. meet → ________</div><div class="prompt-item">3. send → ________</div><div class="prompt-item">4. can (past negative) → ________</div></div><h3 style="margin-top:18px">Part 02 · After the debrief call</h3><div class="prompt-list"><div class="prompt-item">1. Where did Diego go? <input class="text-input" style="margin-top:8px"></div><div class="prompt-item">2. Who did Diego meet? <input class="text-input" style="margin-top:8px"></div><div class="prompt-item">3. Who called the supplier? <input class="text-input" style="margin-top:8px"></div><div class="prompt-item">4. Could Diego open the file? <input class="text-input" style="margin-top:8px"></div></div><h3 style="margin-top:18px">Part 03 · Complete</h3><div class="prompt-list"><div class="prompt-item">1. Diego ________ to León.</div><div class="prompt-item">2. Who ________ the supplier?</div><div class="prompt-item">3. Who ________ you call?</div><div class="prompt-item">4. We ________ print the badge at reception.</div></div><h3 style="margin-top:18px">Part 04 · Write</h3><p class="section-lead">Write the debrief in order. Use because or but.</p><textarea rows="5" class="text-input"></textarea><div class="btn-row no-print"><button type="button" class="btn btn-outline" data-go="m01">← Experience</button></div></article>';
+    }
+
+    function portalView() {
+      return '<article class="section-card"><div class="section-kicker">Business Foundations · BF-U06-L04</div><h2 class="section-title">Teacher notes stay in the portal</h2><p class="section-lead">Open the Spanish Teacher Portal for the full 00–05 guide, live scripts, and printable observation sheet.</p><a class="btn btn-primary" href="../../../teacher-hub/Business-Foundations/the-business-trip-debrief/index.html">Open Teacher Portal</a></article>';
+    }
+
+    function renderNav() {
+      const show = view.indexOf('m0') === 0;
+      $('nav').hidden = !show;
+      $('moduleActions').hidden = !show;
+      if (!show) return;
+      const n = Number(view.slice(2));
+      $('nav').innerHTML = titles.map(function (t, i) {
+        const id = 'm0' + (i + 1);
+        return '<button type="button" class="module-tab' + (view === id ? ' active' : '') + '" data-go="' + id + '"><span class="tab-num">0' + (i + 1) + '</span> ' + t + '</button>';
+      }).join('');
+      $('prev').disabled = n === 1;
+      $('next').textContent = n === 7 ? 'Explore →' : 'Next →';
+      const active = $('nav').querySelector('.module-tab.active');
+      if (active) active.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+    }
+
+    function render() {
+      document.body.classList.toggle('teacher-on', teacher);
+      $('teacherBtn').textContent = teacher ? "Student's Version" : "Teacher's Version ↗";
+      $('teacherBtn').classList.toggle('active', teacher);
+      const map = { menu: menuView, m01: warmView, m02: vocabView, m03: listeningView, m04: formulasView, m05: grammarView, m06: speakingView, m07: exitView, explore: exploreView, portal: portalView };
+      $('view').innerHTML = (map[view] || menuView)();
+      renderNav();
+      window.scrollTo(0, 0);
+    }
+
+    function go(next) {
+      if (next === 'portal' && !teacher) { goal = 'portal'; $('teacherDialog').showModal(); return; }
+      view = next;
+      if (next === 'explore') history.replaceState(null, '', location.pathname + location.search + '#explore');
+      else if (next === 'menu') history.replaceState(null, '', location.pathname + location.search + '#menu');
+      else history.replaceState(null, '', location.pathname + location.search);
+      render();
+    }
+
+    document.addEventListener('click', function (e) {
+      const flip = e.target.closest('[data-flip]');
+      if (flip) { flip.classList.toggle('is-flipped'); return; }
+      const goBtn = e.target.closest('[data-go]');
+      if (goBtn) { go(goBtn.getAttribute('data-go')); return; }
+      const choice = e.target.closest('[data-q]');
+      if (choice) {
+        listenAnswers[choice.getAttribute('data-q')] = choice.getAttribute('data-val');
+        choice.parentElement.querySelectorAll('.choice-btn').forEach(function (b) { b.classList.remove('selected'); });
+        choice.classList.add('selected');
+        return;
+      }
+      const base = e.target.closest('[data-base]');
+      if (base && !pairMatched[base.getAttribute('data-base')]) { pairLeft = base.getAttribute('data-base'); render(); return; }
+      const past = e.target.closest('[data-past]');
+      if (past && pairLeft) {
+        const ok = past.getAttribute('data-for') === pairLeft;
+        if (ok) pairMatched[pairLeft] = true;
+        pairLeft = null;
+        render();
+        $('pairFb').textContent = Object.keys(pairMatched).length === pairs.length ? '✓' : (ok ? '✓' : '✕');
+        $('pairFb').className = 'fb ' + (ok ? 'ok' : 'bad');
+        return;
+      }
+      const chainBtn = e.target.closest('[data-chain]');
+      if (chainBtn) {
+        const line = chainBtn.getAttribute('data-chain');
+        if (chain.indexOf(line) === -1) chain.push(line);
+        render();
+        if (chain.length === chainKeys.length) {
+          const ok = chainKeys.every(function (line, i) { return chain[i] === line; });
+          $('chainFb').textContent = ok ? '✓' : '✕';
+          $('chainFb').className = 'fb ' + (ok ? 'ok' : 'bad');
+        }
+        return;
+      }
+      const irr = e.target.closest('[data-irr]');
+      if (irr) {
+        irrAnswers[irr.getAttribute('data-irr')] = irr.getAttribute('data-val');
+        irr.parentElement.querySelectorAll('.choice-btn').forEach(function (b) { b.classList.remove('selected'); });
+        irr.classList.add('selected');
+        return;
+      }
+      const cando = e.target.closest('[data-cando]');
+      if (cando) {
+        cando.parentElement.querySelectorAll('.choice-btn').forEach(function (b) { b.classList.remove('selected'); });
+        cando.classList.add('selected');
+      }
+    });
+
+    document.addEventListener('click', function (e) {
+      if (e.target.id === 'prevPhoto') { photoStep = Math.max(0, photoStep - 1); render(); }
+      if (e.target.id === 'nextPhoto') { photoStep = Math.min(tripPhotos.length - 1, photoStep + 1); render(); }
+      if (e.target.id === 'resetChain') { chain = []; render(); }
+      if (e.target.id === 'submitListen') {
+        listenQs.forEach(function (q) {
+          const ok = listenAnswers[q[0]] === q[3];
+          $('fb' + q[0]).textContent = ok ? '✓' : '✕';
+          $('fb' + q[0]).className = 'fb ' + (ok ? 'ok' : 'bad');
+        });
+        transcriptOpen = true;
+        $('transcript').classList.add('open');
+      }
+      if (e.target.id === 'irrBtn') {
+        irrQs.forEach(function (q) {
+          const ok = irrAnswers[q[0]] === q[3];
+          $('ifb' + q[0]).textContent = ok ? '✓' : '✕';
+          $('ifb' + q[0]).className = 'fb ' + (ok ? 'ok' : 'bad');
+        });
+      }
+      if (e.target.id === 'clinicBtn') {
+        const keys = { '1': ['diego went to leon','diego went to león'], '2': ['who called the supplier'], '3': ['i couldn\'t open the file'] };
+        let okAll = true;
+        document.querySelectorAll('.clinic').forEach(function (inp) {
+          const val = (inp.value || '').trim().toLowerCase().replace(/[.?]/g, '').replace(/\s+/g, ' ');
+          if (keys[inp.getAttribute('data-clinic')].indexOf(val) === -1) okAll = false;
+        });
+        $('clinicFb').textContent = okAll ? '✓' : '✕';
+        $('clinicFb').className = 'fb ' + (okAll ? 'ok' : 'bad');
+      }
+      if (e.target.id === 'spokenBtn') {
+        spokenDone = true;
+        $('candoBox').classList.add('open');
+        $('candoBox').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      if (e.target.id === 'keyBtn') {
+        if (teacher || document.body.classList.contains('key-on')) document.body.classList.toggle('key-on');
+        else { goal = 'explore-key'; $('teacherDialog').showModal(); }
+      }
+    });
+
+    $('prev').onclick = function () { const n = Number(view.slice(2)); if (n > 1) go('m0' + (n - 1)); };
+    $('next').onclick = function () { const n = Number(view.slice(2)); if (n < 7) go('m0' + (n + 1)); else go('explore'); };
+    $('experienceLink').onclick = function () { go('m01'); };
+    $('exploreLink').onclick = function () { go('explore'); };
+    $('portalQuick').onclick = function () { go('portal'); };
+    $('studentBtn').onclick = function () { $('studentDialog').showModal(); };
+    $('saveName').onclick = function () {
+      $('studentInput').value = studentName();
+      setStudentPill();
+      const u = new URL(location.href);
+      const n = studentName();
+      if (n) u.searchParams.set('name', n); else u.searchParams.delete('name');
+      history.replaceState(null, '', u.pathname + u.search + u.hash);
+      $('studentDialog').close();
+    };
+    $('teacherBtn').onclick = function () {
+      if (teacher) { teacher = false; document.body.classList.remove('key-on'); go(view === 'portal' ? 'm01' : view); }
+      else { goal = view; $('teacherDialog').showModal(); }
+    };
+    $('unlock').onclick = function () {
+      if (isValidPin(($('pin').value || '').trim())) {
+        teacher = true;
+        $('teacherDialog').close();
+        if (goal === 'explore-key') { document.body.classList.add('key-on'); go('explore'); }
+        else go(goal === 'portal' ? 'portal' : goal);
+        if (view === 'm03') { transcriptOpen = true; render(); }
+      } else $('pinFeedback').textContent = '✕';
+    };
+    $('teacherDialog').addEventListener('close', function () { $('pin').value = ''; $('pinFeedback').textContent = ''; });
+    function backToMenu(e) {
+      if (e) e.preventDefault();
+      const back = new URL('../index.html', location.href);
+      const n = studentName();
+      if (n) back.searchParams.set('name', n);
+      if (view === 'explore') back.searchParams.set('mode', 'explore');
+      location.href = back.href;
+    }
+    $('menuBtn').onclick = backToMenu;
+    $('brandHome').onclick = function (e) { e.preventDefault(); go('menu'); };
+
+    const initial = (new URLSearchParams(location.search).get('name') || '').trim().slice(0, 28);
+    if (initial) { $('studentInput').value = initial; setStudentPill(); }
+    if (location.hash === '#explore' || new URLSearchParams(location.search).get('mode') === 'explore') view = 'explore';
+    else if (location.hash === '#menu') view = 'menu';
+    else view = 'menu';
+    window.addEventListener('hashchange', function () {
+      if (location.hash === '#explore' && view !== 'explore') go('explore');
+    });
+    render();
+  })();
+
+  </script>
+</body>
+</html>

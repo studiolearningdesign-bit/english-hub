@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher Portal · BF-U06-L01 The Supply Room Shortage | L&amp;D Studio</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="../../../assets/favicon.png">
+  <style>
+
+    @font-face { font-family: 'Plus Jakarta Sans'; src: url('../../../Business-Foundations/u06/fonts/PlusJakartaSans-Variable.ttf') format('truetype'); font-weight: 100 800; font-display: swap; }
+    @font-face { font-family: 'IBM Plex Mono'; src: url('../../../Business-Foundations/u06/fonts/IBMPlexMono-Regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+    @font-face { font-family: 'IBM Plex Mono'; src: url('../../../Business-Foundations/u06/fonts/IBMPlexMono-SemiBold.ttf') format('truetype'); font-weight: 600 700; font-display: swap; }
+    :root { --navy-950:#071527; --navy-900:#001F54; --navy-800:#0B2545; --teal-800:#0F766E; --gold-600:#B57C00; --gold-500:#D4A843; --gold-100:#FEF8EB; --slate-50:#F8FAFC; --slate-100:#F1F5F9; --slate-200:#E2E8F0; --slate-600:#475569; --slate-900:#0A192F; --err-50:#FEF2F2; --err-700:#B91C1C; }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{max-width:100%;overflow-x:hidden}
+    body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--slate-50);color:var(--slate-900);line-height:1.5;font-size:14px}
+    .font-mono{font-family:'IBM Plex Mono',monospace}
+    #teacherGate{min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--navy-950);padding:20px}
+    .gate-card{background:#fff;border-radius:16px;padding:28px;width:100%;max-width:380px;text-align:center;border:1px solid rgba(212,168,67,.4)}
+    .gate-card h1{font-size:18px;color:var(--navy-800);margin-bottom:6px}
+    .gate-card input{width:180px;padding:9px 12px;border:1px solid #CBD5E1;border-radius:8px;text-align:center;font-size:15px;margin:12px 0}
+    .gate-card button{padding:8px 18px;border-radius:999px;border:none;background:var(--navy-800);color:#fff;font-weight:700;cursor:pointer}
+    #teacherContent{display:none;max-width:980px;margin:0 auto;padding:24px 24px 56px}
+    body.auth-unlocked #teacherGate{display:none}
+    body.auth-unlocked #teacherContent{display:block}
+    .doc-head{background:var(--navy-950);color:#fff;padding:22px 26px;border-radius:14px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+    .doc-head h1{font-size:20px;font-weight:800}
+    .print-btn,.back-link{padding:7px 14px;border-radius:999px;border:1px solid rgba(212,168,67,.6);background:transparent;color:var(--gold-500);font-weight:700;cursor:pointer;font-family:inherit;text-decoration:none}
+    h2{font-size:16px;color:var(--navy-800);margin:22px 0 8px;padding-bottom:5px;border-bottom:1px solid var(--slate-200)}
+    .callout{background:var(--gold-100);border:1px solid rgba(212,168,67,.4);border-radius:10px;padding:11px 14px;margin:8px 0;font-size:13px}
+    .stop-box{background:var(--err-50);border:1px solid #FECACA;border-radius:10px;padding:11px 14px;margin:8px 0;color:var(--err-700);font-size:13px}
+    table{width:100%;border-collapse:collapse;margin:8px 0 12px;font-size:12.5px;background:#fff}
+    th,td{border:1px solid var(--slate-200);padding:7px 9px;text-align:left;vertical-align:top}
+    th{background:var(--navy-800);color:#fff;font-weight:700}
+    .script{background:#fff;border:1px solid var(--slate-200);border-radius:10px;padding:12px 14px;margin:8px 0}
+    @media print {
+      body:not(.auth-unlocked) #teacherContent, #teacherGate, .print-btn, .back-link { display:none !important; }
+      body.auth-unlocked #teacherContent { display:block !important; padding:0; }
+      body { background:#fff; font-size:11pt; }
+      .doc-head { background:#fff; color:var(--navy-800); border:1px solid var(--slate-200); }
+    }
+
+  </style>
+</head>
+<body>
+  <div id="teacherGate">
+    <div class="gate-card">
+      <h1>Teacher’s Portal</h1>
+      <p style="font-size:12px;color:#475569;">BF-U06-L01 · The Supply Room Shortage</p>
+      <input id="gatePin" type="password" inputmode="numeric" placeholder="PIN" autocomplete="off">
+      <div><button id="gateBtn" type="button">Entrar</button></div>
+      <p id="gateErr" style="display:none;color:#B91C1C;font-size:12px;margin-top:8px;">PIN incorrecto</p>
+    </div>
+  </div>
+
+  <main id="teacherContent">
+    <div class="doc-head">
+      <div>
+        <div class="font-mono" style="font-size:11px;color:var(--gold-500);">LEARNING &amp; DEVELOPMENT STUDIO · EDUCATE • DESIGN • GROW</div>
+        <h1>BF-U06-L01 · The Supply Room Shortage</h1>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <a class="back-link" href="../../../Business-Foundations/u06/the-supply-room-shortage/index.html">Volver a la lección</a>
+        <button class="print-btn" type="button" onclick="window.print()">Imprimir</button>
+      </div>
+    </div>
+
+    <div class="callout"><strong>Siglas:</strong> [P] previo · [N] nuevo hoy · [F] prohibido hoy · A/B/C apoyo · NO / E0–E3 escala. NO ≠ E0. Lectura en vivo: cero MP3 y cero TTS.</div>
+
+    <h2>00 · Preparación rápida y matriz cerrada [P] / [N] / [F]</h2>
+    <p><strong>Outcome:</strong> el alumno revisa inventario de oficina, reporta qué hay y qué falta con contables/incontables y cuantificadores, y hace un pedido básico. Evidencia: chequeo de estantería, llamada de stock y orden de compra.</p>
+    <table>
+      <thead><tr><th>[P] Asumido</th><th>[N] Hoy</th><th>[F] Stop</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Stage 1 completo U01–U05: To Be, There is/are, this/that, Present Simple, Present Continuous, can/can't, like + -ing.</td>
+          <td>Contables vs incontables de oficina; some/any; How much/How many; a lot of / a few / a little; Is there any…? / Are there any…?; available, out of stock, purchase order, supplier, invoice, receipt, cash, card.</td>
+          <td>Pasado (was/were, -ed, Did); these/those; another/other; too much/too many/enough; comparativos; condicionales.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Lista cerrada: folders, badges, cables, toner cartridges, chairs · paper, ink, coffee, tape, equipment, time, money.</p>
+    <p>Chunks: <em>Is there any toner? · Are there any folders? · There is a little paper. · The toner is out of stock.</em></p>
+
+    <h2>01 · Plan de clase paso a paso (60 min)</h2>
+    <table>
+      <thead><tr><th>Módulo</th><th>Propósito, guion y clics</th><th>Apoyos A / B / C</th><th>Error L1 / Señal / No hacer</th></tr></thead>
+      <tbody>
+        <tr><td><strong>01 Warm-up</strong><br>8 min</td><td>Solo [P]. El alumno toca la estantería. Is the supply room open? Are there folders? No introduzcas some/any.</td><td>A: foto. B: There are folders. C: el alumno nombra 3 ítems.</td><td>No uses How much todavía.</td></tr>
+        <tr><td><strong>02 Vocabulary</strong><br>8 min</td><td>Sort Countable / Uncountable. Luego Procurement Match.</td><td>A: fotos. B: un ejemplo. C: el alumno clasifica 4 palabras nuevas de la lista.</td><td>No abras these/those.</td></tr>
+        <tr><td><strong>03 Listening</strong><br>10 min</td><td>Lee 03A–03C. Q1–Q6. Submit abre transcripción.</td><td>A: segunda lectura. B: repetir la línea. C: el alumno resume stock.</td><td>Claves en 03.</td></tr>
+        <tr><td><strong>04 Key Formulas</strong><br>7 min</td><td>4 chunks. Spot in Use.</td><td>A: chunk visible. B: inicio. C: cambio de ítem.</td><td>No desgloses gramática aquí.</td></tr>
+        <tr><td><strong>05 Grammar</strong><br>12 min</td><td>Notice → cuadro → orden → Repair. No marques el error.</td><td>A: cuadro. B: How much vs How many. C: 2 líneas propias.</td><td>L1: How many paper.</td></tr>
+        <tr><td><strong>06 Speaking</strong><br>10 min</td><td>Lista de faltantes. Pedido básico.</td><td>A: checklist. B: un ítem. C: invoice + card.</td><td>No abras pasado.</td></tr>
+        <tr><td><strong>07 Exit</strong><br>5 min</td><td>Oral + 3 líneas. Can-Do y Explore.</td><td>A: fotos. B: un inicio. C: sin apoyo.</td><td>Recoge evidencia oral.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>02 · Board Plan y Stop List [F]</h2>
+    <div class="callout"><strong>Pizarra:</strong> How much paper? / How many folders? · some / any · a little / a few / a lot of · Is there any…? / Are there any…? · out of stock · purchase order · invoice · cash / card.</div>
+    <div class="stop-box"><strong>NUNCA escribir ni evaluar hoy [F]:</strong> Pasado Simple; these/those; another/other; too much / too many / enough; comparativos; condicionales.</div>
+
+    <h2>03 · Claves completas (Experience + Explore)</h2>
+    <p><strong>Sort:</strong> folders, badges, cables, toner cartridges, chairs = Countable. paper, ink, coffee, tape, equipment = Uncountable.</p><p><strong>Procurement:</strong> available · out of stock · purchase order · supplier · invoice · receipt.</p><p><strong>Listening:</strong> Q1 Yes, there are some folders. · Q2 No, there isn't any toner. · Q3 A little paper. · Q4 A few chairs. · Q5 No, it is out of stock. · Q6 card.</p><p><strong>Order:</strong> much · many · any · some · a little · a few.</p><p><strong>Repair:</strong> How much paper is there? · Are there any folders? · There is a little ink.</p><p><strong>Explore 01:</strong> countable · uncountable · countable · uncountable. <strong>02:</strong> Yes, there are some folders. · No, there isn't any toner. · A little paper. · card. <strong>03:</strong> much · many · any · some.</p>
+
+    <h2>04 · Guion de lectura en vivo</h2>
+    <p>Ritmo: una línea, pausa de 2 segundos, segunda lectura si el grupo lo pide. Voces distintas por personaje. El alumno no ve el texto antes de Submit.</p>
+    <div class="script"><strong>03A</strong><br><strong>Paola:</strong> Mariana, are there any folders?<br><strong>Mariana:</strong> Yes, there are some folders. There is a little paper. There aren't many chairs in the supply room. There are a few chairs.</div>
+    <div class="script"><strong>03B</strong><br><strong>Jorge:</strong> Is there any toner?<br><strong>Mariana:</strong> No, there isn't any toner. The toner is out of stock. There isn't any ink.<br><strong>Jorge:</strong> How much paper is there?<br><strong>Mariana:</strong> There is a little paper. We need a purchase order.</div>
+    <div class="script"><strong>03C</strong><br><strong>Diego:</strong> Is the supplier ready? Can we pay with cash or card?<br><strong>Mariana:</strong> The supplier is ready. I pay with card. I need the invoice and the receipt.</div>
+    <div class="script"><strong>04 Spot in Use (solo docente)</strong><br>S1 Ask about toner. → Is there any toner?<br>S2 Ask about folders. → Are there any folders?<br>S3 Small paper amount. → There is a little paper.<br>S4 Supplier has no toner. → The toner is out of stock.</div>
+
+    <h2>05 · Hoja imprimible de observación (NO / E0–E3 + Apoyo A/B/C)</h2>
+    <p>Alumno ______________________ Fecha ____________ Observador ____________</p>
+    <table>
+      <thead><tr><th>Dimensión</th><th>NO</th><th>E0</th><th>E1</th><th>E2</th><th>E3</th><th>Apoyo A / B / C</th></tr></thead>
+      <tbody>
+        <tr><td>D1 Contable / incontable</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td>A ☐ &nbsp; B ☐ &nbsp; C ☐</td></tr>
+        <tr><td>D2 some / any e Is/Are there any</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td>A ☐ &nbsp; B ☐ &nbsp; C ☐</td></tr>
+        <tr><td>D3 How much / How many</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td>A ☐ &nbsp; B ☐ &nbsp; C ☐</td></tr>
+        <tr><td>D4 a few / a little / a lot of</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td>A ☐ &nbsp; B ☐ &nbsp; C ☐</td></tr>
+        <tr><td>D5 Vocabulario de compras</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td>A ☐ &nbsp; B ☐ &nbsp; C ☐</td></tr>
+        <tr><td>D6 Pedido oral desde la lista de faltantes</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td>A ☐ &nbsp; B ☐ &nbsp; C ☐</td></tr>
+      </tbody>
+    </table>
+    <p>Notas: ________________________________________________________________</p>
+    <p style="font-size:12px;color:#475569;">NO = no observado. A = máximo apoyo visual · B = apoyo medio · C = extensión sin apoyo.</p>
+  </main>
+
+  <script>
+
+    (function () {
+      const TEACHER_PIN_HASHES = ['d21f960d', '745058e0'], KEY = 'ld-coordinator-auth';
+      function isValidTeacherPin(pin) {
+        let h = 2166136261;
+        for (let i = 0; i < pin.length; i++) { h ^= pin.charCodeAt(i); h = Math.imul(h, 16777619); }
+        return TEACHER_PIN_HASHES.includes((h >>> 0).toString(16));
+      }
+      if (sessionStorage.getItem(KEY) === 'granted') document.body.classList.add('auth-unlocked');
+      document.getElementById('gateBtn').addEventListener('click', function () {
+        if (isValidTeacherPin((document.getElementById('gatePin').value || '').trim())) {
+          sessionStorage.setItem(KEY, 'granted');
+          document.body.classList.add('auth-unlocked');
+        } else {
+          document.getElementById('gateErr').style.display = 'block';
+        }
+      });
+    })();
+
+  </script>
+</body>
+</html>
