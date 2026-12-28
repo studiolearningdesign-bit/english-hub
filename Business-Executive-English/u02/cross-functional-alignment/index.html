@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BE-02-L02 · Cross-Functional Alignment | English Hub · Learning &amp; Development Studio</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="../../../assets/favicon.png">
+  <style>
+
+
+@font-face{font-family:'Plus Jakarta Sans';src:url('../../assets/fonts/PlusJakartaSans-Variable.ttf') format('truetype');font-weight:300 800;font-display:swap}
+@font-face{font-family:'IBM Plex Mono';src:url('../../assets/fonts/IBMPlexMono-SemiBold.ttf') format('truetype');font-weight:600;font-display:swap}
+:root{--navy-950:#071527;--navy-900:#001F54;--navy-800:#0B2545;--navy-700:#133E68;--teal-800:#0F766E;--teal-700:#007A87;--teal-500:#14B8A6;--teal-300:#4DD0E1;--teal-50:#F0FDFA;--gold-600:#B57C00;--gold-500:#D4A843;--gold-400:#E5A922;--gold-100:#FEF8EB;--gold-border:rgba(212,168,67,.35);--white:#fff;--slate-50:#F8FAFC;--slate-100:#F1F5F9;--slate-200:#E2E8F0;--slate-300:#CBD5E1;--slate-400:#94A3B8;--slate-500:#64748B;--slate-600:#475569;--slate-700:#334155;--slate-900:#0A192F;--danger-600:#DC2626;--danger-50:#FEF2F2;--radius-sm:8px;--radius-md:12px;--radius-lg:18px;--shadow-sm:0 2px 6px rgba(10,25,47,.05);--shadow-md:0 10px 26px -6px rgba(10,25,47,.09)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{max-width:100%;overflow-x:hidden}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--slate-50);color:var(--slate-900);line-height:1.6;min-height:100vh;display:flex;flex-direction:column}
+[hidden]{display:none!important}
+button,input,select,textarea{font:inherit}
+button{touch-action:manipulation}
+img{max-width:100%;display:block}
+a{color:var(--navy-900)}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--teal-500);outline-offset:3px}
+.font-mono{font-family:'IBM Plex Mono',monospace}
+.site-header{background:var(--navy-950);color:var(--white);border-bottom:1px solid var(--gold-border);position:sticky;top:0;z-index:40}
+.header-inner{max-width:1120px;margin:0 auto;padding:0 24px;min-height:68px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.brand-lockup{display:flex;align-items:center;gap:14px;min-width:0;color:inherit;text-decoration:none}
+.brand-logo-wrap{height:46px;display:inline-flex;align-items:center;flex-shrink:0}
+.brand-logo-white{height:46px;width:auto;object-fit:contain}
+.brand-divider{height:20px;width:1px;background:rgba(255,255,255,.2);flex-shrink:0}
+.brand-course-label{font-size:13px;font-weight:600;color:var(--slate-200);white-space:nowrap}
+.header-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.header-action{background:none;border:0;padding:8px 10px;cursor:pointer;color:var(--slate-200);font-size:13px;font-weight:600;min-height:44px;min-width:44px;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center}
+.header-action.teacher{color:var(--gold-500);font-weight:700}
+.header-action.teacher.active{color:var(--teal-300)}
+.page-container{max-width:1120px;width:100%;margin:0 auto;padding:28px 24px 56px;flex:1}
+.hero{min-height:215px;border-radius:var(--radius-lg);overflow:hidden;display:flex;align-items:center;padding:36px 40px;margin-bottom:24px;position:relative;background:var(--navy-900);color:var(--white);border:1px solid var(--gold-border);box-shadow:var(--shadow-md)}
+.hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(120deg,rgba(7,21,39,.94),rgba(0,31,84,.72) 55%,rgba(19,62,104,.38)),var(--hero-photo);background-position:center 42%;background-size:cover;z-index:0}
+.hero-content{position:relative;max-width:780px;z-index:1}
+.hero h1{font-size:clamp(1.9rem,3.3vw,2.45rem);line-height:1.18;letter-spacing:-.02em;font-weight:800;margin:0 0 10px}
+.hero h1 span{color:var(--gold-500)}
+.hero p{color:var(--slate-200);font-size:.98rem;max-width:64ch}
+.teacher-bar{display:none;border:1px solid var(--gold-border);background:var(--gold-100);border-radius:10px;padding:14px 16px;margin-bottom:16px;color:var(--navy-900);font-weight:700}
+body.teacher-on .teacher-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.module-nav-grid{display:flex;gap:4px;background:var(--slate-100);border:1px solid var(--slate-200);padding:5px;border-radius:var(--radius-md);margin-bottom:24px;overflow-x:auto;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.module-tab{flex:1 0 auto;display:flex;justify-content:center;align-items:center;gap:8px;background:transparent;border:1px solid transparent;border-radius:var(--radius-sm);padding:10px 14px;font-size:.85rem;font-weight:600;color:var(--slate-600);cursor:pointer;white-space:nowrap;min-height:44px}
+.module-tab.active{background:#fff;color:var(--navy-900);box-shadow:var(--shadow-sm);border-color:var(--slate-200);font-weight:700}
+.module-tab .num{font-family:'IBM Plex Mono',monospace;font-size:.76rem;color:var(--slate-500)}
+.module-tab.active .num{color:var(--teal-700)}
+.module-panel{display:none}
+.module-panel.active{display:block;animation:reveal .18s ease-out}
+@keyframes reveal{from{opacity:.7;transform:translateY(3px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.module-panel.active{animation:none}}
+.section-card{background:#fff;border:1px solid var(--slate-200);border-radius:18px;padding:32px;box-shadow:var(--shadow-sm);margin-bottom:22px}
+.section-header{margin-bottom:22px}
+.section-title{font-size:1.45rem;font-weight:800;color:var(--navy-900);line-height:1.25;margin-bottom:6px}
+.section-lead{font-size:.95rem;color:var(--slate-600)}
+.section-kicker{font:600 .75rem 'IBM Plex Mono',monospace;letter-spacing:.065em;text-transform:uppercase;color:var(--teal-700);margin-bottom:8px}
+h3{color:var(--navy-900);font-size:1.12rem;line-height:1.32;margin-bottom:8px;font-weight:800}
+p{margin:.35rem 0}
+.subtle{font-size:.86rem;color:var(--slate-600)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border-radius:8px;font-size:.86rem;font-weight:700;padding:10px 18px;border:1px solid transparent;cursor:pointer;text-decoration:none;background:#fff;color:var(--navy-900);line-height:1.3;text-align:center}
+.btn-primary{background:var(--navy-900);color:#fff}
+.btn-primary:hover{background:var(--navy-700)}
+.btn-teal{background:var(--teal-700);color:#fff}
+.btn-teal:hover{background:var(--teal-800)}
+.btn-outline{border-color:var(--slate-300);background:#fff;color:var(--navy-900)}
+.btn-outline:hover{border-color:var(--navy-900);background:var(--slate-50)}
+.btn[aria-pressed="true"],.btn.selected,.react-btn.selected{border-color:var(--teal-700);background:var(--teal-50);color:var(--teal-800)}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.module-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.surface{border:1px solid var(--slate-200);border-radius:12px;background:#fff;padding:18px}
+.feedback{margin:12px 0 0;padding:11px 14px;border-radius:8px;background:var(--slate-50);border:1px solid var(--slate-200);font-size:.88rem;min-height:44px;color:var(--slate-700)}
+.feedback.ok{color:var(--teal-800);background:var(--teal-50);border-color:#99d8d5}
+.feedback.bad{color:#B91C1C;background:var(--danger-50);border-color:#fecaca}
+.feedback:empty{display:none}
+.vocab-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.vocab-card{border:1px solid var(--slate-200);border-radius:12px;background:#fff;overflow:hidden;display:grid}
+.vocab-front,.vocab-back{grid-area:1/1;min-width:0;padding:16px}
+.vocab-back{display:flex;align-items:center;justify-content:center;text-align:center;flex-direction:column;background:var(--navy-900);color:#fff}
+.vocab-card:not(.flipped) .vocab-back,.vocab-card.flipped .vocab-front{visibility:hidden;pointer-events:none}
+.word-row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.word{font-size:1.12rem;font-weight:800;color:var(--navy-900)}
+.type{font-size:.72rem;color:var(--slate-500);font-family:'IBM Plex Mono',monospace;background:var(--slate-100);border:1px solid var(--slate-200);border-radius:999px;padding:3px 8px}
+.pron{font-size:.84rem;color:var(--slate-600);margin-top:2px}
+.example{font-size:.88rem;margin:12px 0;color:var(--slate-700);text-align:center}
+.back-word{font-size:1.35rem;font-weight:800;margin:8px 0}
+.back-meaning{font-size:.95rem;color:#e2e8f0}
+.activity-box{border:1px solid var(--slate-200);border-radius:12px;padding:18px;margin-top:20px;background:var(--slate-50)}
+.activity-title{font-size:1.04rem;font-weight:800;color:var(--navy-900);margin-bottom:8px}
+.choice-btn,.react-btn{min-height:44px;border:1px solid var(--slate-300);background:#fff;border-radius:8px;padding:8px 12px;font-weight:700;cursor:pointer;color:var(--navy-900)}
+.choice-btn.is-correct,.react-btn.selected{background:var(--teal-50);border-color:var(--teal-700);color:var(--teal-800)}
+.choice-btn.is-wrong{background:var(--danger-50);border-color:#fecaca;color:#B91C1C}
+.prompt-card{border:1px solid var(--slate-200);border-radius:12px;padding:16px;background:#fff}
+.prompt-num{font:600 .72rem 'IBM Plex Mono',monospace;color:var(--teal-700);margin-bottom:6px}
+.grammar-table{border-collapse:collapse;width:100%;font-size:.9rem}
+.grammar-table th,.grammar-table td{padding:12px;text-align:left;border-bottom:1px solid var(--slate-200);vertical-align:top}
+.grammar-table th{background:var(--navy-900);color:#fff}
+.table-wrap{overflow-x:auto;border:1px solid var(--slate-200);border-radius:12px}
+.quiz-row{padding:16px;border:1px solid var(--slate-200);border-radius:12px;margin:12px 0;background:#fff}
+.checklist{display:grid;gap:10px;margin:14px 0}
+.checklist label,.cando-item{display:flex;gap:10px;align-items:flex-start;cursor:pointer;padding:12px;border:1px solid var(--slate-200);border-radius:10px;background:#fff;min-height:44px}
+.checklist input,.cando-item input{width:20px;height:20px;accent-color:var(--teal-700);margin-top:2px;flex-shrink:0}
+textarea,input[type=text],input[type=password],select{border:1px solid var(--slate-300);background:#fff;border-radius:8px;padding:10px 12px;width:100%;font-size:.92rem;color:var(--slate-900);min-height:44px}
+textarea{resize:vertical;min-height:110px;line-height:1.6}
+.teacher-note{display:none;border:1px solid var(--gold-border);background:var(--gold-100);border-radius:10px;padding:14px;margin-bottom:16px;font-size:.88rem}
+.teacher-note summary{cursor:pointer;color:var(--navy-900);font-weight:800;min-height:44px;display:flex;align-items:center}
+body.teacher-on .teacher-note{display:block}
+.teacher-steps{display:grid;gap:8px;margin-top:10px}
+.reading-box,.memo,.brief{border:1px solid var(--slate-200);border-radius:12px;padding:18px;background:#fff;margin-top:12px}
+.transcript{margin-top:16px;border:1px solid var(--slate-200);border-radius:12px;padding:16px}
+.role-card,.constraint-card,.plan-card,.clue-card{border:1px solid var(--slate-200);border-radius:12px;padding:18px;background:var(--slate-50)}
+.studio-footer{background:var(--navy-950);border-top:1px solid var(--gold-border);color:var(--slate-200);padding:26px 24px}
+.footer-inner{max-width:1072px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:.82rem}
+.footer-brand{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.footer-logo-wrap{display:inline-flex;align-items:center;height:36px;overflow:hidden}
+.footer-logo-white{height:36px;width:auto}
+.footer-links{display:flex;gap:8px;flex-wrap:wrap}
+.footer-links button{border:0;background:none;color:var(--gold-500);cursor:pointer;font:inherit;font-weight:700;min-height:44px;padding:8px 10px}
+.dialog{border:1px solid var(--slate-200);border-radius:18px;background:#fff;padding:26px;max-width:420px;width:calc(100% - 32px);color:var(--navy-900);margin:auto;box-shadow:var(--shadow-md)}
+.dialog::backdrop{background:rgba(7,21,39,.55)}
+.dialog h2{font-size:1.35rem;font-weight:800;margin-bottom:8px}
+.rate-set{border:1px solid var(--slate-200);border-radius:12px;padding:14px;margin:10px 0}
+.rate-set legend{font-weight:800;color:var(--navy-900);padding:0 6px}
+.rate-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.rate-row label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 12px;border:1px solid var(--slate-200);border-radius:8px;background:#fff;cursor:pointer}
+.teacher-doc h2{color:var(--navy-900);font-size:1.25rem;margin:18px 0 10px}
+.teacher-doc table{width:100%;border-collapse:collapse;margin:10px 0}
+.teacher-doc th,.teacher-doc td{border:1px solid var(--slate-200);padding:8px;text-align:left;font-size:.84rem;vertical-align:top}
+.teacher-doc th{background:var(--navy-900);color:#fff}
+.unscramble-row,.clinic-row{border:1px solid var(--slate-200);border-radius:12px;padding:14px;margin:10px 0;background:#fff}
+.token-bank{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.scene-photo{width:100%;max-height:280px;object-fit:cover;border-radius:12px;border:1px solid var(--slate-200);margin-bottom:16px}
+.live-read{border:1px solid var(--slate-200);border-radius:12px;padding:14px 16px;background:var(--gold-100);margin:12px 0;font-weight:600;color:var(--navy-900)}
+.video-shell{border:1px solid var(--slate-200);border-radius:12px;overflow:hidden;background:#fff;margin-top:12px}
+.video-meta-bar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 16px;background:var(--navy-950);color:#fff}
+.video-title{font-size:1rem;font-weight:800}
+.video-speaker{font-size:.82rem;color:var(--gold-400);font-weight:600}
+.video-wrapper{position:relative;padding-bottom:56.25%;height:0;overflow:hidden;background:#000}
+.video-wrapper iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.light-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.light{border:1px solid var(--slate-200);border-radius:12px;padding:14px;background:#fff}
+.light strong{display:block;margin-bottom:6px}
+.callout-gold{background:var(--gold-100);border:1px solid var(--gold-border);border-radius:10px;padding:12px 14px;margin:10px 0}
+.stop-box{background:var(--danger-50);border:1px solid #fecaca;border-radius:10px;padding:12px 14px;margin:10px 0;color:#B91C1C}
+label.field-label{display:block;margin:12px 0 6px;font-weight:700;color:var(--navy-900)}
+@media(max-width:900px){.vocab-cards,.grid3,.light-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){
+  .header-inner{height:auto;min-height:68px;padding:10px 16px 8px;flex-wrap:wrap;gap:6px}
+  .brand-logo-wrap,.brand-logo-white{height:40px}
+  .brand-divider,.brand-course-label{display:none}
+  .header-actions{gap:4px;justify-content:space-between;width:100%;flex-wrap:nowrap}
+  .header-action{font-size:12px;min-height:44px;padding:8px 6px;flex:0 0 auto}
+  #studentBtn{flex:1 1 auto;min-width:0;max-width:46%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left;padding-left:0}
+  .page-container{padding:20px 16px 40px}
+  .hero{padding:24px 22px;min-height:185px}
+  .hero h1{font-size:1.7rem}
+  .section-card{padding:22px 16px}
+  .grid2,.grid3,.vocab-cards,.light-row{grid-template-columns:1fr}
+  .module-actions{flex-wrap:wrap}
+}
+@media print{
+  body{background:#fff;color:#000}
+  .site-header,.studio-footer,.module-nav-grid,.module-actions,.no-print,.dialog,.teacher-bar{display:none!important}
+  .page-container{max-width:none;padding:0}
+  .section-card{border:0;box-shadow:none}
+  .hero{min-height:0;background:#fff!important;color:#000;border:0;box-shadow:none}
+  .hero::before{display:none}
+  .hero h1,.hero h1 span,.hero p{color:#000}
+  body:not(.teacher-on) #portalView{display:none!important}
+}
+
+:root { --hero-photo: url('img/hero.jpg'); }
+  
+.clock-board,.stance-board,.decision-stack,.autopsy-mail,.deck-board,.priority-board,.floor-board,.wrap-board{border:1px solid var(--slate-200);border-radius:12px;padding:18px;background:#fff;margin-top:12px}
+.clock-meter,.capacity-meter,.timer-face{font-family:'IBM Plex Mono',monospace;font-weight:600;color:var(--navy-900);background:var(--slate-50);border:1px solid var(--slate-200);border-radius:10px;padding:12px 14px;margin:10px 0}
+.clock-row,.priority-card,.decision-card,.flag-line{border:1px solid var(--slate-200);border-radius:12px;padding:14px;margin:10px 0;background:var(--slate-50)}
+.clock-controls,.stance-scale,.move-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.clock-controls button,.stance-scale button{min-width:44px;min-height:44px}
+.minute-chip{min-width:64px;text-align:center;font-family:'IBM Plex Mono',monospace;font-weight:700;color:var(--navy-900)}
+.stance-board input[type=range]{width:100%;min-height:44px;accent-color:var(--teal-700)}
+.stance-labels{display:flex;justify-content:space-between;gap:12px;font-size:.86rem;color:var(--slate-600);margin-top:6px}
+.capacity-fill{height:12px;border-radius:999px;background:var(--teal-700);width:0;transition:width .2s ease}
+.capacity-track{height:12px;border-radius:999px;background:var(--slate-200);overflow:hidden;margin-top:8px}
+.priority-card.picked{border-color:var(--teal-700);background:var(--teal-50)}
+.flag-line{cursor:pointer;text-align:left;width:100%;font:inherit;color:inherit}
+.flag-line[aria-pressed="true"]{border-color:var(--navy-900);background:#fff}
+.deck-card{border:1px solid var(--slate-200);border-radius:12px;padding:18px;background:var(--navy-900);color:#fff;min-height:120px}
+.deck-card .prompt-num{color:var(--gold-400)}
+.timer-face.hot{color:#B91C1C}
+.cue-chip{min-height:44px}
+.wrap-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:720px){.wrap-grid{grid-template-columns:1fr}}
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../index.html" class="brand-lockup" data-back="../index.html">
+        <span class="brand-logo-wrap"><img src="../../../assets/logo-white-lockup.webp" alt="Learning &amp; Development Studio" class="brand-logo-white"></span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-course-label">English Hub · Executive Business</span>
+      </a>
+      <div class="header-actions">
+        <button type="button" class="header-action" id="studentBtn">Student · Guest</button>
+        <button type="button" class="header-action teacher" id="teacherBtn">Teacher's Version ↗</button>
+        <a href="../index.html" class="header-action" data-back="../index.html">← Back to Menu</a>
+      </div>
+    </div>
+  </header>
+  <main class="page-container">
+    <header class="hero">
+      <div class="hero-content">
+        <h1>Cross-Functional <span>Alignment</span></h1>
+        <p>Ops, Sales, and Product want different Q3 wins. Translate the competing priorities, name the trade-off, and leave the room on the same page.</p>
+      </div>
+    </header>
+    <div class="teacher-bar" id="teacherBar" hidden>
+      <span>Teacher's Version · Private review copy with inline notes and the printable Spanish portal.</span>
+      <button type="button" class="btn btn-outline no-print" id="portalQuick">Open Teacher's Portal</button>
+    </div>
+    <nav class="module-nav-grid" id="moduleNav" role="tablist" aria-label="Lesson modules"><button type="button" class="module-tab active" data-tab="m1" role="tab" aria-selected="true"><span class="num">01</span> Warm-up</button><button type="button" class="module-tab" data-tab="m2" role="tab" aria-selected="false"><span class="num">02</span> Vocabulary</button><button type="button" class="module-tab" data-tab="m3" role="tab" aria-selected="false"><span class="num">03</span> Chunks</button><button type="button" class="module-tab" data-tab="m4" role="tab" aria-selected="false"><span class="num">04</span> Reading</button><button type="button" class="module-tab" data-tab="m5" role="tab" aria-selected="false"><span class="num">05</span> Grammar</button><button type="button" class="module-tab" data-tab="m6" role="tab" aria-selected="false"><span class="num">06</span> Speaking</button><button type="button" class="module-tab" data-tab="m7" role="tab" aria-selected="false"><span class="num">07</span> Exit Ticket</button></nav>
+    <div id="experienceView">
+
+<section class="module-panel active" id="m1">
+  <div class="section-card">
+    <details class="teacher-note"><summary>Teacher Sequence · 01 Warm-up: Executive Stance Spectrum</summary><div class="teacher-steps"><div><strong>1. Setup</strong> Dos instintos: transparencia total sobre el retraso vs proteger a stakeholders hasta confirmar el arreglo.</div><div><strong>2. Modeling</strong> Mueve el control 1–5 y lee el feedback en vivo.</div><div><strong>3. Check</strong> El alumno fija una posición y responde la pregunta de seguimiento.</div><div><strong>4. Keys</strong> No hay un número correcto. Busca una razón de liderazgo, no un punto medio automático.</div></div></details>
+    <div class="section-header">
+      <div class="section-kicker">01 · WARM-UP</div>
+      <h2 class="section-title">Transparency or a Confirmed Fix?</h2>
+      <p class="section-lead">Sales wants the delay named today. Ops wants to wait until the fix is confirmed. Move the stance scale, read the live feedback, then answer the follow-up.</p>
+    </div>
+    <div class="stance-board">
+      <label class="field-label" for="stanceRange">Your leadership stance</label>
+      <input id="stanceRange" type="range" min="1" max="5" value="3" oninput="updateStance()">
+      <div class="stance-labels"><span>1 · Shield until the fix is confirmed</span><span>5 · Full transparency today</span></div>
+      <div class="clock-meter">Position <span id="stanceVal">3</span> / 5</div>
+      <div class="feedback" id="stanceFb"></div>
+      <div class="prompt-card" style="margin-top:12px"><div class="prompt-num">FOLLOW-UP</div><p id="stanceFollow">What would you tell Sales in one sentence from this position?</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="module-panel" id="m2">
+  <div class="section-card">
+    <details class="teacher-note"><summary>Teacher Sequence · 02 Vocabulary: 6 Collocations</summary><div class="teacher-steps"><div><strong>1. Setup</strong> Lee cada palabra y ejemplo. El alumno voltea con Turn the card.</div><div><strong>2. Modeling</strong> Usa dos colocaciones en una frase tuya.</div><div><strong>3. Check</strong> Unscramble + una oración oral.</div><div><strong>4. Keys</strong> surface a constraint · lock a shared priority · map the dependency · escalate a conflict · confirm the decision rights · publish the alignment note</div></div></details>
+    <div class="section-header">
+      <div class="section-kicker">02 · VOCABULARY</div>
+      <h2 class="section-title">Six Executive Collocations</h2>
+      <p class="section-lead">Open each card with Turn the card. Your teacher will read the expression and the example. Then rebuild each collocation.</p>
+    </div>
+    <div class="live-read">Live class reading · Your teacher will read each collocation. There is no audio player on this page.</div>
+    <div class="vocab-cards" id="vocabGrid"></div>
+    <div class="activity-box">
+      <div class="activity-title">Unscramble the Collocation</div>
+      <p class="subtle">Rebuild each executive collocation, then say one workplace sentence with it.</p>
+      <div id="unscrambleList"></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="module-panel" id="m3">
+  <div class="section-card">
+    <details class="teacher-note"><summary>Teacher Sequence · 03 Executive Chunks + Live Contrast</summary><div class="teacher-steps"><div><strong>1. Setup</strong> Presenta los 4 bloques como frases fijas.</div><div><strong>2. Modeling</strong> Lee el contraste tenso y luego el ejecutivo.</div><div><strong>3. Check</strong> Pide repetir cada chunk con tono calmado.</div><div><strong>4. Keys</strong> On the same page / Siloed thinking / Bridge the gap / Trade-off</div></div></details>
+    <div class="section-header">
+      <div class="section-kicker">03 · EXECUTIVE CHUNKS</div>
+      <h2 class="section-title">Four Blocks for Cross-Functional Alignment</h2>
+      <p class="section-lead">Learn these expressions as complete spoken blocks. Your teacher will read a tense version and a calm executive version.</p>
+    </div>
+    <div class="vocab-cards" id="chunksGrid"></div>
+    <div class="activity-box">
+      <div class="activity-title">Intelligibility Focus: Tense vs. Calm Delivery</div>
+      <p class="subtle">Your teacher will read both versions. Repeat the calm line.</p>
+      <div class="grid2">
+        <div class="prompt-card"><div class="prompt-num">TENSE</div><p>Sales promised Friday. Ops can deal with it.</p></div>
+        <div class="prompt-card"><div class="prompt-num">CALM EXECUTIVE</div><p>Sales raised a Friday request. Ops clarified a capacity constraint. We need one trade-off, not two plans.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="module-panel" id="m4">
+  <div class="section-card">
+    <details class="teacher-note"><summary>Teacher Sequence · 04 Reading: Alignment Minutes Brief</summary><div class="teacher-steps"><div><strong>1. Setup</strong> Lectura en silencio del brief. Después, lectura en vivo.</div><div><strong>2. Modeling</strong> Señala raised / clarified / confirmed sin sistematizar aún [N].</div><div><strong>3. Check</strong> 3 preguntas. Claves 1-A, 2-C, 3-B.</div><div><strong>4. Keys</strong> Pide marcar on the same page, trade-off y decision rights.</div></div></details>
+    <div class="section-header">
+      <div class="section-kicker">04 · READING</div>
+      <h2 class="section-title">Q3 Alignment Minutes</h2>
+      <p class="section-lead">Read the minutes first. Then your teacher will read the same brief aloud. Answer the questions from the reported positions, not from your own preference.</p>
+    </div>
+    <article class="brief reading-box">
+      <p><strong>Alignment brief · Thursday 15:10 · Chair: Leah Kim, Product</strong></p>
+      <p>Sales raised concerns that the enterprise onboarding sprint would slip if billing stayed manual. Ops clarified that warehouse scan capacity was already committed through August. Product confirmed that self-serve billing depended on a design freeze that had not happened. Finance asked the room to confirm the decision rights before any date went to a client. The chair said the trade-off was capacity, not effort: only two initiatives could move in Q3. Leah will publish the alignment note after the leads lock a shared priority.</p>
+    </article>
+    <div class="live-read">Second pass · Your teacher will read the brief. Listen for who raised, who clarified, and who must confirm the decision rights.</div>
+    <div id="listenQuiz"></div>
+  </div>
+</section>
+
+<section class="module-panel" id="m5">
+  <div class="section-card">
+    <details class="teacher-note"><summary>Teacher Sequence · 05 Grammar</summary><div class="teacher-steps"><div><strong>1. Setup</strong> Explica la única estructura de hoy en dos líneas.</div><div><strong>2. Modeling</strong> Lee dos ejemplos de la tabla.</div><div><strong>3. Check</strong> Error Clinic sin marcar el error.</div><div><strong>4. Keys</strong> Sales raised concerns that the sprint would slip. / Ops clarified that capacity was already committed. / Finance asked the room to confirm the decision rights.</div></div></details>
+    <div class="section-header">
+      <div class="section-kicker">05 · GRAMMAR</div>
+      <h2 class="section-title">Reported Speech and Reporting Verbs</h2>
+      <p class="section-lead">Report what each function said. Keep the executive meaning clear. Do not run a mechanical tense-change drill.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="grammar-table">
+        <thead><tr><th>Form</th><th>Example</th><th>Use</th></tr></thead>
+        <tbody><tr><td>Reporting verb + that</td><td>Sales raised concerns that the sprint would slip.</td><td>Name the speaker and the concern.</td></tr><tr><td>Clarified / confirmed</td><td>Ops clarified that capacity was already committed.</td><td>Show a correction or a confirmation.</td></tr><tr><td>Asked / said</td><td>Finance asked the room to confirm the decision rights.</td><td>Report a request without quoting every word.</td></tr><tr><td>Question form</td><td>Did Product confirm that the freeze had not happened?</td><td>Check the reported fact.</td></tr></tbody>
+      </table>
+    </div>
+    <div class="activity-box">
+      <div class="activity-title">Error Clinic: Find &amp; Fix</div>
+      <p class="subtle">Each line has one problem. Rewrite the full corrected sentence. The error is not marked.</p>
+      <div id="grammarClinic"></div>
+      <button type="button" class="btn btn-teal" onclick="checkGrammarClinic()">Check corrections</button>
+      <div class="feedback" id="grammarClinicScore"></div>
+    </div>
+  </div>
+</section>
+
+<section class="module-panel" id="m6">
+  <div class="section-card">
+    <details class="teacher-note"><summary>Teacher Sequence · 06 Speaking: Priority Board with Hard Capacity Cap</summary><div class="teacher-steps"><div><strong>1. Setup</strong> Cuatro iniciativas. Solo dos caben en Q3.</div><div><strong>2. Modeling</strong> El alumno activa dos tarjetas y ve la barra de capacidad.</div><div><strong>3. Check</strong> Debe mediar el corte en voz alta con reporting verbs.</div><div><strong>4. Keys</strong> Cualquier par es discutible si nombra el trade-off y publica el siguiente paso.</div></div></details>
+    <div class="section-header">
+      <div class="section-kicker">06 · SPEAKING</div>
+      <h2 class="section-title">Stakeholder Mediation Board</h2>
+      <p class="section-lead">Four department initiatives are on the table. Q3 capacity holds only two. Toggle your picks, watch the live capacity bar, then mediate the cut aloud.</p>
+    </div>
+    <div class="priority-board">
+      <div class="clock-meter">Selected: <span id="pickCount">0</span> / 2 · Capacity bar</div>
+      <div class="capacity-track"><div class="capacity-fill" id="capFill"></div></div>
+      <div id="priorityCards"></div>
+      <div class="feedback" id="pickFb"></div>
+      <div class="role-card" style="margin-top:12px">
+        <h3>Mediation path</h3>
+        <ol>
+          <li>Report what each function asked for.</li>
+          <li>Name the trade-off without siloed thinking.</li>
+          <li>Lock two initiatives and park two.</li>
+          <li>Confirm who will publish the alignment note.</li>
+        </ol>
+      </div>
+    </div>
+    <h3 style="margin-top:18px">Speaking Checklist</h3>
+    <div class="checklist">
+      <label><input type="checkbox"> I reported at least two positions with a reporting verb.</label>
+      <label><input type="checkbox"> I kept the hard cap of two initiatives.</label>
+      <label><input type="checkbox"> I used at least one executive chunk.</label>
+      <label><input type="checkbox"> I named who will publish the alignment note.</label>
+    </div>
+  </div>
+</section>
+
+<section class="module-panel" id="m7">
+  <div class="section-card">
+    <details class="teacher-note"><summary>Teacher Sequence · 07 Exit Ticket</summary><div class="teacher-steps"><div><strong>1. Setup</strong> Cuadro en blanco. 2 o 3 líneas reales.</div><div><strong>2. Modeling</strong> Sin modelo para copiar.</div><div><strong>3. Check</strong> Busca la estructura de hoy y un chunk.</div><div><strong>4. Keys</strong> El CTA abre Explore para la redacción completa.</div></div></details>
+    <div class="section-header">
+      <div class="section-kicker">07 · EXIT TICKET</div>
+      <h2 class="section-title">Exit Ticket</h2>
+      <p class="section-lead">Write 2 to 3 lines you could say as chair. Report one concern, name the trade-off, and lock the next written step.</p>
+    </div>
+    <textarea id="exitTicketInput" placeholder="Write your 2–3 lines here..."></textarea>
+    <div id="candoBlock"></div>
+    <label for="practiseInput" class="subtle">One thing I want to practise</label>
+    <input type="text" id="practiseInput" placeholder="Write one skill you want to practise next.">
+    <div class="btn-row">
+      <button type="button" class="btn btn-teal" onclick="showView('explore')">Open Explore →</button>
+    </div>
+  </div>
+</section>
+
+
+    </div>
+    <div id="exploreView" hidden>
+
+<section class="section-card">
+  <div class="section-header">
+    <div class="section-kicker">EXPLORE · AUTONOMOUS CONSOLIDATION</div>
+    <h2 class="section-title">Cross-Functional Alignment</h2>
+    <p class="section-lead">Recall the language, repair four lines, and write the interdepartmental agreement summary.</p>
+  </div>
+  <button type="button" class="btn btn-outline no-print" onclick="window.print()">Print worksheet</button>
+</section>
+<section class="section-card">
+  <div class="section-kicker">EXPLORE · 01</div>
+  <h2 class="section-title">Choose the Exact Expression</h2>
+  <div id="exploreRecall"></div>
+  <button type="button" class="btn btn-teal" onclick="checkExploreRecall()">Check answers</button>
+  <div class="feedback" id="exploreRecallScore"></div>
+</section>
+<section class="section-card">
+  <div class="section-kicker">EXPLORE · 02</div>
+  <h2 class="section-title">Spot &amp; Fix</h2>
+  <p class="section-lead">Each sentence has one problem. Rewrite the full corrected sentence. The error is not marked.</p>
+  <div id="exploreClinic"></div>
+  <button type="button" class="btn btn-teal" onclick="checkExploreClinic()">Verify corrections</button>
+  <div class="feedback" id="exploreClinicScore"></div>
+</section>
+<section class="section-card">
+  <div class="section-kicker">EXPLORE · 03</div>
+  <h2 class="section-title">Interdepartmental Agreement Summary</h2>
+  <p class="section-lead">Write the full summary. Use at least two collocations, two reporting verbs, and one executive chunk.</p>
+  <label class="field-label" for="exMeet">Meeting and functions</label><input type="text" id="exMeet" data-explore><label class="field-label" for="exTrade">The two initiatives that move, and the two that wait</label><textarea id="exTrade" data-explore></textarea><label class="field-label" for="exSum">Full agreement summary</label><textarea id="exSum" data-explore></textarea>
+  <div class="btn-row">
+    <button type="button" class="btn btn-teal" onclick="persistExplore(); document.getElementById('exploreSave').textContent='Draft saved.'">Save draft</button>
+    <button type="button" class="btn btn-outline no-print" onclick="window.print()">Print draft</button>
+    <span class="subtle" id="exploreSave"></span>
+  </div>
+</section>
+
+    </div>
+    <div id="portalView" hidden>
+
+<article class="section-card teacher-doc">
+  <div class="section-kicker">Portal docente · BE-02-L02</div>
+  <h2>Cross-Functional Alignment</h2>
+  <p>Track 02 · Meetings &amp; Alignment · B1+ / B2+ · Sesión oral TBLT de 60 minutos.</p>
+  <button type="button" class="btn btn-outline no-print" onclick="window.print()">Imprimir portal</button>
+  <div class="callout-gold"><strong>Siglas:</strong> [P] previo · [N] nuevo hoy · [L] chunks · [F] prohibido hoy · A/B/C apoyos · L1 interferencia del español · E0–E3 escala · NO = no observado (NO ≠ E0).</div>
+  <h2>00 · Preparación rápida y matriz cerrada</h2>
+  <p>Esta sesión opera con <strong>lectura en vivo del docente</strong>. No hay archivos MP3, no hay botones de play, no hay reproductores y hay <strong>cero TTS del navegador</strong> (cero síntesis de voz automática). El docente lee vocabulario, ejemplos, chunks, contrastes de pronunciación y diálogos desde la sección 04. <strong>[N]:</strong> Reported Speech &amp; Reporting Verbs (Sales raised concerns that... / Ops clarified that...).<br><strong>[L]:</strong> On the same page · Siloed thinking · Bridge the gap · Trade-off<br><strong>[F]:</strong> No cambios mecánicos escolares de tiempos; foco en claridad ejecutiva. Una sola estructura gramatical nueva.</p>
+  <p>Material: HTML abierto, widgets interactivos de warm-up y speaking y, si aplica, el video TED embebido. El acceso docente es solo por PIN. No hay atajo de URL.</p>
+  <h2>01 · Plan de clase paso a paso (60 min reales)</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Módulo</th><th>Propósito, guion literal y clics</th><th>Apoyos A / B / C</th><th>Error L1 / Señal / No hacer</th></tr></thead>
+    <tbody><tr><td><strong>M01</strong><br>Warm-up<br>(6 min)</td><td>Escala 1–5. Transparencia total vs proteger hasta confirmar el arreglo. Feedback en vivo + pregunta de seguimiento.</td><td>A: lee las dos puntas. B: pide una frase. C: cambia un stakeholder.</td><td>No hay número correcto. No abras aún reported speech.</td></tr><tr><td><strong>M02</strong><br>Vocabulary<br>(9 min)</td><td>Lee colocaciones desde la sección 04. Turn the card. Unscramble.</td><td>A: tarjeta abierta. B: primera palabra. C: oración propia.</td><td>L1: «make a constraint». Avance: 5/6.</td></tr><tr><td><strong>M03</strong><br>Chunks<br>(8 min)</td><td>4 bloques. Contraste tenso vs ejecutivo.</td><td>A: eco. B: chunk. C: mediación corta.</td><td>L1: «in the same page». No traduzcas.</td></tr><tr><td><strong>M04</strong><br>Reading<br>(8 min)</td><td>Brief de minutas. Lectura en silencio y luego en vivo. Claves 1-A, 2-C, 3-B.</td><td>A: texto visible. B: solo la lectura. C: resume 3 posiciones.</td><td>No conviertas esto en un drill de backshift.</td></tr><tr><td><strong>M05</strong><br>Grammar<br>(10 min)</td><td>Reporting verbs. Error Clinic sin marcar el error.</td><td>A: tabla. B: cubre ejemplos. C: 2 reportes nuevos.</td><td>L1: «Sales said that the sprint will slipped». No hagas tabla escolar de todos los tiempos.</td></tr><tr><td><strong>M06</strong><br>Speaking<br>(14 min)</td><td>Tablero de 4 iniciativas, tope de 2. Mediar el corte.</td><td>A: tablero visible. B: solo el tope. C: un lead cambia de prioridad.</td><td>Señal: reporting verb, trade-off, nota escrita. No dejes pasar 3 iniciativas.</td></tr><tr><td><strong>M07</strong><br>Exit Ticket<br>(5 min)</td><td>2–3 líneas. CTA a Explore: resumen de acuerdos.</td><td>A: recuerda raised/clarified. B: un chunk. C: sin apoyo.</td><td>No ofrezcas modelo para copiar.</td></tr></tbody>
+  </table></div>
+  <h2>02 · Board Plan y Stop List [F]</h2>
+  <div class="callout-gold"><strong>Board Plan:</strong> RAISED / CLARIFIED / CONFIRMED / ASKED · on the same page · trade-off · lock a shared priority · publish the alignment note.</div>
+  <div class="stop-box"><strong>NUNCA escribir ni evaluar hoy [F]:</strong> No cambios mecánicos escolares de tiempos; foco en claridad ejecutiva. Una sola estructura gramatical nueva.</div>
+  <h2>03 · Claves completas (Experience + Explore)</h2>
+  <p><strong>Unscramble:</strong> surface a constraint · lock a shared priority · map the dependency · escalate a conflict · confirm the decision rights · publish the alignment note.</p>
+  <p><strong>Reading:</strong> 1-A Sales raised concerns that the onboarding sprint would slip · 2-C Only two initiatives could move in Q3 · 3-B Leah will publish the alignment note after the leads lock a shared priority.</p>
+  <p><strong>Grammar clinic:</strong> Sales raised concerns that the sprint would slip. / Ops clarified that capacity was already committed. / Finance asked the room to confirm the decision rights.</p>
+  <p><strong>Explore clinic:</strong> Product confirmed that the freeze had not happened. / The chair said that the trade-off was capacity. / Ops asked Sales to wait for a confirmed date. / Leah promised to publish the alignment note.</p>
+  <p><strong>Explore recall:</strong> surface a constraint · lock a shared priority · trade-off · publish the alignment note.</p>
+  <h2>04 · Guion maestro de scripts completos (lectura en vivo)</h2>
+  <p><strong>Conteo exacto cerrado:</strong> 6 palabras + 6 ejemplos + 4 chunks + 4 ejemplos de chunk + 2 contrastes de pronunciación + 1 brief de minutas = 23 lecturas en vivo.</p>
+  <p><strong>M02 vocabulario (palabra / ejemplo):</strong><br>
+  1. surface a constraint. «Ops needs to surface a constraint before Sales promises Friday.»<br>
+  2. lock a shared priority. «We cannot leave until we lock a shared priority for Q3.»<br>
+  3. map the dependency. «Product asked us to map the dependency between billing and onboarding.»<br>
+  4. escalate a conflict. «If the two leads cannot lock a priority, we will escalate a conflict today.»<br>
+  5. confirm the decision rights. «Please confirm the decision rights before we reopen the debate.»<br>
+  6. publish the alignment note. «I will publish the alignment note before 17:00 so nobody leaves guessing.»</p>
+  <p><strong>M03 chunks (expresión / ejemplo):</strong><br>
+  1. On the same page. «Are Ops, Sales, and Product on the same page about Q3 capacity?»<br>
+  2. Siloed thinking. «Siloed thinking is why Sales sold a date Ops never confirmed.»<br>
+  3. Bridge the gap. «My job in this room is to bridge the gap between Sales urgency and Ops capacity.»<br>
+  4. Trade-off. «The trade-off is clear: two initiatives move, two wait.»</p>
+  <p><strong>M03 contraste de pronunciación (2 lecturas):</strong><br>
+  Tensa: «Sales promised Friday. Ops can deal with it.»<br>
+  Ejecutiva: «Sales raised a Friday request. Ops clarified a capacity constraint. We need one trade-off, not two plans.»</p>
+  <p><strong>M04 brief (Leah Kim, Product):</strong> «Alignment brief · Thursday 15:10 · Chair: Leah Kim, Product. Sales raised concerns that the enterprise onboarding sprint would slip if billing stayed manual. Ops clarified that warehouse scan capacity was already committed through August. Product confirmed that self-serve billing depended on a design freeze that had not happened. Finance asked the room to confirm the decision rights before any date went to a client. The chair said the trade-off was capacity, not effort: only two initiatives could move in Q3. Leah will publish the alignment note after the leads lock a shared priority.»</p>
+  <h2>05 · Hoja imprimible de observación (Dimensiones · E0–E3 + NO · Apoyo A/B/C)</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Dimensión</th><th>E0</th><th>E1</th><th>E2</th><th>E3</th><th>NO</th><th>Apoyo A / B / C</th></tr></thead>
+    <tbody><tr><td>D1 Collocations de alineación (6)</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>A &#9744; &nbsp; B &#9744; &nbsp; C &#9744;</td></tr><tr><td>D2 Chunks ejecutivos (4)</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>A &#9744; &nbsp; B &#9744; &nbsp; C &#9744;</td></tr><tr><td>D3 Reported speech y reporting verbs</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>A &#9744; &nbsp; B &#9744; &nbsp; C &#9744;</td></tr><tr><td>D4 Comprensión del brief de minutas</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>A &#9744; &nbsp; B &#9744; &nbsp; C &#9744;</td></tr><tr><td>D5 Stakeholder Mediation Board</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>A &#9744; &nbsp; B &#9744; &nbsp; C &#9744;</td></tr><tr><td>D6 Exit Ticket 2–3 líneas</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>A &#9744; &nbsp; B &#9744; &nbsp; C &#9744;</td></tr></tbody>
+  </table></div>
+  <p class="subtle">NO = no observado, distinto de E0. Marca el apoyo usado: A máximo visual, B medio, C sin apoyo.</p>
+</article>
+
+    </div>
+    <div class="module-actions" id="moduleActions">
+      <button type="button" class="btn btn-outline" id="prevBtn">← Previous</button>
+      <button type="button" class="btn btn-primary" id="nextBtn">Next →</button>
+    </div>
+  </main>
+  <footer class="studio-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="footer-logo-wrap"><img src="../../../assets/logo-white-lockup.webp" alt="Learning &amp; Development Studio" class="footer-logo-white"></span>
+        <span>Educate • Design • Grow · English Hub · Cross-Functional Alignment (Executive Business)</span>
+      </div>
+      <div class="footer-links">
+        <button type="button" id="experienceLink">Experience</button>
+        <button type="button" id="exploreLink">Explore</button>
+        <button type="button" id="portalLink">Teacher's Portal &amp; Printable Version</button>
+      </div>
+    </div>
+  </footer>
+  <dialog class="dialog" id="studentDialog">
+    <form method="dialog">
+      <h2>Welcome</h2>
+      <p>What is your name?</p>
+      <label for="studentInput" class="subtle">Name</label>
+      <input id="studentInput" maxlength="40" autocomplete="name">
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" id="saveName">Continue</button>
+        <button class="btn btn-outline" value="cancel">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog class="dialog" id="teacherDialog">
+    <form method="dialog">
+      <h2>Teacher's Version</h2>
+      <p>Enter your authorized faculty PIN to continue.</p>
+      <label for="pinInput" class="subtle">Faculty PIN</label>
+      <input id="pinInput" type="password" inputmode="numeric" autocomplete="off" maxlength="12">
+      <div class="feedback" id="pinFeedback" role="status"></div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" id="unlockBtn">Open</button>
+        <button class="btn btn-outline" value="cancel">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+  <script>
+  const LESSON = {"store": "ld_be_u02_l02", "tabs": ["m1", "m2", "m3", "m4", "m5", "m6", "m7"], "vocab": [{"word": "surface a constraint", "pos": "verb phrase", "ipa": "/ˈsɝː.fɪs ə kənˈstreɪnt/", "example": "Ops needs to surface a constraint before Sales promises Friday.", "meaning": "To make a real limit visible so the room can plan around it."}, {"word": "lock a shared priority", "pos": "verb phrase", "ipa": "/lɑːk ə ʃerd praɪˈɔːr.ə.ti/", "example": "We cannot leave until we lock a shared priority for Q3.", "meaning": "To agree one priority that every function will protect."}, {"word": "map the dependency", "pos": "verb phrase", "ipa": "/mæp ðə dɪˈpen.dən.si/", "example": "Product asked us to map the dependency between billing and onboarding.", "meaning": "To show which team's work waits on another team's work."}, {"word": "escalate a conflict", "pos": "verb phrase", "ipa": "/ˈes.kə.leɪt ə ˈkɑːn.flɪkt/", "example": "If the two leads cannot lock a priority, we will escalate a conflict today.", "meaning": "To raise a stuck disagreement to a higher decision maker."}, {"word": "confirm the decision rights", "pos": "verb phrase", "ipa": "/kənˈfɝːm ðə dɪˈsɪʒ.ən raɪts/", "example": "Please confirm the decision rights before we reopen the debate.", "meaning": "To state who can make the final call."}, {"word": "publish the alignment note", "pos": "verb phrase", "ipa": "/ˈpʌb.lɪʃ ði əˈlaɪn.mənt noʊt/", "example": "I will publish the alignment note before 17:00 so nobody leaves guessing.", "meaning": "To send a short written record of the shared decision."}], "chunks": [{"word": "On the same page", "pos": "Alignment", "ipa": "/ɑːn ðə seɪm peɪdʒ/", "example": "Are Ops, Sales, and Product on the same page about Q3 capacity?", "meaning": "Sharing the same understanding of the plan."}, {"word": "Siloed thinking", "pos": "Risk", "ipa": "/ˈsaɪ.loʊd ˈθɪŋ.kɪŋ/", "example": "Siloed thinking is why Sales sold a date Ops never confirmed.", "meaning": "Planning inside one function without the other functions."}, {"word": "Bridge the gap", "pos": "Mediation", "ipa": "/brɪdʒ ðə ɡæp/", "example": "My job in this room is to bridge the gap between Sales urgency and Ops capacity.", "meaning": "To connect two sides that currently see different realities."}, {"word": "Trade-off", "pos": "Choice", "ipa": "/ˈtreɪd.ɔːf/", "example": "The trade-off is clear: two initiatives move, two wait.", "meaning": "A choice where protecting one priority means delaying another."}], "cando": ["I can report what each function said using reporting verbs.", "I can name a trade-off and keep two teams on the same page.", "I can mediate a capacity cut when only two initiatives fit."]};
+const VALID_PINS = ['2064', '0410'];
+const STORE = LESSON.store;
+let teacher = false;
+let currentView = 'experience';
+let currentTab = 'm1';
+
+function persistStudentName(name) {
+  const clean = (name || '').trim();
+  try {
+    if (clean) localStorage.setItem('ld_student_name', clean);
+    else localStorage.removeItem('ld_student_name');
+    if (clean) localStorage.setItem('ld-english-hub.name', clean);
+    else localStorage.removeItem('ld-english-hub.name');
+    const raw = localStorage.getItem('ld-english-hub');
+    const data = raw ? JSON.parse(raw) : {};
+    if (clean) data.name = clean;
+    else delete data.name;
+    delete data.studentName;
+    localStorage.setItem('ld-english-hub', JSON.stringify(data));
+  } catch (_) {}
+  return clean;
+}
+function getStudentName() {
+  const params = new URLSearchParams(window.location.search);
+  const urlParam = (params.get('name') || '').trim();
+  if (urlParam) return persistStudentName(urlParam);
+  try {
+    const simpleName = (localStorage.getItem('ld_student_name') || '').trim();
+    if (simpleName) return simpleName;
+    const dotted = (localStorage.getItem('ld-english-hub.name') || '').trim();
+    if (dotted) return dotted;
+    const stored = localStorage.getItem('ld-english-hub');
+    if (stored) {
+      const parsed = JSON.parse(stored);
+      const hubName = ((parsed.name || parsed.studentName || '') + '').trim();
+      if (hubName) return hubName;
+    }
+  } catch (_) {}
+  return '';
+}
+function withParams(path) {
+  const next = new URL(path, window.location.href);
+  const name = getStudentName();
+  if (name) next.searchParams.set('name', name);
+  next.searchParams.delete('role');
+  if (new URLSearchParams(window.location.search).get('mode') === 'explore' || location.hash === '#explore') {
+    next.searchParams.set('mode', 'explore');
+  }
+  return path.split('?')[0].split('#')[0] + next.search + next.hash;
+}
+function syncNameUi() {
+  const name = getStudentName();
+  const btn = document.getElementById('studentBtn');
+  const mobile = window.matchMedia('(max-width: 720px)').matches;
+  btn.textContent = mobile ? (name || 'Guest') : ('Student · ' + (name || 'Guest'));
+  btn.title = name || 'Guest';
+  const teacherBtn = document.getElementById('teacherBtn');
+  if (teacherBtn && !teacher) teacherBtn.textContent = mobile ? 'Teacher ↗' : "Teacher's Version ↗";
+  if (teacherBtn && teacher) teacherBtn.textContent = mobile ? 'Teacher · On' : "Teacher's Version · On";
+  const back = document.querySelector('a.header-action');
+  if (back) back.textContent = mobile ? '← Back' : '← Back to Menu';
+  document.getElementById('studentInput').value = name;
+  document.querySelectorAll('[data-back]').forEach((a) => {
+    a.href = withParams(a.getAttribute('data-back'));
+  });
+  const url = new URL(window.location.href);
+  if (name) url.searchParams.set('name', name);
+  else url.searchParams.delete('name');
+  url.searchParams.delete('role');
+  history.replaceState({}, '', url.pathname.split('/').pop() + url.search + url.hash);
+}
+function openNameDialog() {
+  document.getElementById('studentDialog').showModal();
+  setTimeout(() => document.getElementById('studentInput').focus(), 40);
+}
+function saveStudentName() {
+  persistStudentName(document.getElementById('studentInput').value);
+  document.getElementById('studentDialog').close();
+  syncNameUi();
+}
+function setTeacherMode(on) {
+  teacher = !!on;
+  document.body.classList.toggle('teacher-on', teacher);
+  const btn = document.getElementById('teacherBtn');
+  btn.classList.toggle('active', teacher);
+  const mobile = window.matchMedia('(max-width: 720px)').matches;
+  btn.textContent = teacher ? (mobile ? 'Teacher · On' : "Teacher's Version · On") : (mobile ? 'Teacher ↗' : "Teacher's Version ↗");
+  document.getElementById('teacherBar').hidden = !teacher;
+}
+function openTeacherDialog() {
+  if (teacher) {
+    setTeacherMode(false);
+    if (currentView === 'portal') showView('experience');
+    return;
+  }
+  document.getElementById('pinFeedback').textContent = '';
+  document.getElementById('pinInput').value = '';
+  document.getElementById('teacherDialog').showModal();
+  setTimeout(() => document.getElementById('pinInput').focus(), 40);
+}
+function unlockTeacher() {
+  const val = (document.getElementById('pinInput').value || '').trim();
+  if (VALID_PINS.includes(val)) {
+    setTeacherMode(true);
+    document.getElementById('teacherDialog').close();
+    if (window.__pendingPortal) {
+      window.__pendingPortal = false;
+      showView('portal');
+    }
+  } else {
+    document.getElementById('pinFeedback').textContent = 'Incorrect PIN. Please try again.';
+  }
+}
+function renderFlipCards(items, gridId) {
+  const grid = document.getElementById(gridId);
+  grid.innerHTML = items.map((item, i) => `
+    <article class="vocab-card" id="${gridId}-card-${i}">
+      <div class="vocab-front">
+        <div class="word-row">
+          <div>
+            <div class="word">${item.word}</div>
+            <div class="pron font-mono">${item.ipa}</div>
+          </div>
+          <span class="type">${item.pos}</span>
+        </div>
+        <p class="example">"${item.example}"</p>
+        <p class="subtle">Your teacher will read the expression and the example.</p>
+        <div class="btn-row">
+          <button type="button" class="btn btn-outline" aria-pressed="false" onclick="turnCard('${gridId}', ${i}, this)">Turn the card</button>
+        </div>
+      </div>
+      <div class="vocab-back">
+        <div class="back-word">${item.word}</div>
+        <div class="back-meaning">${item.meaning}</div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-outline" aria-pressed="true" onclick="turnCard('${gridId}', ${i}, this)">Turn the card</button>
+        </div>
+      </div>
+    </article>
+  `).join('');
+}
+function turnCard(gridId, i, btn) {
+  const card = document.getElementById(gridId + '-card-' + i);
+  const flipped = card.classList.toggle('flipped');
+  card.querySelectorAll('button[aria-pressed]').forEach((b) => b.setAttribute('aria-pressed', flipped ? 'true' : 'false'));
+}
+function scrollActiveTab() {
+  const nav = document.getElementById('moduleNav');
+  const active = nav.querySelector('.module-tab.active');
+  if (active) active.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+}
+function goTab(id) {
+  currentTab = id;
+  document.querySelectorAll('.module-panel').forEach((p) => p.classList.toggle('active', p.id === id));
+  document.querySelectorAll('.module-tab').forEach((t) => {
+    const on = t.dataset.tab === id;
+    t.classList.toggle('active', on);
+    t.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  const order = LESSON.tabs;
+  const idx = order.indexOf(id);
+  document.getElementById('prevBtn').disabled = idx <= 0;
+  document.getElementById('nextBtn').textContent = idx === order.length - 1 ? 'Open Explore →' : 'Next →';
+  scrollActiveTab();
+  window.scrollTo(0, 0);
+}
+function goPrev() {
+  const idx = LESSON.tabs.indexOf(currentTab);
+  if (idx > 0) goTab(LESSON.tabs[idx - 1]);
+}
+function goNext() {
+  const idx = LESSON.tabs.indexOf(currentTab);
+  if (idx === LESSON.tabs.length - 1) showView('explore');
+  else goTab(LESSON.tabs[idx + 1]);
+}
+function showView(view) {
+  if (view === 'portal' && !teacher) {
+    window.__pendingPortal = true;
+    openTeacherDialog();
+    return;
+  }
+  currentView = view;
+  document.getElementById('experienceView').hidden = view !== 'experience';
+  document.getElementById('exploreView').hidden = view !== 'explore';
+  document.getElementById('portalView').hidden = view !== 'portal';
+  document.getElementById('moduleNav').hidden = view !== 'experience';
+  document.getElementById('moduleActions').hidden = view !== 'experience';
+  const url = new URL(window.location.href);
+  if (view === 'explore') {
+    url.hash = 'explore';
+    url.searchParams.set('mode', 'explore');
+  } else if (view === 'portal') {
+    url.hash = 'portal';
+    url.searchParams.delete('mode');
+  } else {
+    url.hash = '';
+    url.searchParams.delete('mode');
+  }
+  const name = getStudentName();
+  if (name) url.searchParams.set('name', name);
+  history.replaceState({}, '', url.pathname.split('/').pop() + url.search + url.hash);
+  window.scrollTo(0, 0);
+}
+function normalizeAnswer(value) {
+  return (value || '')
+    .toLowerCase()
+    .replace(/[’‘]/g, "'")
+    .replace(/\bi'm\b/g, 'i am')
+    .replace(/\bi'd\b/g, 'i would')
+    .replace(/\bi've\b/g, 'i have')
+    .replace(/\bi'll\b/g, 'i will')
+    .replace(/\bwe're\b/g, 'we are')
+    .replace(/\bwe've\b/g, 'we have')
+    .replace(/\bwe'll\b/g, 'we will')
+    .replace(/\bthey're\b/g, 'they are')
+    .replace(/\bthat's\b/g, 'that is')
+    .replace(/\bit's\b/g, 'it is')
+    .replace(/\bdon't\b/g, 'do not')
+    .replace(/\bcan't\b/g, 'cannot')
+    .replace(/\bwon't\b/g, 'will not')
+    .replace(/\bunless\b/g, 'unless')
+    .replace(/[^a-z0-9'\s]/g, ' ')
+    .replace(/'/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+function matchesExpected(input, answers) {
+  const got = normalizeAnswer(input);
+  return (answers || []).some((item) => got === normalizeAnswer(item));
+}
+function saveStore(key, value) {
+  try { localStorage.setItem(STORE + '_' + key, JSON.stringify(value)); } catch (_) {}
+}
+function loadStore(key, fallback) {
+  try {
+    const raw = localStorage.getItem(STORE + '_' + key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch (_) { return fallback; }
+}
+function persistExit() {
+  const payload = {
+    text: document.getElementById('exitTicketInput').value,
+    practise: document.getElementById('practiseInput').value,
+    rates: LESSON.cando.map((_, i) => {
+      const picked = document.querySelector('input[name="rate' + i + '"]:checked');
+      return picked ? picked.value : '';
+    })
+  };
+  saveStore('exit', payload);
+}
+function restoreExit() {
+  const saved = loadStore('exit', null);
+  if (!saved) return;
+  if (saved.text) document.getElementById('exitTicketInput').value = saved.text;
+  if (saved.practise) document.getElementById('practiseInput').value = saved.practise;
+  (saved.rates || []).forEach((val, i) => {
+    if (!val) return;
+    const el = document.querySelector('input[name="rate' + i + '"][value="' + val + '"]');
+    if (el) el.checked = true;
+  });
+}
+function persistExplore() {
+  const payload = {};
+  document.querySelectorAll('[data-explore]').forEach((el) => { payload[el.id] = el.value; });
+  saveStore('explore', payload);
+}
+function restoreExplore() {
+  const saved = loadStore('explore', {});
+  Object.keys(saved || {}).forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.value = saved[id];
+  });
+}
+function renderCando() {
+  document.getElementById('candoBlock').innerHTML = LESSON.cando.map((text, i) => `
+    <fieldset class="rate-set"><legend>${text}</legend><div class="rate-row">
+      <label><input type="radio" name="rate${i}" value="own"> On my own</label>
+      <label><input type="radio" name="rate${i}" value="help"> With help</label>
+      <label><input type="radio" name="rate${i}" value="practice"> I need practice</label>
+    </div></fieldset>`).join('');
+}
+function bindChrome() {
+  document.getElementById('studentBtn').onclick = openNameDialog;
+  document.getElementById('saveName').onclick = saveStudentName;
+  document.getElementById('teacherBtn').onclick = openTeacherDialog;
+  document.getElementById('unlockBtn').onclick = unlockTeacher;
+  document.getElementById('pinInput').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { e.preventDefault(); unlockTeacher(); }
+  });
+  document.getElementById('prevBtn').onclick = goPrev;
+  document.getElementById('nextBtn').onclick = goNext;
+  document.getElementById('experienceLink').onclick = () => showView('experience');
+  document.getElementById('exploreLink').onclick = () => showView('explore');
+  document.getElementById('portalLink').onclick = () => showView('portal');
+  document.getElementById('portalQuick').onclick = () => showView('portal');
+  window.addEventListener('resize', syncNameUi);
+  document.querySelectorAll('.module-tab').forEach((tab) => {
+    tab.addEventListener('click', () => goTab(tab.dataset.tab));
+  });
+  ['exitTicketInput', 'practiseInput'].forEach((id) => {
+    document.getElementById(id).addEventListener('input', persistExit);
+  });
+  document.addEventListener('change', (e) => {
+    if (e.target && e.target.name && e.target.name.indexOf('rate') === 0) persistExit();
+  });
+  document.querySelectorAll('[data-explore]').forEach((el) => el.addEventListener('input', persistExplore));
+}
+function bootLesson() {
+  renderFlipCards(LESSON.vocab, 'vocabGrid');
+  renderFlipCards(LESSON.chunks, 'chunksGrid');
+  renderCando();
+  if (typeof initLesson === 'function') initLesson();
+  restoreExit();
+  restoreExplore();
+  bindChrome();
+  syncNameUi();
+  goTab('m1');
+  const params = new URLSearchParams(location.search);
+  if (location.hash === '#explore' || params.get('mode') === 'explore') showView('explore');
+  else if (location.hash === '#portal') showView('portal');
+}
+
+
+
+function pickWarm(btn, fbId, msg) {
+  btn.parentElement.querySelectorAll('.react-btn').forEach((b) => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  document.getElementById(fbId).textContent = msg;
+}
+function renderUnscramble(listId, data) {
+  document.getElementById(listId).innerHTML = data.map((item, i) => `
+    <div class="unscramble-row">
+      <div class="token-bank">${item.tiles.map((t) => `<button type="button" class="choice-btn" onclick="addTile('${listId}', ${i}, '${t}', this)">${t}</button>`).join('')}</div>
+      <input type="text" id="${listId}-un${i}" readonly placeholder="Build the collocation">
+      <div class="btn-row">
+        <button type="button" class="btn btn-outline" onclick="resetTiles('${listId}', ${i})">Reset</button>
+        <button type="button" class="btn btn-teal" onclick="checkTile('${listId}', ${i}, dataUnscramble)">Check</button>
+      </div>
+      <div class="feedback" id="${listId}-fb${i}"></div>
+    </div>`).join('');
+}
+function addTile(listId, i, tile, btn) {
+  const input = document.getElementById(listId + '-un' + i);
+  input.value = (input.value ? input.value + ' ' : '') + tile;
+  btn.disabled = true;
+}
+function resetTiles(listId, i) {
+  document.getElementById(listId + '-un' + i).value = '';
+  document.querySelectorAll('#' + listId + ' .unscramble-row')[i].querySelectorAll('.choice-btn').forEach((b) => { b.disabled = false; });
+}
+function checkTile(listId, i, data) {
+  const ok = normalizeAnswer(document.getElementById(listId + '-un' + i).value) === normalizeAnswer(data[i].ans);
+  const fb = document.getElementById(listId + '-fb' + i);
+  fb.className = 'feedback ' + (ok ? 'ok' : 'bad');
+  fb.textContent = ok ? 'Correct. Now say one workplace sentence.' : 'Rebuild the collocation and try again.';
+}
+function renderQuiz(elId, data, handler) {
+  document.getElementById(elId).innerHTML = data.map((item, qi) => `
+    <div class="quiz-row"><div>${item.q}</div><div class="btn-row">${item.opts.map((opt, oi) => `<button type="button" class="choice-btn" onclick="${handler}(${qi}, ${oi}, this)">${opt}</button>`).join('')}</div><div class="feedback" id="${elId}${qi}"></div></div>`).join('');
+}
+function answerQuiz(data, elId, qi, oi, btn) {
+  const row = btn.parentElement;
+  row.querySelectorAll('.choice-btn').forEach((b) => b.classList.remove('is-correct', 'is-wrong'));
+  const ok = oi === data[qi].ans;
+  btn.classList.add(ok ? 'is-correct' : 'is-wrong');
+  document.getElementById(elId + qi).textContent = ok ? 'Correct.' : 'Review the input and try another option.';
+}
+function renderClinic(elId, data, prefix) {
+  document.getElementById(elId).innerHTML = data.map((item, i) => `
+    <div class="clinic-row"><p>${item.bad}</p><input type="text" id="${prefix}${i}" ${prefix.indexOf('e')===0?'data-explore':''} placeholder="Rewrite the full sentence"><div class="feedback" id="${prefix}Fb${i}"></div></div>`).join('');
+}
+function checkClinic(data, prefix, scoreId) {
+  let ok = 0;
+  data.forEach((item, i) => {
+    const good = matchesExpected(document.getElementById(prefix + i).value, item.answers);
+    const fb = document.getElementById(prefix + 'Fb' + i);
+    fb.className = 'feedback ' + (good ? 'ok' : 'bad');
+    fb.textContent = good ? 'Accurate fix.' : 'Rewrite the full sentence and try again.';
+    if (good) ok++;
+  });
+  document.getElementById(scoreId).textContent = ok + ' / ' + data.length + ' corrected';
+  if (prefix.indexOf('e') === 0) persistExplore();
+}
+function renderSelects(elId, data) {
+  document.getElementById(elId).innerHTML = data.map((item, i) => `
+    <div class="quiz-row"><p>${item.s}</p><select id="er${i}" data-explore><option value="">Choose...</option>${item.opts.map((o) => `<option value="${o}">${o}</option>`).join('')}</select><div class="feedback" id="erFb${i}"></div></div>`).join('');
+}
+function checkSelects(data, scoreId) {
+  let ok = 0;
+  data.forEach((item, i) => {
+    const good = document.getElementById('er' + i).value === item.ans;
+    document.getElementById('erFb' + i).className = 'feedback ' + (good ? 'ok' : 'bad');
+    document.getElementById('erFb' + i).textContent = good ? 'Correct.' : 'Check the context and try again.';
+    if (good) ok++;
+  });
+  document.getElementById(scoreId).textContent = ok + ' / ' + data.length + ' correct';
+  persistExplore();
+}
+function revealTranscript(id) {
+  const box = document.getElementById(id);
+  box.hidden = !box.hidden;
+}
+
+
+
+const STANCE = {
+  1: "You are shielding stakeholders until the fix is confirmed. Follow-up: What risk do you accept if Sales hears the delay late?",
+  2: "You lean toward a quiet hold. Follow-up: Who still needs a private heads-up today?",
+  3: "You are holding the middle. Follow-up: What fact must be true before you move toward either pole?",
+  4: "You lean toward naming the delay now. Follow-up: What will you refuse to promise while the fix is still open?",
+  5: "You choose full transparency today. Follow-up: How will you stop the room from turning the delay into blame?"
+};
+function updateStance(){
+  const v = document.getElementById('stanceRange').value;
+  document.getElementById('stanceVal').textContent = v;
+  document.getElementById('stanceFb').className = 'feedback';
+  document.getElementById('stanceFb').textContent = STANCE[v];
+  document.getElementById('stanceFollow').textContent = STANCE[v].split('Follow-up: ')[1];
+}
+const INITIATIVES = [
+  {id:'ops', title:'Ops · Warehouse scan upgrade', detail:'Ops clarified that August capacity is already tight. This upgrade protects fulfilment accuracy.'},
+  {id:'sales', title:'Sales · Enterprise onboarding sprint', detail:'Sales raised concerns that enterprise clients will stall without a faster onboarding path.'},
+  {id:'prod', title:'Product · Self-serve billing', detail:'Product confirmed that billing depends on a design freeze that has not happened.'},
+  {id:'fin', title:'Finance · Close-cycle automation', detail:'Finance asked for a shorter close, but the work waits on Product data.'}
+];
+let picks = [];
+function renderBoard(){
+  document.getElementById('priorityCards').innerHTML = INITIATIVES.map(item=>`
+    <button type="button" class="priority-card${picks.includes(item.id)?' picked':''}" aria-pressed="${picks.includes(item.id)}" onclick="togglePick('${item.id}')">
+      <strong>${item.title}</strong><p class="subtle">${item.detail}</p>
+    </button>`).join('');
+  document.getElementById('pickCount').textContent = String(picks.length);
+  document.getElementById('capFill').style.width = (picks.length/2*100) + '%';
+  const fb = document.getElementById('pickFb');
+  if(picks.length===2){ fb.className='feedback ok'; fb.textContent='Capacity is full. Mediate the two cuts aloud and name the alignment note.'; }
+  else if(picks.length>2){ fb.className='feedback bad'; fb.textContent='Q3 capacity holds only two initiatives. Remove one before you mediate.'; }
+  else { fb.className='feedback'; fb.textContent='Select exactly two initiatives, then mediate the cut.'; }
+}
+function togglePick(id){
+  if(picks.includes(id)) picks = picks.filter(x=>x!==id);
+  else if(picks.length<2) picks.push(id);
+  else { document.getElementById('pickFb').className='feedback bad'; document.getElementById('pickFb').textContent='Hard cap: only two initiatives fit. Remove one first.'; return; }
+  renderBoard();
+}
+const dataUnscramble = [
+  { tiles:['constraint','a','surface'], ans:'surface a constraint' },
+  { tiles:['priority','shared','a','lock'], ans:'lock a shared priority' },
+  { tiles:['dependency','the','map'], ans:'map the dependency' },
+  { tiles:['conflict','a','escalate'], ans:'escalate a conflict' },
+  { tiles:['rights','decision','the','confirm'], ans:'confirm the decision rights' },
+  { tiles:['note','alignment','the','publish'], ans:'publish the alignment note' }
+];
+const LISTEN_QS = [
+  { q:'1. What did Sales raise?', opts:['Concerns that the onboarding sprint would slip','A request to cancel Finance automation','A confirmed Friday client date'], ans:0 },
+  { q:'2. What trade-off did the chair name?', opts:['Effort versus budget','Headcount versus travel','Only two initiatives could move in Q3'], ans:2 },
+  { q:'3. What will Leah do after the leads lock a priority?', opts:['Escalate immediately','Publish the alignment note','Reopen the design freeze'], ans:1 }
+];
+const GRAMMAR_CLINIC = [
+  { bad:'Sales raised concerns that the sprint will slipped.', answers:['Sales raised concerns that the sprint would slip.'] },
+  { bad:'Ops clarified that capacity already commit.', answers:['Ops clarified that capacity was already committed.'] },
+  { bad:'Finance asked the room confirm the decision rights.', answers:['Finance asked the room to confirm the decision rights.'] }
+];
+const EXPLORE_RECALL = [
+  { s:'Ops needs to ____ before Sales promises Friday.', ans:'surface a constraint', opts:['surface a constraint','trade-off','bridge the gap'] },
+  { s:'We cannot leave until we ____ for Q3.', ans:'lock a shared priority', opts:['lock a shared priority','siloed thinking','escalate a conflict'] },
+  { s:'The ____ is clear: two initiatives move, two wait.', ans:'trade-off', opts:['trade-off','on the same page','map the dependency'] },
+  { s:'I will ____ before 17:00 so nobody leaves guessing.', ans:'publish the alignment note', opts:['publish the alignment note','confirm the decision rights','surface a constraint'] }
+];
+const EXPLORE_CLINIC = [
+  { bad:'Product confirmed that the freeze has not happened yesterday.', answers:['Product confirmed that the freeze had not happened.'] },
+  { bad:'The chair said that the trade-off is capacity last Thursday.', answers:['The chair said that the trade-off was capacity.'] },
+  { bad:'Ops asked Sales wait for a confirmed date.', answers:['Ops asked Sales to wait for a confirmed date.'] },
+  { bad:'Leah promised publish the alignment note.', answers:['Leah promised to publish the alignment note.'] }
+];
+function answerListen(qi, oi, btn){ answerQuiz(LISTEN_QS, 'listenQuiz', qi, oi, btn); }
+function initLesson(){
+  updateStance();
+  renderBoard();
+  renderUnscramble('unscrambleList', dataUnscramble);
+  renderQuiz('listenQuiz', LISTEN_QS, 'answerListen');
+  renderClinic('grammarClinic', GRAMMAR_CLINIC, 'gc');
+  renderSelects('exploreRecall', EXPLORE_RECALL);
+  renderClinic('exploreClinic', EXPLORE_CLINIC, 'ec');
+}
+
+function checkGrammarClinic(){ checkClinic(GRAMMAR_CLINIC, 'gc', 'grammarClinicScore'); }
+function checkExploreClinic(){ checkClinic(EXPLORE_CLINIC, 'ec', 'exploreClinicScore'); }
+function checkExploreRecall(){ checkSelects(EXPLORE_RECALL, 'exploreRecallScore'); }
+
+bootLesson();
+  </script>
+</body>
+</html>
