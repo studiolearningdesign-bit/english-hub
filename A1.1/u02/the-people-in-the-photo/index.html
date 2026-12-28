@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Where Are You Really From? — Part 2 &middot; A1.1-U02-L01 | Learning &amp; Development Studio</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="../../../assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-950: #071527; --navy-900: #001F54; --navy-800: #0B2545; --navy-700: #133E68;
+      --teal-800: #0F766E; --teal-700: #007A87; --teal-500: #14B8A6; --teal-300: #4DD0E1; --teal-50: #F0FDFA;
+      --gold-600: #B57C00; --gold-500: #D4A843; --gold-400: #E5A922; --gold-100: #FEF8EB; --gold-border: rgba(212, 168, 67, 0.35);
+      --white: #FFFFFF; --slate-50: #F8FAFC; --slate-100: #F1F5F9; --slate-200: #E2E8F0; --slate-300: #CBD5E1; --slate-500: #64748B; --slate-600: #475569; --slate-800: #1E293B; --slate-900: #0A192F;
+      --danger-600: #DC2626; --danger-50: #FEF2F2;
+      --radius-sm: 8px; --radius-md: 12px; --radius-lg: 18px; --radius-full: 9999px;
+      --shadow-sm: 0 2px 6px rgba(10, 25, 47, 0.05); --shadow-md: 0 10px 26px rgba(10, 25, 47, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: var(--slate-50); color: var(--slate-900); line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    .font-mono { font-family: 'IBM Plex Mono', monospace; }
+    .svg-ico { width: 18px; height: 18px; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; fill: none; flex-shrink: 0; display: inline-block; vertical-align: middle; }
+    .svg-ico-sm { width: 14px; height: 14px; }
+    .svg-ico-lg { width: 28px; height: 28px; }
+
+    /* HEADER */
+    .site-header { background: rgba(7, 21, 39, 0.96); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(212, 168, 67, 0.25); position: sticky; top: 0; z-index: 100; }
+    .header-inner { max-width: 1180px; margin: 0 auto; padding: 0 24px; height: 70px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .brand-lockup { display: inline-flex; align-items: center; gap: 14px; text-decoration: none; color: var(--white); min-width: 0; }
+    .brand-logo-wrap { display: inline-flex; align-items: center; height: 46px; overflow: hidden; flex-shrink: 0; }
+    .brand-logo-white { height: 84px; width: auto; object-fit: contain; margin: -19px 0; display: block; }
+    .brand-divider { width: 1px; height: 22px; background: rgba(255, 255, 255, 0.2); flex-shrink: 0; }
+    .brand-course-label { font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; color: var(--slate-200); letter-spacing: 0.04em; white-space: nowrap; }
+    .header-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: flex-end; }
+    .student-badge { font-size: 12.5px; color: var(--slate-200); font-weight: 600; white-space: nowrap; }
+    .teacher-toggle-btn { background: transparent; color: var(--gold-400); border: 1px solid rgba(212, 168, 67, 0.45); border-radius: var(--radius-full); padding: 6px 13px; font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .teacher-toggle-btn.is-active { background: var(--gold-500); color: var(--navy-950); border-color: var(--gold-500); }
+    .back-link { color: var(--slate-200); text-decoration: none; font-size: 12.5px; font-weight: 600; white-space: nowrap; }
+    .back-link:hover { color: var(--white); }
+
+    /* MAIN */
+    .page-shell { max-width: 1100px; margin: 0 auto; padding: 26px 24px 64px; }
+    .hero-banner {
+      min-height: 215px; border-radius: var(--radius-lg); padding: 40px 44px; margin-bottom: 22px; color: var(--white);
+      background: linear-gradient(125deg, rgba(7, 21, 39, 0.88) 0%, rgba(11, 37, 69, 0.78) 55%, rgba(15, 118, 110, 0.72) 100%), url('./img/hero-u02-l01.jpg') center/cover no-repeat;
+      border: 1px solid rgba(20, 184, 166, 0.28); box-shadow: var(--shadow-md);
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .hero-title { font-size: clamp(1.8rem, 3.6vw, 2.55rem); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 10px; }
+    .hero-title span { color: var(--gold-400); }
+    .hero-sub { font-size: 1.02rem; color: var(--slate-200); font-weight: 500; }
+
+    /* SEGMENTED NAV */
+    .module-nav-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; background: var(--slate-100); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 6px; margin-bottom: 12px; }
+    .module-tab { background: transparent; border: 1px solid transparent; border-radius: var(--radius-sm); padding: 10px 8px; font-family: inherit; font-size: 0.78rem; font-weight: 600; color: var(--slate-600); cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; text-align: center; transition: 0.15s ease; }
+    .module-tab .tab-num { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; font-weight: 700; color: var(--slate-500); }
+    .module-tab.active { background: var(--white); color: var(--navy-900); border-color: var(--slate-200); box-shadow: var(--shadow-sm); font-weight: 700; }
+    .module-tab.active .tab-num { color: var(--teal-700); }
+    .audio-status-bar { font-family: 'IBM Plex Mono', monospace; font-size: 0.76rem; color: var(--gold-600); font-weight: 600; min-height: 20px; margin-bottom: 14px; padding: 0 4px; }
+
+    /* PANELS */
+    .module-panel { display: none; }
+    .module-panel.active { display: block; animation: fadeIn 0.18s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .section-card { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-lg); padding: 30px; box-shadow: var(--shadow-sm); margin-bottom: 20px; }
+    .section-header { margin-bottom: 20px; }
+    .section-kicker { font-family: 'IBM Plex Mono', monospace; font-size: 0.73rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal-700); margin-bottom: 5px; }
+    .section-title { font-size: 1.4rem; font-weight: 800; color: var(--navy-900); line-height: 1.25; margin-bottom: 6px; }
+    .section-lead { font-size: 0.94rem; color: var(--slate-600); }
+
+    /* TEACHER NOTE */
+    .teacher-note-box { display: none; background: var(--gold-100); border: 1px solid var(--gold-border); border-radius: var(--radius-md); margin-bottom: 20px; overflow: hidden; }
+    body.teacher-mode .teacher-note-box { display: block; }
+    .teacher-note-box summary { padding: 12px 16px; font-size: 0.86rem; font-weight: 700; color: var(--navy-900); cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .teacher-note-box summary::-webkit-details-marker { display: none; }
+    .teacher-note-badge { font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; color: var(--gold-600); background: var(--white); border: 1px solid var(--gold-border); padding: 2px 9px; border-radius: var(--radius-full); }
+    .teacher-note-body { padding: 12px 16px 16px; font-size: 0.83rem; color: var(--slate-800); border-top: 1px solid rgba(212, 168, 67, 0.25); }
+    .teacher-meta-line { font-size: 0.81rem; color: var(--navy-900); margin-bottom: 10px; background: var(--white); border: 1px solid rgba(212, 168, 67, 0.28); border-radius: var(--radius-sm); padding: 9px 12px; line-height: 1.48; }
+    .teacher-steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+    .teacher-step-item { background: var(--white); border: 1px solid rgba(212, 168, 67, 0.28); border-radius: var(--radius-sm); padding: 10px 12px; line-height: 1.48; }
+    .teacher-step-item strong.step-kicker { display: block; font-size: 0.71rem; font-family: 'IBM Plex Mono', monospace; color: var(--gold-600); margin-bottom: 4px; text-transform: uppercase; }
+    .teacher-step-item code { font-family: 'IBM Plex Mono', monospace; font-size: 0.74rem; background: var(--slate-100); padding: 1px 5px; border-radius: 4px; color: var(--navy-900); }
+    .teacher-only { display: none; }
+    body.teacher-mode .teacher-only { display: flex; }
+
+    /* BUTTONS & CHIPS */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; font-family: inherit; font-size: 0.85rem; font-weight: 700; padding: 9px 16px; border-radius: var(--radius-sm); border: 1px solid transparent; cursor: pointer; text-decoration: none; }
+    .btn-primary { background: var(--navy-900); color: var(--white); }
+    .btn-teal { background: var(--teal-700); color: var(--white); }
+    .btn-outline { background: var(--white); color: var(--navy-900); border-color: var(--slate-300); }
+    .audio-btn { display: inline-flex; align-items: center; gap: 6px; background: var(--teal-50); color: var(--teal-800); border: 1px solid rgba(15, 118, 110, 0.28); border-radius: var(--radius-full); padding: 5px 12px; font-family: inherit; font-size: 0.77rem; font-weight: 700; cursor: pointer; }
+    .audio-btn:hover { background: var(--teal-700); color: var(--white); }
+    .choice-chip { background: var(--white); border: 1px solid var(--slate-300); border-radius: var(--radius-full); padding: 7px 14px; font-family: inherit; font-size: 0.84rem; font-weight: 600; color: var(--slate-800); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+    .choice-chip.selected { background: var(--navy-900); color: var(--white); border-color: var(--navy-900); }
+    .status-pill { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: var(--radius-full); font-weight: 700; flex-shrink: 0; }
+    .status-ok { background: var(--teal-50); color: var(--teal-800); border: 1px solid rgba(15, 118, 110, 0.3); }
+    .status-err { background: var(--danger-50); color: var(--danger-600); border: 1px solid rgba(220, 38, 38, 0.3); }
+
+    /* M01 WARM-UP */
+    .wu-layout { display: grid; grid-template-columns: minmax(260px, 1fr) minmax(280px, 1.1fr); gap: 20px; align-items: stretch; }
+    .photo-stage { border: 1px solid var(--slate-200); border-radius: var(--radius-md); background: var(--slate-100); min-height: 220px; overflow: hidden; display: flex; }
+    .photo-stage img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .lis-scene-photo { width: 100%; max-height: 280px; object-fit: cover; border-radius: var(--radius-md); border: 1px solid var(--slate-200); margin-bottom: 16px; display: block; }
+    .wu-q-list { display: flex; flex-direction: column; gap: 12px; }
+    .wu-q-card { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+    .wu-q-text { font-weight: 700; color: var(--navy-900); font-size: 0.96rem; }
+
+    /* M02 VOCAB */
+    .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(158px, 1fr)); gap: 12px; margin-bottom: 24px; }
+    .flip-card { perspective: 900px; height: 196px; cursor: pointer; background: transparent; border: none; padding: 0; }
+    .flip-inner { position: relative; width: 100%; height: 100%; transition: transform 0.45s ease; transform-style: preserve-3d; }
+    .flip-card.is-flipped .flip-inner { transform: rotateY(180deg); }
+    .flip-face { position: absolute; inset: 0; backface-visibility: hidden; border: 1px solid var(--slate-200); border-radius: var(--radius-md); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 10px; background: var(--white); box-shadow: var(--shadow-sm); overflow: hidden; }
+    .flip-back { transform: rotateY(180deg); background: var(--teal-50); border-color: rgba(15, 118, 110, 0.3); }
+    .flip-word { font-size: 1.05rem; font-weight: 800; color: var(--navy-900); }
+    .flip-photo { width: 100%; height: 96px; object-fit: cover; object-position: center top; border-radius: var(--radius-sm); display: block; }
+    .flip-placeholder { width: 42px; height: 42px; border-radius: var(--radius-full); background: var(--slate-100); border: 1px solid var(--slate-200); color: var(--teal-700); display: flex; align-items: center; justify-content: center; }
+
+    .plural-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .plural-card { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 16px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .silhouette-stage { width: 100%; height: 86px; border: 1px solid var(--slate-200); border-radius: var(--radius-sm); background: var(--white); display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--navy-800); }
+
+    /* M03 CHUNKS */
+    .chunk-list { display: grid; gap: 12px; }
+    .chunk-row { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+    .chunk-line { font-size: 0.94rem; color: var(--navy-900); }
+    .chunk-options { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    /* M04 LISTENING */
+    .audio-hero-card { background: var(--navy-950); color: var(--white); border-radius: var(--radius-md); padding: 18px 20px; display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; border: 1px solid rgba(212, 168, 67, 0.35); }
+    .lis-grid { display: grid; gap: 12px; margin-bottom: 18px; }
+    .lis-item { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+    .transcript-box { border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 16px; background: var(--slate-50); }
+    .transcript-box.is-locked .transcript-content { display: none; }
+    .transcript-locked-msg { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: var(--slate-500); font-weight: 600; }
+    .transcript-box.is-unlocked .transcript-locked-msg { display: none; }
+    .transcript-content p { font-size: 0.9rem; margin-bottom: 5px; color: var(--slate-800); }
+
+    /* M05 GRAMMAR */
+    .sub-block { border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 18px; margin-bottom: 16px; background: var(--white); }
+    .sub-kicker { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; font-weight: 700; color: var(--teal-700); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 10px; }
+    .notice-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 9px 12px; background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-sm); margin-bottom: 8px; font-size: 0.93rem; }
+    .gram-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    .gram-table th, .gram-table td { border: 1px solid var(--slate-200); padding: 9px 10px; text-align: left; }
+    .gram-table th { background: var(--navy-950); color: var(--white); font-family: 'IBM Plex Mono', monospace; font-size: 0.74rem; text-transform: uppercase; }
+    .table-wrap { overflow-x: auto; }
+    .chat-row { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 14px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 9px; }
+    .chat-bubble { background: var(--white); border: 1px solid var(--slate-300); border-radius: var(--radius-sm); padding: 8px 12px; font-weight: 600; color: var(--navy-900); align-self: flex-start; }
+    .sf-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .sf-card { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+
+    /* M06 SPEAKING INFO-GAP */
+    .seq-strip { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; padding: 12px; background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); margin-bottom: 18px; }
+    .seq-step { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-full); font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem; font-weight: 700; color: var(--navy-900); }
+    .ig-layout { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 18px; }
+    .ig-card { border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 18px; background: var(--slate-50); display: flex; flex-direction: column; gap: 12px; }
+    .ig-source-body { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-sm); padding: 14px; display: flex; flex-direction: column; gap: 9px; }
+    .ig-source-body.is-hidden .ig-data-lines { display: none; }
+    .ig-hidden-mask { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 24px 10px; color: var(--slate-500); font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem; }
+    .ig-source-body:not(.is-hidden) .ig-hidden-mask { display: none; }
+    .ig-line { display: flex; align-items: center; gap: 9px; font-size: 0.92rem; font-weight: 600; color: var(--navy-900); }
+    .ig-input-row { display: flex; align-items: center; gap: 8px; }
+    .text-input { width: 100%; padding: 8px 11px; border: 1px solid var(--slate-300); border-radius: var(--radius-sm); font-family: inherit; font-size: 0.88rem; color: var(--slate-900); background: var(--white); }
+    .checklist-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 8px; }
+    .check-item { display: flex; align-items: center; gap: 8px; background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-sm); padding: 9px 11px; font-size: 0.84rem; font-weight: 600; color: var(--navy-900); cursor: pointer; }
+    .support-bar { margin-top: 12px; padding: 10px 12px; border: 1px solid var(--gold-border); background: var(--gold-100); border-radius: var(--radius-sm); align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    /* M07 EXIT */
+    .exit-box { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 18px; display: flex; flex-direction: column; gap: 12px; margin-bottom: 18px; }
+    .exit-lines { min-height: 98px; resize: vertical; line-height: 1.8; }
+    .cando-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+
+    /* NAV FOOTER */
+    .module-footer-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 8px; }
+    .site-footer { margin-top: 38px; background: var(--navy-950); color: var(--slate-200); border-top: 1px solid rgba(212, 168, 67, 0.25); padding: 24px; }
+    .footer-inner { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 0.82rem; }
+    .footer-portal-btn { background: transparent; border: 1px solid rgba(212, 168, 67, 0.45); color: var(--gold-400); padding: 7px 14px; border-radius: var(--radius-full); font-family: inherit; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+
+    /* MODAL */
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(7, 21, 39, 0.7); backdrop-filter: blur(4px); z-index: 200; align-items: center; justify-content: center; padding: 20px; }
+    .modal-backdrop.is-open { display: flex; }
+    .modal-card { background: var(--white); border-radius: var(--radius-lg); padding: 26px; width: 100%; max-width: 400px; border: 1px solid var(--slate-200); box-shadow: var(--shadow-md); }
+    .modal-kicker { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; font-weight: 700; color: var(--teal-700); text-transform: uppercase; margin-bottom: 4px; }
+    .modal-error { color: var(--danger-600); font-size: 0.82rem; font-weight: 600; min-height: 18px; margin-top: 6px; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 12px; }
+
+    @media (max-width: 820px) {
+      .module-nav-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .wu-layout { grid-template-columns: 1fr; }
+      .hero-banner { padding: 28px 24px; }
+      .section-card { padding: 20px; }
+    }
+    @media (max-width: 520px) {
+      .header-inner { padding: 0 14px; height: auto; min-height: 64px; flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px; }
+      .module-nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../../../a1-1_workspace.html" class="brand-lockup" id="brandHomeLink">
+        <span class="brand-logo-wrap"><img src="../../../assets/logo-white-lockup.webp" onerror="this.onerror=null;this.src='https://learning-development-studio.github.io/english-hub/assets/logo-white-lockup.webp';" alt="Learning &amp; Development Studio" class="brand-logo-white"></span>
+        <span class="brand-divider"></span>
+        <span class="brand-course-label">A1.1 &middot; U02 &middot; L01</span>
+      </a>
+      <div class="header-actions">
+        <span class="student-badge" id="studentBadge">Student</span>
+        <button type="button" class="teacher-toggle-btn" id="teacherToggleBtn" onclick="openTeacherModal()">Teacher's Version &#8599;</button>
+        <a href="../index.html" class="back-link" id="backMenuLink">&larr; Back to Menu</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="hero-banner">
+      <h1 class="hero-title">Where Are You Really From? — <span>Part 2</span></h1>
+      <p class="hero-sub">Wait a second. Who is she?</p>
+    </section>
+
+    <nav class="module-nav-grid" aria-label="Lesson modules">
+      <button type="button" class="module-tab active" data-step="0" onclick="goStep(0)"><span class="tab-num">01</span><span>Warm-Up</span></button>
+      <button type="button" class="module-tab" data-step="1" onclick="goStep(1)"><span class="tab-num">02</span><span>Vocabulary</span></button>
+      <button type="button" class="module-tab" data-step="2" onclick="goStep(2)"><span class="tab-num">03</span><span>Chunks</span></button>
+      <button type="button" class="module-tab" data-step="3" onclick="goStep(3)"><span class="tab-num">04</span><span>Listening</span></button>
+      <button type="button" class="module-tab" data-step="4" onclick="goStep(4)"><span class="tab-num">05</span><span>Grammar</span></button>
+      <button type="button" class="module-tab" data-step="5" onclick="goStep(5)"><span class="tab-num">06</span><span>Speaking</span></button>
+      <button type="button" class="module-tab" data-step="6" onclick="goStep(6)"><span class="tab-num">07</span><span>Exit Ticket</span></button>
+    </nav>
+    <div class="audio-status-bar" id="audioStatusGlobal" aria-live="polite"></div>
+
+    <!-- 01 WARM-UP -->
+    <section class="module-panel active" id="panel-0">
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-kicker">01 &middot; Warm-Up</div>
+          <h2 class="section-title">1. Look. 2. Answer.</h2>
+        </div>
+        <details class="teacher-note-box">
+          <summary>Guion Docente &middot; M&oacute;dulo 01 <span class="teacher-note-badge">Solo [P]</span></summary>
+          <div class="teacher-note-body">
+            <div class="teacher-meta-line"><strong>Objetivo:</strong> Activar [P] (<code>I/you + be</code>, <code>Are you…?</code>, <code>friendly/calm/shy</code>) sin <code>student</code> ni [N].</div>
+            <div class="teacher-steps-grid">
+              <div class="teacher-step-item"><strong class="step-kicker">1 &middot; Haz</strong>Proyecta la escena y se&ntilde;ala cada pregunta antes de que el alumno toque un bot&oacute;n.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">2 &middot; Di (en repertorio)</strong>&ldquo;Are you from Celaya?&rdquo; &ldquo;Are you a teacher?&rdquo; &ldquo;Are you friendly or shy?&rdquo; <em>(Puente en ES: hoy vemos qui&eacute;n est&aacute; en la foto.)</em></div>
+              <div class="teacher-step-item"><strong class="step-kicker">3 &middot; Alumno + Turno</strong>Toca bot&oacute;n y responde oralmente con <code>I'm… / I'm not…</code></div>
+              <div class="teacher-step-item"><strong class="step-kicker">4 &middot; Errores L1</strong>Omitir <code>I</code> (<code>"Am from Celaya"</code>) &rarr; modelar <code>"I'm from Celaya."</code></div>
+              <div class="teacher-step-item"><strong class="step-kicker">5 &middot; CCQ + Paso</strong><em>&iquest;Es sobre ti o sobre otra persona?</em> &rarr; Sobre m&iacute;. Avanza a 02 cuando responda las 3 oralmente.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">6 &middot; Apoyos A/B/C</strong>A: eco completo &middot; B: se&ntilde;alar <code>I'm / I'm not</code> &middot; C: turno directo.</div>
+            </div>
+          </div>
+        </details>
+        <div class="wu-layout">
+          <div class="photo-stage">
+            <img src="./img/hero-u02-l01.jpg" alt="People talking at a table in Celaya">
+          </div>
+          <div class="wu-q-list">
+            <div class="wu-q-card">
+              <div class="wu-q-text">1. Are you from Celaya?</div>
+              <div class="chunk-options">
+                <button type="button" class="choice-chip" onclick="selectWu(this)">Yes</button>
+                <button type="button" class="choice-chip" onclick="selectWu(this)">No</button>
+              </div>
+            </div>
+            <div class="wu-q-card">
+              <div class="wu-q-text">2. Are you a teacher?</div>
+              <div class="chunk-options">
+                <button type="button" class="choice-chip" onclick="selectWu(this)">Yes</button>
+                <button type="button" class="choice-chip" onclick="selectWu(this)">No</button>
+              </div>
+            </div>
+            <div class="wu-q-card">
+              <div class="wu-q-text">3. Are you friendly or shy?</div>
+              <div class="chunk-options">
+                <button type="button" class="choice-chip" onclick="selectWu(this)">Friendly</button>
+                <button type="button" class="choice-chip" onclick="selectWu(this)">Shy</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 VOCABULARY -->
+    <section class="module-panel" id="panel-1">
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-kicker">02 &middot; Vocabulary</div>
+          <h2 class="section-title">1. Tap. 2. Listen.</h2>
+        </div>
+        <details class="teacher-note-box">
+          <summary>Guion Docente &middot; M&oacute;dulo 02 <span class="teacher-note-badge">6 Cards + 1 vs 2+</span></summary>
+          <div class="teacher-note-body">
+            <div class="teacher-meta-line"><strong>Objetivo (D5):</strong> Reconocer 6 palabras de personas y distinguir <code>a + singular</code> vs <code>plural</code> con las 6 fotos editoriales de Flip Cards. <em>One or Two+?</em> usa siluetas SVG de conteo 1 vs 2+.</div>
+            <div class="teacher-steps-grid">
+              <div class="teacher-step-item"><strong class="step-kicker">1 &middot; Haz</strong>Voltea una Flip Card a la vez y reproduce su audio. En <em>One or Two+?</em> no digas el n&uacute;mero.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">2 &middot; Di (en repertorio)</strong>&ldquo;friend. friends.&rdquo; &ldquo;parent. parents.&rdquo; &ldquo;student. students.&rdquo; &ldquo;teacher. teachers.&rdquo; &ldquo;brother. brothers.&rdquo; &ldquo;sister. sisters.&rdquo;</div>
+              <div class="teacher-step-item"><strong class="step-kicker">3 &middot; Alumno + Turno</strong>Eco &rarr; observa silueta 1 vs 2+ &rarr; elige opci&oacute;n y la dice en voz alta.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">4 &middot; Errores L1</strong><code>"a friends"</code> o <code>"two friend"</code> &rarr; contrastar 1 dedo vs 2 dedos.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">5 &middot; Claves</strong>1: <code>a friend</code> &middot; 2: <code>parents</code> &middot; 3: <code>a student</code> &middot; 4: <code>teachers</code> &middot; 5: <code>brothers</code> &middot; 6: <code>a sister</code>.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">6 &middot; Apoyos A/B/C</strong>A: modelar par &middot; B: se&ntilde;a de dedos &middot; C: elecci&oacute;n directa.</div>
+            </div>
+          </div>
+        </details>
+
+        <div class="flip-grid" id="flipGrid"></div>
+
+        <div class="sub-block">
+          <div class="sub-kicker">One or Two+?</div>
+          <div class="plural-grid" id="pluralGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 CHUNKS -->
+    <section class="module-panel" id="panel-2">
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-kicker">03 &middot; Functional Language</div>
+          <h2 class="section-title">Choose the line.</h2>
+        </div>
+        <details class="teacher-note-box">
+          <summary>Guion Docente &middot; M&oacute;dulo 03 <span class="teacher-note-badge">4 Chunks</span></summary>
+          <div class="teacher-note-body">
+            <div class="teacher-meta-line"><strong>Objetivo:</strong> Usar 4 f&oacute;rmulas fijas en mini-di&aacute;logo sin desglosar su gram&aacute;tica interna.</div>
+            <div class="teacher-steps-grid">
+              <div class="teacher-step-item"><strong class="step-kicker">1 &middot; Haz</strong>Lee la l&iacute;nea A de cada mini-di&aacute;logo y se&ntilde;ala el espacio en B.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">2 &middot; Di (en repertorio)</strong>&ldquo;Wait a second. Is Mateo from Colombia?&rdquo; &ldquo;No, he isn't.&rdquo; <em>(ES: f&oacute;rmula completa, no traducir palabra por palabra.)</em></div>
+              <div class="teacher-step-item"><strong class="step-kicker">3 &middot; Alumno + Turno</strong>Elige el chunk &rarr; lee la l&iacute;nea completa en voz alta.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">4 &middot; Errores L1</strong>Confundir <code>Not really.</code> con un no brusco &rarr; aclarar en ES que es una correcci&oacute;n amable.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">5 &middot; Claves</strong>1: <code>Wait a second.</code> &middot; 2: <code>That's right.</code> &middot; 3: <code>Not really.</code> &middot; 4: <code>Over there.</code></div>
+              <div class="teacher-step-item"><strong class="step-kicker">6 &middot; Apoyos A/B/C</strong>A: entonaci&oacute;n modelo &middot; B: gesto &middot; C: lectura directa.</div>
+            </div>
+          </div>
+        </details>
+        <div class="chunk-list" id="chunkList"></div>
+      </div>
+    </section>
+
+    <!-- 04 LISTENING -->
+    <section class="module-panel" id="panel-3">
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-kicker">04 &middot; Listening</div>
+          <h2 class="section-title">1. Listen. 2. Choose.</h2>
+        </div>
+        <details class="teacher-note-box">
+          <summary>Guion Docente &middot; M&oacute;dulo 04 <span class="teacher-note-badge">Transcripci&oacute;n Bloqueada</span></summary>
+          <div class="teacher-note-body">
+            <div class="teacher-meta-line"><strong>Objetivo:</strong> Comprender origen, profesi&oacute;n y edad con <code>he/she/we/they + be</code>. La transcripci&oacute;n se desbloquea al responder los 4 &iacute;tems o con PIN docente.</div>
+            <div class="teacher-steps-grid">
+              <div class="teacher-step-item"><strong class="step-kicker">1 &middot; Haz</strong>Reproduce <code>a11-u02-l01-lis-01.mp3</code> 2 veces antes de abrir el texto.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">2 &middot; Guion en vivo</strong><strong>Diego:</strong> &ldquo;Wait a second. Who is he? Is Mateo from Colombia?&rdquo; <strong>Sof&iacute;a:</strong> &ldquo;Not really. He's from Mexico. Born and raised in Celaya.&rdquo; <strong>Diego:</strong> &ldquo;And Rosa? Where is Rosa?&rdquo; <strong>Sof&iacute;a:</strong> &ldquo;Over there. She's a nurse. She's calm.&rdquo; <strong>Diego:</strong> &ldquo;Is Rosa 30?&rdquo; <strong>Sof&iacute;a:</strong> &ldquo;Not really. She's 28.&rdquo; <strong>Diego:</strong> &ldquo;And Luis and Ana? Are they students?&rdquo; <strong>Sof&iacute;a:</strong> &ldquo;No, they aren't. They're teachers. We're in Celaya.&rdquo; <strong>Diego:</strong> &ldquo;That's right.&rdquo;</div>
+              <div class="teacher-step-item"><strong class="step-kicker">3 &middot; Claves</strong>1: (b) Mexico &middot; 2: (c) Rosa &middot; 3: (a) No, they aren't. They're teachers. &middot; 4: (a) 28.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">4 &middot; Errores L1</strong>Confundir <code>30</code> vs <code>28</code> &rarr; repetir esa l&iacute;nea sin mostrar la transcripci&oacute;n.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">5 &middot; CCQ</strong><em>&iquest;De d&oacute;nde es Mateo?</em> &rarr; M&eacute;xico. <em>&iquest;Luis y Ana son estudiantes?</em> &rarr; No, maestros.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">6 &middot; Apoyos A/B/C</strong>A: pausar por turno &middot; B: segunda escucha &middot; C: escucha continua.</div>
+            </div>
+          </div>
+        </details>
+
+        <img class="lis-scene-photo" src="./img/hero-u02-l01.jpg" alt="Diego and Sof&iacute;a looking at a photo in Celaya">
+        <div class="audio-hero-card">
+          <div>
+            <div class="font-mono" style="font-size:0.74rem; color:var(--gold-400); text-transform:uppercase;">Diego &amp; Sof&iacute;a</div>
+          </div>
+          <button type="button" class="audio-btn" style="background:var(--gold-500); color:var(--navy-950); border-color:var(--gold-500);" onclick="playLessonAudio('./audio/a11-u02-l01-lis-01.mp3', this)">
+            <svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg> Listen
+          </button>
+        </div>
+
+        <div class="lis-grid" id="lisGrid"></div>
+
+        <div class="transcript-box is-locked" id="transcriptBox">
+          <div class="transcript-locked-msg">
+            <svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+            <span>1 &middot; 2 &middot; 3 &middot; 4</span>
+          </div>
+          <div class="transcript-content">
+            <p><strong>Diego:</strong> Wait a second. Who is he? Is Mateo from Colombia?</p>
+            <p><strong>Sof&iacute;a:</strong> Not really. He's from Mexico. Born and raised in Celaya.</p>
+            <p><strong>Diego:</strong> And Rosa? Where is Rosa?</p>
+            <p><strong>Sof&iacute;a:</strong> Over there. She's a nurse. She's calm.</p>
+            <p><strong>Diego:</strong> Is Rosa 30?</p>
+            <p><strong>Sof&iacute;a:</strong> Not really. She's 28.</p>
+            <p><strong>Diego:</strong> And Luis and Ana? Are they students?</p>
+            <p><strong>Sof&iacute;a:</strong> No, they aren't. They're teachers. We're in Celaya.</p>
+            <p><strong>Diego:</strong> That's right.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 GRAMMAR + SOUND FOCUS -->
+    <section class="module-panel" id="panel-4">
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-kicker">05 &middot; Grammar</div>
+          <h2 class="section-title">He / She / We / They + be</h2>
+        </div>
+        <details class="teacher-note-box">
+          <summary>Guion Docente &middot; M&oacute;dulo 05 + Sound Focus <span class="teacher-note-badge">Notice &rarr; Understand &rarr; Sound</span></summary>
+          <div class="teacher-note-body">
+            <div class="teacher-meta-line"><strong>Objetivo (D1–D4):</strong> Sistematizar <code>he/she/we/they + be</code> (incluye <code>Where is/are…?</code> de lugar) y enlazar a M06 con <em>Sound Focus</em> (sin metalenguaje en vista del alumno).</div>
+            <div class="teacher-steps-grid">
+              <div class="teacher-step-item"><strong class="step-kicker">1 &middot; Notice</strong>Se&ntilde;ala las 4 l&iacute;neas de M04; el alumno toca <code>'s</code>, <code>aren't</code> y <code>'re</code>.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">2 &middot; Understand</strong>Contrasta <code>he/she + is/isn't</code> con <code>we/they + are/aren't</code>. No agregar <code>his/her/their</code> ni <code>our</code>.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">3 &middot; Chat Repair</strong>Las correcciones coinciden con M04: 1(a), 2(b), 3(c), 4(a).</div>
+              <div class="teacher-step-item"><strong class="step-kicker">4 &middot; Sound Focus (puente)</strong>Di: &ldquo;She's a nurse.&rdquo; &ldquo;He is from Mexico.&rdquo; &ldquo;They're teachers.&rdquo; &ldquo;We are in Celaya.&rdquo; Claves: 1 one beat, 2 two words, 3 one beat, 4 two words.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">5 &middot; Errores L1</strong><code>"They is"</code>, <code>"She are"</code> &rarr; volver a la fila correspondiente del cuadro.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">6 &middot; Apoyos A/B/C</strong>A: coro + eco &middot; B: cuadro visible &middot; C: sin cuadro.</div>
+            </div>
+          </div>
+        </details>
+
+        <div class="sub-block">
+          <div class="sub-kicker">A &middot; Notice</div>
+          <div id="noticeList"></div>
+        </div>
+
+        <div class="sub-block">
+          <div class="sub-kicker">B &middot; Understand</div>
+          <div class="table-wrap">
+            <table class="gram-table">
+              <thead>
+                <tr><th>Subject</th><th>Affirmative</th><th>Negative</th><th>Yes / No</th><th>Wh-</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>he</strong></td><td>He is (He's) a cook.</td><td>He is not (He isn't) shy.</td><td>Is he Mexican?</td><td>Who is he? / Where is he from? / Where is he?</td></tr>
+                <tr><td><strong>she</strong></td><td>She is (She's) calm.</td><td>She is not (She isn't) from Canada.</td><td>Is she a nurse?</td><td>How old is she? / Where is she?</td></tr>
+                <tr><td><strong>we</strong></td><td>We are (We're) friends.</td><td>We are not (We aren't) students.</td><td>Are we in Celaya?</td><td>Where are we from? / Where are we?</td></tr>
+                <tr><td><strong>they</strong></td><td>They are (They're) teachers.</td><td>They are not (They aren't) brothers.</td><td>Are they parents?</td><td>Who are they? / Where are they?</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="sub-block">
+          <div class="sub-kicker">C &middot; Chat Repair</div>
+          <div id="chatList"></div>
+        </div>
+
+        <div class="sub-block" style="margin-bottom:0;">
+          <div class="sub-kicker">D &middot; Sound Focus</div>
+          <div class="sf-grid" id="sfGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 SPEAKING -->
+    <section class="module-panel" id="panel-5">
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-kicker">06 &middot; Speaking</div>
+          <h2 class="section-title">Who Is in the Photo?</h2>
+        </div>
+        <details class="teacher-note-box">
+          <summary>Guion Docente &middot; M&oacute;dulo 06 (Info-Gap A/B) <span class="teacher-note-badge">Fuente Oculta</span></summary>
+          <div class="teacher-note-body">
+            <div class="teacher-meta-line"><strong>Objetivo (D6):</strong> Preguntar por cada campo, confirmar por eco y respetar que la tarjeta fuente arranca oculta en cada ronda y al cambiar.</div>
+            <div class="teacher-steps-grid">
+              <div class="teacher-step-item"><strong class="step-kicker">1 &middot; Haz</strong>Verifica que la tarjeta est&eacute; oculta antes de empezar y al cambiar entre Card A y Card B.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">2 &middot; Di (en repertorio)</strong>&ldquo;Who is she?&rdquo; &ldquo;Where is she from?&rdquo; &ldquo;How old is Clara?&rdquo; &ldquo;Is she a nurse or a cook?&rdquo; &ldquo;Is she calm or shy?&rdquo;</div>
+              <div class="teacher-step-item"><strong class="step-kicker">3 &middot; Card B</strong>&ldquo;Who are they?&rdquo; &ldquo;Where are they from?&rdquo; &ldquo;How old is Omar?&rdquo; &ldquo;How old is Leo?&rdquo; &ldquo;Are they teachers or students?&rdquo; &ldquo;Are they friendly or shy?&rdquo;</div>
+              <div class="teacher-step-item"><strong class="step-kicker">4 &middot; Audios de eco</strong><code>echo-01</code> (&ldquo;A teacher?&rdquo;) &rarr; alumno responde con Card A: <code>"No, she's a nurse."</code> &middot; <code>echo-02</code> (&ldquo;From Mexico?&rdquo;) &rarr; Card B: <code>"No, they're from Canada."</code></div>
+              <div class="teacher-step-item"><strong class="step-kicker">5 &middot; Errores L1</strong>Dar la respuesta sin eco previo &rarr; frenar y pedir confirmaci&oacute;n oral.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">6 &middot; Apoyos A/B/C</strong>Usa el selector A/B/C oculto detr&aacute;s del PIN docente (registra apoyo, no evidencia).</div>
+            </div>
+          </div>
+        </details>
+
+        <!-- Sequence: ONLY icons + numbers -->
+        <div class="seq-strip" aria-label="Sequence">
+          <span class="seq-step">1 <svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.5"/></svg></span>
+          <span class="seq-step">2 <svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.2A10.7 10.7 0 0 1 12 5c6.5 0 10 7 10 7a17.6 17.6 0 0 1-3.1 4.1"/><path d="M6.6 6.6C3.8 8.6 2 12 2 12s3.5 7 10 7c1.6 0 3.1-.4 4.4-1"/></svg></span>
+          <span class="seq-step">3 <svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+          <span class="seq-step">4 <svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <span class="seq-step">5 <svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></span>
+        </div>
+
+        <div class="ig-layout">
+          <div class="ig-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+              <div style="display:flex; gap:6px;">
+                <button type="button" class="choice-chip selected" id="btnCardA" onclick="switchIgCard('A')">A</button>
+                <button type="button" class="choice-chip" id="btnCardB" onclick="switchIgCard('B')">B</button>
+              </div>
+              <button type="button" class="btn btn-outline" id="toggleSourceBtn" onclick="toggleSourceCard()">
+                <svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.5"/></svg>
+                <span id="toggleSourceText">Show</span>
+              </button>
+            </div>
+            <div class="ig-source-body is-hidden" id="igSourceBody">
+              <div class="ig-hidden-mask">
+                <svg class="svg-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+                <span id="igMaskLabel">A</span>
+              </div>
+              <div class="ig-data-lines" id="igDataLines"></div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/a11-u02-l01-echo-01.mp3', this)">
+                <svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg> A?
+              </button>
+              <button type="button" class="audio-btn" onclick="playLessonAudio('./audio/a11-u02-l01-echo-02.mp3', this)">
+                <svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg> B?
+              </button>
+            </div>
+          </div>
+
+          <div class="ig-card">
+            <div class="ig-input-row">
+              <svg class="svg-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.8-3.8 5-6 8-6s6.2 2.2 8 6"/></svg>
+              <input type="text" class="text-input" placeholder="Who: ___">
+            </div>
+            <div class="ig-input-row">
+              <svg class="svg-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2"/></svg>
+              <input type="text" class="text-input" placeholder="From: ___">
+            </div>
+            <div class="ig-input-row">
+              <svg class="svg-ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/></svg>
+              <input type="text" class="text-input" placeholder="Clara: ___ / Omar: ___ &middot; Leo: ___">
+            </div>
+            <div class="ig-input-row">
+              <!-- generic id-badge icon -->
+              <svg class="svg-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9.5" cy="11.5" r="2"/><path d="M14 10h3.5"/><path d="M14 13.5h3.5"/><path d="M7 16c.6-1.2 1.5-1.8 2.5-1.8s1.9.6 2.5 1.8"/></svg>
+              <input type="text" class="text-input" placeholder="___">
+            </div>
+            <div class="ig-input-row">
+              <svg class="svg-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5s1.2 1.8 3.5 1.8 3.5-1.8 3.5-1.8"/><line x1="9" y1="10" x2="9.01" y2="10"/><line x1="15" y1="10" x2="15.01" y2="10"/></svg>
+              <input type="text" class="text-input" placeholder="calm / friendly / shy">
+            </div>
+          </div>
+        </div>
+
+        <div class="checklist-grid">
+          <label class="check-item"><input type="checkbox"> <span>Who is he / she?</span></label>
+          <label class="check-item"><input type="checkbox"> <span>Is he / Are they&hellip;?</span></label>
+          <label class="check-item"><input type="checkbox"> <span>He's / She's / They're from&hellip;</span></label>
+          <label class="check-item"><input type="checkbox"> <span>Not really. / That's right.</span></label>
+          <label class="check-item"><input type="checkbox"> <span>Can you repeat that?</span></label>
+        </div>
+
+        <div class="support-bar teacher-only">
+          <span class="font-mono" style="font-size:0.74rem; font-weight:700; color:var(--gold-600);">APOYO (NO EVIDENCIA):</span>
+          <button type="button" class="choice-chip" onclick="selectSupport(this)">A</button>
+          <button type="button" class="choice-chip" onclick="selectSupport(this)">B</button>
+          <button type="button" class="choice-chip" onclick="selectSupport(this)">C</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 EXIT TICKET -->
+    <section class="module-panel" id="panel-6">
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-kicker">07 &middot; Exit Ticket</div>
+          <h2 class="section-title">NAME</h2>
+        </div>
+        <details class="teacher-note-box">
+          <summary>Guion Docente &middot; M&oacute;dulo 07 <span class="teacher-note-badge">Sin plantilla</span></summary>
+          <div class="teacher-note-body">
+            <div class="teacher-meta-line"><strong>Criterio:</strong> Espacio totalmente en blanco. Se permite persona real o ficticia; no obligar a compartir datos personales.</div>
+            <div class="teacher-steps-grid">
+              <div class="teacher-step-item"><strong class="step-kicker">1 &middot; Haz</strong>Pide cerrar el cuadro de M05 antes de escribir.</div>
+              <div class="teacher-step-item"><strong class="step-kicker">2 &middot; Di (en repertorio)</strong>&ldquo;Your turn.&rdquo; <em>(ES: escribe un nombre y tres l&iacute;neas cortas sobre esa persona.)</em></div>
+              <div class="teacher-step-item"><strong class="step-kicker">3 &middot; Apoyos A/B/C</strong>A: un inicio oral &middot; B: Can-Do visible &middot; C: escritura libre.</div>
+            </div>
+          </div>
+        </details>
+
+        <div class="exit-box">
+          <div class="ig-input-row">
+            <svg class="svg-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.8-3.8 5-6 8-6s6.2 2.2 8 6"/></svg>
+            <input type="text" class="text-input" id="exitName" placeholder="NAME" aria-label="NAME">
+          </div>
+          <textarea class="text-input exit-lines" id="exitLines" aria-label="Short lines"></textarea>
+        </div>
+
+        <div class="cando-grid">
+          <label class="check-item"><input type="checkbox"> <svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> <span>I can say: He is&hellip; / She is&hellip;</span></label>
+          <label class="check-item"><input type="checkbox"> <svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> <span>I can say: We are&hellip; / They are&hellip;</span></label>
+          <label class="check-item"><input type="checkbox"> <svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> <span>I can ask: Is she&hellip;? / Are they&hellip;?</span></label>
+          <label class="check-item"><input type="checkbox"> <svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> <span>I can say: a friend / friends.</span></label>
+        </div>
+      </div>
+    </section>
+
+    <div class="module-footer-nav">
+      <button type="button" class="btn btn-outline" id="prevBtn" onclick="stepBy(-1)">&larr; Previous</button>
+      <a href="./explore.html" class="btn btn-teal">Explore &rarr;</a>
+      <button type="button" class="btn btn-primary" id="nextBtn" onclick="stepBy(1)">Next &rarr;</button>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+        <span class="brand-logo-wrap" style="height:36px;"><img src="../../../assets/logo-white-lockup.webp" onerror="this.onerror=null;this.src='https://learning-development-studio.github.io/english-hub/assets/logo-white-lockup.webp';" alt="Learning &amp; Development Studio" style="height:66px; margin:-15px 0;"></span>
+        <span>Learning &amp; Development Studio &middot; Educate &bull; Design &bull; Grow &middot; English Hub &middot; Where Are You Really From? — Part 2 (A1.1)</span>
+      </div>
+      <button type="button" class="footer-portal-btn" onclick="openTeacherPortal()">Teacher's Portal &amp; Printable Version</button>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="pinModal" role="dialog" aria-modal="true" onclick="if(event.target===this)closePinModal()">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div class="modal-kicker">Faculty Access</div>
+      <h3>Teacher's Version</h3>
+      <p style="font-size:0.86rem; color:var(--slate-600); margin-top:4px;">Enter your authorized faculty PIN.</p>
+      <form onsubmit="submitPin(event)">
+        <input type="password" id="pinInput" class="text-input" placeholder="Faculty PIN" required style="margin-top:12px;">
+        <div class="modal-error" id="pinError"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" onclick="closePinModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Unlock</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const TEACHER_PIN_HASHES = ['d21f960d', '745058e0'];
+      const TEACHER_GUIDE_URL = '../../../teacher-hub/A1.1/the-people-in-the-photo/index.html';
+      let pendingPortalRedirect = false;
+      let currentStep = 0;
+      let currentAudio = null, activeBtn = null, origHtml = '';
+      const lisAnswered = [false, false, false, false];
+      let currentIgCard = 'A';
+
+      const params = new URLSearchParams(window.location.search);
+      const studentName = params.get('name') || params.get('student');
+      if (studentName) {
+        const badge = document.getElementById('studentBadge');
+        if (badge) badge.textContent = 'Student \u00B7 ' + studentName;
+        const back = document.getElementById('backMenuLink');
+        if (back) back.href = '../index.html?name=' + encodeURIComponent(studentName);
+        document.querySelectorAll('a[href="./explore.html"]').forEach(function (a) {
+          a.href = './explore.html?name=' + encodeURIComponent(studentName);
+        });
+      }
+
+      function isValidTeacherPin(pin) {
+        let h = 2166136261;
+        for (let i = 0; i < pin.length; i++) { h ^= pin.charCodeAt(i); h = Math.imul(h, 16777619); }
+        return TEACHER_PIN_HASHES.includes((h >>> 0).toString(16));
+      }
+
+      function setTeacherMode(active) {
+        document.body.classList.toggle('teacher-mode', active);
+        const btn = document.getElementById('teacherToggleBtn');
+        if (btn) {
+          btn.classList.toggle('is-active', active);
+          btn.innerHTML = active ? "Teacher's Version (On) &times;" : "Teacher's Version &#8599;";
+        }
+        if (active) {
+          const box = document.getElementById('transcriptBox');
+          if (box) { box.classList.remove('is-locked'); box.classList.add('is-unlocked'); }
+        }
+      }
+
+      try { if (sessionStorage.getItem('ld-coordinator-auth') === 'granted') setTeacherMode(true); } catch (_) {}
+
+      window.openTeacherModal = function () {
+        pendingPortalRedirect = false;
+        if (document.body.classList.contains('teacher-mode')) {
+          try { sessionStorage.removeItem('ld-coordinator-auth'); } catch (_) {}
+          setTeacherMode(false);
+          return;
+        }
+        document.getElementById('pinError').textContent = '';
+        document.getElementById('pinInput').value = '';
+        document.getElementById('pinModal').classList.add('is-open');
+      };
+
+      window.openTeacherPortal = function () {
+        let hasAuth = false;
+        try { hasAuth = sessionStorage.getItem('ld-coordinator-auth') === 'granted'; } catch (_) {}
+        if (hasAuth) { window.location.href = TEACHER_GUIDE_URL; return; }
+        pendingPortalRedirect = true;
+        document.getElementById('pinError').textContent = '';
+        document.getElementById('pinInput').value = '';
+        document.getElementById('pinModal').classList.add('is-open');
+      };
+
+      window.closePinModal = function () {
+        document.getElementById('pinModal').classList.remove('is-open');
+      };
+
+      window.submitPin = function (e) {
+        e.preventDefault();
+        const val = document.getElementById('pinInput').value.trim();
+        if (!isValidTeacherPin(val)) {
+          document.getElementById('pinError').textContent = 'Invalid PIN.';
+          return;
+        }
+        try { sessionStorage.setItem('ld-coordinator-auth', 'granted'); } catch (_) {}
+        closePinModal();
+        setTeacherMode(true);
+        if (pendingPortalRedirect) window.location.href = TEACHER_GUIDE_URL;
+      };
+
+      window.goStep = function (idx) {
+        currentStep = Math.max(0, Math.min(6, idx));
+        document.querySelectorAll('.module-panel').forEach((p, i) => p.classList.toggle('active', i === currentStep));
+        document.querySelectorAll('.module-tab').forEach((t, i) => t.classList.toggle('active', i === currentStep));
+        document.getElementById('prevBtn').disabled = currentStep === 0;
+        document.getElementById('nextBtn').disabled = currentStep === 6;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+      window.stepBy = function (delta) { goStep(currentStep + delta); };
+
+      window.playLessonAudio = function (src, btn) {
+        const st = document.getElementById('audioStatusGlobal');
+        if (currentAudio) { currentAudio.pause(); currentAudio = null; }
+        if (activeBtn) { activeBtn.innerHTML = origHtml; activeBtn = null; }
+        origHtml = btn.innerHTML; activeBtn = btn; btn.textContent = '...';
+        const audio = new Audio(src); currentAudio = audio;
+        audio.onended = function () { if (activeBtn === btn) { btn.innerHTML = origHtml; activeBtn = null; } };
+        audio.play().then(function () { if (st) st.textContent = ''; }).catch(function () {
+          if (activeBtn === btn) { btn.innerHTML = origHtml; activeBtn = null; }
+          if (st) st.textContent = '';
+        });
+      };
+
+      function statusSvg(ok) {
+        return ok
+          ? '<span class="status-pill status-ok" aria-label="Correct"><svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>'
+          : '<span class="status-pill status-err" aria-label="Incorrect"><svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span>';
+      }
+
+      window.selectWu = function (btn) {
+        btn.parentElement.querySelectorAll('.choice-chip').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+      };
+
+      window.selectSupport = function (btn) {
+        btn.parentElement.querySelectorAll('.choice-chip').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+      };
+
+      // M02 Flip Cards (Stage B complete: all 6 editorial photos wired)
+      const vocab = [
+        { s: 'friend', p: 'friends', a: './audio/a11-u02-l01-voc-01.mp3', img: './img/voc-01.jpg' },
+        { s: 'parent', p: 'parents', a: './audio/a11-u02-l01-voc-02.mp3', img: './img/voc-02.jpg' },
+        { s: 'student', p: 'students', a: './audio/a11-u02-l01-voc-03.mp3', img: './img/voc-03.jpg' },
+        { s: 'teacher', p: 'teachers', a: './audio/a11-u02-l01-voc-04.mp3', img: './img/voc-04.jpg' },
+        { s: 'brother', p: 'brothers', a: './audio/a11-u02-l01-voc-05.mp3', img: './img/voc-05.jpg' },
+        { s: 'sister', p: 'sisters', a: './audio/a11-u02-l01-voc-06.mp3', img: './img/voc-06.jpg' }
+      ];
+      const flipGrid = document.getElementById('flipGrid');
+      vocab.forEach(item => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'flip-card';
+        const mediaHtml = item.img
+          ? '<img class="flip-photo" src="' + item.img + '" alt="' + item.s + '">'
+          : '<span class="flip-placeholder"><svg class="svg-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.8-3.8 5-6 8-6s6.2 2.2 8 6"/></svg></span>';
+        card.innerHTML =
+          '<div class="flip-inner">' +
+            '<div class="flip-face">' +
+              mediaHtml +
+              '<span class="flip-word">' + item.s + '</span>' +
+              '<span class="audio-btn" onclick="event.stopPropagation(); playLessonAudio(\'' + item.a + '\', this)"><svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg> Listen</span>' +
+            '</div>' +
+            '<div class="flip-face flip-back">' +
+              '<span class="flip-word">' + item.p + '</span>' +
+              '<span class="audio-btn" onclick="event.stopPropagation(); playLessonAudio(\'' + item.a + '\', this)"><svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg> Listen</span>' +
+            '</div>' +
+          '</div>';
+        card.onclick = function () { card.classList.toggle('is-flipped'); };
+        flipGrid.appendChild(card);
+      });
+
+      // M02 One or Two+? (Stage A SVG counting silhouettes, zero printed number)
+      const oneSvg = '<svg width="36" height="44" viewBox="0 0 24 28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 24c1.6-4.4 4.5-6.6 8-6.6s6.4 2.2 8 6.6"/></svg>';
+      const pluralItems = [
+        { count: 1, opts: ['a friend', 'friends'], ans: 'a friend' },
+        { count: 2, opts: ['a parent', 'parents'], ans: 'parents' },
+        { count: 1, opts: ['a student', 'students'], ans: 'a student' },
+        { count: 3, opts: ['a teacher', 'teachers'], ans: 'teachers' },
+        { count: 2, opts: ['a brother', 'brothers'], ans: 'brothers' },
+        { count: 1, opts: ['a sister', 'sisters'], ans: 'a sister' }
+      ];
+      const pluralGrid = document.getElementById('pluralGrid');
+      pluralItems.forEach((it, idx) => {
+        const el = document.createElement('div');
+        el.className = 'plural-card';
+        const silhouettes = Array(it.count).fill(oneSvg).join('');
+        el.innerHTML =
+          '<div class="silhouette-stage">' + silhouettes + '</div>' +
+          '<div class="chunk-options" style="justify-content:center;">' +
+            it.opts.map(o => '<button type="button" class="choice-chip" onclick="checkPlural(' + idx + ', \'' + o + '\', this)">' + o + '</button>').join('') +
+            '<span id="pl-st-' + idx + '"></span>' +
+          '</div>';
+        pluralGrid.appendChild(el);
+      });
+      window.checkPlural = function (idx, val, btn) {
+        btn.parentElement.querySelectorAll('.choice-chip').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        document.getElementById('pl-st-' + idx).innerHTML = statusSvg(val === pluralItems[idx].ans);
+      };
+
+      // M03 Chunks
+      const chunkOpts = ["Wait a second.", "That's right.", "Not really.", "Over there."];
+      const chunkItems = [
+        { a: 'A: ___ Is Mateo from Colombia?', b: "B: No, he isn't.", ans: "Wait a second." },
+        { a: 'A: Is Rosa a nurse?', b: "B: ___ She's a nurse. She's calm.", ans: "That's right." },
+        { a: 'A: Is Mateo from Canada?', b: "B: ___ He's from Mexico.", ans: "Not really." },
+        { a: 'A: Where is Rosa?', b: "B: ___ She's in Celaya.", ans: "Over there." }
+      ];
+      const chunkList = document.getElementById('chunkList');
+      chunkItems.forEach((it, idx) => {
+        const row = document.createElement('div');
+        row.className = 'chunk-row';
+        row.innerHTML =
+          '<div class="chunk-line"><strong>' + it.a + '</strong><br>' + it.b + '</div>' +
+          '<div class="chunk-options">' +
+            chunkOpts.map(o => '<button type="button" class="choice-chip" onclick="checkChunk(' + idx + ', ' + JSON.stringify(o) + ', this)">' + o + '</button>').join('') +
+            '<span id="ch-st-' + idx + '"></span>' +
+          '</div>';
+        chunkList.appendChild(row);
+      });
+      window.checkChunk = function (idx, val, btn) {
+        btn.parentElement.querySelectorAll('.choice-chip').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        document.getElementById('ch-st-' + idx).innerHTML = statusSvg(val === chunkItems[idx].ans);
+      };
+
+      // M04 Listening
+      const lisItems = [
+        { q: '1. Where is Mateo from?', opts: ['Colombia', 'Mexico', 'Canada'], ans: 1 },
+        { q: '2. Who is a nurse?', opts: ['Sof\u00EDa', 'Ana', 'Rosa'], ans: 2 },
+        { q: '3. Are Luis and Ana students?', opts: ["No, they aren't. They're teachers.", 'Yes, they are.', "No, they aren't. They're nurses."], ans: 0 },
+        { q: '4. How old is Rosa?', opts: ['28', '30', '25'], ans: 0 }
+      ];
+      const lisGrid = document.getElementById('lisGrid');
+      lisItems.forEach((it, idx) => {
+        const row = document.createElement('div');
+        row.className = 'lis-item';
+        row.innerHTML =
+          '<div style="font-weight:700; color:var(--navy-900);">' + it.q + '</div>' +
+          '<div class="chunk-options">' +
+            it.opts.map((o, oi) => '<button type="button" class="choice-chip" onclick="checkLis(' + idx + ', ' + oi + ', this)">' + o + '</button>').join('') +
+            '<span id="lis-st-' + idx + '"></span>' +
+          '</div>';
+        lisGrid.appendChild(row);
+      });
+      window.checkLis = function (idx, oi, btn) {
+        btn.parentElement.querySelectorAll('.choice-chip').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        document.getElementById('lis-st-' + idx).innerHTML = statusSvg(oi === lisItems[idx].ans);
+        lisAnswered[idx] = true;
+        if (lisAnswered.every(Boolean)) {
+          const box = document.getElementById('transcriptBox');
+          box.classList.remove('is-locked');
+          box.classList.add('is-unlocked');
+        }
+      };
+
+      // M05 Notice
+      const noticeData = [
+        { tokens: ['He', "'s", 'from', 'Mexico.'], target: ["'s"] },
+        { tokens: ['She', "'s", 'a', 'nurse.'], target: ["'s"] },
+        { tokens: ['No,', 'they', "aren't.", 'They', "'re", 'teachers.'], target: ["aren't.", "'re"] },
+        { tokens: ['We', "'re", 'in', 'Celaya.'], target: ["'re"] }
+      ];
+      const noticeList = document.getElementById('noticeList');
+      noticeData.forEach((row, idx) => {
+        const el = document.createElement('div');
+        el.className = 'notice-row';
+        el.innerHTML = row.tokens.map(t => '<button type="button" class="choice-chip" onclick="toggleNotice(this, ' + row.target.includes(t) + ')">' + t + '</button>').join('');
+        noticeList.appendChild(el);
+      });
+      window.toggleNotice = function (btn, ok) {
+        btn.classList.toggle('selected');
+        btn.style.borderColor = ok ? 'var(--teal-700)' : 'var(--danger-600)';
+      };
+
+      // M05 Chat Repair
+      const chatData = [
+        { msg: 'Mateo are from Colombia.', opts: ["Mateo isn't from Colombia. He's from Mexico.", "Mateo aren't from Colombia. He's from Mexico.", 'Mateo is from Colombia.'], ans: 0 },
+        { msg: 'Rosa are a teacher.', opts: ['She is a teacher.', "She isn't a teacher. She's a nurse.", "She aren't a teacher. She's a nurse."], ans: 1 },
+        { msg: 'Luis and Ana is students.', opts: ["They isn't students. They're teachers.", 'They are students.', "They aren't students. They're teachers."], ans: 2 },
+        { msg: 'Rosa is 30.', opts: ["She isn't 30. She's 28.", "She aren't 30. She's 28.", 'She is 30.'], ans: 0 }
+      ];
+      const chatList = document.getElementById('chatList');
+      chatData.forEach((it, idx) => {
+        const row = document.createElement('div');
+        row.className = 'chat-row';
+        row.innerHTML =
+          '<div class="chat-bubble">Diego: ' + it.msg + '</div>' +
+          '<div class="chunk-options">' +
+            it.opts.map((o, oi) => '<button type="button" class="choice-chip" onclick="checkChat(' + idx + ', ' + oi + ', this)">' + o + '</button>').join('') +
+            '<span id="chat-st-' + idx + '"></span>' +
+          '</div>';
+        chatList.appendChild(row);
+      });
+      window.checkChat = function (idx, oi, btn) {
+        btn.parentElement.querySelectorAll('.choice-chip').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        document.getElementById('chat-st-' + idx).innerHTML = statusSvg(oi === chatData[idx].ans);
+      };
+
+      // M05 Sound Focus
+      const sfData = [
+        { a: './audio/a11-u02-l01-sf-01.mp3', opts: ["She's", 'She is'], ans: 0 },
+        { a: './audio/a11-u02-l01-sf-02.mp3', opts: ["He's", 'He is'], ans: 1 },
+        { a: './audio/a11-u02-l01-sf-03.mp3', opts: ["They're", 'They are'], ans: 0 },
+        { a: './audio/a11-u02-l01-sf-04.mp3', opts: ["We're", 'We are'], ans: 1 }
+      ];
+      const sfGrid = document.getElementById('sfGrid');
+      sfData.forEach((it, idx) => {
+        const card = document.createElement('div');
+        card.className = 'sf-card';
+        card.innerHTML =
+          '<button type="button" class="audio-btn" onclick="playLessonAudio(\'' + it.a + '\', this)"><svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg> Listen ' + (idx + 1) + '</button>' +
+          '<div class="chunk-options">' +
+            it.opts.map((o, oi) => '<button type="button" class="choice-chip" onclick="checkSf(' + idx + ', ' + oi + ', this)">' + o + '</button>').join('') +
+            '<span id="sf-st-' + idx + '"></span>' +
+          '</div>';
+        sfGrid.appendChild(card);
+      });
+      window.checkSf = function (idx, oi, btn) {
+        btn.parentElement.querySelectorAll('.choice-chip').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        document.getElementById('sf-st-' + idx).innerHTML = statusSvg(oi === sfData[idx].ans);
+      };
+
+      // M06 Info-Gap cards (starts hidden every round and on card switch)
+      const igCards = {
+        A: [
+          { ico: '<circle cx="12" cy="8" r="4"/><path d="M4 20c1.8-3.8 5-6 8-6s6.2 2.2 8 6"/>', txt: 'my sister &middot; Clara' },
+          { ico: '<path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2"/>', txt: 'Colombia' },
+          { ico: '<line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/>', txt: 'Clara: 28' },
+          { ico: '<rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9.5" cy="11.5" r="2"/><path d="M14 10h3.5"/><path d="M14 13.5h3.5"/><path d="M7 16c.6-1.2 1.5-1.8 2.5-1.8s1.9.6 2.5 1.8"/>', txt: 'a nurse' },
+          { ico: '<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5s1.2 1.8 3.5 1.8 3.5-1.8 3.5-1.8"/><line x1="9" y1="10" x2="9.01" y2="10"/><line x1="15" y1="10" x2="15.01" y2="10"/>', txt: 'calm' }
+        ],
+        B: [
+          { ico: '<circle cx="9" cy="8" r="3"/><circle cx="16" cy="9" r="2.5"/><path d="M3 20c1.4-3.2 3.6-5 6-5s4.6 1.8 6 5"/><path d="M14.5 15.2c2 .3 3.7 1.8 4.8 4.8"/>', txt: 'my brothers &middot; Omar &amp; Leo' },
+          { ico: '<path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2"/>', txt: 'Canada' },
+          { ico: '<line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/>', txt: 'Omar: 22 &middot; Leo: 25' },
+          { ico: '<rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9.5" cy="11.5" r="2"/><path d="M14 10h3.5"/><path d="M14 13.5h3.5"/><path d="M7 16c.6-1.2 1.5-1.8 2.5-1.8s1.9.6 2.5 1.8"/>', txt: 'students' },
+          { ico: '<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5s1.2 1.8 3.5 1.8 3.5-1.8 3.5-1.8"/><line x1="9" y1="10" x2="9.01" y2="10"/><line x1="15" y1="10" x2="15.01" y2="10"/>', txt: 'friendly' }
+        ]
+      };
+      const igPhotos = {
+        A: { src: './img/m06-clara.jpg', alt: 'Clara' },
+        B: { src: './img/m06-omar-leo.jpg', alt: 'Omar and Leo' }
+      };
+      function renderIgCard() {
+        document.getElementById('igMaskLabel').textContent = currentIgCard;
+        const ph = igPhotos[currentIgCard];
+        const photoHtml = '<img src="' + ph.src + '" alt="' + ph.alt + '" style="width:100%;height:176px;object-fit:cover;object-position:center top;border-radius:var(--radius-sm);border:1px solid var(--slate-200);margin-bottom:8px;display:block;">';
+        document.getElementById('igDataLines').innerHTML = photoHtml + igCards[currentIgCard]
+          .map(l => '<div class="ig-line"><svg class="svg-ico" viewBox="0 0 24 24" aria-hidden="true">' + l.ico + '</svg><span>' + l.txt + '</span></div>')
+          .join('');
+        const body = document.getElementById('igSourceBody');
+        body.classList.add('is-hidden');
+        document.getElementById('toggleSourceText').textContent = 'Show';
+      }
+      window.switchIgCard = function (c) {
+        currentIgCard = c;
+        document.getElementById('btnCardA').classList.toggle('selected', c === 'A');
+        document.getElementById('btnCardB').classList.toggle('selected', c === 'B');
+        renderIgCard();
+      };
+      window.toggleSourceCard = function () {
+        const body = document.getElementById('igSourceBody');
+        const hidden = body.classList.toggle('is-hidden');
+        document.getElementById('toggleSourceText').textContent = hidden ? 'Show' : 'Hide';
+      };
+      renderIgCard();
+      goStep(0);
+    })();
+  </script>
+</body>
+</html>

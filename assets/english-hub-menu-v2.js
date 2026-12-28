@@ -184,12 +184,12 @@
         "photo": "https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=800&q=80",
         "tagline": "Where Are You Really From? — Part 2 · Blood vs. Bond · The Borrowed Jacket · The Meaning Behind the Object · Gray Hair & Wrinkles · Don't Judge the Book by Its Cover · Case Studio: Moving Day",
         "pill1": "7 planned",
-        "pill2": "4 available",
+        "pill2": "5 available",
         "action": "Open Unit",
         "url": "./A1.1/u02/index.html",
         "live": true,
         "v2Menu": true,
-        "available": 4
+        "available": 5
       },
       {
         "unit": "A11-U03",
@@ -242,12 +242,12 @@
         "photo": "https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=800&q=80",
         "tagline": "Where Are You Really From? — Part 2 · Blood vs. Bond · The Borrowed Jacket · The Meaning Behind the Object · Gray Hair & Wrinkles · Don't Judge the Book by Its Cover · Case Studio: Moving Day",
         "pill1": "7 planned",
-        "pill2": "4 available",
+        "pill2": "5 available",
         "action": "Open Explore",
         "url": "./A1.1/u02/index.html?mode=explore",
         "live": true,
         "v2Menu": true,
-        "available": 4
+        "available": 5
       },
       {
         "unit": "A11-U03",
