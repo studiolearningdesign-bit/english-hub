@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher Portal · BF-U06-L04 The Business Trip Debrief | L&amp;D Studio</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="../../../assets/favicon.png">
+  <style>
+
+    @font-face { font-family: 'Plus Jakarta Sans'; src: url('../../../Business-Foundations/u06/fonts/PlusJakartaSans-Variable.ttf') format('truetype'); font-weight: 100 800; font-display: swap; }
+    @font-face { font-family: 'IBM Plex Mono'; src: url('../../../Business-Foundations/u06/fonts/IBMPlexMono-Regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+    @font-face { font-family: 'IBM Plex Mono'; src: url('../../../Business-Foundations/u06/fonts/IBMPlexMono-SemiBold.ttf') format('truetype'); font-weight: 600 700; font-display: swap; }
+    :root { --navy-950:#071527; --navy-900:#001F54; --navy-800:#0B2545; --teal-800:#0F766E; --gold-600:#B57C00; --gold-500:#D4A843; --gold-100:#FEF8EB; --slate-50:#F8FAFC; --slate-100:#F1F5F9; --slate-200:#E2E8F0; --slate-600:#475569; --slate-900:#0A192F; --err-50:#FEF2F2; --err-700:#B91C1C; }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{max-width:100%;overflow-x:hidden}
+    body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--slate-50);color:var(--slate-900);line-height:1.5;font-size:14px}
+    .font-mono{font-family:'IBM Plex Mono',monospace}
+    #teacherGate{min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--navy-950);padding:20px}
+    .gate-card{background:#fff;border-radius:16px;padding:28px;width:100%;max-width:380px;text-align:center;border:1px solid rgba(212,168,67,.4)}
+    .gate-card h1{font-size:18px;color:var(--navy-800);margin-bottom:6px}
+    .gate-card input{width:180px;padding:9px 12px;border:1px solid #CBD5E1;border-radius:8px;text-align:center;font-size:15px;margin:12px 0}
+    .gate-card button{padding:8px 18px;border-radius:999px;border:none;background:var(--navy-800);color:#fff;font-weight:700;cursor:pointer}
+    #teacherContent{display:none;max-width:980px;margin:0 auto;padding:24px 24px 56px}
+    body.auth-unlocked #teacherGate{display:none}
+    body.auth-unlocked #teacherContent{display:block}
+    .doc-head{background:var(--navy-950);color:#fff;padding:22px 26px;border-radius:14px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+    .doc-head h1{font-size:20px;font-weight:800}
+    .print-btn,.back-link{padding:7px 14px;border-radius:999px;border:1px solid rgba(212,168,67,.6);background:transparent;color:var(--gold-500);font-weight:700;cursor:pointer;font-family:inherit;text-decoration:none}
+    h2{font-size:16px;color:var(--navy-800);margin:22px 0 8px;padding-bottom:5px;border-bottom:1px solid var(--slate-200)}
+    .callout{background:var(--gold-100);border:1px solid rgba(212,168,67,.4);border-radius:10px;padding:11px 14px;margin:8px 0;font-size:13px}
+    .stop-box{background:var(--err-50);border:1px solid #FECACA;border-radius:10px;padding:11px 14px;margin:8px 0;color:var(--err-700);font-size:13px}
+    table{width:100%;border-collapse:collapse;margin:8px 0 12px;font-size:12.5px;background:#fff}
+    th,td{border:1px solid var(--slate-200);padding:7px 9px;text-align:left;vertical-align:top}
+    th{background:var(--navy-800);color:#fff;font-weight:700}
+    .script{background:#fff;border:1px solid var(--slate-200);border-radius:10px;padding:12px 14px;margin:8px 0}
+    @media print {
+      body:not(.auth-unlocked) #teacherContent, #teacherGate, .print-btn, .back-link { display:none !important; }
+      body.auth-unlocked #teacherContent { display:block !important; padding:0; }
+      body { background:#fff; font-size:11pt; }
+      .doc-head { background:#fff; color:var(--navy-800); border:1px solid var(--slate-200); }
+    }
+
+  </style>
+</head>
+<body>
+  <div id="teacherGate">
+    <div class="gate-card">
+      <h1>Teacher’s Portal</h1>
+      <p style="font-size:12px;color:#475569;">BF-U06-L04 · The Business Trip Debrief</p>
+      <input id="gatePin" type="password" inputmode="numeric" placeholder="PIN" autocomplete="off">
+      <div><button id="gateBtn" type="button">Entrar</button></div>
+      <p id="gateErr" style="display:none;color:#B91C1C;font-size:12px;margin-top:8px;">PIN incorrecto</p>
+    </div>
+  </div>
+
+  <main id="teacherContent">
+    <div class="doc-head">
+      <div>
+        <div class="font-mono" style="font-size:11px;color:var(--gold-500);">LEARNING &amp; DEVELOPMENT STUDIO · EDUCATE • DESIGN • GROW</div>
+        <h1>BF-U06-L04 · The Business Trip Debrief</h1>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <a class="back-link" href="../../../Business-Foundations/u06/the-business-trip-debrief/index.html">Volver a la lección</a>
+        <button class="print-btn" type="button" onclick="window.print()">Imprimir</button>
+      </div>
+    </div>
+
+    <div class="callout"><strong>Siglas:</strong> [P] previo · [N] nuevo hoy · [F] prohibido hoy · A/B/C apoyo · NO / E0–E3 escala. NO ≠ E0. Lectura en vivo: cero MP3 y cero TTS.</div>
+
+    <h2>00 · Preparación rápida y matriz cerrada [P] / [N] / [F]</h2>
+    <p><strong>Outcome:</strong> el alumno relata un viaje o visita en orden, explica causas y contrastes, pregunta quién hizo qué, y reporta qué pudo o no pudo resolver. Evidencia: debrief oral y escrito.</p>
+    <table>
+      <thead><tr><th>[P] Asumido</th><th>[N] Hoy</th><th>[F] Stop</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>L01–L03 + Stage 1.</td>
+          <td>Irregulares cerrados go/went … say/said; Who called…? vs Who did you call?; first, then, after that, suddenly, in the end; because/but + Why…?; could/couldn't de habilidad pasada.</td>
+          <td>Past Continuous; Present Perfect; could/would de cortesía como sistema; comparativos; will/going to; condicionales.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Lista cerrada: go/went, have/had, meet/met, send/sent, make/made, take/took, get/got, find/found, buy/bought, leave/left, come/came, say/said.</p>
+    <p>Chunks: <em>Who called the supplier? · Who did you call? · I couldn't open the file. · We could print the badge at reception.</em></p>
+
+    <h2>01 · Plan de clase paso a paso (60 min)</h2>
+    <table>
+      <thead><tr><th>Módulo</th><th>Propósito, guion y clics</th><th>Apoyos A / B / C</th><th>Error L1 / Señal / No hacer</th></tr></thead>
+      <tbody>
+        <tr><td><strong>01 Warm-up</strong><br>8 min</td><td>Fotos del viaje en presente. No introduzcas went/could.</td><td>A: fotos. B: This is the client site. C: 2 lugares.</td><td>No uses pasado todavía.</td></tr>
+        <tr><td><strong>02 Vocabulary</strong><br>8 min</td><td>Empareja base → pasado. 12 pares.</td><td>A: lista. B: un par. C: 4 pares sin apoyo.</td><td>No abras Past Continuous.</td></tr>
+        <tr><td><strong>03 Listening</strong><br>10 min</td><td>Lee 03A–03C. Distingue Who called vs Who did you call.</td><td>A: segunda lectura. B: repetir línea. C: resumen con because.</td><td>Claves en 03.</td></tr>
+        <tr><td><strong>04 Key Formulas</strong><br>7 min</td><td>4 chunks.</td><td>A: chunk. B: inicio. C: cambio de sujeto.</td><td>No enseñes could de cortesía.</td></tr>
+        <tr><td><strong>05 Grammar</strong><br>12 min</td><td>Cadena de conectores + irregulares + could. Repair sin marcar.</td><td>A: cadena visible. B: because/but. C: 2 líneas propias.</td><td>L1: Diego goed.</td></tr>
+        <tr><td><strong>06 Speaking</strong><br>10 min</td><td>Debrief cronológico.</td><td>A: tarjetas. B: un conector. C: Why…? extra.</td><td>Exige could/couldn't.</td></tr>
+        <tr><td><strong>07 Exit</strong><br>5 min</td><td>5 líneas en orden.</td><td>A: fotos. B: inicio. C: sin apoyo.</td><td>Recoge because y couldn't.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>02 · Board Plan y Stop List [F]</h2>
+    <div class="callout"><strong>Pizarra:</strong> go/went · Who called the supplier? / Who did you call? · first / then / after that / suddenly / in the end · because / but · could / couldn't + base.</div>
+    <div class="stop-box"><strong>NUNCA escribir ni evaluar hoy [F]:</strong> Past Continuous; Present Perfect; could/would cortés como sistema; comparativos; will/going to; condicionales.</div>
+
+    <h2>03 · Claves completas (Experience + Explore)</h2>
+    <p><strong>Pairs:</strong> went had met sent made took got found bought left came said.</p><p><strong>Listening:</strong> Q1 León · Q2 the client · Q3 Mariana · Q4 because the file didn't open · Q5 No, he couldn't. · Q6 Yes, they could.</p><p><strong>Chain:</strong> First went · Then met · After that sent · Suddenly didn't open · In the end could print.</p><p><strong>Complete:</strong> went · met · called · did · couldn't · could.</p><p><strong>Repair:</strong> Diego went to León. · Who called the supplier? · I couldn't open the file.</p>
+
+    <h2>04 · Guion de lectura en vivo</h2>
+    <p>Ritmo: una línea, pausa de 2 segundos, segunda lectura si el grupo lo pide. Voces distintas por personaje. El alumno no ve el texto antes de Submit.</p>
+    <div class="script"><strong>03A</strong><br><strong>Mariana:</strong> Diego, where did you go yesterday?<br><strong>Diego:</strong> First, I went to León. Then I met the client at reception. I had the file, but I couldn't open it.</div>
+    <div class="script"><strong>03B</strong><br><strong>Paola:</strong> Who called the supplier?<br><strong>Mariana:</strong> I called the supplier. Diego, who did you call?<br><strong>Diego:</strong> I called Mariana. I said the file didn't open.</div>
+    <div class="script"><strong>03C</strong><br><strong>Jorge:</strong> Why did the visit stop?<br><strong>Diego:</strong> The visit stopped because the file didn't open. After that we came back to reception. In the end we could print the badge at reception. We couldn't send the file from the client site.</div>
+    <div class="script"><strong>04 Spot in Use (solo docente)</strong><br>S1 Who did the action. → Who called the supplier?<br>S2 Who received the call. → Who did you call?<br>S3 File problem. → I couldn't open the file.<br>S4 Badge at reception. → We could print the badge at reception.</div>
+
+    <h2>05 · Hoja imprimible de observación (NO / E0–E3 + Apoyo A/B/C)</h2>
+    <p>Alumno ______________________ Fecha ____________ Observador ____________</p>
+    <table>
+      <thead><tr><th>Dimensión</th><th>NO</th><th>E0</th><th>E1</th><th>E2</th><th>E3</th><th>Apoyo A / B / C</th></tr></thead>
+      <tbody>
+        <tr><td>D1 Irregulares de la lista cerrada</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td>A ☐ &nbsp; B ☐ &nbsp; C ☐</td></tr>
+        <tr><td>D2 Subject questions Who called…?</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td>A ☐ &nbsp; B ☐ &nbsp; C ☐</td></tr>
+        <tr><td>D3 Conectores de relato</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td>A ☐ &nbsp; B ☐ &nbsp; C ☐</td></tr>
+        <tr><td>D4 because / but + Why…?</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td>A ☐ &nbsp; B ☐ &nbsp; C ☐</td></tr>
+        <tr><td>D5 could / couldn't de habilidad pasada</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td>A ☐ &nbsp; B ☐ &nbsp; C ☐</td></tr>
+        <tr><td>D6 Debrief oral en orden</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td>A ☐ &nbsp; B ☐ &nbsp; C ☐</td></tr>
+      </tbody>
+    </table>
+    <p>Notas: ________________________________________________________________</p>
+    <p style="font-size:12px;color:#475569;">NO = no observado. A = máximo apoyo visual · B = apoyo medio · C = extensión sin apoyo.</p>
+  </main>
+
+  <script>
+
+    (function () {
+      const TEACHER_PIN_HASHES = ['d21f960d', '745058e0'], KEY = 'ld-coordinator-auth';
+      function isValidTeacherPin(pin) {
+        let h = 2166136261;
+        for (let i = 0; i < pin.length; i++) { h ^= pin.charCodeAt(i); h = Math.imul(h, 16777619); }
+        return TEACHER_PIN_HASHES.includes((h >>> 0).toString(16));
+      }
+      if (sessionStorage.getItem(KEY) === 'granted') document.body.classList.add('auth-unlocked');
+      document.getElementById('gateBtn').addEventListener('click', function () {
+        if (isValidTeacherPin((document.getElementById('gatePin').value || '').trim())) {
+          sessionStorage.setItem(KEY, 'granted');
+          document.body.classList.add('auth-unlocked');
+        } else {
+          document.getElementById('gateErr').style.display = 'block';
+        }
+      });
+    })();
+
+  </script>
+</body>
+</html>
