@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BF-U04-L03 · Let's Meet on Tuesday | English Hub · L&amp;D Studio</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="../../../assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-950:#071527; --navy-900:#001F54; --navy-800:#0B2545; --navy-700:#133E68;
+      --teal-800:#0F766E; --teal-700:#007A87; --teal-500:#14B8A6; --teal-300:#4DD0E1; --teal-50:#F0FDFA;
+      --gold-600:#B57C00; --gold-500:#D4A843; --gold-400:#E5A922; --gold-100:#FEF8EB; --gold-border:rgba(212,168,67,.35);
+      --white:#fff; --slate-50:#F8FAFC; --slate-100:#F1F5F9; --slate-200:#E2E8F0; --slate-300:#CBD5E1; --slate-500:#64748B; --slate-600:#475569; --slate-700:#334155; --slate-900:#0A192F;
+      --danger-600:#DC2626; --danger-50:#FEF2F2;
+      --radius-sm:8px; --radius-md:12px; --radius-lg:18px; --radius-full:9999px;
+      --shadow-sm:0 2px 6px rgba(10,25,47,.05); --shadow-md:0 10px 26px -6px rgba(10,25,47,.09);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--slate-50);color:var(--slate-900);line-height:1.6;min-height:100vh;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+    [hidden]{display:none!important}
+    button,input,textarea{font:inherit}
+    img{max-width:100%;display:block}
+    .font-mono{font-family:'IBM Plex Mono',monospace}
+    .svg-ico{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+    .site-header{background:var(--navy-950);border-bottom:1px solid var(--gold-border);color:var(--white);position:sticky;top:0;z-index:40}
+    .header-inner{max-width:1120px;margin:0 auto;padding:0 24px;min-height:68px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+    .brand-lockup{display:inline-flex;align-items:center;gap:14px;text-decoration:none;color:inherit;min-width:0}
+    .brand-logo-wrap{display:inline-flex;align-items:center;height:46px;overflow:hidden;flex-shrink:0}
+    .brand-logo-white{height:84px;width:auto;object-fit:contain;margin:-19px 0;display:block}
+    .brand-divider{width:1px;height:20px;background:rgba(255,255,255,.18)}
+    .brand-course-label{font-size:13px;font-weight:600;color:var(--slate-200);white-space:nowrap}
+    .header-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+    .header-action{background:none;border:0;padding:4px 0;cursor:pointer;color:var(--slate-200);font-size:13px;font-weight:600;min-height:44px;white-space:nowrap}
+    .header-action.teacher{color:var(--gold-500);font-weight:700}
+    .header-action.teacher.active{color:var(--teal-300)}
+    .page-container{max-width:1120px;width:100%;margin:0 auto;padding:28px 24px 56px;flex:1}
+    .hero{min-height:215px;border-radius:var(--radius-lg);overflow:hidden;display:flex;align-items:flex-end;padding:36px 40px;margin-bottom:22px;position:relative;background:var(--navy-900);color:var(--white);border:1px solid var(--gold-border);box-shadow:var(--shadow-md)}
+    .hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(120deg,rgba(7,21,39,.94),rgba(0,31,84,.72) 55%,rgba(19,62,104,.38)),url('img/hero-week-calendar.jpg');background-position:center 46%;background-size:cover;z-index:0}
+    .hero-content{position:relative;z-index:1;max-width:780px}
+    .hero-kicker{font-family:'IBM Plex Mono',monospace;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal-300);margin-bottom:8px}
+    .hero h1{font-size:clamp(1.7rem,3.2vw,2.4rem);line-height:1.18;font-weight:800;margin:0 0 10px}
+    .hero h1 span{color:var(--gold-500)}
+    .hero p{color:var(--slate-200);font-size:.98rem;max-width:64ch}
+    .module-nav{display:flex;gap:4px;background:var(--slate-100);border:1px solid var(--slate-200);padding:5px;border-radius:var(--radius-md);margin-bottom:12px;overflow-x:auto;position:sticky;top:76px;z-index:30}
+    .module-tab{flex:1 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:7px;background:transparent;border:1px solid transparent;border-radius:var(--radius-sm);padding:10px 12px;font-size:.84rem;font-weight:600;color:var(--slate-600);cursor:pointer;white-space:nowrap;min-height:44px}
+    .module-tab .tab-num{font-family:'IBM Plex Mono',monospace;font-size:.74rem;font-weight:700;color:var(--slate-500)}
+    .module-tab.active{background:#fff;color:var(--navy-900);box-shadow:var(--shadow-sm);border-color:var(--slate-200);font-weight:700}
+    .module-tab.active .tab-num{color:var(--teal-700)}
+    .audio-status{font-family:'IBM Plex Mono',monospace;font-size:.75rem;color:var(--gold-600);font-weight:600;min-height:20px;margin-bottom:12px}
+    .section-card{background:#fff;border:1px solid var(--slate-200);border-radius:18px;padding:30px;box-shadow:var(--shadow-sm);margin-bottom:20px}
+    .section-kicker{font-family:'IBM Plex Mono',monospace;font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal-700);margin-bottom:6px}
+    .section-title{font-size:1.42rem;font-weight:800;color:var(--navy-900);line-height:1.25;margin-bottom:4px}
+    .section-lead{font-size:.94rem;color:var(--slate-600);margin-bottom:18px}
+    .teacher-note{display:none;background:var(--gold-100);border:1px solid var(--gold-border);border-radius:var(--radius-md);padding:14px 16px;margin-bottom:18px;font-size:.85rem;color:var(--slate-700)}
+    body.teacher-on .teacher-note{display:block}
+    .teacher-bar{display:none;background:var(--navy-950);color:#fff;border:1px solid var(--gold-border);border-radius:var(--radius-md);padding:12px 16px;margin-bottom:16px;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+    body.teacher-on .teacher-bar{display:flex}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border-radius:8px;font-size:.86rem;font-weight:700;padding:10px 16px;border:1px solid transparent;cursor:pointer;text-decoration:none;background:#fff;color:var(--navy-900)}
+    .btn-primary{background:var(--navy-900);color:#fff}
+    .btn-teal{background:var(--teal-700);color:#fff}
+    .btn-outline{border-color:var(--slate-300)}
+    .btn-gold{background:var(--gold-500);color:var(--navy-950)}
+    .btn-row,.step-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:20px}
+    .audio-btn{display:inline-flex;align-items:center;gap:6px;background:var(--teal-50);color:var(--teal-800);border:1px solid rgba(15,118,110,.25);border-radius:var(--radius-full);padding:6px 12px;font-size:.78rem;font-weight:700;cursor:pointer;min-height:36px}
+    .choice-btn{background:#fff;border:1px solid var(--slate-300);border-radius:var(--radius-full);padding:8px 14px;font-size:.85rem;font-weight:600;color:var(--slate-700);cursor:pointer}
+    .choice-btn.selected{background:var(--navy-900);color:#fff;border-color:var(--navy-900)}
+    .fb{font-weight:800;margin-left:8px}
+    .fb.ok{color:var(--teal-800)} .fb.bad{color:var(--danger-600)}
+    .photo{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;background:var(--slate-100)}
+    .object-photo{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:#f7f5f0}
+    .prompt-list{display:grid;gap:10px;margin-top:16px}
+    .prompt-item{background:var(--slate-50);border:1px solid var(--slate-200);border-radius:8px;padding:12px 14px;font-weight:600;color:var(--navy-900)}
+    .flip-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-bottom:20px}
+    .flip-card{perspective:800px;height:210px;cursor:pointer}
+    .flip-inner{position:relative;width:100%;height:100%;transition:transform .35s ease;transform-style:preserve-3d}
+    .flip-card.is-flipped .flip-inner{transform:rotateY(180deg)}
+    .flip-face{position:absolute;inset:0;backface-visibility:hidden;border:1px solid var(--slate-200);border-radius:12px;padding:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:#fff;text-align:center}
+    .flip-back{transform:rotateY(180deg);background:var(--teal-50);border-color:var(--teal-700)}
+    .flip-word{font-size:1.05rem;font-weight:800;color:var(--navy-900)}
+    .map-photo{width:100%;border-radius:12px;border:1px solid var(--slate-200);margin-bottom:12px}
+    .map-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:0 0 16px}
+    .map-item{border:1px solid var(--slate-200);border-radius:12px;overflow:hidden;background:#fff;text-align:center}
+    .map-item img{width:100%;aspect-ratio:4/3;object-fit:cover}
+    .map-item span{display:block;padding:8px;font-size:.8rem;font-weight:700;color:var(--navy-900)}
+    .place-card{width:min(100%,220px);margin:0 auto 14px;border:1px solid var(--slate-200);border-radius:12px;overflow:hidden;background:#fff;cursor:grab}
+    .place-card img{width:100%;aspect-ratio:4/3;object-fit:cover}
+    .zone-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+    .zone-card{border:1px solid var(--slate-200);border-radius:12px;overflow:hidden;background:#fff;cursor:pointer;padding:0;display:flex;flex-direction:column;align-items:center}
+    .zone-card img{width:100%;aspect-ratio:4/3;object-fit:cover}
+    .zone-card .zone-ico{padding:12px;color:var(--navy-900)}
+    .zone-card.selected{outline:3px solid var(--teal-700)}
+    .q-block{background:var(--slate-50);border:1px solid var(--slate-200);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+    .q-stem{font-weight:700;color:var(--navy-900);margin-bottom:8px}
+    .choices-wrap{display:flex;gap:8px;flex-wrap:wrap}
+    .people{display:grid;grid-template-columns:repeat(2,minmax(0,320px));gap:14px;margin-bottom:16px;justify-content:start}
+    .person{background:var(--slate-50);border:1px solid var(--slate-200);border-radius:12px;overflow:hidden}
+    .person img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 18%;display:block;background:var(--slate-100)}
+    .person div{padding:10px 12px;font-weight:700;color:var(--navy-900)}
+    .listen-layout{display:grid;grid-template-columns:1fr;gap:16px;align-items:start;margin-bottom:16px}
+    .audio-row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}
+    .transcript-box{display:none;background:var(--slate-50);border:1px solid var(--slate-200);border-radius:12px;padding:16px;margin-top:16px}
+    .transcript-box.open{display:block}
+    .notice-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-bottom:16px}
+    .notice-item{background:var(--teal-50);border:1px solid rgba(15,118,110,.25);border-radius:8px;padding:12px 14px;font-weight:700;color:var(--navy-900)}
+    .grammar-table{width:100%;border-collapse:collapse;font-size:.88rem;margin-bottom:16px}
+    .grammar-table th,.grammar-table td{border:1px solid var(--slate-200);padding:10px 12px;text-align:left;vertical-align:top}
+    .grammar-table th{background:var(--navy-950);color:#fff;font-family:'IBM Plex Mono',monospace;font-size:.78rem}
+    .look-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+    .look-card{border:1px solid var(--slate-200);border-radius:12px;overflow:hidden;background:#fff}
+    .look-card img{width:100%;aspect-ratio:4/3;object-fit:cover}
+    .look-card p{padding:10px 12px;font-weight:700;color:var(--navy-900);font-size:.88rem}
+    .sound-focus{background:var(--navy-950);color:#fff;border:1px solid var(--gold-border);border-radius:12px;padding:18px;margin-top:18px}
+    .sound-focus h3{color:var(--gold-400);font-family:'IBM Plex Mono',monospace;font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px}
+    .sf-row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:8px 0;border-top:1px solid rgba(255,255,255,.12)}
+    .sf-row:first-of-type{border-top:none}
+    .echo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+    .echo-card{background:var(--slate-50);border:1px solid var(--slate-200);border-radius:12px;padding:14px}
+    .moment-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+    .moment-card{border:1px solid var(--slate-200);border-radius:12px;overflow:hidden;background:#fff;cursor:pointer;padding:0}
+    .moment-card img{width:100%;aspect-ratio:16/10;object-fit:cover}
+    .moment-card.selected{outline:3px solid var(--teal-700)}
+    .checklist{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:14px}
+    .check-item{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--slate-200);border-radius:8px;padding:10px 12px;font-weight:600;color:var(--navy-900)}
+    .check-item .svg-ico{color:var(--teal-700);width:18px;height:18px}
+    .cando{display:none;margin-top:18px}
+    .cando.open{display:block}
+    .cando-row{background:var(--slate-50);border:1px solid var(--slate-200);border-radius:10px;padding:12px;margin-bottom:10px}
+    .cando-row p{font-weight:700;color:var(--navy-900);margin-bottom:8px}
+    .text-input,textarea{width:100%;border:1px solid var(--slate-300);border-radius:8px;padding:8px 10px;background:#fff;color:var(--navy-900)}
+    .menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .menu-card{border:1px solid var(--slate-200);border-radius:14px;overflow:hidden;background:#fff}
+    .menu-card img{width:100%;height:160px;object-fit:cover}
+    .menu-card div{padding:16px}
+    .dialog{border:0;border-radius:16px;padding:0;max-width:420px;width:calc(100% - 32px)}
+    .dialog form{padding:24px}
+    .dialog::backdrop{background:rgba(7,21,39,.7)}
+    .studio-footer{background:var(--navy-950);border-top:1px solid var(--gold-border);color:var(--slate-200);padding:22px 24px;font-size:.82rem}
+    .footer-inner{max-width:1120px;margin:0 auto;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .footer-links{display:flex;gap:14px;flex-wrap:wrap}
+    .footer-links button{background:none;border:0;color:var(--slate-200);cursor:pointer;font-weight:600}
+    .key-panel{display:none;background:var(--gold-100);border:1px solid var(--gold-border);border-radius:14px;padding:18px;margin-bottom:16px}
+    body.key-on .key-panel{display:block}
+    .cal-wrap{overflow-x:auto;margin:0 0 16px}
+    .week-cal{width:100%;border-collapse:collapse;min-width:640px;background:#fff}
+    .week-cal th,.week-cal td{border:1px solid var(--slate-200);padding:0;text-align:center;vertical-align:middle}
+    .week-cal th{background:var(--navy-950);color:#fff;font-size:.78rem;padding:8px 6px;font-weight:700}
+    .week-cal th small{display:block;font-family:'IBM Plex Mono',monospace;font-weight:500;color:var(--gold-400);font-size:.7rem}
+    .week-cal .time-h{font-family:'IBM Plex Mono',monospace;font-size:.75rem;background:var(--slate-100);color:var(--slate-700);padding:8px 6px;white-space:nowrap}
+    .slot{width:100%;min-height:44px;border:0;background:#fff;cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:.72rem;font-weight:600;color:var(--slate-500)}
+    .slot.busy{background:var(--slate-100);color:var(--slate-600)}
+    .slot.free{background:var(--teal-50);color:var(--teal-800)}
+    .slot.marked{outline:2px solid var(--navy-900);outline-offset:-2px}
+    .slot.logged{background:var(--navy-900);color:#fff}
+    .slot:disabled{cursor:default}
+    .request-card{display:grid;grid-template-columns:minmax(180px,.7fr) minmax(0,1.3fr);gap:14px;margin-bottom:16px;border:1px solid var(--slate-200);border-radius:12px;overflow:hidden;background:#fff}
+    .request-card img{width:100%;height:100%;object-fit:cover;min-height:160px}
+    .request-body{padding:14px 16px}
+    .request-body h3{color:var(--navy-900);margin-bottom:6px}
+    .appt-card{background:var(--slate-50);border:1px solid var(--slate-200);border-radius:12px;padding:14px 16px;margin-top:12px;font-weight:700;color:var(--navy-900)}
+    .conflict-note{display:none;background:var(--gold-100);border:1px solid var(--gold-border);border-radius:10px;padding:10px 12px;margin:10px 0;font-weight:700;color:var(--navy-900)}
+    .conflict-note.show{display:block}
+    .audio-table{width:100%;border-collapse:collapse;font-size:.8rem;margin:8px 0 16px}
+    .audio-table th,.audio-table td{border:1px solid var(--slate-200);padding:7px 9px;text-align:left;vertical-align:top}
+    .audio-table th{background:var(--navy-950);color:#fff}
+    @media (max-width:900px){
+      .people,.menu-grid,.moment-grid,.zone-grid,.request-card{grid-template-columns:1fr}
+      .people{grid-template-columns:minmax(0,360px)}
+      .header-inner,.page-container{padding-left:16px;padding-right:16px}
+      .hero{padding:28px 20px;min-height:190px}
+      .module-nav{top:108px}
+      .section-card{padding:20px}
+      .brand-course-label{display:none}
+    }
+    @media print{
+      .site-header,.studio-footer,.module-nav,.audio-status,.btn,.audio-btn,.no-print,.teacher-bar{display:none!important}
+      body{background:#fff}
+      .section-card{box-shadow:none;border:0;padding:0}
+      .hero{min-height:0;background:#fff!important;color:#000;border:0}
+      .hero::before{display:none}
+      .hero h1,.hero p{color:#000}
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-lockup" href="#menu" id="brandHome">
+        <span class="brand-logo-wrap"><img src="../../../assets/logo-white-lockup.webp" alt="L&amp;D Studio" class="brand-logo-white"></span>
+        <span class="brand-divider"></span>
+        <span class="brand-course-label">Business Foundations · U04</span>
+      </a>
+      <div class="header-actions">
+        <button class="header-action" id="studentBtn" type="button">Student · Guest</button>
+        <button class="header-action teacher" id="teacherBtn" type="button">Teacher's Version ↗</button>
+        <button class="header-action" id="menuBtn" type="button">← Back to Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <header class="hero">
+      <div class="hero-content">
+        <div class="hero-kicker">BF-U04-L03 · A1.2</div>
+        <h1>Let's Meet on <span>Tuesday</span></h1>
+        <p>Let's meet on Tuesday. What about 10:00?</p>
+      </div>
+    </header>
+
+    <div class="teacher-bar" id="teacherBar">
+      <span><strong>Teacher's Version</strong> · Private review copy.</span>
+      <button type="button" class="btn btn-gold" id="portalQuick">Teacher's Portal</button>
+    </div>
+
+    <nav class="module-nav" id="nav" aria-label="Lesson modules"></nav>
+    <div class="audio-status" id="audioStatus" aria-live="polite"></div>
+    <div id="view"></div>
+    <div class="step-footer no-print" id="moduleActions">
+      <button type="button" class="btn btn-outline" id="prev">← Previous</button>
+      <button type="button" class="btn btn-primary" id="next">Next →</button>
+    </div>
+  </main>
+
+  <footer class="studio-footer">
+    <div class="footer-inner">
+      <div>Learning &amp; Development Studio · Educate • Design • Grow<br>English Hub · Let's Meet on Tuesday (BF-U04)</div>
+      <div class="footer-links">
+        <button type="button" id="experienceLink">Experience</button>
+        <button type="button" id="exploreLink">Explore</button>
+        <button type="button" id="portalLink">Teacher's Portal &amp; Printable Version ↗</button>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="dialog" id="studentDialog">
+    <form method="dialog">
+      <h2>Welcome</h2>
+      <p>What's your name?</p>
+      <label for="studentInput">Name</label>
+      <input id="studentInput" maxlength="28" autocomplete="off" class="text-input" style="margin:8px 0 14px">
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" id="saveName">Continue</button>
+        <button class="btn btn-outline" value="cancel">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="dialog" id="teacherDialog">
+    <form method="dialog">
+      <h2>Teacher's Version</h2>
+      <p>Enter your teacher PIN to continue.</p>
+      <label for="pin">Teacher PIN</label>
+      <input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="12" class="text-input" style="margin:8px 0">
+      <div id="pinFeedback" class="fb bad" role="status"></div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" id="unlock">Open</button>
+        <button class="btn btn-outline" value="cancel">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <audio id="player" preload="none"></audio>
+
+  <script>
+  (function () {
+    const TEACHER_PIN_HASHES = ['d21f960d', '745058e0'];
+    const titles = ['Warm-up','Vocabulary','Listening','Key Formulas','Grammar','Speaking','Exit Ticket'];
+    const $ = (id) => document.getElementById(id);
+    const player = $('player');
+    let view = 'menu';
+    let teacher = false;
+    let goal = 'menu';
+    let transcriptOpen = false;
+    let spokenDone = false;
+    let listenAnswers = {};
+    let placeIndex = 0;
+    let lineIndex = 0;
+    let requestIndex = 0;
+    let warmReveal = {};
+    let boardChecked = false;
+    let boardLogged = null;
+    let boardConflict = false;
+    let exitChecked = false;
+    let exitLogged = null;
+
+    const DAYS = [
+      ['Monday','May 11'],
+      ['Tuesday','May 12'],
+      ['Wednesday','May 13'],
+      ['Thursday','May 14'],
+      ['Friday','May 15']
+    ];
+    const LUCIA_TIMES = ['9:00','10:00','11:00','noon','3:00','4:00'];
+    const BOARD_TIMES = ['9:00','10:00','half past 10','11:00','noon','3:00','4:00','half past 4'];
+    const LUCIA_BUSY = {
+      'Monday|9:00':1,'Monday|noon':1,
+      'Tuesday|10:00':1,'Tuesday|4:00':1,
+      'Wednesday|11:00':1,
+      'Thursday|9:00':1,'Thursday|3:00':1,
+      'Friday|11:00':1,'Friday|4:00':1
+    };
+
+    const requests = [
+      { name:'Fernanda Ríos', img:'img/board-request-01.jpg', kind:'set up a meeting · meeting room', proposal:'Tuesday, May 12, at 10:00', place:'meeting room', busy:{'Tuesday|10:00':1}, conflict:null },
+      { name:'Ricardo Peña', img:'img/board-request-02.jpg', kind:'appointment · lobby', proposal:'Wednesday, May 13, at 11:00', place:'lobby', busy:{'Wednesday|11:00':1}, conflict:null },
+      { name:'Daniela Cruz', img:'img/board-request-03.jpg', kind:'video call · online', proposal:'Thursday, May 14, at 9:00', place:'online', busy:{'Thursday|9:00':1}, conflict:null },
+      { name:'Óscar Medina', img:'img/board-request-04.jpg', kind:'plant visit · plant', proposal:'Monday, May 11, at half past 10', place:'plant', busy:{'Monday|half past 10':1}, conflict:{ trigger:'Monday|4:00', slot:'Monday|4:00' } },
+      { name:'Patricia León', img:'img/board-request-05.jpg', kind:'appointment · meeting room', proposal:'Friday, May 15, at noon', place:'meeting room', busy:{'Friday|noon':1}, conflict:null },
+      { name:'Javier Soto', img:'img/board-request-06.jpg', kind:'appointment · lobby', proposal:'Tuesday, May 12, at 3:00', place:'lobby', busy:{'Tuesday|3:00':1}, conflict:{ trigger:'Thursday|10:00', slot:'Thursday|10:00' } }
+    ];
+    const exitReq = { name:'Mariana Solís', img:'img/exit-board.jpg', kind:'appointment · meeting room', proposal:'Thursday, May 14, at 3:00', place:'meeting room', busy:{'Thursday|3:00':1} };
+
+    function isValidPin(pin) {
+      let h = 2166136261;
+      for (let i = 0; i < pin.length; i++) { h ^= pin.charCodeAt(i); h = Math.imul(h, 16777619); }
+      return TEACHER_PIN_HASHES.includes((h >>> 0).toString(16));
+    }
+    function stopAudio() {
+      player.pause();
+      player.removeAttribute('src');
+      player.load();
+      $('audioStatus').textContent = '';
+    }
+    function playAudio(src) {
+      stopAudio();
+      player.src = src;
+      $('audioStatus').textContent = 'Playing…';
+      player.play().catch(function () { $('audioStatus').textContent = 'Audio unavailable.'; });
+    }
+    player.addEventListener('ended', function () { $('audioStatus').textContent = ''; });
+    player.addEventListener('error', function () { $('audioStatus').textContent = 'Audio unavailable.'; });
+
+    function studentName() { return ($('studentInput').value || '').trim().slice(0, 28); }
+    function setStudentPill() { $('studentBtn').textContent = 'Student · ' + (studentName() || 'Guest'); }
+
+    const notes = {
+      m01: `<strong>01 · Warm-up</strong><p><strong>Propósito:</strong> activar días, horas y <em>free / busy</em> de U03, y abrir la situación de la cita, sin enseñar todavía sugerencias, chunks de agenda ni fechas.</p><p><strong>Do:</strong> 1. Mostrar el calendario. 2. Pedir que toque un espacio. 3. Una pregunta a la vez. 4. Aceptar que señale el espacio. 5. No modelar <em>Let's…</em> ni <em>What about…?</em> todavía.</p><p><strong>Say:</strong> Look at the calendar. Is Lucía busy on Tuesday at 10:00? When is Lucía free on Thursday?</p><p><strong>Check:</strong> 1. Yes, she is. 2. Yes, she is. 3. Yes, she is. 4. At 10:00. / At 11:00. / At noon. / At 4:00. Thursday está ocupado a las 9:00 y a las 3:00.</p><p><strong>Transition:</strong> Look at the words for the week.</p><p><strong>Si se atasca:</strong> señalar la columna del día y la fila de la hora. <strong>Si termina rápido:</strong> preguntar <em>When are you busy this week?</em></p><p><strong>Error probable:</strong> <em>She busy.</em> No corregirlo todavía; se retoma en 05 si aparece.</p><p><strong>Señal de paso:</strong> lee el calendario y dice si Lucía está libre u ocupada en dos espacios.</p>`,
+      m02: `<strong>02 · Vocabulary</strong><p><strong>Propósito:</strong> presentar el vocabulario nuevo de citas.</p><p><strong>Do:</strong> 1. Abrir una tarjeta. 2. Audio. 3. Repetición. 4. Mapa de la semana. 5. Listen and sort the appointment card. 6. El alumno dice la palabra.</p><p><strong>Say:</strong> Listen. Repeat. This is an appointment.</p><p><strong>Check:</strong> el campo sale de lo que se oye y de la foto, no de una palabra escrita. Los campos no llevan etiqueta escrita.</p><p><strong>Transition:</strong> Now listen to Lucía and Fernanda.</p><p><strong>Si se atasca:</strong> volver a la foto y al audio. <strong>Si termina rápido:</strong> pedir que diga una palabra más de cada campo.</p><p><strong>Error probable:</strong> confundir <em>noon</em> con <em>afternoon</em>.</p><p><strong>Señal de paso:</strong> coloca al menos ocho de las diez fichas y dice la palabra.</p><p><strong>Significados:</strong> appointment = cita; afternoon = tarde; tomorrow = mañana (día siguiente); video call = videollamada; noon = mediodía; lobby = vestíbulo; supplier = proveedor; plant = planta; evening = noche, tarde-noche; next week = la próxima semana; in person = en persona; online = en línea.</p><p>Claves: V1 reloj · V2 lugar · V3 forma · V4 reloj · V5 reloj · V6 forma · V7 reloj · V8 lugar · V9 reloj · V10 forma.</p>`,
+      m03: `<strong>03 · Listening</strong><p><strong>Propósito:</strong> encontrar en uso las sugerencias, la revisión del calendario, la aceptación, el cambio de día y hora, y la fecha como bloque.</p><p><strong>Do:</strong> 1. Mostrar a Lucía y Fernanda, con el encuadre 4:5. 2. Reproducir sin transcripción. 3. Responder. 4. Submit. 5. Abrir la transcripción y señalar los 4 chunks y las sugerencias, sin explicar <em>set up</em> como phrasal verb.</p><p><strong>Say:</strong> Listen. What day is Lucía free? What time is the meeting?</p><p><strong>Check:</strong> Q3 y Q5 usan <em>be</em> y <em>does</em>, que son [P]. Q8 y Q9: Wednesday, May 13, at 10:00.</p><p><strong>Transition:</strong> You heard the call. Now use the words.</p><p><strong>Si se atasca:</strong> repetir el audio de esa pregunta. <strong>Si termina rápido:</strong> pedir que diga en voz alta la frase final de Lucía.</p><p><strong>Error probable:</strong> quedarse con la primera cita del martes a las 3:00 y no notar el cambio de 03C.</p><p><strong>Señal de paso:</strong> responde con la fuente oída y puede señalar <em>works for me</em> o <em>move it to</em> en la transcripción.</p><p>Claves: Q1 Tuesday · Q2 10:00 · Q3 No, she isn't. · Q4 Tuesday at 3:00 · Q5 Yes, she does. · Q6 a plant visit · Q7 in the meeting room · Q8 Wednesday, May 13 · Q9 10:00.</p>`,
+      m04: `<strong>04 · Key Formulas</strong><p><strong>Propósito:</strong> practicar los 4 chunks como bloques, en el orden de la llamada.</p><p><strong>Do:</strong> 1. Recordar el momento de 03. 2. Reproducir la línea. 3. El alumno la coloca. 4. Echo Check: el alumno dice el chunk. 5. No desglosar <em>set up</em> ni <em>move</em>.</p><p><strong>Say:</strong> Listen. Where is this? Say it.</p><p><strong>Check:</strong> set up a meeting abre la llamada. check my calendar revisa. works for me acepta. move it to… cambia.</p><p><strong>Transition:</strong> Now look at the suggestions.</p><p><strong>Si se atasca:</strong> repetir el fragmento de 03. <strong>Si termina rápido:</strong> cambiar el día del eco a Friday.</p><p><strong>Error probable:</strong> usar <em>works for me</em> para rechazar.</p><p><strong>Señal de paso:</strong> coloca al menos tres líneas y produce al menos tres de los cuatro chunks.</p>`,
+      m05: `<strong>05 · Grammar</strong><p><strong>Propósito:</strong> sistematizar las sugerencias y reparar errores fosilizados de transferencia.</p><p><strong>Do:</strong> 1. Notice. 2. Cuadro. 3. Leer los bloques de fecha del calendario. 4. Look at the calendar. Change the time. 5. Calibración: decir la forma fosilizada una vez, esperar la reparación, confirmar con el calendario. 6. Sound Focus.</p><p><strong>Say:</strong> Look at the calendar. Is Tuesday at 10:00 free? Say a new time.</p><p><strong>Check:</strong> Let's meet, no Let's to meet. Why don't we…?, no Why we don't…?. on Tuesday, no in Tuesday. La nueva hora está libre en el calendario.</p><p><strong>Calibración oral (solo docente):</strong> C1 Let's to meet on Tuesday. → Let's meet on Tuesday. · C2 Why we don't meet on Wednesday? → Why don't we meet on Wednesday? · C3 What about meet on Tuesday? → What about Tuesday? · C4 Let's meet in Tuesday. → Let's meet on Tuesday. · C5 I am busy in the Tuesday. → I'm busy on Tuesday. · C6 How about to meet on Wednesday? → How about Wednesday?</p><p><strong>Transition:</strong> Now use the week calendar.</p><p><strong>Si se atasca:</strong> señalar un espacio libre y dar el inicio <em>How about…?</em> <strong>Si termina rápido:</strong> Thursday at 3:00, ocupado.</p><p><strong>CCQ:</strong> ¿Después de Let's va to? No. ¿Qué preposición va antes del día? on. ¿What about va con un día o con un verbo? Con un día o una hora.</p><p>Modelos: G1 How about Tuesday at 3:00? · G2 What about Wednesday at 10:00? · G3 Why don't we meet on Thursday at 10:00? · G4 Friday at 3:00 works for me. · G5 Let's move it to Monday at 10:00. · G6 Let's meet on Friday, May 15, at 10:00.</p>`,
+      m06: `<strong>06 · Speaking</strong><p><strong>Propósito:</strong> acordar citas en voz alta: revisar el calendario, proponer, aceptar o cambiar, responder a un conflicto y registrar la cita.</p><p><strong>Do:</strong> 1. Next request. 2. Lee la solicitud. 3. Check the calendar. 4. Dice la disponibilidad. 5. Propone o acepta. 6. Si aparece el conflicto, mueve la cita. 7. Registra día, fecha, hora y lugar. 8. Otra solicitud.</p><p><strong>Say:</strong> Look at the request. Check the calendar. Is Tuesday at 10:00 free? Suggest a day and a time.</p><p><strong>Check:</strong> la propuesta cae en un espacio libre. La cita registrada coincide con lo acordado. Reparar Let's to meet, Why we don't…? e in Tuesday si aparecen.</p><p><strong>Condiciones del contacto:</strong> 1 I'm free on Tuesday in the afternoon. · 2 I'm free on Thursday. · 3 I'm free on Friday in the morning. · 4 I'm free on Tuesday in the afternoon. · 5 I'm free on Wednesday in the afternoon. · 6 I'm free on Friday in the afternoon.</p><p><strong>Citas esperadas:</strong> 1 Tuesday, May 12, at 3:00, meeting room · 2 Thursday, May 14, at 11:00, lobby · 3 Friday, May 15, at 9:00, online · 4 Tuesday, May 12, at 4:00, plant · 5 Wednesday, May 13, at 3:00, meeting room · 6 Friday, May 15, at 4:00, lobby.</p><p><strong>Transition:</strong> Now set up one meeting yourself.</p><p>Sin tarjetas de rol. Conflictos repentinos en las solicitudes 4 y 6.</p>`,
+      m07: `<strong>07 · Exit Ticket</strong><p><strong>Propósito:</strong> micro-producción oral nueva y registro breve antes del Can-Do.</p><p><strong>Do:</strong> 1. Mostrar la solicitud final. 2. El alumno habla sin leer un modelo. 3. Dar la condición de Mariana. 4. Revisar el registro. 5. Registrar evidencia por dimensión. 6. Abrir Can-Do. 7. Ofrecer Explore.</p><p><strong>Say:</strong> A new request. Check the calendar. Suggest a day and a time. Record the appointment.</p><p><strong>Check:</strong> Thursday at 3:00 is busy. How about Friday at 10:00? Registro: Friday, May 15 · 10:00 · meeting room. Thursday at half past 4 no sirve: Mariana está ocupada el jueves por la tarde. El botón no demuestra desempeño.</p><p><strong>Mariana:</strong> I'm busy on Thursday afternoon. I'm free on Friday in the morning.</p><p><strong>Transition:</strong> Take the same calendar to Explore.</p>`
+    };
+
+    const vocab = [
+      ['appointment','img/appointment.jpg','audio/bf_u04_l03_vocab_01.mp3'],
+      ['afternoon','img/afternoon.jpg','audio/bf_u04_l03_vocab_02.mp3'],
+      ['tomorrow','img/tomorrow.jpg','audio/bf_u04_l03_vocab_03.mp3'],
+      ['video call','img/video-call.jpg','audio/bf_u04_l03_vocab_04.mp3'],
+      ['noon','img/noon.jpg','audio/bf_u04_l03_vocab_05.mp3'],
+      ['lobby','img/lobby.jpg','audio/bf_u04_l03_vocab_06.mp3']
+    ];
+    const weekMap = [
+      ['supplier','img/supplier.jpg','audio/bf_u04_l03_vocab_07.mp3'],
+      ['plant','img/plant.jpg','audio/bf_u04_l03_vocab_08.mp3'],
+      ['evening','img/evening.jpg','audio/bf_u04_l03_vocab_09.mp3'],
+      ['next week','img/next-week.jpg','audio/bf_u04_l03_vocab_10.mp3'],
+      ['in person','img/in-person.jpg','audio/bf_u04_l03_vocab_11.mp3'],
+      ['online','img/online.jpg','audio/bf_u04_l03_vocab_12.mp3']
+    ];
+    const sortItems = [
+      { audio:'audio/bf_u04_l03_vocab_02.mp3', img:'img/afternoon.jpg', key:'clock' },
+      { audio:'audio/bf_u04_l03_vocab_06.mp3', img:'img/lobby.jpg', key:'place' },
+      { audio:'audio/bf_u04_l03_vocab_04.mp3', img:'img/video-call.jpg', key:'mode' },
+      { audio:'audio/bf_u04_l03_vocab_05.mp3', img:'img/noon.jpg', key:'clock' },
+      { audio:'audio/bf_u04_l03_vocab_10.mp3', img:'img/next-week.jpg', key:'clock' },
+      { audio:'audio/bf_u04_l03_vocab_12.mp3', img:'img/online.jpg', key:'mode' },
+      { audio:'audio/bf_u04_l03_vocab_03.mp3', img:'img/tomorrow.jpg', key:'clock' },
+      { audio:'audio/bf_u04_l03_vocab_08.mp3', img:'img/plant.jpg', key:'place' },
+      { audio:'audio/bf_u04_l03_vocab_09.mp3', img:'img/evening.jpg', key:'clock' },
+      { audio:'audio/bf_u04_l03_vocab_11.mp3', img:'img/in-person.jpg', key:'mode' }
+    ];
+    const fields = [
+      ['clock','img/field-clock.jpg','<svg class="svg-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><path d="M12 8v4l3 2"></path></svg>'],
+      ['place','img/field-place.jpg','<svg class="svg-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.2"></circle></svg>'],
+      ['mode','img/field-mode.jpg','<svg class="svg-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="12" height="10" rx="1.5"></rect><path d="M17 8h4v10H9"></path></svg>']
+    ];
+    const listenQs = [
+      ['Q1','In 03A, what day is Lucía free?',['Monday','Tuesday','Friday'],'Tuesday'],
+      ['Q2','In 03B, what time does Fernanda say?',['10:00','3:00','noon'],'10:00'],
+      ['Q3','Is Lucía free on Tuesday at 10:00?',['Yes, she is.','No, she isn\'t.'],'No, she isn\'t.'],
+      ['Q4','What time does Lucía say in 03B?',['Tuesday at 3:00','Tuesday at 4:00','Wednesday at 10:00'],'Tuesday at 3:00'],
+      ['Q5','Does Fernanda say yes to Tuesday at 3:00 in 03B?',['Yes, she does.','No, she doesn\'t.'],'Yes, she does.'],
+      ['Q6','In 03C, why is Fernanda busy on Tuesday at 3:00?',['a plant visit','a video call'],'a plant visit'],
+      ['Q7','Where is the meeting?',['in the meeting room','in the lobby','online'],'in the meeting room']
+    ];
+    const callLines = [
+      { id:'S1', audio:'audio/bf_u04_l03_line_01.mp3', key:'propose' },
+      { id:'S2', audio:'audio/bf_u04_l03_line_02.mp3', key:'check' },
+      { id:'S3', audio:'audio/bf_u04_l03_line_03.mp3', key:'accept' },
+      { id:'S4', audio:'audio/bf_u04_l03_line_04.mp3', key:'change' }
+    ];
+    const moments = [
+      ['propose','img/call-propose.jpg'],
+      ['check','img/call-check.jpg'],
+      ['accept','img/call-accept.jpg'],
+      ['change','img/call-change.jpg']
+    ];
+    const grammarItems = [
+      ['G1','Tuesday','10:00','Tuesday at 10:00'],
+      ['G2','Wednesday','11:00','Wednesday at 11:00'],
+      ['G3','Thursday','9:00','Thursday at 9:00'],
+      ['G4','Friday','3:00','Friday at 3:00'],
+      ['G5','Monday','noon','Monday at noon'],
+      ['G6','Friday','10:00','Friday, May 15, at 10:00']
+    ];
+
+    const audioRows = [
+      ['bf_u04_l03_vocab_01.mp3','Narrador','appointment'],
+      ['bf_u04_l03_vocab_02.mp3','Narrador','afternoon'],
+      ['bf_u04_l03_vocab_03.mp3','Narrador','tomorrow'],
+      ['bf_u04_l03_vocab_04.mp3','Narrador','video call'],
+      ['bf_u04_l03_vocab_05.mp3','Narrador','noon'],
+      ['bf_u04_l03_vocab_06.mp3','Narrador','lobby'],
+      ['bf_u04_l03_vocab_07.mp3','Narrador','supplier'],
+      ['bf_u04_l03_vocab_08.mp3','Narrador','plant'],
+      ['bf_u04_l03_vocab_09.mp3','Narrador','evening'],
+      ['bf_u04_l03_vocab_10.mp3','Narrador','next week'],
+      ['bf_u04_l03_vocab_11.mp3','Narrador','in person'],
+      ['bf_u04_l03_vocab_12.mp3','Narrador','online'],
+      ['bf_u04_l03_03a_1.mp3','Fernanda Ríos','Hello, Lucía. Let\'s set up a meeting.'],
+      ['bf_u04_l03_03a_2.mp3','Lucía Herrera','Of course. Let me check my calendar.'],
+      ['bf_u04_l03_03a_3.mp3','Lucía Herrera','I\'m free on Tuesday, May 12, in the afternoon.'],
+      ['bf_u04_l03_03b_1.mp3','Fernanda Ríos','What about Tuesday at 10:00?'],
+      ['bf_u04_l03_03b_2.mp3','Lucía Herrera','Sorry, I\'m busy on Tuesday at 10:00. How about Tuesday at 3:00?'],
+      ['bf_u04_l03_03b_3.mp3','Fernanda Ríos','Yes, Tuesday at 3:00 works for me.'],
+      ['bf_u04_l03_03b_4.mp3','Lucía Herrera','Good. Let\'s meet in the meeting room.'],
+      ['bf_u04_l03_03c_1.mp3','Fernanda Ríos','Sorry, Lucía. I\'m busy on Tuesday at 3:00. I have a plant visit.'],
+      ['bf_u04_l03_03c_2.mp3','Lucía Herrera','Why don\'t we meet on Wednesday? Let\'s move it to Wednesday, May 13, at 10:00.'],
+      ['bf_u04_l03_03c_3.mp3','Fernanda Ríos','Wednesday at 10:00 works for me.'],
+      ['bf_u04_l03_03c_4.mp3','Lucía Herrera','Good. The meeting is on Wednesday, May 13, at 10:00, in the meeting room.'],
+      ['bf_u04_l03_line_01.mp3','Fernanda Ríos','Let\'s set up a meeting.'],
+      ['bf_u04_l03_line_02.mp3','Lucía Herrera','Let me check my calendar.'],
+      ['bf_u04_l03_line_03.mp3','Fernanda Ríos','Yes, Tuesday at 3:00 works for me.'],
+      ['bf_u04_l03_line_04.mp3','Lucía Herrera','Let\'s move it to Wednesday, May 13, at 10:00.'],
+      ['bf_u04_l03_echo_01.mp3','Fernanda Ríos','Let\'s set up a meeting?'],
+      ['bf_u04_l03_echo_02.mp3','Lucía Herrera','Let me check my calendar?'],
+      ['bf_u04_l03_echo_03.mp3','Fernanda Ríos','Tuesday at 3:00 works for me?'],
+      ['bf_u04_l03_echo_04.mp3','Lucía Herrera','Let\'s move it to Wednesday?'],
+      ['bf_u04_l03_sf_01.mp3','Narrador','What about Tuesday at 10:00?'],
+      ['bf_u04_l03_sf_02.mp3','Narrador','Let\'s meet on Tuesday.'],
+      ['bf_u04_l03_sf_03.mp3','Narrador','That works for me.']
+    ];
+
+    function teacherNote(id) { return '<div class="teacher-note">' + notes[id] + '</div>'; }
+    function playBtn(src, label) { return '<button type="button" class="audio-btn" data-play="' + src + '">' + (label || 'Play') + '</button>'; }
+    function lineIco() { return '<svg class="svg-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><path d="M8.5 12.2l2.3 2.3 4.7-5"></path></svg>'; }
+
+    function calendarHtml(opts) {
+      const times = opts.times || LUCIA_TIMES;
+      const busy = opts.busy || {};
+      const reveal = opts.reveal || {};
+      const interactive = !!opts.interactive;
+      const mark = opts.mark || '';
+      const logged = opts.logged || '';
+      const showBusy = opts.showBusy !== false;
+      let html = '<div class="cal-wrap"><table class="week-cal"><thead><tr><th></th>' + DAYS.map(function (d) {
+        return '<th>' + d[0] + '<small>' + d[1] + '</small></th>';
+      }).join('') + '</tr></thead><tbody>';
+      times.forEach(function (t) {
+        html += '<tr><th class="time-h">' + t + '</th>';
+        DAYS.forEach(function (d) {
+          const key = d[0] + '|' + t;
+          const isBusy = !!busy[key];
+          let cls = 'slot';
+          let label = '';
+          if (showBusy && (reveal[key] || opts.alwaysShow)) {
+            cls += isBusy ? ' busy' : ' free';
+            label = isBusy ? 'busy' : 'free';
+          }
+          if (mark === key) cls += ' marked';
+          if (logged === key) { cls += ' logged'; label = 'logged'; }
+          const dis = interactive ? '' : ' disabled';
+          html += '<td><button type="button" class="' + cls + '" data-slot="' + key + '"' + dis + '>' + label + '</button></td>';
+        });
+        html += '</tr>';
+      });
+      return html + '</tbody></table></div>';
+    }
+
+    function menuView() {
+      return '<section class="section-card"><h2 class="section-title">Choose your experience</h2><p class="section-lead">NorteBajío Logística · Celaya Office</p><div class="menu-grid"><article class="menu-card"><img src="img/hero-week-calendar.jpg" alt="Week calendar"><div><h3>Experience</h3><p>Let\'s meet on Tuesday. What about 10:00?</p><button type="button" class="btn btn-primary" data-go="m01">Begin</button></div></article><article class="menu-card"><img src="img/lucia-calendar.jpg" alt="Calendar"><div><h3>Explore</h3><p>Practice the same week on paper.</p><button type="button" class="btn btn-teal" data-go="explore">Open</button></div></article></div></section>';
+    }
+
+    function warmView() {
+      return '<section class="section-card">' + teacherNote('m01') + '<div class="section-kicker">Module 01 · Warm-up</div><h2 class="section-title">Lucía\'s Week</h2><p class="section-lead">Look at the calendar.</p><img class="map-photo" src="img/lucia-calendar.jpg" alt="Lucía\'s calendar">' + calendarHtml({ busy: LUCIA_BUSY, reveal: warmReveal, interactive: true, alwaysShow: false }) + '<div class="prompt-list"><div class="prompt-item">1. Is Lucía busy on Tuesday at 10:00?</div><div class="prompt-item">2. Is Lucía free on Wednesday at 10:00?</div><div class="prompt-item">3. Is Lucía busy on Friday at 11:00?</div><div class="prompt-item">4. When is Lucía free on Thursday?</div></div></section>';
+    }
+
+    function vocabView() {
+      const cards = vocab.map(function (v) {
+        return '<article class="flip-card" data-flip><div class="flip-inner"><div class="flip-face"><img class="object-photo" src="' + v[1] + '" alt=""><div class="flip-word">' + v[0] + '</div>' + playBtn(v[2]) + '</div><div class="flip-face flip-back"><div class="flip-word">' + v[0] + '</div>' + playBtn(v[2], 'Listen') + '</div></div></article>';
+      }).join('');
+      const mapGrid = weekMap.map(function (item) {
+        return '<article class="map-item"><img src="' + item[1] + '" alt=""><span>' + item[0] + '</span>' + playBtn(item[2]) + '</article>';
+      }).join('');
+      return '<section class="section-card">' + teacherNote('m02') + '<div class="section-kicker">Module 02 · Vocabulary</div><h2 class="section-title">Appointments This Week</h2><p class="section-lead">Look, listen and repeat.</p><div class="flip-grid">' + cards + '</div><h3>Appointment week</h3><div class="map-grid">' + mapGrid + '</div><h3>Listen and sort the appointment card</h3><p class="section-lead">Listen. Place the photo. Then say the word.</p><div id="placeBox"></div></section>';
+    }
+
+    function renderPlace() {
+      const box = $('placeBox');
+      if (!box) return;
+      if (placeIndex >= sortItems.length) {
+        box.innerHTML = '<p class="prompt-item">Listen and sort · complete</p>';
+        return;
+      }
+      const t = sortItems[placeIndex];
+      box.innerHTML = '<div class="q-block"><div class="q-stem">V' + (placeIndex + 1) + ' · Listen and sort. <span class="fb" id="placeFb"></span></div>' + playBtn(t.audio, 'Listen') + '<div class="place-card" draggable="true" id="placeCard"><img src="' + t.img + '" alt=""></div><div class="zone-grid">' + fields.map(function (z) {
+        return '<button type="button" class="zone-card" data-zone="' + z[0] + '"><img src="' + z[1] + '" alt=""><span class="zone-ico">' + z[2] + '</span></button>';
+      }).join('') + '</div><p class="section-lead" id="sayWord" hidden>Say the word.</p></div>';
+    }
+
+    function listeningView() {
+      const linesA = [['Fernanda','Hello, Lucía. Let\'s set up a meeting.','audio/bf_u04_l03_03a_1.mp3'],['Lucía','Of course. Let me check my calendar.','audio/bf_u04_l03_03a_2.mp3'],['Lucía','I\'m free on Tuesday, May 12, in the afternoon.','audio/bf_u04_l03_03a_3.mp3']];
+      const linesB = [['Fernanda','What about Tuesday at 10:00?','audio/bf_u04_l03_03b_1.mp3'],['Lucía','Sorry, I\'m busy on Tuesday at 10:00. How about Tuesday at 3:00?','audio/bf_u04_l03_03b_2.mp3'],['Fernanda','Yes, Tuesday at 3:00 works for me.','audio/bf_u04_l03_03b_3.mp3'],['Lucía','Good. Let\'s meet in the meeting room.','audio/bf_u04_l03_03b_4.mp3']];
+      const linesC = [['Fernanda','Sorry, Lucía. I\'m busy on Tuesday at 3:00. I have a plant visit.','audio/bf_u04_l03_03c_1.mp3'],['Lucía','Why don\'t we meet on Wednesday? Let\'s move it to Wednesday, May 13, at 10:00.','audio/bf_u04_l03_03c_2.mp3'],['Fernanda','Wednesday at 10:00 works for me.','audio/bf_u04_l03_03c_3.mp3'],['Lucía','Good. The meeting is on Wednesday, May 13, at 10:00, in the meeting room.','audio/bf_u04_l03_03c_4.mp3']];
+      function block(title, lines) {
+        return '<h3>' + title + '</h3><div class="audio-row">' + lines.map(function (l, i) { return playBtn(l[2], title + ' · ' + (i + 1)); }).join('') + '</div>';
+      }
+      const qs = listenQs.map(function (q) {
+        return '<div class="q-block"><div class="q-stem">' + q[0] + ' · ' + q[1] + ' <span class="fb" id="fb' + q[0] + '"></span></div><div class="choices-wrap">' + q[2].map(function (o) {
+          return '<button type="button" class="choice-btn' + (listenAnswers[q[0]] === o ? ' selected' : '') + '" data-q="' + q[0] + '" data-val="' + o.replace(/'/g, '&#39;') + '">' + o + '</button>';
+        }).join('') + '</div></div>';
+      }).join('');
+      const trans = function (title, lines) {
+        return '<p><strong>' + title + '</strong></p>' + lines.map(function (l) { return '<p><strong>' + l[0] + ':</strong> ' + l[1] + '</p>'; }).join('');
+      };
+      return '<section class="section-card">' + teacherNote('m03') + '<div class="section-kicker">Module 03 · Listening</div><h2 class="section-title">The Follow-Up Call</h2><p class="section-lead">Listen to Lucía and Fernanda.</p><div class="listen-layout"><div class="people"><article class="person"><img src="img/lucia.jpg" alt="Lucía Herrera"><div>Lucía Herrera · Office coordinator</div></article><article class="person"><img src="img/fernanda.jpg" alt="Fernanda Ríos"><div>Fernanda Ríos · Client</div></article></div>' + calendarHtml({ busy: LUCIA_BUSY, alwaysShow: true, interactive: false }) + '</div>' + block('03A', linesA) + block('03B', linesB) + block('03C', linesC) + qs + '<div class="q-block"><div class="q-stem">Q8 · What is the day and date of the meeting? <span class="fb" id="fbQ8"></span></div><input class="text-input" id="q8Date" placeholder="day, date" value="' + (listenAnswers.Q8 || '') + '"></div><div class="q-block"><div class="q-stem">Q9 · What time is the meeting? <span class="fb" id="fbQ9"></span></div><input class="text-input" id="q9Time" placeholder="time" value="' + (listenAnswers.Q9 || '') + '"></div><div class="btn-row"><button type="button" class="btn btn-primary" id="submitListen">Submit</button></div><div class="transcript-box' + ((transcriptOpen || teacher) ? ' open' : '') + '" id="transcript"><h3>Transcript</h3>' + trans('03A', linesA) + trans('03B', linesB) + trans('03C', linesC) + '</div></section>';
+    }
+
+    function formulasView() {
+      return '<section class="section-card">' + teacherNote('m04') + '<div class="section-kicker">Module 04 · Key Formulas</div><h2 class="section-title">Works for Me</h2><p class="section-lead">Listen. Then put the call in order.</p><h3>Call Line</h3><p class="section-lead">Listen. Place the line on the photo.</p><div id="lineBox"></div><h3 style="margin-top:18px">Echo Check</h3><div class="echo-grid"><div class="echo-card">' + playBtn('audio/bf_u04_l03_echo_01.mp3', 'E1') + '<p>Say the formula.</p></div><div class="echo-card">' + playBtn('audio/bf_u04_l03_echo_02.mp3', 'E2') + '<p>Say the formula.</p></div><div class="echo-card">' + playBtn('audio/bf_u04_l03_echo_03.mp3', 'E3') + '<p>Say the formula.</p></div><div class="echo-card">' + playBtn('audio/bf_u04_l03_echo_04.mp3', 'E4') + '<p>Say the formula.</p></div></div></section>';
+    }
+
+    function renderLine() {
+      const box = $('lineBox');
+      if (!box) return;
+      if (lineIndex >= callLines.length) {
+        box.innerHTML = '<p class="prompt-item">Call Line · complete</p>';
+        return;
+      }
+      const t = callLines[lineIndex];
+      box.innerHTML = '<div class="q-block"><div class="q-stem">' + t.id + ' · Listen. Where is this? <span class="fb" id="lineFb"></span></div>' + playBtn(t.audio, 'Listen') + '<div class="moment-grid">' + moments.map(function (m) {
+        return '<button type="button" class="moment-card" data-moment="' + m[0] + '"><img src="' + m[1] + '" alt=""></button>';
+      }).join('') + '</div></div>';
+    }
+
+    function grammarView() {
+      return '<section class="section-card">' + teacherNote('m05') + '<div class="section-kicker">Module 05 · Grammar</div><h2 class="section-title">Let\'s Meet on Tuesday</h2><p class="section-lead">Look at the calendar. What do you hear?</p><h3>Notice</h3><div class="notice-list"><div class="notice-item">Let\'s set up a meeting.</div><div class="notice-item">What about Tuesday at 10:00?</div><div class="notice-item">How about Tuesday at 3:00?</div><div class="notice-item">Why don\'t we meet on Wednesday?</div><div class="notice-item">Yes, Tuesday at 3:00 works for me.</div><div class="notice-item">Let\'s move it to Wednesday, May 13, at 10:00.</div></div><h3>Understand</h3><table class="grammar-table"><thead><tr><th></th><th>Pattern</th></tr></thead><tbody><tr><td>Suggestion</td><td>Let\'s + meet / set up a meeting: Let\'s meet on Tuesday.</td></tr><tr><td>Suggestion</td><td>What about + day / time? What about Tuesday at 10:00?</td></tr><tr><td>Suggestion</td><td>How about + day / time? How about Wednesday at 10:00?</td></tr><tr><td>Suggestion</td><td>Why don\'t we + meet? Why don\'t we meet on Wednesday?</td></tr><tr><td>Accept</td><td>That works for me. · Yes, Wednesday at 10:00 works for me.</td></tr><tr><td>Change</td><td>Sorry, I\'m busy on + day + at + time. Let\'s move it to + day + at + time.</td></tr><tr><td>Day and date</td><td>on Tuesday · on Tuesday, May 12 · on Wednesday, May 13</td></tr><tr><td>Time</td><td>at 10:00 · at 3:00 · at half past 10 · at quarter past 11 · in the afternoon</td></tr></tbody></table><h3>Look at the calendar. Change the time.</h3>' + grammarItems.map(function (g) {
+        return '<div class="q-block"><div class="q-stem">' + g[0] + ' · ' + g[3] + '</div>' + calendarHtml({ busy: LUCIA_BUSY, alwaysShow: true, interactive: false, mark: g[1] + '|' + g[2] }) + '<p class="section-lead">Say the new time, or accept.</p></div>';
+      }).join('') + '<h3>Say the natural form</h3><p class="section-lead">Your teacher says a sentence. You say the natural form and point to the calendar.</p><div class="look-grid"><article class="look-card"><img src="img/lucia-calendar.jpg" alt=""><p>C1 · Say the natural form.</p></article><article class="look-card"><img src="img/lucia-calendar.jpg" alt=""><p>C2 · Say the natural form.</p></article><article class="look-card"><img src="img/lucia-calendar.jpg" alt=""><p>C3 · Say the natural form.</p></article><article class="look-card"><img src="img/lucia-calendar.jpg" alt=""><p>C4 · Say the natural form.</p></article><article class="look-card"><img src="img/lucia-calendar.jpg" alt=""><p>C5 · Say the natural form.</p></article><article class="look-card"><img src="img/lucia-calendar.jpg" alt=""><p>C6 · Say the natural form.</p></article></div><div class="sound-focus"><h3>Sound Focus</h3><div class="sf-row"><span>What about Tuesday at 10:00? · suggestion, voice goes up</span>' + playBtn('audio/bf_u04_l03_sf_01.mp3') + '</div><div class="sf-row"><span>Let\'s meet on Tuesday. · suggestion, voice goes down</span>' + playBtn('audio/bf_u04_l03_sf_02.mp3') + '</div><div class="sf-row"><span>That works for me. · accept, voice goes down</span>' + playBtn('audio/bf_u04_l03_sf_03.mp3') + '</div></div></section>';
+    }
+
+    function currentBusy(req) {
+      const busy = Object.assign({}, req.busy);
+      if (boardConflict && req.conflict) busy[req.conflict.slot] = 1;
+      return busy;
+    }
+
+    function speakingView() {
+      const req = requests[requestIndex];
+      const busy = boardChecked ? currentBusy(req) : {};
+      const loggedText = boardLogged ? boardLogged.replace('|', ' · ') + ' · ' + req.place : '—';
+      return '<section class="section-card">' + teacherNote('m06') + '<div class="section-kicker">Module 06 · Speaking</div><h2 class="section-title">The Week Calendar</h2><p class="section-lead">Look at the request. Check the calendar. Suggest a day and a time.</p><article class="request-card"><img src="' + req.img + '" alt="' + req.name + '"><div class="request-body"><h3>' + req.name + '</h3><p>' + req.kind + '</p><p class="font-mono">' + req.proposal + '</p><p>' + req.place + '</p></div></article><div class="btn-row"><button type="button" class="btn btn-teal" id="checkBoard">Check the calendar</button><button type="button" class="btn btn-primary" id="nextRequest">Next request</button></div><div class="conflict-note' + (boardConflict ? ' show' : '') + '" id="conflictNote">A new conflict. Check the calendar. Let\'s move it to a free time.</div>' + calendarHtml({ times: BOARD_TIMES, busy: busy, alwaysShow: boardChecked, interactive: boardChecked, logged: boardLogged }) + '<div class="appt-card" id="apptCard">Appointment · ' + loggedText + '</div><h3 style="margin-top:18px">Speaking Checklist</h3><div class="checklist"><label class="check-item"><input type="checkbox">' + lineIco() + ' Let\'s set up a meeting.</label><label class="check-item"><input type="checkbox">' + lineIco() + ' Let me check my calendar.</label><label class="check-item"><input type="checkbox">' + lineIco() + ' What about Tuesday at 10:00? / How about Wednesday at 10:00?</label><label class="check-item"><input type="checkbox">' + lineIco() + ' Why don\'t we meet on Wednesday?</label><label class="check-item"><input type="checkbox">' + lineIco() + ' That works for me.</label><label class="check-item"><input type="checkbox">' + lineIco() + ' Let\'s move it to Wednesday, May 13.</label></div></section>';
+    }
+
+    function exitView() {
+      const goals = [
+        'I can suggest a meeting: Let\'s meet on Tuesday.',
+        'I can check my calendar.',
+        'I can accept: That works for me.',
+        'I can change the day: Let\'s move it to Wednesday, May 13.',
+        'I can say the day and date: on Wednesday, May 13.'
+      ];
+      const busy = exitChecked ? exitReq.busy : {};
+      const loggedText = exitLogged ? exitLogged.replace('|', ' · ') + ' · ' + exitReq.place : '—';
+      return '<section class="section-card">' + teacherNote('m07') + '<div class="section-kicker">Module 07 · Exit Ticket</div><h2 class="section-title">My Appointment</h2><p class="section-lead">A new request. Check the calendar.</p><article class="request-card"><img src="' + exitReq.img + '" alt="' + exitReq.name + '"><div class="request-body"><h3>' + exitReq.name + '</h3><p>' + exitReq.kind + '</p><p class="font-mono">' + exitReq.proposal + '</p><p>' + exitReq.place + '</p></div></article><ol class="prompt-list"><li class="prompt-item">Check the calendar. Say if Thursday at 3:00 is free.</li><li class="prompt-item">Suggest a day and a time.</li><li class="prompt-item">Confirm the appointment: day, date, time and place.</li><li class="prompt-item">Record the appointment on the card.</li></ol><div class="btn-row"><button type="button" class="btn btn-teal" id="checkExit">Check the calendar</button></div>' + calendarHtml({ times: BOARD_TIMES, busy: Object.assign({}, busy, exitChecked ? {'Thursday|half past 4':0,'Friday|10:00':0} : {}), alwaysShow: exitChecked, interactive: exitChecked, logged: exitLogged }) + '<div class="appt-card">Appointment · ' + loggedText + '</div><div class="btn-row"><button type="button" class="btn btn-primary" id="spokenBtn">I\'ve set up the meeting and recorded the appointment.</button></div><div class="cando' + (spokenDone ? ' open' : '') + '" id="candoBox"><h3>Can-Do</h3>' + goals.map(function (g, i) {
+        return '<div class="cando-row"><p>' + g + '</p><div class="choices-wrap"><button type="button" class="choice-btn" data-cando="' + i + '">On my own</button><button type="button" class="choice-btn" data-cando="' + i + '">With help</button><button type="button" class="choice-btn" data-cando="' + i + '">I need practice</button></div></div>';
+      }).join('') + '<label for="practiceNote">One thing I want to practice.</label><textarea id="practiceNote" rows="3" class="text-input" style="margin-top:8px"></textarea><div class="btn-row"><button type="button" class="btn btn-teal" data-go="explore">Explore →</button></div></div></section>';
+    }
+
+    function exploreView() {
+      return '<article class="section-card"><div class="section-kicker">BF-U04-L03 · Explore</div><h2 class="section-title">Let\'s Meet on Tuesday</h2><p class="section-lead">Name ______________________ Date ____________</p><button type="button" class="btn btn-outline no-print" onclick="print()">Print worksheet</button> <button type="button" class="btn btn-outline no-print" id="keyBtn">Answer Key</button><div class="key-panel" id="keyPanel"><h3>Answer Key</h3><p><strong>Part 01</strong> 1. appointment · 2. afternoon · 3. video call · 4. lobby · 5. supplier · 6. plant</p><p><strong>Part 02</strong> 1. Let\'s set up a meeting. · 2. What about Tuesday at 10:00? · 3. How about Tuesday at 3:00? · 4. Why don\'t we meet on Wednesday?</p><p><strong>Part 03</strong> 1. Let me check my calendar. · 2. Tuesday at 3:00 works for me. · 3. Let\'s move it to Wednesday, May 13, at 10:00. · 4. Friday at 3:00 works for me.</p><p><strong>Part 04</strong> 1. Tuesday, May 12 · 2. Yes, she is. · 3. No, she isn\'t. · 4. Wednesday, May 13 · 10:00 · meeting room · 5. How about Monday at 10:00?</p></div><h3>Part 01 · Appointments</h3><div class="look-grid"><article class="look-card"><img src="img/appointment.jpg" alt=""><p>1. Write the word.</p><input class="text-input" style="margin:0 12px 12px"></article><article class="look-card"><img src="img/afternoon.jpg" alt=""><p>2. Write the word.</p><input class="text-input" style="margin:0 12px 12px"></article><article class="look-card"><img src="img/video-call.jpg" alt=""><p>3. Write the word.</p><input class="text-input" style="margin:0 12px 12px"></article><article class="look-card"><img src="img/lobby.jpg" alt=""><p>4. Write the word.</p><input class="text-input" style="margin:0 12px 12px"></article><article class="look-card"><img src="img/supplier.jpg" alt=""><p>5. Write the word.</p><input class="text-input" style="margin:0 12px 12px"></article><article class="look-card"><img src="img/plant.jpg" alt=""><p>6. Write the word.</p><input class="text-input" style="margin:0 12px 12px"></article></div><h3 style="margin-top:18px">Part 02 · Suggestions</h3><div class="prompt-list"><div class="prompt-item">1. Fernanda wants to organize a meeting. <input class="text-input" style="margin-top:8px"></div><div class="prompt-item">2. Fernanda suggests Tuesday at 10:00. <input class="text-input" style="margin-top:8px"></div><div class="prompt-item">3. Lucía suggests Tuesday at 3:00. <input class="text-input" style="margin-top:8px"></div><div class="prompt-item">4. Lucía suggests Wednesday. <input class="text-input" style="margin-top:8px"></div></div><h3 style="margin-top:18px">Part 03 · Check, accept and change</h3>' + calendarHtml({ busy: LUCIA_BUSY, alwaysShow: true, interactive: false }) + '<div class="prompt-list"><div class="prompt-item">1. Lucía looks at her calendar. <input class="text-input" style="margin-top:8px"></div><div class="prompt-item">2. Tuesday at 3:00 is free for Fernanda. She accepts. <input class="text-input" style="margin-top:8px"></div><div class="prompt-item">3. Tuesday at 3:00 is busy for Fernanda. Lucía suggests Wednesday, May 13, at 10:00. <input class="text-input" style="margin-top:8px"></div><div class="prompt-item">4. Friday at 3:00 is free. Accept. <input class="text-input" style="margin-top:8px"></div></div><h3 style="margin-top:18px">Part 04 · Day, date and the appointment</h3>' + calendarHtml({ busy: LUCIA_BUSY, alwaysShow: true, interactive: false }) + '<div class="prompt-list"><div class="prompt-item">1. Write the day and date: Tuesday + May 12 <input class="text-input" style="margin-top:8px"></div><div class="prompt-item">2. Is Lucía free on Wednesday at 10:00? <input class="text-input" style="margin-top:8px"></div><div class="prompt-item">3. Is Lucía free on Friday at 4:00? <input class="text-input" style="margin-top:8px"></div><div class="prompt-item">4. Record the appointment: Wednesday, May 13, at 10:00, in the meeting room. <input class="text-input" style="margin-top:8px"></div><div class="prompt-item">5. Monday at noon is busy. Suggest Monday at 10:00. <input class="text-input" style="margin-top:8px"></div></div><div class="btn-row no-print"><button type="button" class="btn btn-outline" data-go="m01">← Experience</button></div></article>';
+    }
+
+    function portalView() {
+      const rows = audioRows.map(function (r) {
+        return '<tr><td><code>' + r[0] + '</code></td><td>' + r[1] + '</td><td>' + r[2] + '</td></tr>';
+      }).join('');
+      const reuse = [
+        ['V1','bf_u04_l03_vocab_02.mp3','Narrador','afternoon'],
+        ['V2','bf_u04_l03_vocab_06.mp3','Narrador','lobby'],
+        ['V3','bf_u04_l03_vocab_04.mp3','Narrador','video call'],
+        ['V4','bf_u04_l03_vocab_05.mp3','Narrador','noon'],
+        ['V5','bf_u04_l03_vocab_10.mp3','Narrador','next week'],
+        ['V6','bf_u04_l03_vocab_12.mp3','Narrador','online'],
+        ['V7','bf_u04_l03_vocab_03.mp3','Narrador','tomorrow'],
+        ['V8','bf_u04_l03_vocab_08.mp3','Narrador','plant'],
+        ['V9','bf_u04_l03_vocab_09.mp3','Narrador','evening'],
+        ['V10','bf_u04_l03_vocab_11.mp3','Narrador','in person']
+      ].map(function (r) {
+        return '<tr><td>' + r[0] + '</td><td><code>' + r[1] + '</code></td><td>' + r[2] + '</td><td>' + r[3] + '</td></tr>';
+      }).join('');
+      return '<article class="section-card teacher-doc"><div class="section-kicker">Business Foundations · BF-U04 · L03</div><h2 class="section-title">Let\'s Meet on Tuesday · Teacher\'s Portal</h2><button type="button" class="btn btn-outline no-print" onclick="print()">Print lesson plan</button><h3>Planeación didáctica · La cita del martes</h3><p>Después de la comida de negocios, Lucía y Fernanda fijan la reunión de seguimiento. Fernanda propone el martes a las 10:00, pero Lucía está ocupada. Acuerdan el martes a las 3:00. Luego surge un conflicto y mueven la reunión al miércoles 13 de mayo a las 10:00, en la sala de juntas. Meta oral: proponer una cita, revisar el calendario, aceptar o cambiar el día y la hora, y registrar la cita con día, fecha, hora y lugar.</p><p><strong>Reparación fosilizada, solo guía:</strong> “Let\'s to meet” → Let\'s meet · “Why we don\'t meet?” → Why don\'t we meet? · “What about meet on Tuesday?” → What about Tuesday? · “in Tuesday” → on Tuesday · “I am busy in the Tuesday” → I\'m busy on Tuesday. · “How about to meet on Wednesday?” → How about Wednesday?</p><p><strong>No explicar:</strong> set up ni move como phrasal verbs. Son chunks fijos. No abrir el futuro ni el Present Continuous de planes. La fecha es un bloque; no enseñar meses ni ordinales como sistema. <strong>No evaluar:</strong> datos de contacto, deletreo, teléfono (L04), some/any, pasado, comparativos. <strong>Speaking:</strong> tablero semanal vivo con bloqueos y conflictos repentinos. No usar tarjetas de rol.</p><p><strong>Registro:</strong> día, fecha, hora y lugar, derivados del calendario fuente.</p><p><strong>Escala:</strong> NO / E0 / E1 / E2 / E3. A/B/C de apoyo, aparte.</p><h3>Ejemplos Flip Cards (solo docente)</h3><p>appointment — This is an appointment. · afternoon — Tuesday afternoon. · tomorrow — See you tomorrow. · video call — a video call · noon — at noon · lobby — in the lobby · supplier — the supplier · plant — a plant visit · evening — in the evening · next week — next week · in person — in person · online — online.</p><h3>04 · Guion de audios</h3><p><strong>Conteo exacto cerrado:</strong> 44 líneas · <strong>34 archivos MP3 únicos</strong>. Las 10 líneas de Listen and sort reutilizan el MP3 de vocabulario. Israel produce los MP3. Cero TTS del navegador.</p><table class="audio-table"><thead><tr><th>Archivo MP3</th><th>Voz / Personaje</th><th>Línea literal exacta</th></tr></thead><tbody>' + rows + '</tbody></table><p><strong>Listen and sort · 10 líneas reutilizadas</strong></p><table class="audio-table"><thead><tr><th>#</th><th>Archivo MP3</th><th>Voz</th><th>Línea</th></tr></thead><tbody>' + reuse + '</tbody></table><h3>Claves</h3><p>Listening: Tuesday · 10:00 · No, she isn\'t. · Tuesday at 3:00 · Yes, she does. · a plant visit · in the meeting room · Wednesday, May 13 · 10:00.</p><p>Explore: appointment · afternoon · video call · lobby · supplier · plant · Let\'s set up a meeting. · What about Tuesday at 10:00? · How about Tuesday at 3:00? · Why don\'t we meet on Wednesday? · Let me check my calendar. · Tuesday at 3:00 works for me. · Let\'s move it to Wednesday, May 13, at 10:00. · Friday at 3:00 works for me. · Tuesday, May 12 · Yes, she is. · No, she isn\'t. · Wednesday, May 13 · 10:00 · meeting room · How about Monday at 10:00?</p><p>Exit Ticket: Friday, May 15, at 10:00, meeting room.</p><h3>Rúbrica</h3><table class="grammar-table"><thead><tr><th>Dimensión</th><th>E0</th><th>E1</th><th>E2</th><th>E3</th><th>NO</th></tr></thead><tbody><tr><td>Proponer la cita</td><td>No propone</td><td>Imita una sugerencia o usa to después de Let\'s</td><td>Propone con Let\'s…, What about…?, How about…? o Why don\'t we…?</td><td>Usa dos sugerencias distintas según la situación</td><td>Sin oportunidad</td></tr><tr><td>Revisar el calendario</td><td>No revisa</td><td>Dice libre u ocupado sin mirar la fuente</td><td>Dice Let me check my calendar y la disponibilidad correcta</td><td>Compara dos espacios y elige el libre</td><td>Sin oportunidad</td></tr><tr><td>Aceptar o cambiar</td><td>No responde</td><td>Acepta un espacio ocupado o no cambia</td><td>Acepta con works for me o cambia con move it to… / una sugerencia a un espacio libre</td><td>Responde también al conflicto repentino</td><td>Sin oportunidad</td></tr><tr><td>Confirmar y registrar</td><td>No confirma</td><td>Omite día, fecha, hora o lugar</td><td>Confirma y registra día, fecha, hora y lugar de la fuente</td><td>Confirma la cita completa con la fecha como bloque</td><td>Sin oportunidad</td></tr></tbody></table><p>Nombre __________________ Apoyos A/B/C __________ Nivel ___ Próximo paso ______________</p></article>';
+    }
+
+    function renderNav() {
+      const show = view.indexOf('m0') === 0;
+      $('nav').hidden = !show;
+      $('moduleActions').hidden = !show;
+      if (!show) return;
+      const n = Number(view.slice(2));
+      $('nav').innerHTML = titles.map(function (t, i) {
+        const id = 'm0' + (i + 1);
+        return '<button type="button" class="module-tab' + (view === id ? ' active' : '') + '" data-go="' + id + '"><span class="tab-num">0' + (i + 1) + '</span> ' + t + '</button>';
+      }).join('');
+      $('prev').disabled = n === 1;
+      $('next').textContent = n === 7 ? 'Explore →' : 'Next →';
+    }
+
+    function render() {
+      stopAudio();
+      document.body.classList.toggle('teacher-on', teacher);
+      $('teacherBtn').textContent = teacher ? "Student's Version" : "Teacher's Version ↗";
+      $('teacherBtn').classList.toggle('active', teacher);
+      const map = { menu: menuView, m01: warmView, m02: vocabView, m03: listeningView, m04: formulasView, m05: grammarView, m06: speakingView, m07: exitView, explore: exploreView, portal: portalView };
+      $('view').innerHTML = (map[view] || menuView)();
+      renderNav();
+      if (view === 'm02') renderPlace();
+      if (view === 'm04') renderLine();
+      window.scrollTo(0, 0);
+    }
+
+    function go(next) {
+      if (next === 'portal' && !teacher) { goal = 'portal'; $('teacherDialog').showModal(); return; }
+      view = next;
+      if (next === 'explore') history.replaceState(null, '', location.pathname + location.search + '#explore');
+      else if (next === 'menu') history.replaceState(null, '', location.pathname + location.search + '#menu');
+      else history.replaceState(null, '', location.pathname + location.search);
+      render();
+    }
+
+    function checkPlace(zone) {
+      const t = sortItems[placeIndex];
+      const ok = zone === t.key;
+      const fb = $('placeFb');
+      fb.textContent = ok ? '✓' : '✕';
+      fb.className = 'fb ' + (ok ? 'ok' : 'bad');
+      if (ok) {
+        const say = $('sayWord');
+        if (say) say.hidden = false;
+        setTimeout(function () { placeIndex++; renderPlace(); }, 700);
+      }
+    }
+
+    function slotBusy(busyMap, key) { return !!busyMap[key]; }
+
+    document.addEventListener('click', function (e) {
+      const play = e.target.closest('[data-play]');
+      if (play) { e.preventDefault(); e.stopPropagation(); playAudio(play.getAttribute('data-play')); return; }
+      const flip = e.target.closest('[data-flip]');
+      if (flip && !e.target.closest('[data-play]')) { flip.classList.toggle('is-flipped'); return; }
+      const goBtn = e.target.closest('[data-go]');
+      if (goBtn) { go(goBtn.getAttribute('data-go')); return; }
+      const choice = e.target.closest('[data-q]');
+      if (choice) {
+        const q = choice.getAttribute('data-q');
+        listenAnswers[q] = choice.getAttribute('data-val');
+        choice.parentElement.querySelectorAll('.choice-btn').forEach(function (b) { b.classList.remove('selected'); });
+        choice.classList.add('selected');
+        return;
+      }
+      const zoneBtn = e.target.closest('[data-zone]');
+      if (zoneBtn) {
+        zoneBtn.classList.add('selected');
+        checkPlace(zoneBtn.getAttribute('data-zone'));
+        return;
+      }
+      const momentBtn = e.target.closest('[data-moment]');
+      if (momentBtn) {
+        const t = callLines[lineIndex];
+        const ok = momentBtn.getAttribute('data-moment') === t.key;
+        const fb = $('lineFb');
+        fb.textContent = ok ? '✓' : '✕';
+        fb.className = 'fb ' + (ok ? 'ok' : 'bad');
+        momentBtn.classList.add('selected');
+        if (ok) { setTimeout(function () { lineIndex++; renderLine(); }, 450); }
+        return;
+      }
+      const cando = e.target.closest('[data-cando]');
+      if (cando) {
+        cando.parentElement.querySelectorAll('.choice-btn').forEach(function (b) { b.classList.remove('selected'); });
+        cando.classList.add('selected');
+        return;
+      }
+      const slot = e.target.closest('[data-slot]');
+      if (slot && view === 'm01') {
+        const key = slot.getAttribute('data-slot');
+        warmReveal[key] = true;
+        render();
+        return;
+      }
+      if (slot && view === 'm06' && boardChecked) {
+        const req = requests[requestIndex];
+        const key = slot.getAttribute('data-slot');
+        const busy = currentBusy(req);
+        if (slotBusy(busy, key)) return;
+        if (req.conflict && !boardConflict && key === req.conflict.trigger) {
+          boardLogged = null;
+          boardConflict = true;
+          render();
+          return;
+        }
+        if (boardConflict && req.conflict && key === req.conflict.slot) return;
+        boardLogged = key;
+        render();
+        return;
+      }
+      if (slot && view === 'm07' && exitChecked) {
+        const key = slot.getAttribute('data-slot');
+        if (exitReq.busy[key]) return;
+        exitLogged = key;
+        render();
+      }
+    });
+
+    document.addEventListener('dragstart', function (e) {
+      const card = e.target.closest('#placeCard');
+      if (!card) return;
+      e.dataTransfer.setData('text/plain', 'place');
+      e.dataTransfer.effectAllowed = 'move';
+    });
+    document.addEventListener('dragover', function (e) {
+      if (e.target.closest('[data-zone]')) e.preventDefault();
+    });
+    document.addEventListener('drop', function (e) {
+      const zoneBtn = e.target.closest('[data-zone]');
+      if (!zoneBtn) return;
+      e.preventDefault();
+      zoneBtn.classList.add('selected');
+      checkPlace(zoneBtn.getAttribute('data-zone'));
+    });
+
+    document.addEventListener('click', function (e) {
+      if (e.target.id === 'submitListen') {
+        listenQs.forEach(function (q) {
+          const fb = $('fb' + q[0]);
+          const ok = listenAnswers[q[0]] === q[3];
+          fb.textContent = ok ? '✓' : '✕';
+          fb.className = 'fb ' + (ok ? 'ok' : 'bad');
+        });
+        const d = (($('q8Date') && $('q8Date').value) || '').trim();
+        const t = (($('q9Time') && $('q9Time').value) || '').trim();
+        listenAnswers.Q8 = d;
+        listenAnswers.Q9 = t;
+        const ok8 = /wednesday,\s*may\s*13/i.test(d);
+        const ok9 = /10:00/.test(t);
+        $('fbQ8').textContent = ok8 ? '✓' : '✕';
+        $('fbQ8').className = 'fb ' + (ok8 ? 'ok' : 'bad');
+        $('fbQ9').textContent = ok9 ? '✓' : '✕';
+        $('fbQ9').className = 'fb ' + (ok9 ? 'ok' : 'bad');
+        transcriptOpen = true;
+        $('transcript').classList.add('open');
+      }
+      if (e.target.id === 'checkBoard') { boardChecked = true; render(); }
+      if (e.target.id === 'nextRequest') {
+        requestIndex = (requestIndex + 1) % requests.length;
+        boardChecked = false;
+        boardLogged = null;
+        boardConflict = false;
+        render();
+      }
+      if (e.target.id === 'checkExit') { exitChecked = true; render(); }
+      if (e.target.id === 'spokenBtn') {
+        if (!exitLogged) return;
+        spokenDone = true;
+        $('candoBox').classList.add('open');
+        $('candoBox').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      if (e.target.id === 'keyBtn') {
+        if (teacher || document.body.classList.contains('key-on')) {
+          document.body.classList.toggle('key-on');
+        } else {
+          goal = 'explore-key';
+          $('teacherDialog').showModal();
+        }
+      }
+    });
+
+    $('prev').onclick = function () {
+      const n = Number(view.slice(2));
+      if (n > 1) go('m0' + (n - 1));
+    };
+    $('next').onclick = function () {
+      const n = Number(view.slice(2));
+      if (n < 7) go('m0' + (n + 1));
+      else go('explore');
+    };
+    $('experienceLink').onclick = function () { go('m01'); };
+    $('exploreLink').onclick = function () { go('explore'); };
+    $('portalLink').onclick = $('portalQuick').onclick = function () { go('portal'); };
+    $('studentBtn').onclick = function () { $('studentDialog').showModal(); };
+    $('saveName').onclick = function () {
+      $('studentInput').value = studentName();
+      setStudentPill();
+      const u = new URL(location.href);
+      const n = studentName();
+      if (n) u.searchParams.set('name', n); else u.searchParams.delete('name');
+      history.replaceState(null, '', u.pathname + u.search + u.hash);
+      $('studentDialog').close();
+    };
+    $('teacherBtn').onclick = function () {
+      if (teacher) { teacher = false; document.body.classList.remove('key-on'); go(view === 'portal' ? 'm01' : view); }
+      else { goal = view; $('teacherDialog').showModal(); }
+    };
+    $('unlock').onclick = function () {
+      if (isValidPin(($('pin').value || '').trim())) {
+        teacher = true;
+        $('teacherDialog').close();
+        if (goal === 'explore-key') { document.body.classList.add('key-on'); go('explore'); }
+        else go(goal === 'portal' ? 'portal' : goal);
+        if (view === 'm03') { transcriptOpen = true; render(); }
+      } else $('pinFeedback').textContent = '✕';
+    };
+    $('teacherDialog').addEventListener('close', function () { $('pin').value = ''; $('pinFeedback').textContent = ''; });
+    function backToMenu(e) {
+      if (e) e.preventDefault();
+      const back = new URL('../index.html', location.href);
+      const n = studentName();
+      if (n) back.searchParams.set('name', n);
+      if (view === 'explore') back.searchParams.set('mode', 'explore');
+      location.href = back.href;
+    }
+    $('menuBtn').onclick = backToMenu;
+    $('brandHome').onclick = function (e) { e.preventDefault(); go('menu'); };
+
+    const initial = (new URLSearchParams(location.search).get('name') || '').trim().slice(0, 28);
+    if (initial) { $('studentInput').value = initial; setStudentPill(); }
+    if (location.hash === '#explore') view = 'explore';
+    else if (location.hash === '#menu') view = 'menu';
+    else view = 'menu';
+    window.addEventListener('hashchange', function () {
+      if (location.hash === '#explore' && view !== 'explore') go('explore');
+      else if ((location.hash === '#menu' || location.hash === '') && view !== 'menu' && view.indexOf('m0') !== 0) go('menu');
+    });
+    render();
+  })();
+  </script>
+</body>
+</html>

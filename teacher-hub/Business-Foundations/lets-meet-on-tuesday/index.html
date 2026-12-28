@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher's Portal · BF-U04-L03 Let's Meet on Tuesday | L&amp;D Studio</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="../../../assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --navy-950:#071527; --navy-800:#0B2545; --teal-800:#0F766E; --gold-600:#B57C00; --gold-500:#D4A843; --gold-100:#FEF8EB; --slate-50:#F8FAFC; --slate-100:#F1F5F9; --slate-200:#E2E8F0; --slate-600:#475569; --slate-900:#0A192F; --err-50:#FEF2F2; --err-700:#B91C1C; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Plus Jakarta Sans',system-ui,sans-serif; background:var(--slate-50); color:var(--slate-900); line-height:1.5; font-size:13.5px; }
+    .font-mono { font-family:'IBM Plex Mono',monospace; }
+    #teacherGate { min-height:100vh; display:flex; align-items:center; justify-content:center; background:var(--navy-950); padding:20px; }
+    .gate-card { background:#fff; border-radius:16px; padding:28px; width:100%; max-width:360px; text-align:center; border:1px solid rgba(212,168,67,.4); }
+    .gate-card h1 { font-size:18px; color:var(--navy-800); margin-bottom:6px; }
+    .gate-card input { width:160px; padding:9px 12px; border:1px solid #CBD5E1; border-radius:8px; text-align:center; font-size:15px; margin:12px 0; }
+    .gate-card button { padding:8px 18px; border-radius:999px; border:none; background:var(--navy-800); color:#fff; font-weight:700; cursor:pointer; }
+    #teacherContent { display:none; max-width:980px; margin:0 auto; padding:24px 24px 56px; }
+    body.auth-unlocked #teacherGate { display:none; }
+    body.auth-unlocked #teacherContent { display:block; }
+    .doc-head { background:var(--navy-950); color:#fff; padding:22px 26px; border-radius:14px; margin-bottom:18px; display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; }
+    .doc-head h1 { font-size:20px; font-weight:800; }
+    .print-btn { padding:7px 14px; border-radius:999px; border:1px solid rgba(212,168,67,.6); background:transparent; color:var(--gold-500); font-weight:700; cursor:pointer; font-family:inherit; }
+    h2 { font-size:15px; color:var(--navy-800); margin:20px 0 8px; padding-bottom:5px; border-bottom:1px solid var(--slate-200); }
+    .callout { background:var(--gold-100); border:1px solid rgba(212,168,67,.4); border-radius:10px; padding:11px 14px; margin:8px 0; font-size:12.5px; }
+    table { width:100%; border-collapse:collapse; margin:8px 0 12px; font-size:12px; background:#fff; }
+    th, td { border:1px solid var(--slate-200); padding:7px 9px; text-align:left; vertical-align:top; }
+    th { background:var(--navy-800); color:#fff; font-weight:700; }
+    a { color:var(--teal-800); }
+    code { font-family:'IBM Plex Mono',monospace; font-size:.92em; }
+    @media print {
+      body:not(.auth-unlocked) #teacherContent, #teacherGate, .print-btn { display:none !important; }
+      body.auth-unlocked #teacherContent { display:block !important; padding:0; }
+      body { background:#fff; font-size:11pt; }
+      .doc-head { background:#fff; color:var(--navy-800); border:1px solid var(--slate-200); }
+    }
+  </style>
+</head>
+<body>
+  <div id="teacherGate">
+    <div class="gate-card">
+      <h1>Teacher’s Portal</h1>
+      <p style="font-size:12px;color:#475569;">BF-U04-L03 · Let's Meet on Tuesday</p>
+      <input id="gatePin" type="password" inputmode="numeric" placeholder="PIN" autocomplete="off">
+      <div><button id="gateBtn" type="button">Entrar</button></div>
+      <p id="gateErr" style="display:none;color:#B91C1C;font-size:12px;margin-top:8px;">PIN incorrecto</p>
+      <p style="margin-top:12px;"><a href="../../../Business-Foundations/u04/lets-meet-on-tuesday/index.html">← Volver a la lección</a></p>
+    </div>
+  </div>
+  <main id="teacherContent">
+    <div class="doc-head">
+      <div>
+        <div class="font-mono" style="font-size:11px;color:var(--gold-500);">LEARNING &amp; DEVELOPMENT STUDIO · EDUCATE • DESIGN • GROW</div>
+        <h1>BF-U04-L03 · Let's Meet on Tuesday — Guía Docente</h1>
+      </div>
+      <button class="print-btn" type="button" onclick="window.print()">Imprimir</button>
+    </div>
+    <div class="callout">Outcome: proponer una cita de trabajo, aceptar o proponer otro día u hora, y registrar la cita acordada con día, fecha, hora y lugar.</div>
+    <h2>00 · Preparación rápida</h2>
+    <p>Fotos editoriales de Celaya. Retratos de Listening en 4:5, <code>object-position: center 18%</code>. Transcripción bloqueada hasta Submit o PIN. Can-Do se abre después de la tarea oral y del registro. Israel produce los MP3. Cero TTS del navegador.</p>
+    <p>Lección: <a href="../../../Business-Foundations/u04/lets-meet-on-tuesday/index.html">Experience</a> · <a href="../../../Business-Foundations/u04/lets-meet-on-tuesday/index.html#explore">Explore</a></p>
+    <h2>01 · Plan de clase paso a paso</h2>
+    <p><strong>M01</strong> Lucía's Week, solo [P]: calendario, días, horas, free / busy. <strong>M02</strong> 6 Flip Cards + mapa de 6 + Listen and sort the appointment card. <strong>M03</strong> 03A/03B/03C, Lucía y Fernanda. <strong>M04</strong> Call Line + Echo Check. <strong>M05</strong> Let's / What about / How about / Why don't we + calibración oral + Sound Focus. <strong>M06</strong> Live Week Calendar, 6 solicitudes, conflictos repentinos en 4 y 6. <strong>M07</strong> Exit oral + registro + Can-Do.</p>
+    <p><strong>Do / Say / Check / Transition</strong> van en línea en Teacher's Version, detrás de PIN.</p>
+    <h2>02 · Guardias</h2>
+    <div class="callout">No explicar <em>set up</em> ni <em>move</em> como phrasal verbs. No abrir futuro, Present Continuous de planes, meses u ordinales como sistema, some/any, pasado, comparativos ni datos de contacto. Speaking sin tarjetas de rol. Reparación fosilizada solo en esta guía: “Let's to meet” → Let's meet · “Why we don't meet?” → Why don't we meet? · “What about meet on Tuesday?” → What about Tuesday? · “in Tuesday” → on Tuesday · “I am busy in the Tuesday” → I'm busy on Tuesday. · “How about to meet on Wednesday?” → How about Wednesday?</div>
+    <h2>03 · Claves completas (Experience + Explore)</h2>
+    <p>Warm-up: Yes, she is. · Yes, she is. · Yes, she is. · At 10:00 / At 11:00 / At noon / At 4:00.</p>
+    <p>Listening: Tuesday · 10:00 · No, she isn't. · Tuesday at 3:00 · Yes, she does. · a plant visit · in the meeting room · Wednesday, May 13 · 10:00.</p>
+    <p>Speaking esperado: 1 Tuesday, May 12, at 3:00, meeting room · 2 Thursday, May 14, at 11:00, lobby · 3 Friday, May 15, at 9:00, online · 4 Tuesday, May 12, at 4:00, plant · 5 Wednesday, May 13, at 3:00, meeting room · 6 Friday, May 15, at 4:00, lobby.</p>
+    <p>Exit Ticket: Friday, May 15, at 10:00, meeting room. Registro: Friday, May 15 · 10:00 · meeting room.</p>
+    <p>Explore: appointment · afternoon · video call · lobby · supplier · plant · Let's set up a meeting. · What about Tuesday at 10:00? · How about Tuesday at 3:00? · Why don't we meet on Wednesday? · Let me check my calendar. · Tuesday at 3:00 works for me. · Let's move it to Wednesday, May 13, at 10:00. · Friday at 3:00 works for me. · Tuesday, May 12 · Yes, she is. · No, she isn't. · Wednesday, May 13 · 10:00 · meeting room · How about Monday at 10:00?</p>
+    <h2>04 · Ejemplos Flip Cards (solo docente) y guion de audios</h2>
+    <p><strong>Flip Cards, ejemplo solo docente:</strong> appointment — This is an appointment. · afternoon — Tuesday afternoon. · tomorrow — See you tomorrow. · video call — a video call. · noon — at noon. · lobby — in the lobby. Mapa: supplier · plant · evening · next week · in person · online.</p>
+    <p><strong>Conteo exacto cerrado:</strong> 44 líneas · <strong>34 archivos MP3 únicos</strong> en <code>Business-Foundations/u04/lets-meet-on-tuesday/audio/</code>. 12 vocab + 11 listening + 4 line + 4 echo + 3 sound focus = 34. Las 10 líneas de Listen and sort reutilizan el MP3 de vocabulario. Cada fila indica archivo, voz asignada y línea literal.</p>
+    <table>
+      <thead><tr><th>Archivo MP3</th><th>Voz / Personaje</th><th>Línea literal exacta</th></tr></thead>
+      <tbody>
+        <tr><td><code>bf_u04_l03_vocab_01.mp3</code></td><td>Narrador</td><td>appointment</td></tr>
+        <tr><td><code>bf_u04_l03_vocab_02.mp3</code></td><td>Narrador</td><td>afternoon</td></tr>
+        <tr><td><code>bf_u04_l03_vocab_03.mp3</code></td><td>Narrador</td><td>tomorrow</td></tr>
+        <tr><td><code>bf_u04_l03_vocab_04.mp3</code></td><td>Narrador</td><td>video call</td></tr>
+        <tr><td><code>bf_u04_l03_vocab_05.mp3</code></td><td>Narrador</td><td>noon</td></tr>
+        <tr><td><code>bf_u04_l03_vocab_06.mp3</code></td><td>Narrador</td><td>lobby</td></tr>
+        <tr><td><code>bf_u04_l03_vocab_07.mp3</code></td><td>Narrador</td><td>supplier</td></tr>
+        <tr><td><code>bf_u04_l03_vocab_08.mp3</code></td><td>Narrador</td><td>plant</td></tr>
+        <tr><td><code>bf_u04_l03_vocab_09.mp3</code></td><td>Narrador</td><td>evening</td></tr>
+        <tr><td><code>bf_u04_l03_vocab_10.mp3</code></td><td>Narrador</td><td>next week</td></tr>
+        <tr><td><code>bf_u04_l03_vocab_11.mp3</code></td><td>Narrador</td><td>in person</td></tr>
+        <tr><td><code>bf_u04_l03_vocab_12.mp3</code></td><td>Narrador</td><td>online</td></tr>
+        <tr><td><code>bf_u04_l03_03a_1.mp3</code></td><td>Fernanda Ríos · mujer, inglés mexicano claro, distinto de Lucía</td><td>Hello, Lucía. Let's set up a meeting.</td></tr>
+        <tr><td><code>bf_u04_l03_03a_2.mp3</code></td><td>Lucía Herrera · mujer, inglés mexicano claro</td><td>Of course. Let me check my calendar.</td></tr>
+        <tr><td><code>bf_u04_l03_03a_3.mp3</code></td><td>Lucía Herrera · mujer, inglés mexicano claro</td><td>I'm free on Tuesday, May 12, in the afternoon.</td></tr>
+        <tr><td><code>bf_u04_l03_03b_1.mp3</code></td><td>Fernanda Ríos · mujer, inglés mexicano claro, distinto de Lucía</td><td>What about Tuesday at 10:00?</td></tr>
+        <tr><td><code>bf_u04_l03_03b_2.mp3</code></td><td>Lucía Herrera · mujer, inglés mexicano claro</td><td>Sorry, I'm busy on Tuesday at 10:00. How about Tuesday at 3:00?</td></tr>
+        <tr><td><code>bf_u04_l03_03b_3.mp3</code></td><td>Fernanda Ríos · mujer, inglés mexicano claro, distinto de Lucía</td><td>Yes, Tuesday at 3:00 works for me.</td></tr>
+        <tr><td><code>bf_u04_l03_03b_4.mp3</code></td><td>Lucía Herrera · mujer, inglés mexicano claro</td><td>Good. Let's meet in the meeting room.</td></tr>
+        <tr><td><code>bf_u04_l03_03c_1.mp3</code></td><td>Fernanda Ríos · mujer, inglés mexicano claro, distinto de Lucía</td><td>Sorry, Lucía. I'm busy on Tuesday at 3:00. I have a plant visit.</td></tr>
+        <tr><td><code>bf_u04_l03_03c_2.mp3</code></td><td>Lucía Herrera · mujer, inglés mexicano claro</td><td>Why don't we meet on Wednesday? Let's move it to Wednesday, May 13, at 10:00.</td></tr>
+        <tr><td><code>bf_u04_l03_03c_3.mp3</code></td><td>Fernanda Ríos · mujer, inglés mexicano claro, distinto de Lucía</td><td>Wednesday at 10:00 works for me.</td></tr>
+        <tr><td><code>bf_u04_l03_03c_4.mp3</code></td><td>Lucía Herrera · mujer, inglés mexicano claro</td><td>Good. The meeting is on Wednesday, May 13, at 10:00, in the meeting room.</td></tr>
+        <tr><td><code>bf_u04_l03_line_01.mp3</code></td><td>Fernanda Ríos · mujer, inglés mexicano claro, distinto de Lucía</td><td>Let's set up a meeting.</td></tr>
+        <tr><td><code>bf_u04_l03_line_02.mp3</code></td><td>Lucía Herrera · mujer, inglés mexicano claro</td><td>Let me check my calendar.</td></tr>
+        <tr><td><code>bf_u04_l03_line_03.mp3</code></td><td>Fernanda Ríos · mujer, inglés mexicano claro, distinto de Lucía</td><td>Yes, Tuesday at 3:00 works for me.</td></tr>
+        <tr><td><code>bf_u04_l03_line_04.mp3</code></td><td>Lucía Herrera · mujer, inglés mexicano claro</td><td>Let's move it to Wednesday, May 13, at 10:00.</td></tr>
+        <tr><td><code>bf_u04_l03_echo_01.mp3</code></td><td>Fernanda Ríos · mujer, inglés mexicano claro, distinto de Lucía</td><td>Let's set up a meeting?</td></tr>
+        <tr><td><code>bf_u04_l03_echo_02.mp3</code></td><td>Lucía Herrera · mujer, inglés mexicano claro</td><td>Let me check my calendar?</td></tr>
+        <tr><td><code>bf_u04_l03_echo_03.mp3</code></td><td>Fernanda Ríos · mujer, inglés mexicano claro, distinto de Lucía</td><td>Tuesday at 3:00 works for me?</td></tr>
+        <tr><td><code>bf_u04_l03_echo_04.mp3</code></td><td>Lucía Herrera · mujer, inglés mexicano claro</td><td>Let's move it to Wednesday?</td></tr>
+        <tr><td><code>bf_u04_l03_sf_01.mp3</code></td><td>Narrador · voz neutra</td><td>What about Tuesday at 10:00?</td></tr>
+        <tr><td><code>bf_u04_l03_sf_02.mp3</code></td><td>Narrador · voz neutra</td><td>Let's meet on Tuesday.</td></tr>
+        <tr><td><code>bf_u04_l03_sf_03.mp3</code></td><td>Narrador · voz neutra</td><td>That works for me.</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Listen and sort · 10 líneas reutilizadas (cuentan en las 44, no suman archivos nuevos)</strong></p>
+    <table>
+      <thead><tr><th>#</th><th>Archivo MP3</th><th>Voz</th><th>Línea literal exacta</th></tr></thead>
+      <tbody>
+        <tr><td>V1</td><td><code>bf_u04_l03_vocab_02.mp3</code></td><td>Narrador</td><td>afternoon</td></tr>
+        <tr><td>V2</td><td><code>bf_u04_l03_vocab_06.mp3</code></td><td>Narrador</td><td>lobby</td></tr>
+        <tr><td>V3</td><td><code>bf_u04_l03_vocab_04.mp3</code></td><td>Narrador</td><td>video call</td></tr>
+        <tr><td>V4</td><td><code>bf_u04_l03_vocab_05.mp3</code></td><td>Narrador</td><td>noon</td></tr>
+        <tr><td>V5</td><td><code>bf_u04_l03_vocab_10.mp3</code></td><td>Narrador</td><td>next week</td></tr>
+        <tr><td>V6</td><td><code>bf_u04_l03_vocab_12.mp3</code></td><td>Narrador</td><td>online</td></tr>
+        <tr><td>V7</td><td><code>bf_u04_l03_vocab_03.mp3</code></td><td>Narrador</td><td>tomorrow</td></tr>
+        <tr><td>V8</td><td><code>bf_u04_l03_vocab_08.mp3</code></td><td>Narrador</td><td>plant</td></tr>
+        <tr><td>V9</td><td><code>bf_u04_l03_vocab_09.mp3</code></td><td>Narrador</td><td>evening</td></tr>
+        <tr><td>V10</td><td><code>bf_u04_l03_vocab_11.mp3</code></td><td>Narrador</td><td>in person</td></tr>
+      </tbody>
+    </table>
+    <h2>05 · Rúbrica</h2>
+    <table>
+      <thead><tr><th>Dimensión</th><th>E0</th><th>E1</th><th>E2</th><th>E3</th><th>NO</th></tr></thead>
+      <tbody>
+        <tr><td>Proponer la cita</td><td>No propone</td><td>Imita una sugerencia o usa to después de Let's</td><td>Propone con Let's…, What about…?, How about…? o Why don't we…?</td><td>Usa dos sugerencias distintas según la situación</td><td>Sin oportunidad</td></tr>
+        <tr><td>Revisar el calendario</td><td>No revisa</td><td>Dice libre u ocupado sin mirar la fuente</td><td>Dice Let me check my calendar y la disponibilidad correcta</td><td>Compara dos espacios y elige el libre</td><td>Sin oportunidad</td></tr>
+        <tr><td>Aceptar o cambiar</td><td>No responde</td><td>Acepta un espacio ocupado o no cambia</td><td>Acepta con works for me o cambia con move it to… / una sugerencia a un espacio libre</td><td>Responde también al conflicto repentino</td><td>Sin oportunidad</td></tr>
+        <tr><td>Confirmar y registrar</td><td>No confirma</td><td>Omite día, fecha, hora o lugar</td><td>Confirma y registra día, fecha, hora y lugar de la fuente</td><td>Confirma la cita completa con la fecha como bloque</td><td>Sin oportunidad</td></tr>
+      </tbody>
+    </table>
+    <p>Escala: NO / E0 / E1 / E2 / E3. A/B/C de apoyo, aparte. NO = no observado. NO no es E0.</p>
+  </main>
+  <script>
+    (function () {
+      const TEACHER_PIN_HASHES = ['d21f960d', '745058e0'], KEY = 'ld-coordinator-auth';
+      function isValidTeacherPin(pin) {
+        let h = 2166136261;
+        for (let i = 0; i < pin.length; i++) { h ^= pin.charCodeAt(i); h = Math.imul(h, 16777619); }
+        return TEACHER_PIN_HASHES.includes((h >>> 0).toString(16));
+      }
+      if (sessionStorage.getItem(KEY) === 'granted') document.body.classList.add('auth-unlocked');
+      document.getElementById('gateBtn').addEventListener('click', () => {
+        if (isValidTeacherPin((document.getElementById('gatePin').value || '').trim())) {
+          sessionStorage.setItem(KEY, 'granted');
+          document.body.classList.add('auth-unlocked');
+        } else {
+          document.getElementById('gateErr').style.display = 'block';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
