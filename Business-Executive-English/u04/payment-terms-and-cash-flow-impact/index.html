@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BE-04-L03 · Payment Terms & Cash Flow Impact | English Hub · Learning &amp; Development Studio</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="../../../assets/favicon.png">
+  <style>
+@font-face{font-family:'Plus Jakarta Sans';src:url('../../assets/fonts/PlusJakartaSans-Variable.ttf') format('truetype');font-weight:300 800;font-display:swap}
+@font-face{font-family:'IBM Plex Mono';src:url('../../assets/fonts/IBMPlexMono-SemiBold.ttf') format('truetype');font-weight:600;font-display:swap}
+:root{--navy-950:#071527;--navy-900:#001F54;--navy-800:#0B2545;--navy-700:#133E68;--teal-800:#0F766E;--teal-700:#007A87;--teal-500:#14B8A6;--teal-300:#4DD0E1;--teal-50:#F0FDFA;--gold-600:#B57C00;--gold-500:#D4A843;--gold-400:#E5A922;--gold-100:#FEF8EB;--gold-border:rgba(212,168,67,.35);--white:#fff;--slate-50:#F8FAFC;--slate-100:#F1F5F9;--slate-200:#E2E8F0;--slate-300:#CBD5E1;--slate-400:#94A3B8;--slate-500:#64748B;--slate-600:#475569;--slate-700:#334155;--slate-900:#0A192F;--danger-600:#DC2626;--danger-50:#FEF2F2;--radius-sm:8px;--radius-md:12px;--radius-lg:18px;--shadow-sm:0 2px 6px rgba(10,25,47,.05);--shadow-md:0 10px 26px -6px rgba(10,25,47,.09)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{max-width:100%;overflow-x:hidden}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--slate-50);color:var(--slate-900);line-height:1.6;min-height:100vh;display:flex;flex-direction:column}
+[hidden]{display:none!important}
+button,input,select,textarea{font:inherit}
+button{touch-action:manipulation}
+img{max-width:100%;display:block}
+a{color:var(--navy-900)}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--teal-500);outline-offset:3px}
+.font-mono{font-family:'IBM Plex Mono',monospace}
+.site-header{background:var(--navy-950);color:var(--white);border-bottom:1px solid var(--gold-border);position:sticky;top:0;z-index:40}
+.header-inner{max-width:1120px;margin:0 auto;padding:0 24px;min-height:68px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.brand-lockup{display:flex;align-items:center;gap:14px;min-width:0;color:inherit;text-decoration:none}
+.brand-logo-wrap{height:46px;display:inline-flex;align-items:center;flex-shrink:0}
+.brand-logo-white{height:46px;width:auto;object-fit:contain}
+.brand-divider{height:20px;width:1px;background:rgba(255,255,255,.2);flex-shrink:0}
+.brand-course-label{font-size:13px;font-weight:600;color:var(--slate-200);white-space:nowrap}
+.header-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.header-action{background:none;border:0;padding:8px 10px;cursor:pointer;color:var(--slate-200);font-size:13px;font-weight:600;min-height:44px;min-width:44px;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center}
+.header-action.teacher{color:var(--gold-500);font-weight:700}
+.header-action.teacher.active{color:var(--teal-300)}
+.page-container{max-width:1120px;width:100%;margin:0 auto;padding:28px 24px 56px;flex:1}
+.hero{min-height:215px;border-radius:var(--radius-lg);overflow:hidden;display:flex;align-items:center;padding:36px 40px;margin-bottom:24px;position:relative;background:var(--navy-900);color:var(--white);border:1px solid var(--gold-border);box-shadow:var(--shadow-md)}
+.hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(120deg,rgba(7,21,39,.94),rgba(0,31,84,.72) 55%,rgba(19,62,104,.38)),var(--hero-photo);background-position:center 42%;background-size:cover;z-index:0}
+.hero-content{position:relative;max-width:780px;z-index:1}
+.hero h1{font-size:clamp(1.9rem,3.3vw,2.45rem);line-height:1.18;letter-spacing:-.02em;font-weight:800;margin:0 0 10px}
+.hero h1 span{color:var(--gold-500)}
+.hero p{color:var(--slate-200);font-size:.98rem;max-width:64ch}
+.teacher-bar{display:none;border:1px solid var(--gold-border);background:var(--gold-100);border-radius:10px;padding:14px 16px;margin-bottom:16px;color:var(--navy-900);font-weight:700}
+body.teacher-on .teacher-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.module-nav-grid{display:flex;gap:4px;background:var(--slate-100);border:1px solid var(--slate-200);padding:5px;border-radius:var(--radius-md);margin-bottom:24px;overflow-x:auto;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.module-tab{flex:1 0 auto;display:flex;justify-content:center;align-items:center;gap:8px;background:transparent;border:1px solid transparent;border-radius:var(--radius-sm);padding:10px 14px;font-size:.85rem;font-weight:600;color:var(--slate-600);cursor:pointer;white-space:nowrap;min-height:44px}
+.module-tab.active{background:#fff;color:var(--navy-900);box-shadow:var(--shadow-sm);border-color:var(--slate-200);font-weight:700}
+.module-tab .num{font-family:'IBM Plex Mono',monospace;font-size:.76rem;color:var(--slate-500)}
+.module-tab.active .num{color:var(--teal-700)}
+.module-panel{display:none}
+.module-panel.active{display:block;animation:reveal .18s ease-out}
+@keyframes reveal{from{opacity:.7;transform:translateY(3px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.module-panel.active{animation:none}}
+.section-card{background:#fff;border:1px solid var(--slate-200);border-radius:18px;padding:32px;box-shadow:var(--shadow-sm);margin-bottom:22px}
+.section-header{margin-bottom:22px}
+.section-title{font-size:1.45rem;font-weight:800;color:var(--navy-900);line-height:1.25;margin-bottom:6px}
+.section-lead{font-size:.95rem;color:var(--slate-600)}
+.section-kicker{font:600 .75rem 'IBM Plex Mono',monospace;letter-spacing:.065em;text-transform:uppercase;color:var(--teal-700);margin-bottom:8px}
+h3{color:var(--navy-900);font-size:1.12rem;line-height:1.32;margin-bottom:8px;font-weight:800}
+p{margin:.35rem 0}
+.subtle{font-size:.86rem;color:var(--slate-600)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border-radius:8px;font-size:.86rem;font-weight:700;padding:10px 18px;border:1px solid transparent;cursor:pointer;text-decoration:none;background:#fff;color:var(--navy-900);line-height:1.3;text-align:center}
+.btn-primary{background:var(--navy-900);color:#fff}
+.btn-primary:hover{background:var(--navy-700)}
+.btn-teal{background:var(--teal-700);color:#fff}
+.btn-teal:hover{background:var(--teal-800)}
+.btn-outline{border-color:var(--slate-300);background:#fff;color:var(--navy-900)}
+.btn-outline:hover{border-color:var(--navy-900);background:var(--slate-50)}
+.btn[aria-pressed="true"],.btn.selected,.react-btn.selected{border-color:var(--teal-700);background:var(--teal-50);color:var(--teal-800)}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.module-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.surface{border:1px solid var(--slate-200);border-radius:12px;background:#fff;padding:18px}
+.feedback{margin:12px 0 0;padding:11px 14px;border-radius:8px;background:var(--slate-50);border:1px solid var(--slate-200);font-size:.88rem;min-height:44px;color:var(--slate-700)}
+.feedback.ok{color:var(--teal-800);background:var(--teal-50);border-color:#99d8d5}
+.feedback.bad{color:#B91C1C;background:var(--danger-50);border-color:#fecaca}
+.feedback:empty{display:none}
+.vocab-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.vocab-card{border:1px solid var(--slate-200);border-radius:12px;background:#fff;overflow:hidden;display:grid}
+.vocab-front,.vocab-back{grid-area:1/1;min-width:0;padding:16px}
+.vocab-back{display:flex;align-items:center;justify-content:center;text-align:center;flex-direction:column;background:var(--navy-900);color:#fff}
+.vocab-card:not(.flipped) .vocab-back,.vocab-card.flipped .vocab-front{visibility:hidden;pointer-events:none}
+.word-row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.word{font-size:1.12rem;font-weight:800;color:var(--navy-900)}
+.type{font-size:.72rem;color:var(--slate-500);font-family:'IBM Plex Mono',monospace;background:var(--slate-100);border:1px solid var(--slate-200);border-radius:999px;padding:3px 8px}
+.pron{font-size:.84rem;color:var(--slate-600);margin-top:2px}
+.example{font-size:.88rem;margin:12px 0;color:var(--slate-700);text-align:center}
+.back-word{font-size:1.35rem;font-weight:800;margin:8px 0}
+.back-meaning{font-size:.95rem;color:#e2e8f0}
+.activity-box{border:1px solid var(--slate-200);border-radius:12px;padding:18px;margin-top:20px;background:var(--slate-50)}
+.activity-title{font-size:1.04rem;font-weight:800;color:var(--navy-900);margin-bottom:8px}
+.choice-btn,.react-btn{min-height:44px;border:1px solid var(--slate-300);background:#fff;border-radius:8px;padding:8px 12px;font-weight:700;cursor:pointer;color:var(--navy-900)}
+.choice-btn.is-correct,.react-btn.selected{background:var(--teal-50);border-color:var(--teal-700);color:var(--teal-800)}
+.choice-btn.is-wrong{background:var(--danger-50);border-color:#fecaca;color:#B91C1C}
+.prompt-card{border:1px solid var(--slate-200);border-radius:12px;padding:16px;background:#fff}
+.prompt-num{font:600 .72rem 'IBM Plex Mono',monospace;color:var(--teal-700);margin-bottom:6px}
+.grammar-table{border-collapse:collapse;width:100%;font-size:.9rem}
+.grammar-table th,.grammar-table td{padding:12px;text-align:left;border-bottom:1px solid var(--slate-200);vertical-align:top}
+.grammar-table th{background:var(--navy-900);color:#fff}
+.table-wrap{overflow-x:auto;border:1px solid var(--slate-200);border-radius:12px}
+.quiz-row{padding:16px;border:1px solid var(--slate-200);border-radius:12px;margin:12px 0;background:#fff}
+.checklist{display:grid;gap:10px;margin:14px 0}
+.checklist label,.cando-item{display:flex;gap:10px;align-items:flex-start;cursor:pointer;padding:12px;border:1px solid var(--slate-200);border-radius:10px;background:#fff;min-height:44px}
+.checklist input,.cando-item input{width:20px;height:20px;accent-color:var(--teal-700);margin-top:2px;flex-shrink:0}
+textarea,input[type=text],input[type=password],select{border:1px solid var(--slate-300);background:#fff;border-radius:8px;padding:10px 12px;width:100%;font-size:.92rem;color:var(--slate-900);min-height:44px}
+textarea{resize:vertical;min-height:110px;line-height:1.6}
+.teacher-note{display:none;border:1px solid var(--gold-border);background:var(--gold-100);border-radius:10px;padding:14px;margin-bottom:16px;font-size:.88rem}
+.teacher-note summary{cursor:pointer;color:var(--navy-900);font-weight:800;min-height:44px;display:flex;align-items:center}
+body.teacher-on .teacher-note{display:block}
+.teacher-steps{display:grid;gap:8px;margin-top:10px}
+.reading-box,.memo,.brief{border:1px solid var(--slate-200);border-radius:12px;padding:18px;background:#fff;margin-top:12px}
+.transcript{margin-top:16px;border:1px solid var(--slate-200);border-radius:12px;padding:16px}
+.role-card,.constraint-card,.plan-card,.clue-card{border:1px solid var(--slate-200);border-radius:12px;padding:18px;background:var(--slate-50)}
+.studio-footer{background:var(--navy-950);border-top:1px solid var(--gold-border);color:var(--slate-200);padding:26px 24px}
+.footer-inner{max-width:1072px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:.82rem}
+.footer-brand{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.footer-logo-wrap{display:inline-flex;align-items:center;height:36px;overflow:hidden}
+.footer-logo-white{height:36px;width:auto}
+.footer-links{display:flex;gap:8px;flex-wrap:wrap}
+.footer-links button{border:0;background:none;color:var(--gold-500);cursor:pointer;font:inherit;font-weight:700;min-height:44px;padding:8px 10px}
+.dialog{border:1px solid var(--slate-200);border-radius:18px;background:#fff;padding:26px;max-width:420px;width:calc(100% - 32px);color:var(--navy-900);margin:auto;box-shadow:var(--shadow-md)}
+.dialog::backdrop{background:rgba(7,21,39,.55)}
+.dialog h2{font-size:1.35rem;font-weight:800;margin-bottom:8px}
+.rate-set{border:1px solid var(--slate-200);border-radius:12px;padding:14px;margin:10px 0}
+.rate-set legend{font-weight:800;color:var(--navy-900);padding:0 6px}
+.rate-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.rate-row label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 12px;border:1px solid var(--slate-200);border-radius:8px;background:#fff;cursor:pointer}
+.teacher-doc h2{color:var(--navy-900);font-size:1.25rem;margin:18px 0 10px}
+.teacher-doc table{width:100%;border-collapse:collapse;margin:10px 0}
+.teacher-doc th,.teacher-doc td{border:1px solid var(--slate-200);padding:8px;text-align:left;font-size:.84rem;vertical-align:top}
+.teacher-doc th{background:var(--navy-900);color:#fff}
+.unscramble-row,.clinic-row{border:1px solid var(--slate-200);border-radius:12px;padding:14px;margin:10px 0;background:#fff}
+.token-bank{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.scene-photo{width:100%;max-height:280px;object-fit:cover;border-radius:12px;border:1px solid var(--slate-200);margin-bottom:16px}
+.live-read{border:1px solid var(--slate-200);border-radius:12px;padding:14px 16px;background:var(--gold-100);margin:12px 0;font-weight:600;color:var(--navy-900)}
+.video-shell{border:1px solid var(--slate-200);border-radius:12px;overflow:hidden;background:#fff;margin-top:12px}
+.video-meta-bar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 16px;background:var(--navy-950);color:#fff}
+.video-title{font-size:1rem;font-weight:800}
+.video-speaker{font-size:.82rem;color:var(--gold-400);font-weight:600}
+.video-wrapper{position:relative;padding-bottom:56.25%;height:0;overflow:hidden;background:#000}
+.video-wrapper iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.light-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.light{border:1px solid var(--slate-200);border-radius:12px;padding:14px;background:#fff}
+.light strong{display:block;margin-bottom:6px}
+.callout-gold{background:var(--gold-100);border:1px solid var(--gold-border);border-radius:10px;padding:12px 14px;margin:10px 0}
+.stop-box{background:var(--danger-50);border:1px solid #fecaca;border-radius:10px;padding:12px 14px;margin:10px 0;color:#B91C1C}
+label.field-label{display:block;margin:12px 0 6px;font-weight:700;color:var(--navy-900)}
+@media(max-width:900px){.vocab-cards,.grid3,.light-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){
+  .header-inner{height:auto;min-height:68px;padding:10px 16px 8px;flex-wrap:wrap;gap:6px}
+  .brand-logo-wrap,.brand-logo-white{height:40px}
+  .brand-divider,.brand-course-label{display:none}
+  .header-actions{gap:4px;justify-content:space-between;width:100%;flex-wrap:nowrap}
+  .header-action{font-size:12px;min-height:44px;padding:8px 6px;flex:0 0 auto}
+  #studentBtn{flex:1 1 auto;min-width:0;max-width:46%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left;padding-left:0}
+  .page-container{padding:20px 16px 40px}
+  .hero{padding:24px 22px;min-height:185px}
+  .hero h1{font-size:1.7rem}
+  .section-card{padding:22px 16px}
+  .grid2,.grid3,.vocab-cards,.light-row{grid-template-columns:1fr}
+  .module-actions{flex-wrap:wrap}
+}
+@media print{
+  body{background:#fff;color:#000}
+  .site-header,.studio-footer,.module-nav-grid,.module-actions,.no-print,.dialog,.teacher-bar{display:none!important}
+  .page-container{max-width:none;padding:0}
+  .section-card{border:0;box-shadow:none}
+  .hero{min-height:0;background:#fff!important;color:#000;border:0;box-shadow:none}
+  .hero::before{display:none}
+  .hero h1,.hero h1 span,.hero p{color:#000}
+  body:not(.teacher-on) #portalView{display:none!important}
+}
+
+.aging-strip,.radar-grid,.split-grid,.redline-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:12px}
+.aging-card,.radar-card,.split-card,.redline-card,.gate-card,.audit-row,.excuse-chip{border:1px solid var(--slate-200);border-radius:12px;padding:14px;background:#fff}
+.aging-card.picked,.radar-card.picked,.split-card.picked,.redline-card.picked,.gate-card.picked{border-color:var(--teal-700);background:var(--teal-50)}
+.aging-days{font-family:'IBM Plex Mono',monospace;font-weight:700;color:var(--navy-900)}
+.tone-row,.tag-row,.gate-row,.excuse-row,.split-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tone-row button,.tag-row button,.gate-row button,.excuse-row button,.split-row button{min-height:44px}
+.ledger-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+.ledger-col{border:1px solid var(--slate-200);border-radius:12px;padding:14px;background:#fff}
+.ledger-line{display:block;width:100%;text-align:left;min-height:44px;border:1px solid var(--slate-200);background:#fff;border-radius:8px;padding:10px 12px;margin:8px 0;cursor:pointer;font:inherit;color:inherit}
+.ledger-line.flagged{border-color:var(--teal-700);background:var(--teal-50)}
+.meter{font-family:'IBM Plex Mono',monospace;font-weight:600;color:var(--navy-900);background:var(--slate-50);border:1px solid var(--slate-200);border-radius:10px;padding:12px 14px;margin:10px 0}
+.meter-track{height:12px;border-radius:999px;background:var(--slate-200);overflow:hidden;margin-top:8px}
+.meter-fill{height:12px;border-radius:999px;background:var(--teal-700);width:32%;transition:width .2s ease}
+.gate-board,.audit-board,.terms-board,.call-board{border:1px solid var(--slate-200);border-radius:12px;padding:18px;background:#fff;margin-top:12px}
+.excuse-drawer{border:1px solid var(--slate-200);border-radius:12px;padding:14px;background:var(--gold-100);margin-top:12px}
+.audit-table{width:100%;border-collapse:collapse;font-size:.9rem}
+.audit-table th,.audit-table td{border-bottom:1px solid var(--slate-200);padding:10px;text-align:left;vertical-align:top}
+.audit-table th{background:var(--navy-900);color:#fff}
+.terms-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.client-push{border:1px solid var(--slate-200);border-radius:12px;padding:14px;background:var(--gold-100);margin-top:12px}
+.redline-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.clause-box{border:1px solid var(--slate-200);border-radius:10px;padding:12px;background:var(--slate-50);font-size:.9rem}
+@media(max-width:900px){.aging-strip,.radar-grid,.split-grid,.redline-grid,.ledger-grid,.terms-grid,.redline-pair{grid-template-columns:1fr}}
+
+:root { --hero-photo: url('img/hero.jpg'); }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../index.html" class="brand-lockup" data-back="../index.html">
+        <span class="brand-logo-wrap"><img src="../../../assets/logo-white-lockup.webp" alt="Learning &amp; Development Studio" class="brand-logo-white"></span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-course-label">English Hub · Executive Business</span>
+      </a>
+      <div class="header-actions">
+        <button type="button" class="header-action" id="studentBtn">Student · Guest</button>
+        <button type="button" class="header-action teacher" id="teacherBtn">Teacher's Version ↗</button>
+        <a href="../index.html" class="header-action" data-back="../index.html">← Back to Menu</a>
+      </div>
+    </div>
+  </header>
+  <main class="page-container">
+    <header class="hero">
+      <div class="hero-content">
+        <h1>Payment Terms &amp; <span>Cash Flow Impact</span></h1>
+        <p>A cash-constrained client wants Net 60 in full. Compare three payment splits, then build a counter-offer that protects operating cash.</p>
+      </div>
+    </header>
+    <div class="teacher-bar" id="teacherBar" hidden>
+      <span>Teacher's Version · Private review copy with inline notes and the printable Spanish portal.</span>
+      <button type="button" class="btn btn-outline no-print" id="portalQuick">Open Teacher's Portal</button>
+    </div>
+    <nav class="module-nav-grid" id="moduleNav" role="tablist" aria-label="Lesson modules"><button type="button" class="module-tab active" data-tab="m1" role="tab" aria-selected="true"><span class="num">01</span> Warm-up</button><button type="button" class="module-tab" data-tab="m2" role="tab" aria-selected="false"><span class="num">02</span> Vocabulary</button><button type="button" class="module-tab" data-tab="m3" role="tab" aria-selected="false"><span class="num">03</span> Chunks</button><button type="button" class="module-tab" data-tab="m4" role="tab" aria-selected="false"><span class="num">04</span> Listening</button><button type="button" class="module-tab" data-tab="m5" role="tab" aria-selected="false"><span class="num">05</span> Grammar</button><button type="button" class="module-tab" data-tab="m6" role="tab" aria-selected="false"><span class="num">06</span> Speaking</button><button type="button" class="module-tab" data-tab="m7" role="tab" aria-selected="false"><span class="num">07</span> Exit Ticket</button></nav>
+    <div id="experienceView">
+
+<section class="module-panel active" id="m1">
+  <div class="section-card">
+    <details class="teacher-note"><summary>Teacher Sequence · 01 Warm-up: Cash-Flow Payment Split Configurator</summary><div class="teacher-steps"><div><strong>1. Setup</strong> Tres splits: Net 60 full · 40/40/20 milestone · 3 monthly installments.</div><div><strong>2. Modeling</strong> Cada clic muestra exposición de caja vs flexibilidad del cliente.</div><div><strong>3. Check</strong> El alumno elige un split y lo defiende. No hay un único split, pero Net 60 full deja la caja más expuesta.</div><div><strong>4. Keys</strong> Un split defendible es 40/40/20 si nombra caja y entrega. 3 installments da más flexibilidad al cliente y más riesgo de cobro.</div></div></details>
+    <div class="section-header">
+      <div class="section-kicker">01 · WARM-UP</div>
+      <h2 class="section-title">Cash-Flow Payment Split Configurator</h2>
+      <p class="section-lead">The contract value is $240,000. Open each payment split, read the cash-flow exposure and the client flexibility, then choose one split and defend it.</p>
+    </div>
+    <div class="split-grid" id="splitGrid"></div>
+    <div class="meter" id="splitMeter">No split selected yet.</div>
+    <div class="meter-track"><div class="meter-fill" id="splitFill" style="width:8%"></div></div>
+    <label class="field-label" for="splitDefend">Defend your payment split</label>
+    <textarea id="splitDefend" placeholder="Say why this split protects cash and still gives the client a workable calendar."></textarea>
+    <div class="btn-row"><button type="button" class="btn btn-teal" onclick="lockSplit()">Lock the payment split</button></div>
+    <div class="feedback" id="splitFb"></div>
+  </div>
+</section>
+
+
+<section class="module-panel" id="m2">
+  <div class="section-card">
+    <details class="teacher-note"><summary>Teacher Sequence · 02 Vocabulary: 6 Collocations</summary><div class="teacher-steps"><div><strong>1. Setup</strong> Lee cada colocación y el ejemplo. El alumno voltea con Turn the card.</div><div><strong>2. Modeling</strong> Usa dos colocaciones en una frase tuya.</div><div><strong>3. Check</strong> Unscramble + una oración oral.</div><div><strong>4. Keys</strong> protect operating cash flow · request an upfront deposit · offer a Net 30 schedule · split the payment by milestone · name a cash-flow crunch · lock the payment calendar</div></div></details>
+    <div class="section-header">
+      <div class="section-kicker">02 · VOCABULARY</div>
+      <h2 class="section-title">Six Executive Collocations</h2>
+      <p class="section-lead">Open each card with Turn the card. Your teacher will read the expression and the example. Then rebuild each collocation.</p>
+    </div>
+    <div class="live-read">Live class reading · Your teacher will read each collocation. There is no audio player on this page.</div>
+    <div class="vocab-cards" id="vocabGrid"></div>
+    <div class="activity-box">
+      <div class="activity-title">Unscramble the Collocation</div>
+      <p class="subtle">Rebuild each executive collocation, then say one workplace sentence with it.</p>
+      <div id="unscrambleList"></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="module-panel" id="m3">
+  <div class="section-card">
+    <details class="teacher-note"><summary>Teacher Sequence · 03 Executive Chunks + Live Contrast</summary><div class="teacher-steps"><div><strong>1. Setup</strong> Presenta los 4 bloques como frases fijas.</div><div><strong>2. Modeling</strong> Lee el contraste tenso y luego el ejecutivo.</div><div><strong>3. Check</strong> Pide repetir cada chunk con tono calmado.</div><div><strong>4. Keys</strong> Net 30 / Net 60 · Cash flow crunch · Upfront deposit · Payment schedule</div></div></details>
+    <div class="section-header">
+      <div class="section-kicker">03 · EXECUTIVE CHUNKS</div>
+      <h2 class="section-title">Four Blocks for a Terms Negotiation</h2>
+      <p class="section-lead">Learn these expressions as complete spoken blocks. Your teacher will read a tense version and a calm executive version.</p>
+    </div>
+    <div class="live-read">Live class reading · Your teacher will read each chunk and both contrast lines. There is no audio player on this page.</div>
+    <div class="vocab-cards" id="chunksGrid"></div>
+    <div class="activity-box">
+      <div class="activity-title">Intelligibility Focus: Tense vs. Calm Delivery</div>
+      <p class="subtle">Your teacher will read both versions. Repeat the calm line.</p>
+      <div class="grid2">
+        <div class="prompt-card"><div class="prompt-num">TENSE</div><p>Pay everything now or we will not start. Your cash problem is not our problem.</p></div>
+        <div class="prompt-card"><div class="prompt-num">CALM EXECUTIVE</div><p>We can discuss Net 30, provided that an upfront deposit protects operating cash flow.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="module-panel" id="m4">
+  <div class="section-card">
+    <details class="teacher-note"><summary>Teacher Sequence · 04 Listening: Live Terms Dialogue</summary><div class="teacher-steps"><div><strong>1. Setup</strong> Cierra el transcript. 8 turnos. También hay un brief corto de caja.</div><div><strong>2. Modeling</strong> Marca provided that / as long as / on condition that.</div><div><strong>3. Check</strong> 3 preguntas. Claves 1-C, 2-A, 3-B.</div><div><strong>4. Keys</strong> Helena Duarte + Marcus Adeyemi. 30% upfront, Net 30, milestone trigger.</div></div></details>
+    <div class="section-header">
+      <div class="section-kicker">04 · LISTENING</div>
+      <h2 class="section-title">A Cash Brief and a Terms Call</h2>
+      <p class="section-lead">Read the short cash-flow brief, then listen while your teacher reads a live negotiation between Helena Duarte, Finance Lead, and Marcus Adeyemi, Procurement Director.</p>
+    </div>
+    <article class="brief reading-box">
+      <p><strong>Cash-flow brief · Project Helios · $240,000.</strong> Delivery starts on 6 April. Payroll and vendor costs of $78,000 fall in the first 30 days. A Net 60 full payment would leave a cash gap until June. A 40% upfront deposit covers the first sprint. Finance can accept Net 30 on the balance, provided that the deposit is received before kickoff.</p>
+    </article>
+    <div class="live-read">First reading · transcript closed. Listen for the cash gap, the deposit, and the condition.</div>
+    <div class="btn-row"><button type="button" class="btn btn-outline" onclick="revealTranscript('l03Transcript')">Show transcript after the first reading</button></div>
+    <article class="transcript reading-box" id="l03Transcript" hidden>
+      <p><strong>Marcus Adeyemi:</strong> Helena, our cash is tight this quarter. We need Net 60 on the full $240,000.</p>
+      <p><strong>Helena Duarte:</strong> I hear the cash-flow crunch. We can discuss timing, provided that an upfront deposit covers the first sprint.</p>
+      <p><strong>Marcus Adeyemi:</strong> A deposit of 40% is heavy for us. Could you start with 20%?</p>
+      <p><strong>Helena Duarte:</strong> We can start at 30%, as long as the balance moves to Net 30, not Net 60.</p>
+      <p><strong>Marcus Adeyemi:</strong> And if a milestone slips?</p>
+      <p><strong>Helena Duarte:</strong> We can split the payment by milestone on condition that each invoice is tied to a signed acceptance.</p>
+      <p><strong>Marcus Adeyemi:</strong> So 30% upfront, then Net 30 against milestones?</p>
+      <p><strong>Helena Duarte:</strong> Yes. I will lock the payment calendar in writing today.</p>
+    </article>
+    <div id="listenQuiz"></div>
+  </div>
+</section>
+
+
+<section class="module-panel" id="m5">
+  <div class="section-card">
+    <details class="teacher-note"><summary>Teacher Sequence · 05 Grammar</summary><div class="teacher-steps"><div><strong>1. Setup</strong> Una sola estructura: Conditionals with provided that / as long as / on condition that.</div><div><strong>2. Modeling</strong> Lee dos ejemplos de la tabla.</div><div><strong>3. Check</strong> Error Clinic sin marcar el error.</div><div><strong>4. Keys</strong> We can offer Net 30, provided that the deposit arrives this week. / We can split the fee, as long as the first milestone is funded. / We can extend to Net 45 on condition that 30% is paid upfront.</div></div></details>
+    <div class="section-header">
+      <div class="section-kicker">05 · GRAMMAR</div>
+      <h2 class="section-title">Conditionals with provided that, as long as, and on condition that</h2>
+      <p class="section-lead">Use these linkers to accept a client request only when a cash condition is met.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="grammar-table">
+        <thead><tr><th>Form</th><th>Example</th><th>Use</th></tr></thead>
+        <tbody><tr><td>provided that</td><td>We can offer Net 30, provided that the deposit arrives this week.</td><td>Set a clear commercial condition.</td></tr><tr><td>as long as</td><td>We can split the fee, as long as the first milestone is funded.</td><td>Keep flexibility inside a cash limit.</td></tr><tr><td>on condition that</td><td>We can extend to Net 45 on condition that 30% is paid upfront.</td><td>Name the trade in formal terms.</td></tr><tr><td>Limit</td><td>We cannot accept Net 60 in full, because that would open a cash-flow crunch.</td><td>Refuse a term that breaks cash, and offer a path.</td></tr></tbody>
+      </table>
+    </div>
+    <div class="activity-box">
+      <div class="activity-title">Error Clinic: Find &amp; Fix</div>
+      <p class="subtle">Each line has one problem. Rewrite the full corrected sentence. The error is not marked.</p>
+      <div id="grammarClinic"></div>
+      <button type="button" class="btn btn-teal" onclick="checkGrammarClinic()">Check corrections</button>
+      <div class="feedback" id="grammarClinicScore"></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="module-panel" id="m6">
+  <div class="section-card">
+    <details class="teacher-note"><summary>Teacher Sequence · 06 Speaking: Payment Terms Counter-Offer Builder</summary><div class="teacher-steps"><div><strong>1. Setup</strong> Tarjeta de términos: Upfront %, Net Days, Early-Pay Incentive / Milestone Trigger.</div><div><strong>2. Modeling</strong> El alumno ajusta los términos en vivo. Aparece el pushback del cliente.</div><div><strong>3. Check</strong> Negocia en voz alta. Un trato defendible protege caja y nombra una condición.</div><div><strong>4. Keys</strong> Un contraoferta defendible: 30% upfront, Net 30, milestone trigger. Net 60 con 0% upfront deja la caja demasiado expuesta.</div></div></details>
+    <div class="section-header">
+      <div class="section-kicker">06 · SPEAKING</div>
+      <h2 class="section-title">Payment Terms Counter-Offer Builder</h2>
+      <p class="section-lead">You are Helena Duarte. Adjust the live terms card, read Marcus Adeyemi's pushback, and negotiate aloud. Then lock a counter-offer.</p>
+    </div>
+    <div class="terms-board">
+      <div class="terms-grid">
+        <div>
+          <label class="field-label" for="upfrontPct">Upfront deposit %</label>
+          <select id="upfrontPct" onchange="refreshTerms()">
+            <option value="0">0%</option>
+            <option value="20">20%</option>
+            <option value="30" selected>30%</option>
+            <option value="40">40%</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="netDays">Net days</label>
+          <select id="netDays" onchange="refreshTerms()">
+            <option value="30">Net 30</option>
+            <option value="45">Net 45</option>
+            <option value="60">Net 60</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="earlyPay">Early-pay incentive</label>
+          <select id="earlyPay" onchange="refreshTerms()">
+            <option value="none">No incentive</option>
+            <option value="two">2% if paid in 10 days</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="milestone">Milestone trigger</label>
+          <select id="milestone" onchange="refreshTerms()">
+            <option value="off">Invoice on calendar date</option>
+            <option value="on">Invoice on signed acceptance</option>
+          </select>
+        </div>
+      </div>
+      <div class="meter" id="termsMeter">Cash exposure: medium · Client flexibility: medium</div>
+      <div class="client-push" id="clientPush">Marcus: "Net 60 on the full amount is the only calendar our CFO will sign."</div>
+      <label class="field-label" for="termsDefend">Negotiate your counter-offer aloud</label>
+      <textarea id="termsDefend" placeholder="Use provided that, as long as, or on condition that."></textarea>
+      <div class="btn-row"><button type="button" class="btn btn-teal" onclick="lockTerms()">Lock the counter-offer</button></div>
+      <div class="feedback" id="termsFb"></div>
+    </div>
+    <h3 style="margin-top:18px">Speaking Checklist</h3>
+    <div class="checklist">
+      <label><input type="checkbox"> I named the cash-flow impact of the client's first ask.</label>
+      <label><input type="checkbox"> I adjusted upfront %, Net days, and a milestone or early-pay lever.</label>
+      <label><input type="checkbox"> I answered the CFO pushback without a free Net 60.</label>
+      <label><input type="checkbox"> I used provided that, as long as, or on condition that.</label>
+    </div>
+  </div>
+</section>
+
+
+<section class="module-panel" id="m7">
+  <div class="section-card">
+    <details class="teacher-note"><summary>Teacher Sequence · 07 Exit Ticket</summary><div class="teacher-steps"><div><strong>1. Setup</strong> Cuadro en blanco. 2 o 3 líneas reales.</div><div><strong>2. Modeling</strong> Sin modelo para copiar.</div><div><strong>3. Check</strong> Busca provided that, as long as u on condition that, y un chunk de términos.</div><div><strong>4. Keys</strong> El CTA abre Explore para la redacción completa.</div></div></details>
+    <div class="section-header">
+      <div class="section-kicker">07 · EXIT TICKET</div>
+      <h2 class="section-title">Exit Ticket</h2>
+      <p class="section-lead">Write 2 to 3 lines you could say in this terms call. Accept one client need, and name the cash condition.</p>
+    </div>
+    <textarea id="exitTicketInput" placeholder="Write your 2–3 lines here..."></textarea>
+    <div id="candoBlock"></div>
+    <label for="practiseInput" class="subtle">One thing I want to practise</label>
+    <input type="text" id="practiseInput" placeholder="Write one skill you want to practise next.">
+    <div class="btn-row">
+      <button type="button" class="btn btn-teal" onclick="showView('explore')">Open Explore →</button>
+    </div>
+  </div>
+</section>
+
+    </div>
+
+    <div id="exploreView" hidden>
+<section class="section-card">
+  <div class="section-header">
+    <div class="section-kicker">EXPLORE · AUTONOMOUS CONSOLIDATION</div>
+    <h2 class="section-title">Payment Terms & Cash Flow Impact</h2>
+    <p class="section-lead">Recall the language, repair four lines, and write the agreed payment-terms summary.</p>
+  </div>
+  <button type="button" class="btn btn-outline no-print" onclick="window.print()">Print worksheet</button>
+</section>
+<section class="section-card">
+  <div class="section-kicker">EXPLORE · 01</div>
+  <h2 class="section-title">Choose the Exact Expression</h2>
+  <div id="exploreRecall"></div>
+  <button type="button" class="btn btn-teal" onclick="checkExploreRecall()">Check answers</button>
+  <div class="feedback" id="exploreRecallScore"></div>
+</section>
+<section class="section-card">
+  <div class="section-kicker">EXPLORE · 02</div>
+  <h2 class="section-title">Spot &amp; Fix</h2>
+  <p class="section-lead">Each sentence has one problem. Rewrite the full corrected sentence. The error is not marked.</p>
+  <div id="exploreClinic"></div>
+  <button type="button" class="btn btn-teal" onclick="checkExploreClinic()">Verify corrections</button>
+  <div class="feedback" id="exploreClinicScore"></div>
+</section>
+<section class="section-card">
+  <div class="section-kicker">EXPLORE · 03</div>
+  <h2 class="section-title">Agreed Payment Terms Summary</h2>
+  <p class="section-lead">Write the full summary. Name the upfront deposit, the Net days, the milestone dates, and the cash condition.</p>
+  <label class="field-label" for="exTo">To and subject</label><input type="text" id="exTo" data-explore><label class="field-label" for="exTerms">Terms you will confirm</label><textarea id="exTerms" data-explore></textarea><label class="field-label" for="exMail">Full payment-terms summary</label><textarea id="exMail" data-explore></textarea>
+  <div class="btn-row">
+    <button type="button" class="btn btn-teal" onclick="persistExplore(); document.getElementById('exploreSave').textContent='Draft saved.'">Save draft</button>
+    <button type="button" class="btn btn-outline no-print" onclick="window.print()">Print draft</button>
+    <span class="subtle" id="exploreSave"></span>
+  </div>
+</section>
+    </div>
+
+
+    <div id="portalView" hidden>
+<article class="section-card teacher-doc">
+  <div class="section-kicker">Portal docente · BE-04-L03</div>
+  <h2>Payment Terms & Cash Flow Impact</h2>
+  <p>Track 04 · Finance, Contracts &amp; Legal Friction · B1+ / B2+ · Sesión oral TBLT de 60 minutos.</p>
+  <button type="button" class="btn btn-outline no-print" onclick="window.print()">Imprimir portal</button>
+  <div class="callout-gold"><strong>Siglas:</strong> [P] previo · [N] nuevo hoy · [L] chunks · [F] prohibido hoy · A/B/C apoyos · L1 interferencia del español · E0–E3 escala · NO = no observado (NO ≠ E0).</div>
+  <h2>00 · Preparación rápida y matriz cerrada</h2>
+  <p>Esta sesión opera con <strong>lectura en vivo del docente</strong>. No hay archivos MP3, no hay botones de play, no hay reproductores y hay <strong>cero TTS del navegador</strong> (cero síntesis de voz automática). El docente lee vocabulario, ejemplos, chunks, contrastes de pronunciación y diálogos desde la sección 04. <strong>[N]:</strong> Conditionals with provided that / as long as / on condition that.<br><strong>[L]:</strong> Net 30 / Net 60 · Cash flow crunch · Upfront deposit · Payment schedule<br><strong>[F]:</strong> No modelado financiero complejo. Una sola estructura gramatical nueva.</p>
+  <p>Material: HTML abierto y widgets interactivos de warm-up y speaking. El input de hoy combina un brief de caja y un diálogo de negociación leído en vivo. El acceso docente es solo por PIN. No hay atajo de URL.</p>
+  <h2>01 · Plan de clase paso a paso (60 min reales)</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Módulo</th><th>Propósito, guion literal y clics</th><th>Apoyos A / B / C</th><th>Error L1 / Señal / No hacer</th></tr></thead>
+    <tbody><tr><td><strong>M01</strong><br>Warm-up<br>(7 min)</td><td>Cash-Flow Payment Split Configurator. Tres splits. El alumno ve exposición vs flexibilidad, elige y defiende.</td><td>A: lee los medidores. B: pide el riesgo de caja. C: defiende sin mirar.</td><td>No hay un único split. No abras aún provided that.</td></tr><tr><td><strong>M02</strong><br>Vocabulary<br>(8 min)</td><td>Lee colocaciones. Turn the card. Unscramble.</td><td>A: tarjeta abierta. B: primera palabra. C: oración propia.</td><td>L1: «cashflow crunch» como una sola palabra está bien en habla; en escritura pide cash-flow crunch.</td></tr><tr><td><strong>M03</strong><br>Chunks<br>(7 min)</td><td>4 bloques. Contraste tenso vs ejecutivo.</td><td>A: eco. B: chunk. C: úsalo en la contraoferta.</td><td>L1: «net thirty days» está bien; evita un no seco.</td></tr><tr><td><strong>M04</strong><br>Listening<br>(11 min)</td><td>Brief de caja + 8 turnos (Helena Duarte + Marcus Adeyemi). Claves 1-C, 2-A, 3-B.</td><td>A: segunda lectura. B: sin texto. C: resume depósito + Net days.</td><td>No muestres el transcript en la primera lectura.</td></tr><tr><td><strong>M05</strong><br>Grammar<br>(9 min)</td><td>provided that / as long as / on condition that. Error Clinic sin marcar el error.</td><td>A: tabla visible. B: cubre ejemplos. C: 2 oraciones nuevas.</td><td>L1: «provided the deposit arrives» sin that. No introduzcas modelado financiero complejo.</td></tr><tr><td><strong>M06</strong><br>Speaking<br>(13 min)</td><td>Payment Terms Counter-Offer Builder. Ajusta términos, responde el pushback, bloquea la contraoferta.</td><td>A: deja visibles chunks. B: solo la tarjeta. C: el CFO rechaza el 40%.</td><td>Señal: condición de caja + calendario. No aceptes Net 60 con 0% upfront.</td></tr><tr><td><strong>M07</strong><br>Exit Ticket<br>(5 min)</td><td>2–3 líneas. CTA a Explore: resumen de términos acordados.</td><td>A: recuerda provided that. B: pide un chunk. C: sin apoyo.</td><td>No ofrezcas un modelo para copiar.</td></tr></tbody>
+  </table></div>
+  <h2>02 · Board Plan y Stop List [F]</h2>
+  <div class="callout-gold"><strong>Board Plan:</strong> PROVIDED THAT · AS LONG AS · ON CONDITION THAT · upfront deposit · Net 30 / Net 60 · payment schedule.</div>
+  <div class="stop-box"><strong>NUNCA escribir ni evaluar hoy [F]:</strong> No modelado financiero complejo. Una sola estructura gramatical nueva.</div>
+  <h2>03 · Claves completas (Experience + Explore)</h2>
+  
+  <p><strong>Warm-up:</strong> Net 60 full = máxima exposición de caja. 40/40/20 = equilibrio defendible. 3 monthly installments = más flexibilidad al cliente y más riesgo de cobro. El alumno debe elegir y defender.</p>
+  <p><strong>Unscramble:</strong> protect operating cash flow · request an upfront deposit · offer a Net 30 schedule · split the payment by milestone · name a cash-flow crunch · lock the payment calendar.</p>
+  <p><strong>Listening:</strong> 1-C a cash gap until June · 2-A 30% upfront · 3-B Net 30 against milestones.</p>
+  <p><strong>Grammar clinic:</strong> We can offer Net 30, provided that the deposit arrives this week. / We can split the fee, as long as the first milestone is funded. / We can extend to Net 45 on condition that 30% is paid upfront.</p>
+  <p><strong>Explore clinic:</strong> We can offer Net 30, provided that the deposit arrives this week. / We can split the fee, as long as the first milestone is funded. / We can extend to Net 45 on condition that 30% is paid upfront. / We cannot accept Net 60 in full, because that would open a cash-flow crunch.</p>
+  <p><strong>Explore recall:</strong> protect operating cash flow · request an upfront deposit · Net 30 / Net 60 · lock the payment calendar.</p>
+
+  <h2>04 · Guion maestro de scripts completos (lectura en vivo)</h2>
+  
+  <p><strong>Conteo exacto cerrado:</strong> 6 palabras + 6 ejemplos + 4 chunks + 4 ejemplos de chunk + 2 contrastes de pronunciación + 1 brief de caja + 8 turnos de diálogo = 31 lecturas en vivo.</p>
+  <p><strong>M02 vocabulario (palabra / ejemplo):</strong><br>
+  1. protect operating cash flow. «A 40% upfront deposit will protect operating cash flow this quarter.»<br>
+  2. request an upfront deposit. «We will request an upfront deposit before the build starts.»<br>
+  3. offer a Net 30 schedule. «We can offer a Net 30 schedule after the deposit is received.»<br>
+  4. split the payment by milestone. «Let us split the payment by milestone: 40 / 40 / 20.»<br>
+  5. name a cash-flow crunch. «Procurement named a cash-flow crunch and asked for Net 60.»<br>
+  6. lock the payment calendar. «Once both sides agree, we will lock the payment calendar in writing.»</p>
+  <p><strong>M03 chunks (expresión / ejemplo):</strong><br>
+  1. Net 30 / Net 60. «Net 30 keeps our cash closer than Net 60.»<br>
+  2. Cash flow crunch. «A cash flow crunch on their side does not erase our delivery costs.»<br>
+  3. Upfront deposit. «The upfront deposit covers the first build sprint.»<br>
+  4. Payment schedule. «The payment schedule names three dates and three amounts.»</p>
+  <p><strong>M03 contraste de pronunciación (2 lecturas):</strong><br>
+  Tensa: «Pay everything now or we will not start. Your cash problem is not our problem.»<br>
+  Ejecutiva: «We can discuss Net 30, provided that an upfront deposit protects operating cash flow.»</p>
+  <p><strong>M04 brief de caja:</strong> Cash-flow brief · Project Helios · $240,000. Delivery starts on 6 April. Payroll and vendor costs of $78,000 fall in the first 30 days. A Net 60 full payment would leave a cash gap until June. A 40% upfront deposit covers the first sprint. Finance can accept Net 30 on the balance, provided that the deposit is received before kickoff.</p>
+  <p><strong>M04 diálogo (8 turnos · Helena Duarte, Finance Lead · Marcus Adeyemi, Procurement Director):</strong><br>
+  <strong>Marcus Adeyemi:</strong> Helena, our cash is tight this quarter. We need Net 60 on the full $240,000.<br>
+  <strong>Helena Duarte:</strong> I hear the cash-flow crunch. We can discuss timing, provided that an upfront deposit covers the first sprint.<br>
+  <strong>Marcus Adeyemi:</strong> A deposit of 40% is heavy for us. Could you start with 20%?<br>
+  <strong>Helena Duarte:</strong> We can start at 30%, as long as the balance moves to Net 30, not Net 60.<br>
+  <strong>Marcus Adeyemi:</strong> And if a milestone slips?<br>
+  <strong>Helena Duarte:</strong> We can split the payment by milestone on condition that each invoice is tied to a signed acceptance.<br>
+  <strong>Marcus Adeyemi:</strong> So 30% upfront, then Net 30 against milestones?<br>
+  <strong>Helena Duarte:</strong> Yes. I will lock the payment calendar in writing today.</p>
+
+  <h2>05 · Hoja imprimible de observación (Dimensiones · E0–E3 + NO · Apoyo A/B/C)</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Dimensión</th><th>E0</th><th>E1</th><th>E2</th><th>E3</th><th>NO</th><th>Apoyo A / B / C</th></tr></thead>
+    <tbody><tr><td>D1 Collocations de caja (6)</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>A &#9744; &nbsp; B &#9744; &nbsp; C &#9744;</td></tr><tr><td>D2 Chunks ejecutivos (4)</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>A &#9744; &nbsp; B &#9744; &nbsp; C &#9744;</td></tr><tr><td>D3 provided that / as long as / on condition that</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>A &#9744; &nbsp; B &#9744; &nbsp; C &#9744;</td></tr><tr><td>D4 Brief de caja + diálogo de términos</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>A &#9744; &nbsp; B &#9744; &nbsp; C &#9744;</td></tr><tr><td>D5 Payment Terms Counter-Offer Builder</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>A &#9744; &nbsp; B &#9744; &nbsp; C &#9744;</td></tr><tr><td>D6 Exit Ticket 2–3 líneas</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>A &#9744; &nbsp; B &#9744; &nbsp; C &#9744;</td></tr></tbody>
+  </table></div>
+  <p class="subtle">NO = no observado, distinto de E0. Marca el apoyo usado: A máximo visual, B medio, C sin apoyo.</p>
+</article>
+    </div>
+
+    <div class="module-actions" id="moduleActions">
+      <button type="button" class="btn btn-outline" id="prevBtn">← Previous</button>
+      <button type="button" class="btn btn-primary" id="nextBtn">Next →</button>
+    </div>
+  </main>
+  <footer class="studio-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="footer-logo-wrap"><img src="../../../assets/logo-white-lockup.webp" alt="Learning &amp; Development Studio" class="footer-logo-white"></span>
+        <span>Educate • Design • Grow · English Hub · Payment Terms & Cash Flow Impact (Executive Business)</span>
+      </div>
+      <div class="footer-links">
+        <button type="button" id="experienceLink">Experience</button>
+        <button type="button" id="exploreLink">Explore</button>
+        <button type="button" id="portalLink">Teacher's Portal &amp; Printable Version</button>
+      </div>
+    </div>
+  </footer>
+  <dialog class="dialog" id="studentDialog">
+    <form method="dialog">
+      <h2>Welcome</h2>
+      <p>What is your name?</p>
+      <label for="studentInput" class="subtle">Name</label>
+      <input id="studentInput" maxlength="40" autocomplete="name">
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" id="saveName">Continue</button>
+        <button class="btn btn-outline" value="cancel">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog class="dialog" id="teacherDialog">
+    <form method="dialog">
+      <h2>Teacher's Version</h2>
+      <p>Enter your authorized faculty PIN to continue.</p>
+      <label for="pinInput" class="subtle">Faculty PIN</label>
+      <input id="pinInput" type="password" inputmode="numeric" autocomplete="off" maxlength="12">
+      <div class="feedback" id="pinFeedback" role="status"></div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" id="unlockBtn">Open</button>
+        <button class="btn btn-outline" value="cancel">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+  <script>
+  const LESSON = {"store": "ld_be_u04_l03", "tabs": ["m1", "m2", "m3", "m4", "m5", "m6", "m7"], "vocab": [{"word": "protect operating cash flow", "pos": "verb phrase", "ipa": "/prəˈtekt ˈɒp.ər.eɪ.tɪŋ kæʃ fləʊ/", "example": "A 40% upfront deposit will protect operating cash flow this quarter.", "meaning": "To keep enough cash in the business to cover near-term costs."}, {"word": "request an upfront deposit", "pos": "verb phrase", "ipa": "/rɪˈkwest ən ˌʌpˈfrʌnt dɪˈpɒz.ɪt/", "example": "We will request an upfront deposit before the build starts.", "meaning": "To ask for part of the fee before delivery begins."}, {"word": "offer a Net 30 schedule", "pos": "verb phrase", "ipa": "/ˈɒf.ər ə net ˈθɜː.ti ˈʃed.juːl/", "example": "We can offer a Net 30 schedule after the deposit is received.", "meaning": "To allow payment 30 days after the invoice date."}, {"word": "split the payment by milestone", "pos": "verb phrase", "ipa": "/splɪt ðə ˈpeɪ.mənt baɪ ˈmaɪl.stəʊn/", "example": "Let us split the payment by milestone: 40 / 40 / 20.", "meaning": "To release money when named delivery points are complete."}, {"word": "name a cash-flow crunch", "pos": "verb phrase", "ipa": "/neɪm ə kæʃ fləʊ krʌntʃ/", "example": "Procurement named a cash-flow crunch and asked for Net 60.", "meaning": "To state clearly that cash is tight right now."}, {"word": "lock the payment calendar", "pos": "verb phrase", "ipa": "/lɒk ðə ˈpeɪ.mənt ˈkæl.ɪn.də/", "example": "Once both sides agree, we will lock the payment calendar in writing.", "meaning": "To confirm the dates and amounts that both teams will follow."}], "chunks": [{"word": "Net 30 / Net 60", "pos": "Terms", "ipa": "/net ˈθɜː.ti net ˈsɪk.sti/", "example": "Net 30 keeps our cash closer than Net 60.", "meaning": "Payment due 30 or 60 days after the invoice date."}, {"word": "Cash flow crunch", "pos": "Pressure", "ipa": "/kæʃ fləʊ krʌntʃ/", "example": "A cash flow crunch on their side does not erase our delivery costs.", "meaning": "A short period when cash is too tight."}, {"word": "Upfront deposit", "pos": "Protection", "ipa": "/ˌʌpˈfrʌnt dɪˈpɒz.ɪt/", "example": "The upfront deposit covers the first build sprint.", "meaning": "Money paid before work starts."}, {"word": "Payment schedule", "pos": "Plan", "ipa": "/ˈpeɪ.mənt ˈʃed.juːl/", "example": "The payment schedule names three dates and three amounts.", "meaning": "The agreed calendar of when money moves."}], "cando": ["I can compare payment splits by cash-flow exposure and client flexibility.", "I can negotiate upfront percentage, Net days, and a milestone trigger.", "I can use provided that, as long as, and on condition that in a terms discussion."]};
+const VALID_PINS = ['2064', '0410'];
+const STORE = LESSON.store;
+let teacher = false;
+let currentView = 'experience';
+let currentTab = 'm1';
+
+function persistStudentName(name) {
+  const clean = (name || '').trim();
+  try {
+    if (clean) localStorage.setItem('ld_student_name', clean);
+    else localStorage.removeItem('ld_student_name');
+    if (clean) localStorage.setItem('ld-english-hub.name', clean);
+    else localStorage.removeItem('ld-english-hub.name');
+    const raw = localStorage.getItem('ld-english-hub');
+    const data = raw ? JSON.parse(raw) : {};
+    if (clean) data.name = clean;
+    else delete data.name;
+    delete data.studentName;
+    localStorage.setItem('ld-english-hub', JSON.stringify(data));
+  } catch (_) {}
+  return clean;
+}
+function getStudentName() {
+  const params = new URLSearchParams(window.location.search);
+  const urlParam = (params.get('name') || '').trim();
+  if (urlParam) return persistStudentName(urlParam);
+  try {
+    const simpleName = (localStorage.getItem('ld_student_name') || '').trim();
+    if (simpleName) return simpleName;
+    const dotted = (localStorage.getItem('ld-english-hub.name') || '').trim();
+    if (dotted) return dotted;
+    const stored = localStorage.getItem('ld-english-hub');
+    if (stored) {
+      const parsed = JSON.parse(stored);
+      const hubName = ((parsed.name || parsed.studentName || '') + '').trim();
+      if (hubName) return hubName;
+    }
+  } catch (_) {}
+  return '';
+}
+function withParams(path) {
+  const next = new URL(path, window.location.href);
+  const name = getStudentName();
+  if (name) next.searchParams.set('name', name);
+  next.searchParams.delete('role');
+  if (new URLSearchParams(window.location.search).get('mode') === 'explore' || location.hash === '#explore') {
+    next.searchParams.set('mode', 'explore');
+  }
+  return path.split('?')[0].split('#')[0] + next.search + next.hash;
+}
+function syncNameUi() {
+  const name = getStudentName();
+  const btn = document.getElementById('studentBtn');
+  const mobile = window.matchMedia('(max-width: 720px)').matches;
+  btn.textContent = mobile ? (name || 'Guest') : ('Student · ' + (name || 'Guest'));
+  btn.title = name || 'Guest';
+  const teacherBtn = document.getElementById('teacherBtn');
+  if (teacherBtn && !teacher) teacherBtn.textContent = mobile ? 'Teacher ↗' : "Teacher's Version ↗";
+  if (teacherBtn && teacher) teacherBtn.textContent = mobile ? 'Teacher · On' : "Teacher's Version · On";
+  const back = document.querySelector('a.header-action');
+  if (back) back.textContent = mobile ? '← Back' : '← Back to Menu';
+  document.getElementById('studentInput').value = name;
+  document.querySelectorAll('[data-back]').forEach((a) => {
+    a.href = withParams(a.getAttribute('data-back'));
+  });
+  const url = new URL(window.location.href);
+  if (name) url.searchParams.set('name', name);
+  else url.searchParams.delete('name');
+  url.searchParams.delete('role');
+  history.replaceState({}, '', url.pathname.split('/').pop() + url.search + url.hash);
+}
+function openNameDialog() {
+  document.getElementById('studentDialog').showModal();
+  setTimeout(() => document.getElementById('studentInput').focus(), 40);
+}
+function saveStudentName() {
+  persistStudentName(document.getElementById('studentInput').value);
+  document.getElementById('studentDialog').close();
+  syncNameUi();
+}
+function setTeacherMode(on) {
+  teacher = !!on;
+  document.body.classList.toggle('teacher-on', teacher);
+  const btn = document.getElementById('teacherBtn');
+  btn.classList.toggle('active', teacher);
+  const mobile = window.matchMedia('(max-width: 720px)').matches;
+  btn.textContent = teacher ? (mobile ? 'Teacher · On' : "Teacher's Version · On") : (mobile ? 'Teacher ↗' : "Teacher's Version ↗");
+  document.getElementById('teacherBar').hidden = !teacher;
+}
+function openTeacherDialog() {
+  if (teacher) {
+    setTeacherMode(false);
+    if (currentView === 'portal') showView('experience');
+    return;
+  }
+  document.getElementById('pinFeedback').textContent = '';
+  document.getElementById('pinInput').value = '';
+  document.getElementById('teacherDialog').showModal();
+  setTimeout(() => document.getElementById('pinInput').focus(), 40);
+}
+function unlockTeacher() {
+  const val = (document.getElementById('pinInput').value || '').trim();
+  if (VALID_PINS.includes(val)) {
+    setTeacherMode(true);
+    document.getElementById('teacherDialog').close();
+    if (window.__pendingPortal) {
+      window.__pendingPortal = false;
+      showView('portal');
+    }
+  } else {
+    document.getElementById('pinFeedback').textContent = 'Incorrect PIN. Please try again.';
+  }
+}
+function renderFlipCards(items, gridId) {
+  const grid = document.getElementById(gridId);
+  grid.innerHTML = items.map((item, i) => `
+    <article class="vocab-card" id="${gridId}-card-${i}">
+      <div class="vocab-front">
+        <div class="word-row">
+          <div>
+            <div class="word">${item.word}</div>
+            <div class="pron font-mono">${item.ipa}</div>
+          </div>
+          <span class="type">${item.pos}</span>
+        </div>
+        <p class="example">"${item.example}"</p>
+        <p class="subtle">Your teacher will read the expression and the example.</p>
+        <div class="btn-row">
+          <button type="button" class="btn btn-outline" aria-pressed="false" onclick="turnCard('${gridId}', ${i}, this)">Turn the card</button>
+        </div>
+      </div>
+      <div class="vocab-back">
+        <div class="back-word">${item.word}</div>
+        <div class="back-meaning">${item.meaning}</div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-outline" aria-pressed="true" onclick="turnCard('${gridId}', ${i}, this)">Turn the card</button>
+        </div>
+      </div>
+    </article>
+  `).join('');
+}
+function turnCard(gridId, i, btn) {
+  const card = document.getElementById(gridId + '-card-' + i);
+  const flipped = card.classList.toggle('flipped');
+  card.querySelectorAll('button[aria-pressed]').forEach((b) => b.setAttribute('aria-pressed', flipped ? 'true' : 'false'));
+}
+function scrollActiveTab() {
+  const nav = document.getElementById('moduleNav');
+  const active = nav.querySelector('.module-tab.active');
+  if (active) active.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+}
+function goTab(id) {
+  currentTab = id;
+  document.querySelectorAll('.module-panel').forEach((p) => p.classList.toggle('active', p.id === id));
+  document.querySelectorAll('.module-tab').forEach((t) => {
+    const on = t.dataset.tab === id;
+    t.classList.toggle('active', on);
+    t.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  const order = LESSON.tabs;
+  const idx = order.indexOf(id);
+  document.getElementById('prevBtn').disabled = idx <= 0;
+  document.getElementById('nextBtn').textContent = idx === order.length - 1 ? 'Open Explore →' : 'Next →';
+  scrollActiveTab();
+  window.scrollTo(0, 0);
+}
+function goPrev() {
+  const idx = LESSON.tabs.indexOf(currentTab);
+  if (idx > 0) goTab(LESSON.tabs[idx - 1]);
+}
+function goNext() {
+  const idx = LESSON.tabs.indexOf(currentTab);
+  if (idx === LESSON.tabs.length - 1) showView('explore');
+  else goTab(LESSON.tabs[idx + 1]);
+}
+function showView(view) {
+  if (view === 'portal' && !teacher) {
+    window.__pendingPortal = true;
+    openTeacherDialog();
+    return;
+  }
+  currentView = view;
+  document.getElementById('experienceView').hidden = view !== 'experience';
+  document.getElementById('exploreView').hidden = view !== 'explore';
+  document.getElementById('portalView').hidden = view !== 'portal';
+  document.getElementById('moduleNav').hidden = view !== 'experience';
+  document.getElementById('moduleActions').hidden = view !== 'experience';
+  const url = new URL(window.location.href);
+  if (view === 'explore') {
+    url.hash = 'explore';
+    url.searchParams.set('mode', 'explore');
+  } else if (view === 'portal') {
+    url.hash = 'portal';
+    url.searchParams.delete('mode');
+  } else {
+    url.hash = '';
+    url.searchParams.delete('mode');
+  }
+  const name = getStudentName();
+  if (name) url.searchParams.set('name', name);
+  history.replaceState({}, '', url.pathname.split('/').pop() + url.search + url.hash);
+  window.scrollTo(0, 0);
+}
+function normalizeAnswer(value) {
+  return (value || '')
+    .toLowerCase()
+    .replace(/[’‘]/g, "'")
+    .replace(/\bi'm\b/g, 'i am')
+    .replace(/\bi'd\b/g, 'i would')
+    .replace(/\bi've\b/g, 'i have')
+    .replace(/\bi'll\b/g, 'i will')
+    .replace(/\bwe're\b/g, 'we are')
+    .replace(/\bwe've\b/g, 'we have')
+    .replace(/\bwe'll\b/g, 'we will')
+    .replace(/\bthey're\b/g, 'they are')
+    .replace(/\bthat's\b/g, 'that is')
+    .replace(/\bit's\b/g, 'it is')
+    .replace(/\bdon't\b/g, 'do not')
+    .replace(/\bcan't\b/g, 'cannot')
+    .replace(/\bwon't\b/g, 'will not')
+    .replace(/\bunless\b/g, 'unless')
+    .replace(/[^a-z0-9'\s]/g, ' ')
+    .replace(/'/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+function matchesExpected(input, answers) {
+  const got = normalizeAnswer(input);
+  return (answers || []).some((item) => got === normalizeAnswer(item));
+}
+function saveStore(key, value) {
+  try { localStorage.setItem(STORE + '_' + key, JSON.stringify(value)); } catch (_) {}
+}
+function loadStore(key, fallback) {
+  try {
+    const raw = localStorage.getItem(STORE + '_' + key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch (_) { return fallback; }
+}
+function persistExit() {
+  const payload = {
+    text: document.getElementById('exitTicketInput').value,
+    practise: document.getElementById('practiseInput').value,
+    rates: LESSON.cando.map((_, i) => {
+      const picked = document.querySelector('input[name="rate' + i + '"]:checked');
+      return picked ? picked.value : '';
+    })
+  };
+  saveStore('exit', payload);
+}
+function restoreExit() {
+  const saved = loadStore('exit', null);
+  if (!saved) return;
+  if (saved.text) document.getElementById('exitTicketInput').value = saved.text;
+  if (saved.practise) document.getElementById('practiseInput').value = saved.practise;
+  (saved.rates || []).forEach((val, i) => {
+    if (!val) return;
+    const el = document.querySelector('input[name="rate' + i + '"][value="' + val + '"]');
+    if (el) el.checked = true;
+  });
+}
+function persistExplore() {
+  const payload = {};
+  document.querySelectorAll('[data-explore]').forEach((el) => { payload[el.id] = el.value; });
+  saveStore('explore', payload);
+}
+function restoreExplore() {
+  const saved = loadStore('explore', {});
+  Object.keys(saved || {}).forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.value = saved[id];
+  });
+}
+function renderCando() {
+  document.getElementById('candoBlock').innerHTML = LESSON.cando.map((text, i) => `
+    <fieldset class="rate-set"><legend>${text}</legend><div class="rate-row">
+      <label><input type="radio" name="rate${i}" value="own"> On my own</label>
+      <label><input type="radio" name="rate${i}" value="help"> With help</label>
+      <label><input type="radio" name="rate${i}" value="practice"> I need practice</label>
+    </div></fieldset>`).join('');
+}
+function bindChrome() {
+  document.getElementById('studentBtn').onclick = openNameDialog;
+  document.getElementById('saveName').onclick = saveStudentName;
+  document.getElementById('teacherBtn').onclick = openTeacherDialog;
+  document.getElementById('unlockBtn').onclick = unlockTeacher;
+  document.getElementById('pinInput').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { e.preventDefault(); unlockTeacher(); }
+  });
+  document.getElementById('prevBtn').onclick = goPrev;
+  document.getElementById('nextBtn').onclick = goNext;
+  document.getElementById('experienceLink').onclick = () => showView('experience');
+  document.getElementById('exploreLink').onclick = () => showView('explore');
+  document.getElementById('portalLink').onclick = () => showView('portal');
+  document.getElementById('portalQuick').onclick = () => showView('portal');
+  window.addEventListener('resize', syncNameUi);
+  document.querySelectorAll('.module-tab').forEach((tab) => {
+    tab.addEventListener('click', () => goTab(tab.dataset.tab));
+  });
+  ['exitTicketInput', 'practiseInput'].forEach((id) => {
+    document.getElementById(id).addEventListener('input', persistExit);
+  });
+  document.addEventListener('change', (e) => {
+    if (e.target && e.target.name && e.target.name.indexOf('rate') === 0) persistExit();
+  });
+  document.querySelectorAll('[data-explore]').forEach((el) => el.addEventListener('input', persistExplore));
+}
+function bootLesson() {
+  renderFlipCards(LESSON.vocab, 'vocabGrid');
+  renderFlipCards(LESSON.chunks, 'chunksGrid');
+  renderCando();
+  if (typeof initLesson === 'function') initLesson();
+  restoreExit();
+  restoreExplore();
+  bindChrome();
+  syncNameUi();
+  goTab('m1');
+  const params = new URLSearchParams(location.search);
+  if (location.hash === '#explore' || params.get('mode') === 'explore') showView('explore');
+  else if (location.hash === '#portal') showView('portal');
+}
+function pickWarm(btn, fbId, msg) {
+  btn.parentElement.querySelectorAll('.react-btn').forEach((b) => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  document.getElementById(fbId).textContent = msg;
+}
+function renderUnscramble(listId, data) {
+  document.getElementById(listId).innerHTML = data.map((item, i) => `
+    <div class="unscramble-row">
+      <div class="token-bank">${item.tiles.map((t) => `<button type="button" class="choice-btn" onclick="addTile('${listId}', ${i}, '${t}', this)">${t}</button>`).join('')}</div>
+      <input type="text" id="${listId}-un${i}" readonly placeholder="Build the collocation">
+      <div class="btn-row">
+        <button type="button" class="btn btn-outline" onclick="resetTiles('${listId}', ${i})">Reset</button>
+        <button type="button" class="btn btn-teal" onclick="checkTile('${listId}', ${i}, dataUnscramble)">Check</button>
+      </div>
+      <div class="feedback" id="${listId}-fb${i}"></div>
+    </div>`).join('');
+}
+function addTile(listId, i, tile, btn) {
+  const input = document.getElementById(listId + '-un' + i);
+  input.value = (input.value ? input.value + ' ' : '') + tile;
+  btn.disabled = true;
+}
+function resetTiles(listId, i) {
+  document.getElementById(listId + '-un' + i).value = '';
+  document.querySelectorAll('#' + listId + ' .unscramble-row')[i].querySelectorAll('.choice-btn').forEach((b) => { b.disabled = false; });
+}
+function checkTile(listId, i, data) {
+  const ok = normalizeAnswer(document.getElementById(listId + '-un' + i).value) === normalizeAnswer(data[i].ans);
+  const fb = document.getElementById(listId + '-fb' + i);
+  fb.className = 'feedback ' + (ok ? 'ok' : 'bad');
+  fb.textContent = ok ? 'Correct. Now say one workplace sentence.' : 'Rebuild the collocation and try again.';
+}
+function renderQuiz(elId, data, handler) {
+  document.getElementById(elId).innerHTML = data.map((item, qi) => `
+    <div class="quiz-row"><div>${item.q}</div><div class="btn-row">${item.opts.map((opt, oi) => `<button type="button" class="choice-btn" onclick="${handler}(${qi}, ${oi}, this)">${opt}</button>`).join('')}</div><div class="feedback" id="${elId}${qi}"></div></div>`).join('');
+}
+function answerQuiz(data, elId, qi, oi, btn) {
+  const row = btn.parentElement;
+  row.querySelectorAll('.choice-btn').forEach((b) => b.classList.remove('is-correct', 'is-wrong'));
+  const ok = oi === data[qi].ans;
+  btn.classList.add(ok ? 'is-correct' : 'is-wrong');
+  document.getElementById(elId + qi).textContent = ok ? 'Correct.' : 'Review the input and try another option.';
+}
+function renderClinic(elId, data, prefix) {
+  document.getElementById(elId).innerHTML = data.map((item, i) => `
+    <div class="clinic-row"><p>${item.bad}</p><input type="text" id="${prefix}${i}" ${prefix.indexOf('e')===0?'data-explore':''} placeholder="Rewrite the full sentence"><div class="feedback" id="${prefix}Fb${i}"></div></div>`).join('');
+}
+function checkClinic(data, prefix, scoreId) {
+  let ok = 0;
+  data.forEach((item, i) => {
+    const good = matchesExpected(document.getElementById(prefix + i).value, item.answers);
+    const fb = document.getElementById(prefix + 'Fb' + i);
+    fb.className = 'feedback ' + (good ? 'ok' : 'bad');
+    fb.textContent = good ? 'Accurate fix.' : 'Rewrite the full sentence and try again.';
+    if (good) ok++;
+  });
+  document.getElementById(scoreId).textContent = ok + ' / ' + data.length + ' corrected';
+  if (prefix.indexOf('e') === 0) persistExplore();
+}
+function renderSelects(elId, data) {
+  document.getElementById(elId).innerHTML = data.map((item, i) => `
+    <div class="quiz-row"><p>${item.s}</p><select id="er${i}" data-explore><option value="">Choose...</option>${item.opts.map((o) => `<option value="${o}">${o}</option>`).join('')}</select><div class="feedback" id="erFb${i}"></div></div>`).join('');
+}
+function checkSelects(data, scoreId) {
+  let ok = 0;
+  data.forEach((item, i) => {
+    const good = document.getElementById('er' + i).value === item.ans;
+    document.getElementById('erFb' + i).className = 'feedback ' + (good ? 'ok' : 'bad');
+    document.getElementById('erFb' + i).textContent = good ? 'Correct.' : 'Check the context and try again.';
+    if (good) ok++;
+  });
+  document.getElementById(scoreId).textContent = ok + ' / ' + data.length + ' correct';
+  persistExplore();
+}
+function revealTranscript(id) {
+  const box = document.getElementById(id);
+  box.hidden = !box.hidden;
+}
+
+const SPLITS = [
+  {id:'net60', title:'Net 60 full', cash:'High cash exposure · $240,000 outstanding for 60 days', flex:'High client flexibility', width:'88%', note:'This split is easy for the client and hard on operating cash.'},
+  {id:'mile', title:'40 / 40 / 20 milestone split', cash:'Medium cash exposure · deposit covers the first sprint', flex:'Medium client flexibility', width:'48%', note:'This split funds delivery and still gives the client two later dates.'},
+  {id:'month', title:'3 monthly installments', cash:'Medium-high cash exposure · first cash arrives after 30 days', flex:'High client flexibility', width:'64%', note:'This split is simple to administer and slower to refill cash.'}
+];
+let splitPick = '';
+function renderSplits(){
+  document.getElementById('splitGrid').innerHTML = SPLITS.map((s)=>`
+    <button type="button" class="split-card" id="split-${s.id}" onclick="chooseSplit('${s.id}')">
+      <div class="prompt-num">${s.title}</div>
+      <p>${s.cash}</p>
+      <p class="subtle">${s.flex}</p>
+    </button>`).join('');
+}
+function chooseSplit(id){
+  splitPick = id;
+  document.querySelectorAll('.split-card').forEach((c)=>c.classList.remove('picked'));
+  document.getElementById('split-'+id).classList.add('picked');
+  const s = SPLITS.find((x)=>x.id===id);
+  document.getElementById('splitMeter').textContent = s.cash + ' · ' + s.flex;
+  document.getElementById('splitFill').style.width = s.width;
+  document.getElementById('splitFb').className = 'feedback ok';
+  document.getElementById('splitFb').textContent = s.note + ' Defend this choice aloud.';
+}
+function lockSplit(){
+  const fb = document.getElementById('splitFb');
+  if(!splitPick){ fb.className='feedback bad'; fb.textContent='Choose one payment split before you lock it.'; return; }
+  fb.className='feedback ok';
+  fb.textContent = 'Split locked. Defend why this calendar protects cash and still works for the client.';
+}
+function refreshTerms(){
+  const up = Number(document.getElementById('upfrontPct').value);
+  const net = Number(document.getElementById('netDays').value);
+  const early = document.getElementById('earlyPay').value;
+  const mile = document.getElementById('milestone').value;
+  let cash = 'medium';
+  if(up <= 20 && net >= 60) cash = 'high';
+  if(up >= 30 && net <= 30) cash = 'lower';
+  let flex = 'medium';
+  if(net >= 60 || up <= 20) flex = 'high';
+  if(up >= 40 && net <= 30) flex = 'lower';
+  document.getElementById('termsMeter').textContent = 'Cash exposure: ' + cash + ' · Client flexibility: ' + flex + (early==='two' ? ' · 2% early-pay lever on' : '') + (mile==='on' ? ' · milestone trigger on' : '');
+  const push = document.getElementById('clientPush');
+  if(up >= 40) push.textContent = 'Marcus: "40% upfront will not clear our CFO. Can you start closer to 20%?"';
+  else if(net <= 30) push.textContent = 'Marcus: "Net 30 is tight. Our cash-flow crunch needs more days, or a smaller deposit."';
+  else push.textContent = 'Marcus: "Net 60 on the full amount is the only calendar our CFO will sign."';
+}
+function lockTerms(){
+  const up = Number(document.getElementById('upfrontPct').value);
+  const net = Number(document.getElementById('netDays').value);
+  const fb = document.getElementById('termsFb');
+  if(up === 0 && net === 60){
+    fb.className='feedback bad';
+    fb.textContent = 'Net 60 with no deposit leaves operating cash too exposed. Adjust the card and negotiate again.';
+    return;
+  }
+  fb.className='feedback ok';
+  fb.textContent = 'Counter-offer locked. Say the upfront %, the Net days, and the condition that protects cash.';
+}
+const dataUnscramble = [
+  { tiles:['flow','cash','operating','protect'], ans:'protect operating cash flow' },
+  { tiles:['deposit','upfront','an','request'], ans:'request an upfront deposit' },
+  { tiles:['schedule','30','Net','a','offer'], ans:'offer a Net 30 schedule' },
+  { tiles:['milestone','by','payment','the','split'], ans:'split the payment by milestone' },
+  { tiles:['crunch','cash-flow','a','name'], ans:'name a cash-flow crunch' },
+  { tiles:['calendar','payment','the','lock'], ans:'lock the payment calendar' }
+];
+const LISTEN_QS = [
+  { q:'1. What would a Net 60 full payment do to cash?', opts:['It would clear the invoice on day 10.','It would remove all vendor costs.','It would leave a cash gap until June.'], ans:2 },
+  { q:'2. What upfront deposit does Helena accept as a start?', opts:['30%','40%','0%'], ans:0 },
+  { q:'3. What balance term does Helena pair with that deposit?', opts:['Net 60 on the full amount','Net 30 against milestones','Three silent discounts'], ans:1 }
+];
+const GRAMMAR_CLINIC = [
+  { bad:'We can offer Net 30, provided the deposit arrives this week.', answers:['We can offer Net 30, provided that the deposit arrives this week.'] },
+  { bad:'We can split the fee, as long the first milestone is funded.', answers:['We can split the fee, as long as the first milestone is funded.'] },
+  { bad:'We can extend to Net 45 on condition 30% is paid upfront.', answers:['We can extend to Net 45 on condition that 30% is paid upfront.'] }
+];
+const EXPLORE_RECALL = [
+  { s:'A 40% upfront deposit will ____ this quarter.', ans:'protect operating cash flow', opts:['protect operating cash flow','name a cash-flow crunch','offer a Net 30 schedule'] },
+  { s:'We will ____ before the build starts.', ans:'request an upfront deposit', opts:['request an upfront deposit','lock the payment calendar','split the payment by milestone'] },
+  { s:'We can offer ____ after the deposit is received.', ans:'a Net 30 schedule', opts:['a Net 30 schedule','a cash flow crunch','an upfront deposit'] },
+  { s:'Once both sides agree, we will ____ in writing.', ans:'lock the payment calendar', opts:['lock the payment calendar','protect operating cash flow','name a cash-flow crunch'] }
+];
+const EXPLORE_CLINIC = [
+  { bad:'We can offer Net 30, provided the deposit arrives this week.', answers:['We can offer Net 30, provided that the deposit arrives this week.'] },
+  { bad:'We can split the fee, as long the first milestone is funded.', answers:['We can split the fee, as long as the first milestone is funded.'] },
+  { bad:'We can extend to Net 45 on condition 30% is paid upfront.', answers:['We can extend to Net 45 on condition that 30% is paid upfront.'] },
+  { bad:'We cannot accept Net 60 in full, because that would open a cash flow crunch with no deposit.', answers:['We cannot accept Net 60 in full, because that would open a cash-flow crunch.','We cannot accept Net 60 in full, because that would open a cash flow crunch.'] }
+];
+function initLesson(){
+  renderSplits();
+  refreshTerms();
+  renderUnscramble('unscrambleList', dataUnscramble);
+  renderQuiz('listenQuiz', LISTEN_QS, 'answerListen');
+  renderClinic('grammarClinic', GRAMMAR_CLINIC, 'gc');
+  renderSelects('exploreRecall', EXPLORE_RECALL);
+  renderClinic('exploreClinic', EXPLORE_CLINIC, 'ec');
+}
+function checkGrammarClinic(){ checkClinic(GRAMMAR_CLINIC, 'gc', 'grammarClinicScore'); }
+function checkExploreClinic(){ checkClinic(EXPLORE_CLINIC, 'ec', 'exploreClinicScore'); }
+function checkExploreRecall(){ checkSelects(EXPLORE_RECALL, 'exploreRecallScore'); }
+function answerListen(qi, oi, btn){ answerQuiz(LISTEN_QS, 'listenQuiz', qi, oi, btn); }
+
+bootLesson();
+  </script>
+</body>
+</html>
