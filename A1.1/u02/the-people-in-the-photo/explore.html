@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore &middot; Where Are You Really From? — Part 2 | A1.1-U02-L01</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="../../../assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-950: #071527; --navy-900: #001F54; --navy-800: #0B2545; --navy-700: #133E68;
+      --teal-800: #0F766E; --teal-700: #007A87; --teal-50: #F0FDFA;
+      --gold-600: #B57C00; --gold-500: #D4A843; --gold-400: #E5A922; --gold-100: #FEF8EB; --gold-border: rgba(212, 168, 67, 0.35);
+      --white: #FFFFFF; --slate-50: #F8FAFC; --slate-100: #F1F5F9; --slate-200: #E2E8F0; --slate-300: #CBD5E1; --slate-500: #64748B; --slate-600: #475569; --slate-800: #1E293B; --slate-900: #0A192F;
+      --danger-600: #DC2626; --danger-50: #FEF2F2;
+      --radius-sm: 8px; --radius-md: 12px; --radius-lg: 18px; --radius-full: 9999px;
+      --shadow-sm: 0 2px 6px rgba(10, 25, 47, 0.05); --shadow-md: 0 10px 26px rgba(10, 25, 47, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: var(--slate-50); color: var(--slate-900); line-height: 1.55; overflow-x: hidden; }
+    .font-mono { font-family: 'IBM Plex Mono', monospace; }
+    .svg-ico { width: 16px; height: 16px; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; fill: none; flex-shrink: 0; display: inline-block; vertical-align: middle; }
+
+    .site-header { background: rgba(7, 21, 39, 0.96); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(212, 168, 67, 0.25); position: sticky; top: 0; z-index: 100; }
+    .header-inner { max-width: 1120px; margin: 0 auto; padding: 0 24px; height: 70px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .brand-lockup { display: inline-flex; align-items: center; gap: 14px; text-decoration: none; color: var(--white); }
+    .brand-logo-wrap { display: inline-flex; align-items: center; height: 46px; overflow: hidden; }
+    .brand-logo-white { height: 84px; width: auto; object-fit: contain; margin: -19px 0; display: block; }
+    .brand-divider { width: 1px; height: 22px; background: rgba(255, 255, 255, 0.2); }
+    .brand-course-label { font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; color: var(--slate-200); letter-spacing: 0.04em; }
+    .header-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .student-badge { font-size: 12.5px; color: var(--slate-200); font-weight: 600; }
+    .teacher-toggle-btn { background: transparent; color: var(--gold-400); border: 1px solid rgba(212, 168, 67, 0.45); border-radius: var(--radius-full); padding: 6px 13px; font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .teacher-toggle-btn.is-active { background: var(--gold-500); color: var(--navy-950); border-color: var(--gold-500); }
+    .back-link { color: var(--slate-200); text-decoration: none; font-size: 12.5px; font-weight: 600; }
+
+    .page-shell { max-width: 1020px; margin: 0 auto; padding: 26px 24px 64px; }
+    .hero-banner {
+      border-radius: var(--radius-lg); padding: 34px 38px; margin-bottom: 22px; color: var(--white);
+      background: linear-gradient(125deg, #071527 0%, #0B2545 55%, #0F766E 100%);
+      border: 1px solid rgba(20, 184, 166, 0.28); box-shadow: var(--shadow-md);
+      display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px;
+    }
+    .hero-title { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; line-height: 1.15; margin-bottom: 6px; }
+    .hero-title span { color: var(--gold-400); }
+    .hero-sub { font-size: 0.96rem; color: var(--slate-200); }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; font-family: inherit; font-size: 0.84rem; font-weight: 700; padding: 9px 16px; border-radius: var(--radius-sm); border: 1px solid transparent; cursor: pointer; text-decoration: none; }
+    .btn-primary { background: var(--navy-900); color: var(--white); }
+    .btn-gold { background: var(--gold-500); color: var(--navy-950); }
+    .btn-outline { background: var(--white); color: var(--navy-900); border-color: var(--slate-300); }
+
+    .lab-card { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-lg); padding: 26px; margin-bottom: 18px; box-shadow: var(--shadow-sm); break-inside: avoid; }
+    .lab-kicker { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; color: var(--teal-700); margin-bottom: 4px; letter-spacing: 0.06em; }
+    .lab-title { font-size: 1.2rem; font-weight: 800; color: var(--navy-900); margin-bottom: 14px; }
+    .item-row { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 12px 14px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 9px; }
+    .item-prompt { font-size: 0.94rem; font-weight: 600; color: var(--navy-900); }
+    .opts-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .choice-chip { background: var(--white); border: 1px solid var(--slate-300); border-radius: var(--radius-full); padding: 6px 13px; font-family: inherit; font-size: 0.83rem; font-weight: 600; color: var(--slate-800); cursor: pointer; }
+    .choice-chip.selected { background: var(--navy-900); color: var(--white); border-color: var(--navy-900); }
+    .blank-input { width: 140px; padding: 6px 10px; border: 1px solid var(--slate-300); border-radius: var(--radius-sm); font-family: inherit; font-size: 0.88rem; }
+    .status-pill { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: var(--radius-full); flex-shrink: 0; }
+    .status-ok { background: var(--teal-50); color: var(--teal-800); border: 1px solid rgba(15, 118, 110, 0.3); }
+    .status-err { background: var(--danger-50); color: var(--danger-600); border: 1px solid rgba(220, 38, 38, 0.3); }
+
+    .mini-guide { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-bottom: 16px; }
+    .guide-pill { background: var(--teal-50); border: 1px solid rgba(15, 118, 110, 0.25); border-radius: var(--radius-md); padding: 10px 14px; font-size: 0.86rem; color: var(--navy-900); }
+    .guide-pill strong { display: block; font-family: 'IBM Plex Mono', monospace; font-size: 0.74rem; color: var(--teal-800); text-transform: uppercase; margin-bottom: 2px; }
+
+    /* Answer key box: hidden by default AND always hidden on print */
+    .teacher-key-box { display: none; margin-top: 14px; padding: 12px 14px; background: var(--gold-100); border: 1px solid var(--gold-border); border-radius: var(--radius-md); font-size: 0.83rem; color: var(--slate-800); }
+    body.teacher-mode .teacher-key-box { display: block; }
+
+    .site-footer { margin-top: 32px; background: var(--navy-950); color: var(--slate-200); border-top: 1px solid rgba(212, 168, 67, 0.25); padding: 22px 24px; }
+    .footer-inner { max-width: 1020px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 0.8rem; }
+    .footer-portal-btn { background: transparent; border: 1px solid rgba(212, 168, 67, 0.45); color: var(--gold-400); padding: 6px 13px; border-radius: var(--radius-full); font-family: inherit; font-size: 0.77rem; font-weight: 700; cursor: pointer; }
+
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(7, 21, 39, 0.7); z-index: 200; align-items: center; justify-content: center; padding: 20px; }
+    .modal-backdrop.is-open { display: flex; }
+    .modal-card { background: var(--white); border-radius: var(--radius-lg); padding: 26px; width: 100%; max-width: 390px; border: 1px solid var(--slate-200); }
+    .modal-error { color: var(--danger-600); font-size: 0.82rem; font-weight: 600; min-height: 18px; margin-top: 6px; }
+    .text-input { width: 100%; padding: 9px 11px; border: 1px solid var(--slate-300); border-radius: var(--radius-sm); font-family: inherit; }
+
+    @media print {
+      .site-header, .site-footer, .no-print, .teacher-key-box, body.teacher-mode .teacher-key-box { display: none !important; }
+      body { background: #FFFFFF !important; }
+      .page-shell { max-width: 100%; padding: 0; }
+      .hero-banner { background: #FFFFFF !important; color: #001F54 !important; border: 1px solid #CBD5E1 !important; box-shadow: none !important; padding: 18px !important; }
+      .hero-title span, .hero-sub { color: #001F54 !important; }
+      .lab-card { box-shadow: none !important; border: 1px solid #CBD5E1 !important; page-break-inside: avoid; }
+    }
+    @media (max-width: 600px) {
+      .header-inner { padding: 8px 14px; height: auto; flex-wrap: wrap; }
+      .hero-banner { padding: 24px 20px; }
+      .lab-card { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../../../a1-1_workspace.html" class="brand-lockup">
+        <span class="brand-logo-wrap"><img src="../../../assets/logo-white-lockup.webp" onerror="this.onerror=null;this.src='https://learning-development-studio.github.io/english-hub/assets/logo-white-lockup.webp';" alt="Learning &amp; Development Studio" class="brand-logo-white"></span>
+        <span class="brand-divider"></span>
+        <span class="brand-course-label">A1.1 &middot; U02 &middot; L01 &middot; Explore</span>
+      </a>
+      <div class="header-actions">
+        <span class="student-badge" id="studentBadge">Student</span>
+        <button type="button" class="teacher-toggle-btn" id="teacherToggleBtn" onclick="openTeacherModal()">Teacher's Version &#8599;</button>
+        <a href="./index.html" class="back-link" id="backLessonLink">&larr; Back to Lesson</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="hero-banner">
+      <div>
+        <h1 class="hero-title">Where Are You Really From? — <span>Part 2</span></h1>
+        <p class="hero-sub">Explore &middot; Parts 01&ndash;04</p>
+      </div>
+      <button type="button" class="btn btn-gold no-print" onclick="window.print()">Print Worksheet</button>
+    </section>
+
+    <!-- PART 01 -->
+    <section class="lab-card">
+      <div class="lab-kicker">Part 01</div>
+      <h2 class="lab-title">is &middot; isn't &middot; are &middot; aren't</h2>
+      <div id="part01"></div>
+      <div class="teacher-key-box"><strong>Clave Part 01 (invisible en impresi&oacute;n):</strong> 1. <code>isn't</code> &middot; 2. <code>is</code> &middot; 3. <code>are</code> &middot; 4. <code>aren't</code> &middot; 5. <code>aren't</code></div>
+    </section>
+
+    <!-- PART 02 -->
+    <section class="lab-card">
+      <div class="lab-kicker">Part 02</div>
+      <h2 class="lab-title">Yes / No &amp; Wh- Questions</h2>
+      <div id="part02"></div>
+      <div class="teacher-key-box"><strong>Clave Part 02 (invisible en impresi&oacute;n):</strong> 1. (a) Who is she? &middot; 2. (b) Is he from Canada? &middot; 3. (c) Where are they? &middot; 4. (a) How old is he? &middot; 5. (b) Are we friends?</div>
+    </section>
+
+    <!-- PART 03 -->
+    <section class="lab-card">
+      <div class="lab-kicker">Part 03</div>
+      <h2 class="lab-title">One vs Two+</h2>
+      <div id="part03"></div>
+      <div class="teacher-key-box"><strong>Clave Part 03 (invisible en impresi&oacute;n):</strong> 1. <code>a friend</code> &middot; 2. <code>parents</code> &middot; 3. <code>a teacher</code> &middot; 4. <code>students</code> &middot; 5. <code>brothers</code> &middot; 6. <code>a sister</code></div>
+    </section>
+
+    <!-- PART 04 -->
+    <section class="lab-card">
+      <div class="lab-kicker">Part 04</div>
+      <h2 class="lab-title">Word Types</h2>
+      <div class="mini-guide">
+        <div class="guide-pill"><strong>noun</strong>friend &middot; teacher</div>
+        <div class="guide-pill"><strong>verb</strong>is &middot; are</div>
+        <div class="guide-pill"><strong>adjective</strong>friendly &middot; calm</div>
+      </div>
+      <div id="part04"></div>
+      <div class="teacher-key-box"><strong>Clave Part 04 (invisible en impresi&oacute;n &middot; Nota v2 &sect;10.2 propuesta, pendiente de ratificaci&oacute;n):</strong> 1. <code>noun</code> &middot; 2. <code>verb</code> &middot; 3. <code>adjective</code> &middot; 4. <code>noun</code> &middot; 5. <code>verb</code> &middot; 6. <code>adjective</code>. <em>(<code>adverb</code> diferido.)</em></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+        <span class="brand-logo-wrap" style="height:34px;"><img src="../../../assets/logo-white-lockup.webp" onerror="this.onerror=null;this.src='https://learning-development-studio.github.io/english-hub/assets/logo-white-lockup.webp';" alt="Learning &amp; Development Studio" style="height:62px; margin:-14px 0;"></span>
+        <span>Learning &amp; Development Studio &middot; Educate &bull; Design &bull; Grow</span>
+      </div>
+      <button type="button" class="footer-portal-btn" onclick="openTeacherPortal()">Teacher's Portal &amp; Printable Version</button>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="pinModal" role="dialog" aria-modal="true" onclick="if(event.target===this)closePinModal()">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div class="font-mono" style="font-size:0.72rem; font-weight:700; color:var(--teal-700); text-transform:uppercase;">Faculty Access</div>
+      <h3 style="margin-top:4px;">Teacher's Version</h3>
+      <form onsubmit="submitPin(event)">
+        <input type="password" id="pinInput" class="text-input" placeholder="Faculty PIN" required style="margin-top:12px;">
+        <div class="modal-error" id="pinError"></div>
+        <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
+          <button type="button" class="btn btn-outline" onclick="closePinModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Unlock</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const TEACHER_PIN_HASHES = ['d21f960d', '745058e0'];
+      const TEACHER_GUIDE_URL = '../../../teacher-hub/A1.1/the-people-in-the-photo/index.html';
+      let pendingPortalRedirect = false;
+
+      const params = new URLSearchParams(window.location.search);
+      const studentName = params.get('name') || params.get('student');
+      if (studentName) {
+        document.getElementById('studentBadge').textContent = 'Student \u00B7 ' + studentName;
+        const back = document.getElementById('backLessonLink');
+        if (back) back.href = './index.html?name=' + encodeURIComponent(studentName);
+      }
+
+      function isValidTeacherPin(pin) {
+        let h = 2166136261;
+        for (let i = 0; i < pin.length; i++) { h ^= pin.charCodeAt(i); h = Math.imul(h, 16777619); }
+        return TEACHER_PIN_HASHES.includes((h >>> 0).toString(16));
+      }
+      function setTeacherMode(active) {
+        document.body.classList.toggle('teacher-mode', active);
+        const btn = document.getElementById('teacherToggleBtn');
+        btn.classList.toggle('is-active', active);
+        btn.innerHTML = active ? "Teacher's Version (On) &times;" : "Teacher's Version &#8599;";
+      }
+      try { if (sessionStorage.getItem('ld-coordinator-auth') === 'granted') setTeacherMode(true); } catch (_) {}
+
+      window.openTeacherModal = function () {
+        pendingPortalRedirect = false;
+        if (document.body.classList.contains('teacher-mode')) {
+          try { sessionStorage.removeItem('ld-coordinator-auth'); } catch (_) {}
+          setTeacherMode(false); return;
+        }
+        document.getElementById('pinError').textContent = ''; document.getElementById('pinInput').value = '';
+        document.getElementById('pinModal').classList.add('is-open');
+      };
+      window.openTeacherPortal = function () {
+        let hasAuth = false; try { hasAuth = sessionStorage.getItem('ld-coordinator-auth') === 'granted'; } catch (_) {}
+        if (hasAuth) { window.location.href = TEACHER_GUIDE_URL; return; }
+        pendingPortalRedirect = true; document.getElementById('pinError').textContent = ''; document.getElementById('pinInput').value = '';
+        document.getElementById('pinModal').classList.add('is-open');
+      };
+      window.closePinModal = function () { document.getElementById('pinModal').classList.remove('is-open'); };
+      window.submitPin = function (e) {
+        e.preventDefault();
+        if (!isValidTeacherPin(document.getElementById('pinInput').value.trim())) {
+          document.getElementById('pinError').textContent = 'Invalid PIN.'; return;
+        }
+        try { sessionStorage.setItem('ld-coordinator-auth', 'granted'); } catch (_) {}
+        closePinModal(); setTeacherMode(true);
+        if (pendingPortalRedirect) window.location.href = TEACHER_GUIDE_URL;
+      };
+
+      function statusSvg(ok) {
+        return ok
+          ? '<span class="status-pill status-ok" aria-label="Correct"><svg class="svg-ico" style="width:13px;height:13px;" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>'
+          : '<span class="status-pill status-err" aria-label="Incorrect"><svg class="svg-ico" style="width:13px;height:13px;" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span>';
+      }
+
+      // Part 01 (Romo correction #1 applied)
+      const p1 = [
+        { txt: '1. Mateo ___ from Colombia. He is from Mexico.', ans: "isn't" },
+        { txt: '2. Rosa is a nurse. She ___ calm.', ans: 'is' },
+        { txt: '3. Luis and Ana are not students. They ___ teachers in Celaya.', ans: 'are' },
+        { txt: '4. We are in Celaya. We ___ in Canada.', ans: "aren't" },
+        { txt: '5. We ___ students. We are teachers.', ans: "aren't" }
+      ];
+      const p1Opts = ['is', "isn't", 'are', "aren't"];
+      const p1El = document.getElementById('part01');
+      p1.forEach((it, i) => {
+        const d = document.createElement('div'); d.className = 'item-row';
+        d.innerHTML = '<div class="item-prompt">' + it.txt + '</div><div class="opts-row">' +
+          p1Opts.map(o => '<button type="button" class="choice-chip" onclick="checkP1(' + i + ',' + JSON.stringify(o) + ',this)">' + o + '</button>').join('') +
+          '<span id="p1-st-' + i + '"></span></div>';
+        p1El.appendChild(d);
+      });
+      window.checkP1 = function (i, v, b) {
+        b.parentElement.querySelectorAll('.choice-chip').forEach(x => x.classList.remove('selected'));
+        b.classList.add('selected');
+        document.getElementById('p1-st-' + i).innerHTML = statusSvg(v === p1[i].ans);
+      };
+
+      // Part 02
+      const p2 = [
+        { txt: "1. ___? \u2014 She's a nurse.", opts: ['Who is she?', 'Where is she?', 'Is she calm?'], ans: 0 },
+        { txt: "2. ___? \u2014 No, he isn't. He's from Mexico.", opts: ['Where is he from?', 'Is he from Canada?', 'Is he Mexican?'], ans: 1 },
+        { txt: "3. ___? \u2014 They're in Celaya.", opts: ['Who are they?', 'Are they from Celaya?', 'Where are they?'], ans: 2 },
+        { txt: "4. ___? \u2014 He's 28.", opts: ['How old is he?', 'Who is he?', 'Is he 28?'], ans: 0 },
+        { txt: '5. ___? \u2014 Yes, we are.', opts: ['Who are we?', 'Are we friends?', 'Where are we?'], ans: 1 }
+      ];
+      const p2El = document.getElementById('part02');
+      p2.forEach((it, i) => {
+        const d = document.createElement('div'); d.className = 'item-row';
+        d.innerHTML = '<div class="item-prompt">' + it.txt + '</div><div class="opts-row">' +
+          it.opts.map((o, oi) => '<button type="button" class="choice-chip" onclick="checkP2(' + i + ',' + oi + ',this)">' + o + '</button>').join('') +
+          '<span id="p2-st-' + i + '"></span></div>';
+        p2El.appendChild(d);
+      });
+      window.checkP2 = function (i, oi, b) {
+        b.parentElement.querySelectorAll('.choice-chip').forEach(x => x.classList.remove('selected'));
+        b.classList.add('selected');
+        document.getElementById('p2-st-' + i).innerHTML = statusSvg(oi === p2[i].ans);
+      };
+
+      // Part 03
+      const p3 = [
+        { txt: '1. He is ___ (friend).', opts: ['a friend', 'friends'], ans: 'a friend' },
+        { txt: '2. They are two ___ (parent).', opts: ['a parent', 'parents'], ans: 'parents' },
+        { txt: '3. She is ___ (teacher).', opts: ['a teacher', 'teachers'], ans: 'a teacher' },
+        { txt: '4. We are three ___ (student).', opts: ['a student', 'students'], ans: 'students' },
+        { txt: '5. Omar and Leo are ___ (brother).', opts: ['a brother', 'brothers'], ans: 'brothers' },
+        { txt: '6. Clara is ___ (sister).', opts: ['a sister', 'sisters'], ans: 'a sister' }
+      ];
+      const p3El = document.getElementById('part03');
+      p3.forEach((it, i) => {
+        const d = document.createElement('div'); d.className = 'item-row';
+        d.innerHTML = '<div class="item-prompt">' + it.txt + '</div><div class="opts-row">' +
+          it.opts.map(o => '<button type="button" class="choice-chip" onclick="checkP3(' + i + ',' + JSON.stringify(o) + ',this)">' + o + '</button>').join('') +
+          '<span id="p3-st-' + i + '"></span></div>';
+        p3El.appendChild(d);
+      });
+      window.checkP3 = function (i, v, b) {
+        b.parentElement.querySelectorAll('.choice-chip').forEach(x => x.classList.remove('selected'));
+        b.classList.add('selected');
+        document.getElementById('p3-st-' + i).innerHTML = statusSvg(v === p3[i].ans);
+      };
+
+      // Part 04 (Romo correction #7 applied: isn't / aren't instead of repeating is / are)
+      const p4 = [
+        { word: '1. parent', ans: 'noun' },
+        { word: "2. isn't", ans: 'verb' },
+        { word: '3. shy', ans: 'adjective' },
+        { word: '4. student', ans: 'noun' },
+        { word: "5. aren't", ans: 'verb' },
+        { word: '6. Mexican', ans: 'adjective' }
+      ];
+      const p4Opts = ['noun', 'verb', 'adjective'];
+      const p4El = document.getElementById('part04');
+      p4.forEach((it, i) => {
+        const d = document.createElement('div'); d.className = 'item-row';
+        d.innerHTML = '<div class="item-prompt">' + it.word + '</div><div class="opts-row">' +
+          p4Opts.map(o => '<button type="button" class="choice-chip" onclick="checkP4(' + i + ',' + JSON.stringify(o) + ',this)">' + o + '</button>').join('') +
+          '<span id="p4-st-' + i + '"></span></div>';
+        p4El.appendChild(d);
+      });
+      window.checkP4 = function (i, v, b) {
+        b.parentElement.querySelectorAll('.choice-chip').forEach(x => x.classList.remove('selected'));
+        b.classList.add('selected');
+        document.getElementById('p4-st-' + i).innerHTML = statusSvg(v === p4[i].ans);
+      };
+    })();
+  </script>
+</body>
+</html>

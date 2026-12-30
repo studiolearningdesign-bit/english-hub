@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher's Hub &middot; A1.1-U02-L01 Where Are You Really From? — Part 2 | L&amp;D Studio</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="../../../assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-950: #071527; --navy-900: #001F54; --navy-700: #133E68;
+      --teal-800: #0F766E; --teal-700: #007A87; --teal-50: #F0FDFA;
+      --gold-600: #B57C00; --gold-500: #D4A843; --gold-400: #E5A922; --gold-100: #FEF8EB; --gold-border: rgba(212, 168, 67, 0.35);
+      --white: #FFFFFF; --slate-50: #F8FAFC; --slate-100: #F1F5F9; --slate-200: #E2E8F0; --slate-300: #CBD5E1; --slate-600: #475569; --slate-800: #1E293B; --slate-900: #0A192F;
+      --danger-600: #DC2626; --danger-50: #FEF2F2;
+      --radius-sm: 8px; --radius-md: 12px; --radius-lg: 18px; --shadow-sm: 0 2px 6px rgba(10, 25, 47, 0.05);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: var(--slate-50); color: var(--slate-900); line-height: 1.58; }
+    .font-mono { font-family: 'IBM Plex Mono', monospace; }
+
+    .teacher-gate { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; background: var(--navy-950); }
+    body.auth-unlocked .teacher-gate { display: none; }
+    .teacher-protected-content { display: none; }
+    body.auth-unlocked .teacher-protected-content { display: block; }
+    .gate-card { background: var(--white); border-radius: var(--radius-lg); padding: 32px; width: 100%; max-width: 420px; }
+    .gate-kicker { font-family: 'IBM Plex Mono', monospace; font-size: 0.74rem; font-weight: 700; color: var(--teal-700); text-transform: uppercase; margin-bottom: 6px; }
+    .gate-input { width: 100%; padding: 10px 12px; border: 1px solid var(--slate-300); border-radius: var(--radius-sm); font-family: inherit; margin: 12px 0; }
+    .gate-error { color: var(--danger-600); font-size: 0.82rem; font-weight: 600; min-height: 18px; margin-bottom: 8px; }
+
+    .site-header { background: var(--navy-950); border-bottom: 1px solid rgba(212, 168, 67, 0.25); color: var(--white); position: sticky; top: 0; z-index: 100; }
+    .header-inner { max-width: 1120px; margin: 0 auto; padding: 0 24px; height: 68px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .brand-lockup { display: inline-flex; align-items: center; gap: 14px; text-decoration: none; color: inherit; }
+    .brand-logo-wrap { display: inline-flex; align-items: center; height: 46px; overflow: hidden; }
+    .brand-logo-white { height: 84px; width: auto; object-fit: contain; margin: -19px 0; display: block; }
+    .brand-divider { width: 1px; height: 20px; background: rgba(255, 255, 255, 0.2); }
+    .brand-course-label { font-size: 13px; font-weight: 600; color: var(--slate-200); }
+    .header-actions { display: flex; align-items: center; gap: 12px; }
+    .header-link { color: var(--gold-500); text-decoration: none; font-size: 13px; font-weight: 700; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; font-family: inherit; font-size: 0.84rem; font-weight: 700; padding: 8px 15px; border-radius: var(--radius-sm); border: 1px solid transparent; cursor: pointer; text-decoration: none; }
+    .btn-primary { background: var(--navy-900); color: var(--white); }
+    .btn-gold { background: var(--gold-500); color: var(--navy-950); }
+    .btn-outline { background: transparent; color: var(--gold-400); border-color: rgba(212, 168, 67, 0.45); border-radius: 999px; font-size: 12px; }
+
+    .page-container { max-width: 1040px; margin: 0 auto; padding: 28px 24px 64px; }
+    .hero-panel { background: var(--navy-900); color: var(--white); border-radius: var(--radius-lg); padding: 26px 30px; margin-bottom: 20px; border: 1px solid var(--gold-border); display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 14px; }
+    .hero-title { font-size: 1.7rem; font-weight: 800; line-height: 1.2; }
+    .hero-title span { color: var(--gold-400); }
+    .guide-section { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-lg); padding: 22px 26px; margin-bottom: 18px; box-shadow: var(--shadow-sm); break-inside: avoid; }
+    .sec-kicker { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; font-weight: 700; color: var(--teal-700); text-transform: uppercase; margin-bottom: 4px; letter-spacing: 0.06em; }
+    .sec-title { font-size: 1.22rem; font-weight: 800; color: var(--navy-900); margin-bottom: 12px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+    .box { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 14px; font-size: 0.87rem; }
+    .box.gold { background: var(--gold-100); border-color: var(--gold-border); }
+    .box.danger { background: var(--danger-50); border-color: rgba(220, 38, 38, 0.25); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+    th, td { border: 1px solid var(--slate-200); padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: var(--navy-950); color: var(--white); font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; text-transform: uppercase; }
+    .table-wrap { overflow-x: auto; }
+    code { font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem; background: var(--slate-100); padding: 1px 5px; border-radius: 4px; }
+
+    @media print {
+      body:not(.auth-unlocked) .teacher-protected-content { display: none !important; }
+      .site-header, .no-print { display: none !important; }
+      body { background: #FFFFFF !important; }
+      .page-container { max-width: 100%; padding: 0; }
+      .guide-section { box-shadow: none; border-color: #CBD5E1; page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <section class="teacher-gate" id="teacherGate">
+    <div class="gate-card">
+      <div class="gate-kicker">Faculty Portal &middot; A1.1-U02-L01</div>
+      <h2>Gu&iacute;a Docente Protegida</h2>
+      <p style="font-size:0.86rem; color:var(--slate-600); margin-top:4px;">Ingresa tu PIN docente autorizado para ver e imprimir el Lesson Plan.</p>
+      <form onsubmit="unlockGate(event)">
+        <input type="password" id="gatePin" class="gate-input" placeholder="Faculty PIN" required>
+        <div class="gate-error" id="gateError"></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Unlock Teacher Hub</button>
+      </form>
+    </div>
+  </section>
+
+  <div class="teacher-protected-content">
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="../../../a1-1_workspace.html" class="brand-lockup">
+          <span class="brand-logo-wrap"><img src="../../../assets/logo-white-lockup.webp" onerror="this.onerror=null;this.src='https://learning-development-studio.github.io/english-hub/assets/logo-white-lockup.webp';" alt="Learning &amp; Development Studio" class="brand-logo-white"></span>
+          <span class="brand-divider"></span>
+          <span class="brand-course-label">Teacher Hub &middot; A1.1-U02-L01</span>
+        </a>
+        <div class="header-actions">
+          <a href="../../../A1.1/u02/the-people-in-the-photo/index.html" class="header-link">Experience &rarr;</a>
+          <a href="../../../A1.1/u02/the-people-in-the-photo/explore.html" class="header-link">Explore &rarr;</a>
+          <button type="button" class="btn btn-outline" onclick="lockGate()">Lock</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-container">
+      <section class="hero-panel">
+        <div>
+          <div class="font-mono" style="font-size:0.74rem; color:var(--gold-400); text-transform:uppercase; margin-bottom:4px;">Printable Teacher Lesson Plan &middot; Ready</div>
+          <h1 class="hero-title">Where Are You Really From? — <span>Part 2</span></h1>
+          <p style="font-size:0.9rem; color:var(--slate-200); margin-top:4px;">Unidad A11-U02 &middot; Lecci&oacute;n 01 de 06 &middot; 13/13 MP3 &middot; 9/9 fotos editoriales</p>
+        </div>
+        <button type="button" class="btn btn-gold no-print" onclick="window.print()">Print Lesson Plan</button>
+      </section>
+
+      <section class="guide-section">
+        <div class="sec-kicker">00 &middot; Preparaci&oacute;n r&aacute;pida</div>
+        <h2 class="sec-title">Objetivo, estado de la lecci&oacute;n y notas registradas</h2>
+        <div class="grid-2">
+          <div class="box">
+            <strong>Objetivo observable:</strong> Identificar personas en una foto y corregir suposiciones con <code>he / she / we / they + be</code> (incluyendo <code>Where is/are&hellip;?</code> de lugar), plurales regulares de personas y confirmaci&oacute;n oral por eco.<br><br>
+            <strong>Outcome de unidad (A11-U02):</strong> Habla de personas importantes y pertenencias: presenta a otros, dice de qui&eacute;n es algo, describe personas con adjetivos y dice lo que alguien tiene (en esta lecci&oacute;n solo se cubre el sistema <code>he/she/we/they + be</code> + plurales de personas).
+          </div>
+          <div class="box gold">
+            <strong>Estado:</strong> Lecci&oacute;n completa con <strong>9 fotos editoriales</strong> (<code>hero-u02-l01</code>, <code>voc-01..06</code>, <code>m06-clara</code>, <code>m06-omar-leo</code>) y <strong>13/13 MP3</strong> en <code>./audio/</code> (cero TTS). M02 Flip Cards usan las 6 fotos de vocabulario; <em>One or Two+?</em> conserva siluetas SVG de conteo <code>1 vs 2+</code>.<br><br>
+            <strong>Nota v2 &sect;10.2 (Explore Part 04):</strong> <em>Ubicaci&oacute;n propuesta pendiente de ratificaci&oacute;n por separado.</em> Solo <code>noun / verb / adjective</code>; <code>adverb</code> diferido.<br><br>
+            <strong>Nota para L02 (<code>Blood vs. Bond</code>):</strong> Declarar la estructura portadora de los pronombres objeto (<code>me/him/her/us/them</code>) <strong>sin Present Simple</strong>.
+          </div>
+        </div>
+      </section>
+
+      <section class="guide-section">
+        <div class="sec-kicker">01 &middot; Control P / N / L / F</div>
+        <h2 class="sec-title">Delimitaci&oacute;n y stop list obligatoria</h2>
+        <div class="grid-2">
+          <div class="box">
+            <strong>[P] de entrada (M01):</strong> <code>I/you + be</code>, <code>Are you&hellip;?</code>, <code>my/your</code>, <code>Wh- + be</code>, <code>Mexican/Colombian/Canadian</code>, <code>nurse/cook/teacher</code>, <code>friendly/calm/shy</code>, <code>Yes/No</code>, edades, chunks <code>Born and raised in&hellip;</code>, <code>Your turn</code>, <code>Can you repeat that?</code><br><br>
+            <strong>[N] de L01:</strong> <code>he/she/we/they + be</code> (<code>Affirmative / Negative / Yes-No / Wh-</code>: <code>Who</code>, <code>Where &hellip; from?</code>, <strong><code>Where is/are&hellip;?</code> de lugar</strong>, <code>How old</code>); contracciones <code>he's, she's, we're, they're, isn't, aren't</code>; plurales regulares <code>friend, parent, student, teacher, brother, sister</code>.<br><br>
+            <strong>[L] Chunks:</strong> <code>Wait a second.</code> &middot; <code>That's right.</code> &middot; <code>Not really.</code> &middot; <code>Over there.</code>
+          </div>
+          <div class="box danger">
+            <strong>[F] Stop list estricta (NO usar, NO evaluar, NO explicar):</strong><br>
+            <code>our</code> (exceso E1) &middot; negativa de <code>have/has</code> (exceso E3) &middot; <code>these/those</code> &middot; <code>Whose are these?</code> &middot; <code>but</code> evaluado &middot; <code>wearing</code> / Present Continuous &middot; Present Simple / rutinas (<code>do/does</code>, <code>work</code>, <code>live</code>, <code>teach</code>) &middot; pasado &middot; <code>whose</code> relativo &middot; <code>What do you do?</code> evaluable &middot; <code>Welcome</code>.<br><br>
+            <strong>A&uacute;n no ense&ntilde;ado en L01 (de L02&ndash;L06):</strong> <code>his/her/their</code>, <code>This is&hellip; / Is this&hellip;?</code>, <code>me/him/her/us/them</code>, genitivo <code>'s</code>, <code>Whose is this?</code>, <code>have/has</code> afirmativo, colores y ropa.<br><br>
+            <strong>Si el alumno trae una F:</strong> Recoger la idea y devolverla a <code>be</code> sin dar explicaci&oacute;n gramatical.
+          </div>
+        </div>
+      </section>
+
+      <section class="guide-section">
+        <div class="sec-kicker">02 &middot; Secuencia docente paso a paso</div>
+        <h2 class="sec-title">Guion operativo (guiones literales en ingl&eacute;s solo en repertorio)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>M&oacute;dulo</th><th>Haz</th><th>Di (solo repertorio) / ES</th><th>Alumno + turno</th><th>Errores L1 + correcci&oacute;n</th><th>Apoyos A/B/C</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>01 Warm-Up</strong></td><td>Proyecta escena sin texto; se&ntilde;ala 3 preguntas.</td><td>&ldquo;Are you from Celaya?&rdquo; &ldquo;Are you a teacher?&rdquo; &ldquo;Are you friendly or shy?&rdquo; <em>(ES: puente hacia la foto; no usar student.)</em></td><td>Toca opci&oacute;n y responde oralmente <code>I'm&hellip; / I'm not&hellip;</code></td><td>Omitir sujeto (<code>"Am from Celaya"</code>) &rarr; modelar <code>"I'm from Celaya."</code></td><td>A: eco &middot; B: se&ntilde;alar <code>I'm/I'm not</code> &middot; C: libre.</td></tr>
+              <tr><td><strong>02 Vocabulary</strong></td><td>Flip Cards de una en una; en <em>One or Two+?</em> no decir el n&uacute;mero.</td><td>&ldquo;friend. friends.&rdquo; ... &ldquo;sister. sisters.&rdquo; <em>(ES: elegir seg&uacute;n silueta 1 o 2+.)</em></td><td>Eco &rarr; observa foto de la Flip Card y silueta 1 vs 2+ &rarr; elige y dice <code>a friend</code> / <code>friends</code>.</td><td><code>"a friends"</code> &rarr; contraste con 1 vs 2 dedos.</td><td>A: modelar par &middot; B: dedos &middot; C: directo.</td></tr>
+              <tr><td><strong>03 Chunks</strong></td><td>Lee l&iacute;nea A de cada mini-di&aacute;logo; pausa en B.</td><td>&ldquo;Wait a second. Is Mateo from Colombia?&rdquo; <em>(ES: f&oacute;rmula completa.)</em></td><td>Elige chunk &rarr; lee B en voz alta.</td><td>Entender <code>Not really.</code> como no brusco &rarr; ES: correcci&oacute;n amable.</td><td>A: entonaci&oacute;n &middot; B: gesto &middot; C: lectura.</td></tr>
+              <tr><td><strong>04 Listening</strong></td><td>Reproduce <code>lis-01</code> 2 veces con texto bloqueado.</td><td>&ldquo;Listen.&rdquo; <em>(ES: responde los 4 &iacute;tems para abrir el texto.)</em></td><td>Responde 1&ndash;4 &rarr; se desbloquea transcripci&oacute;n.</td><td>Confundir <code>30</code> y <code>28</code> &rarr; releer esa l&iacute;nea.</td><td>A: pausas &middot; B: 2da escucha &middot; C: continua.</td></tr>
+              <tr><td><strong>05 Grammar + Sound Focus</strong></td><td>Gu&iacute;a Notice &rarr; cuadro &rarr; Chat Repair &rarr; Sound Focus.</td><td>&ldquo;She's a nurse.&rdquo; &ldquo;He is from Mexico.&rdquo; &ldquo;They're teachers.&rdquo; &ldquo;We are in Celaya.&rdquo;</td><td>Toca <code>be</code> &rarr; corrige chat con M04 &rarr; distingue 1 vs 2 golpes y repite.</td><td><code>"They is"</code>, <code>"She are"</code> &rarr; se&ntilde;alar fila del cuadro.</td><td>A: coro &middot; B: cuadro visible &middot; C: sin cuadro.</td></tr>
+              <tr><td><strong>06 Speaking</strong></td><td>Verifica tarjeta oculta al inicio y al cambiar.</td><td>&ldquo;Is she a nurse or a cook?&rdquo; &ldquo;Are they teachers or students?&rdquo; &ldquo;A teacher?&rdquo; &ldquo;From Mexico?&rdquo;</td><td>A lee y oculta &rarr; B pregunta, anota y confirma por eco &rarr; destapan &rarr; invierten.</td><td>Responder sin eco previo &rarr; frenar y pedir eco primero.</td><td>Selector A/B/C detr&aacute;s del PIN.</td></tr>
+              <tr><td><strong>07 Exit Ticket</strong></td><td>Cerrar M05 antes de escribir.</td><td>&ldquo;Your turn.&rdquo; <em>(ES: nombre real o ficticio y 3 l&iacute;neas cortas.)</em></td><td>Escribe en blanco y marca Can-Do.</td><td>Copiar frases de M04 &rarr; redirigir a persona elegida.</td><td>A: inicio oral &middot; B: Can-Do &middot; C: libre.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="guide-section">
+        <div class="sec-kicker">03 &middot; Board Plan</div>
+        <h2 class="sec-title">Pizarr&oacute;n: qu&eacute; S&Iacute; escribir y qu&eacute; NUNCA escribir</h2>
+        <div class="grid-2">
+          <div class="box"><strong>S&Iacute;:</strong> <code>He's / She's / We're / They're</code> &middot; <code>isn't / aren't</code> &middot; <code>Who is&hellip;?</code> &middot; <code>Where is/are&hellip;?</code> &middot; <code>How old is&hellip;?</code> &middot; <code>a friend / friends</code> &middot; <code>Wait a second. / That's right. / Not really. / Over there.</code></div>
+          <div class="box danger"><strong>NUNCA:</strong> <code>our</code>, <code>his/her/their</code>, <code>have/has</code>, <code>me/him/her/us/them</code>, <code>'s</code>, <code>these/those</code>, <code>do/does</code>, <code>wearing</code>, <code>Welcome</code>.</div>
+        </div>
+      </section>
+
+      <section class="guide-section">
+        <div class="sec-kicker">04 &middot; Claves completas</div>
+        <h2 class="sec-title">Experience + Explore</h2>
+        <div class="grid-2">
+          <div class="box">
+            <strong>Experience:</strong><br>
+            &bull; M02 <em>One or Two+?</em>: 1 <code>a friend</code>, 2 <code>parents</code>, 3 <code>a student</code>, 4 <code>teachers</code>, 5 <code>brothers</code>, 6 <code>a sister</code>.<br>
+            &bull; M03 Chunks: 1 <code>Wait a second.</code>, 2 <code>That's right.</code>, 3 <code>Not really.</code>, 4 <code>Over there.</code><br>
+            &bull; M04 Listening: 1 (b) Mexico, 2 (c) Rosa, 3 (a) No, they aren't. They're teachers., 4 (a) 28.<br>
+            &bull; M05 Chat Repair: 1 (a), 2 (b), 3 (c), 4 (a).<br>
+            &bull; M05 Sound Focus: 1 <code>She's</code>, 2 <code>He is</code>, 3 <code>They're</code>, 4 <code>We are</code>.
+          </div>
+          <div class="box">
+            <strong>Explore:</strong><br>
+            &bull; Part 01: 1 <code>isn't</code>, 2 <code>is</code>, 3 <code>are</code>, 4 <code>aren't</code>, 5 <code>aren't</code>.<br>
+            &bull; Part 02: 1 (a) Who is she?, 2 (b) Is he from Canada?, 3 (c) Where are they?, 4 (a) How old is he?, 5 (b) Are we friends?<br>
+            &bull; Part 03: 1 <code>a friend</code>, 2 <code>parents</code>, 3 <code>a teacher</code>, 4 <code>students</code>, 5 <code>brothers</code>, 6 <code>a sister</code>.<br>
+            &bull; Part 04 (v2 &sect;10.2 propuesta): 1 <code>noun</code>, 2 <code>verb</code> (<code>isn't</code>), 3 <code>adjective</code>, 4 <code>noun</code>, 5 <code>verb</code> (<code>aren't</code>), 6 <code>adjective</code>.
+          </div>
+        </div>
+      </section>
+
+      <section class="guide-section">
+        <div class="sec-kicker">05 &middot; Guion maestro de audios (13 archivos MP3)</div>
+        <h2 class="sec-title">13 MP3 finales (cero TTS)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>#</th><th>Archivo</th><th>Voz</th><th>Guion literal exacto</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td><code>a11-u02-l01-voc-01.mp3</code></td><td>Narrator</td><td>&ldquo;friend. friends.&rdquo;</td></tr>
+              <tr><td>2</td><td><code>a11-u02-l01-voc-02.mp3</code></td><td>Narrator</td><td>&ldquo;parent. parents.&rdquo;</td></tr>
+              <tr><td>3</td><td><code>a11-u02-l01-voc-03.mp3</code></td><td>Narrator</td><td>&ldquo;student. students.&rdquo;</td></tr>
+              <tr><td>4</td><td><code>a11-u02-l01-voc-04.mp3</code></td><td>Narrator</td><td>&ldquo;teacher. teachers.&rdquo;</td></tr>
+              <tr><td>5</td><td><code>a11-u02-l01-voc-05.mp3</code></td><td>Narrator</td><td>&ldquo;brother. brothers.&rdquo;</td></tr>
+              <tr><td>6</td><td><code>a11-u02-l01-voc-06.mp3</code></td><td>Narrator</td><td>&ldquo;sister. sisters.&rdquo;</td></tr>
+              <tr><td>7</td><td><code>a11-u02-l01-lis-01.mp3</code></td><td>Diego + Sof&iacute;a</td><td><strong>Diego:</strong> &ldquo;Wait a second. Who is he? Is Mateo from Colombia?&rdquo; <strong>Sof&iacute;a:</strong> &ldquo;Not really. He's from Mexico. Born and raised in Celaya.&rdquo; <strong>Diego:</strong> &ldquo;And Rosa? Where is Rosa?&rdquo; <strong>Sof&iacute;a:</strong> &ldquo;Over there. She's a nurse. She's calm.&rdquo; <strong>Diego:</strong> &ldquo;Is Rosa 30?&rdquo; <strong>Sof&iacute;a:</strong> &ldquo;Not really. She's 28.&rdquo; <strong>Diego:</strong> &ldquo;And Luis and Ana? Are they students?&rdquo; <strong>Sof&iacute;a:</strong> &ldquo;No, they aren't. They're teachers. We're in Celaya.&rdquo; <strong>Diego:</strong> &ldquo;That's right.&rdquo;</td></tr>
+              <tr><td>8</td><td><code>a11-u02-l01-sf-01.mp3</code></td><td>Sof&iacute;a</td><td>&ldquo;She's a nurse.&rdquo;</td></tr>
+              <tr><td>9</td><td><code>a11-u02-l01-sf-02.mp3</code></td><td>Diego</td><td>&ldquo;He is from Mexico.&rdquo;</td></tr>
+              <tr><td>10</td><td><code>a11-u02-l01-sf-03.mp3</code></td><td>Sof&iacute;a</td><td>&ldquo;They're teachers.&rdquo;</td></tr>
+              <tr><td>11</td><td><code>a11-u02-l01-sf-04.mp3</code></td><td>Diego</td><td>&ldquo;We are in Celaya.&rdquo;</td></tr>
+              <tr><td>12</td><td><code>a11-u02-l01-echo-01.mp3</code></td><td>Diego</td><td>&ldquo;A teacher?&rdquo;</td></tr>
+              <tr><td>13</td><td><code>a11-u02-l01-echo-02.mp3</code></td><td>Sof&iacute;a</td><td>&ldquo;From Mexico?&rdquo;</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="guide-section">
+        <div class="sec-kicker">06 &middot; Hoja imprimible de observaci&oacute;n</div>
+        <h2 class="sec-title">R&uacute;brica E0&ndash;E3 + NO (apoyos A/B/C aparte)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Dimensi&oacute;n</th><th>Evidencia observable</th><th>Escala (NO &ne; E0)</th><th>Apoyo</th></tr></thead>
+            <tbody>
+              <tr><td><strong>D1 &middot; he/she + be</strong></td><td>Nombra origen, lugar, edad o rol en singular.</td><td>[ ] E0 [ ] E1 [ ] E2 [ ] E3 [ ] NO</td><td>[ ] A [ ] B [ ] C</td></tr>
+              <tr><td><strong>D2 &middot; we/they + be</strong></td><td>Usa <code>we are / they are</code> con 2+ personas.</td><td>[ ] E0 [ ] E1 [ ] E2 [ ] E3 [ ] NO</td><td>[ ] A [ ] B [ ] C</td></tr>
+              <tr><td><strong>D3 &middot; Negaci&oacute;n y correcci&oacute;n</strong></td><td>Corrige con <code>isn't / aren't</code> o <code>Not really.</code></td><td>[ ] E0 [ ] E1 [ ] E2 [ ] E3 [ ] NO</td><td>[ ] A [ ] B [ ] C</td></tr>
+              <tr><td><strong>D4 &middot; Preguntas</strong></td><td>Formula <code>Is/Are&hellip;?</code>, <code>Who&hellip;?</code>, <code>Where is/are&hellip;?</code>, <code>How old&hellip;?</code></td><td>[ ] E0 [ ] E1 [ ] E2 [ ] E3 [ ] NO</td><td>[ ] A [ ] B [ ] C</td></tr>
+              <tr><td><strong>D5 &middot; Plurales regulares</strong></td><td>Distingue <code>a/an + singular</code> vs <code>plural</code>.</td><td>[ ] E0 [ ] E1 [ ] E2 [ ] E3 [ ] NO</td><td>[ ] A [ ] B [ ] C</td></tr>
+              <tr><td><strong>D6 &middot; Interacci&oacute;n e info-gap</strong></td><td>Confirma por eco y respeta la fuente oculta.</td><td>[ ] E0 [ ] E1 [ ] E2 [ ] E3 [ ] NO</td><td>[ ] A [ ] B [ ] C</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const TEACHER_PIN_HASHES = ['d21f960d', '745058e0'];
+      function isValidPin(pin) {
+        let h = 2166136261;
+        for (let i = 0; i < pin.length; i++) { h ^= pin.charCodeAt(i); h = Math.imul(h, 16777619); }
+        return TEACHER_PIN_HASHES.includes((h >>> 0).toString(16));
+      }
+      try { if (sessionStorage.getItem('ld-coordinator-auth') === 'granted') document.body.classList.add('auth-unlocked'); } catch (_) {}
+      window.unlockGate = function (e) {
+        e.preventDefault();
+        if (!isValidPin(document.getElementById('gatePin').value.trim())) {
+          document.getElementById('gateError').textContent = 'PIN inv\u00E1lido.'; return;
+        }
+        try { sessionStorage.setItem('ld-coordinator-auth', 'granted'); } catch (_) {}
+        document.body.classList.add('auth-unlocked');
+      };
+      window.lockGate = function () {
+        try { sessionStorage.removeItem('ld-coordinator-auth'); } catch (_) {}
+        document.body.classList.remove('auth-unlocked');
+      };
+    })();
+  </script>
+</body>
+</html>
