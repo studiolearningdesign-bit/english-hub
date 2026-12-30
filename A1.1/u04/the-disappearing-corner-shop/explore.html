@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A11-U04-L01 &middot; Explore Lab | Learning &amp; Development Studio</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="../../../assets/favicon.png">
+  <link rel="stylesheet" href="../shared/lesson.css">
+  <style>
+    .explore-hero {
+      background-image:
+        linear-gradient(120deg, rgba(7,21,39,0.92) 0%, rgba(0,31,84,0.74) 55%, rgba(19,62,104,0.44) 100%),
+        url('./img/corner-shop.jpg');
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../index.html?mode=explore" class="brand-lockup" id="brandMenuLink">
+        <span class="brand-logo-wrap"><img src="../../../assets/logo-white-lockup.webp" alt="Learning &amp; Development Studio" class="brand-logo-white"></span>
+        <span class="brand-divider"></span>
+        <span class="brand-course-label">A1.1 &middot; Explore</span>
+      </a>
+      <div class="header-actions">
+        <button type="button" class="header-student-btn" id="studentNameBtn" onclick="openStudentModal()">Student &middot; Guest</button>
+        <button type="button" class="header-teacher-link" id="teacherToggleBtn" onclick="openTeacherModal()">Teacher's Version &#8599;</button>
+        <a href="./index.html" class="header-back-link" data-keep-params>&larr; Back to Lesson</a>
+      </div>
+    </div>
+  </header>
+  <main class="page-container">
+    <section class="explore-hero">
+      <div class="font-mono" style="font-size:11px;color:var(--gold-500);margin-bottom:6px;">A1.1 &middot; U04 &middot; L01 &middot; EXPLORE</div>
+      <h1 class="hero-title">The Disappearing <span>Corner Shop</span></h1>
+    </section>
+
+    <section class="part-card">
+      <div class="card-kicker">Part 01</div>
+      <h2 class="card-title">Label the Places</h2>
+      <p class="card-desc">Look at each photo and write the English name.</p>
+      <div class="grid-3" id="p1Grid"></div>
+      <div class="btn-row" style="margin-top:12px;"><button type="button" class="btn-brand-primary" id="p1Check">Check</button></div>
+      <div class="teacher-key-box"><strong>Clave 01:</strong> pharmacy &middot; bank &middot; caf&eacute; &middot; park &middot; ATM &middot; bus stop</div>
+    </section>
+
+    <section class="part-card">
+      <div class="card-kicker">Part 02</div>
+      <h2 class="card-title">Yes or No</h2>
+      <p class="card-desc">Read the street facts. Choose the short answer.</p>
+      <div class="quiz-card" data-quiz="yes"><div class="quiz-q">The pharmacy is next to the bank. Is there a pharmacy near here?</div><div class="btn-row"><button type="button" class="choice-btn" data-answer="yes">Yes, there is.</button><button type="button" class="choice-btn" data-answer="no">No, there isn&rsquo;t.</button></div><div class="feedback-msg"></div></div>
+      <div class="quiz-card" data-quiz="no"><div class="quiz-q">There is no hotel on this street. Is there a hotel near here?</div><div class="btn-row"><button type="button" class="choice-btn" data-answer="yes">Yes, there is.</button><button type="button" class="choice-btn" data-answer="no">No, there isn&rsquo;t.</button></div><div class="feedback-msg"></div></div>
+      <div class="quiz-card" data-quiz="yes"><div class="quiz-q">The ATM is next to the bank. Is there an ATM near here?</div><div class="btn-row"><button type="button" class="choice-btn" data-answer="yes">Yes, there is.</button><button type="button" class="choice-btn" data-answer="no">No, there isn&rsquo;t.</button></div><div class="feedback-msg"></div></div>
+      <div class="teacher-key-box"><strong>Clave 02:</strong> Yes, there is. &middot; No, there isn&rsquo;t. &middot; Yes, there is.</div>
+    </section>
+
+    <section class="part-card">
+      <div class="card-kicker">Part 03</div>
+      <h2 class="card-title">Complete the Street Line</h2>
+      <div class="quiz-card" data-quiz="is"><div class="quiz-q">1. ___ there a park near here?</div><div class="btn-row"><button type="button" class="choice-btn" data-answer="is">Is</button><button type="button" class="choice-btn" data-answer="are">Are</button></div><div class="feedback-msg"></div></div>
+      <div class="quiz-card" data-quiz="a"><div class="quiz-q">2. Is there ___ caf&eacute; near here?</div><div class="btn-row"><button type="button" class="choice-btn" data-answer="a">a</button><button type="button" class="choice-btn" data-answer="the">the</button></div><div class="feedback-msg"></div></div>
+      <div class="quiz-card" data-quiz="next"><div class="quiz-q">3. The pharmacy is ___ the bank.</div><div class="btn-row"><button type="button" class="choice-btn" data-answer="next">next to</button><button type="button" class="choice-btn" data-answer="under">under</button></div><div class="feedback-msg"></div></div>
+      <div class="teacher-key-box"><strong>Clave 03:</strong> Is &middot; a &middot; next to</div>
+    </section>
+
+    <section class="part-card">
+      <div class="card-kicker">Part 04</div>
+      <h2 class="card-title">Language Reference</h2>
+      <p>Is there a pharmacy near here? &mdash; Yes, there is. / No, there isn&rsquo;t.</p>
+      <p>The pharmacy is next to the bank.</p>
+      <p>The ATM is next to the bank. The park is next to the caf&eacute;.</p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div><strong>Learning &amp; Development Studio</strong> &middot; Educate &bull; Design &bull; Grow</div>
+      <span>A11-U04-L01 &middot; Explore</span>
+    </div>
+  </footer>
+  <div class="modal-backdrop" id="studentModal" role="dialog" aria-modal="true" onclick="if(event.target===this)closeStudentModal()">
+    <div class="modal-box"><h3>Your Name</h3><form onsubmit="saveStudentName(event)"><input type="text" id="studentNameInput" class="text-input" style="margin:10px 0 14px;"><div class="btn-row" style="justify-content:center;"><button type="button" class="btn-brand-secondary" onclick="closeStudentModal()">Cancel</button><button type="submit" class="btn-brand-primary">Save</button></div></form></div>
+  </div>
+  <div class="modal-backdrop" id="pinModal" role="dialog" aria-modal="true" onclick="if(event.target===this)closePinModal()">
+    <div class="modal-box"><h3>Teacher Access</h3><form onsubmit="submitPin(event)"><input type="password" id="pinInput" class="text-input" required style="margin-top:8px;"><div class="modal-error" id="pinError"></div><div class="btn-row" style="justify-content:center;margin-top:10px;"><button type="button" class="btn-brand-secondary" onclick="closePinModal()">Cancel</button><button type="submit" class="btn-brand-primary">Unlock</button></div></form></div>
+  </div>
+  <script src="../shared/lesson.js"></script>
+  <script>
+    EH.boot({ menuHref: '../index.html', portalHref: '../../../teacher-hub/A1.1/the-disappearing-corner-shop/index.html' });
+    const items = [
+      { img: './img/pharmacy.jpg', ans: 'pharmacy' },
+      { img: './img/bank.jpg', ans: 'bank' },
+      { img: './img/cafe.jpg', ans: 'cafe' },
+      { img: './img/park.jpg', ans: 'park' },
+      { img: './img/atm.jpg', ans: 'atm' },
+      { img: './img/bus-stop.jpg', ans: 'bus stop' }
+    ];
+    const grid = document.getElementById('p1Grid');
+    items.forEach((it, i) => {
+      grid.insertAdjacentHTML('beforeend', `<div class="mini-card"><img class="mini-photo" src="${it.img}" alt=""><input class="text-input" data-p1="${i}" placeholder="Write the name"></div>`);
+    });
+    document.getElementById('p1Check').addEventListener('click', () => {
+      items.forEach((it, i) => {
+        const input = document.querySelector(`[data-p1="${i}"]`);
+        const val = (input.value || '').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        const ok = val === it.ans;
+        input.style.borderColor = ok ? 'var(--ok-700)' : 'var(--danger-600)';
+      });
+    });
+  </script>
+</body>
+</html>

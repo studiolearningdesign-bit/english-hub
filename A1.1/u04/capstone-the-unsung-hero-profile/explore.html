@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A11-U04-CAPSTONE &middot; Explore &amp; A1.1 Diagnostic | Learning &amp; Development Studio</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="../../../assets/favicon.png">
+  <link rel="stylesheet" href="../shared/lesson.css">
+  <style>
+    .explore-hero { background-image: linear-gradient(120deg, rgba(7,21,39,0.92) 0%, rgba(0,31,84,0.74) 55%, rgba(19,62,104,0.44) 100%), url('./img/shopkeeper.jpg'); }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../index.html?mode=explore" class="brand-lockup" id="brandMenuLink">
+        <span class="brand-logo-wrap"><img src="../../../assets/logo-white-lockup.webp" alt="Learning &amp; Development Studio" class="brand-logo-white"></span>
+        <span class="brand-divider"></span>
+        <span class="brand-course-label">A1.1 &middot; Explore</span>
+      </a>
+      <div class="header-actions">
+        <button type="button" class="header-student-btn" id="studentNameBtn" onclick="openStudentModal()">Student &middot; Guest</button>
+        <button type="button" class="header-teacher-link" id="teacherToggleBtn" onclick="openTeacherModal()">Teacher's Version &#8599;</button>
+        <a href="./index.html" class="header-back-link" data-keep-params>&larr; Back to Case Studio</a>
+      </div>
+    </div>
+  </header>
+  <main class="page-container">
+    <section class="explore-hero">
+      <div class="font-mono" style="font-size:11px;color:var(--gold-500);margin-bottom:6px;">A1.1 &middot; U04 &middot; CAPSTONE &middot; EXPLORE</div>
+      <h1 class="hero-title">The Unsung <span>Hero Profile</span></h1>
+    </section>
+
+    <section class="part-card">
+      <div class="card-kicker">Part 01</div>
+      <h2 class="card-title">Rosa&rsquo;s Profile Lines</h2>
+      <div class="quiz-card" data-quiz="job"><div class="quiz-q">She is ___ shopkeeper.</div><div class="btn-row"><button type="button" class="choice-btn" data-answer="job">a</button><button type="button" class="choice-btn" data-answer="an">an</button></div><div class="feedback-msg"></div></div>
+      <div class="quiz-card" data-quiz="has"><div class="quiz-q">She ___ a small shop.</div><div class="btn-row"><button type="button" class="choice-btn" data-answer="has">has</button><button type="button" class="choice-btn" data-answer="is">is</button></div><div class="feedback-msg"></div></div>
+      <div class="teacher-key-box"><strong>Clave 01:</strong> a &middot; has</div>
+    </section>
+
+    <section class="part-card" id="diagnostic">
+      <div class="card-kicker">Part 02 &middot; A1.1 Diagnostic</div>
+      <h2 class="card-title">30 closed items</h2>
+      <p class="card-desc">Choose one answer for each item. Then tap Check diagnostic.</p>
+      <div id="diagList"></div>
+      <div class="btn-row" style="margin-top:12px;">
+        <button type="button" class="btn-brand-primary" id="diagCheck">Check diagnostic</button>
+        <button type="button" class="btn-brand-secondary" id="diagReset">Reset</button>
+      </div>
+      <div class="score-box" id="diagScore" style="margin-top:12px; display:none;"></div>
+      <div class="teacher-key-box" id="diagKey"></div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="footer-inner"><div><strong>Learning &amp; Development Studio</strong> &middot; Educate &bull; Design &bull; Grow</div><span>A11-U04-CAPSTONE &middot; Explore</span></div></footer>
+  <div class="modal-backdrop" id="studentModal" role="dialog" aria-modal="true" onclick="if(event.target===this)closeStudentModal()"><div class="modal-box"><h3>Your Name</h3><form onsubmit="saveStudentName(event)"><input type="text" id="studentNameInput" class="text-input" style="margin:10px 0 14px;"><div class="btn-row" style="justify-content:center;"><button type="button" class="btn-brand-secondary" onclick="closeStudentModal()">Cancel</button><button type="submit" class="btn-brand-primary">Save</button></div></form></div></div>
+  <div class="modal-backdrop" id="pinModal" role="dialog" aria-modal="true" onclick="if(event.target===this)closePinModal()"><div class="modal-box"><h3>Teacher Access</h3><form onsubmit="submitPin(event)"><input type="password" id="pinInput" class="text-input" required style="margin-top:8px;"><div class="modal-error" id="pinError"></div><div class="btn-row" style="justify-content:center;margin-top:10px;"><button type="button" class="btn-brand-secondary" onclick="closePinModal()">Cancel</button><button type="submit" class="btn-brand-primary">Unlock</button></div></form></div></div>
+  <script src="../shared/lesson.js"></script>
+  <script>
+    EH.boot({ menuHref: '../index.html', portalHref: '../../../teacher-hub/A1.1/capstone-the-unsung-hero-profile/index.html' });
+    const items = [
+      { q: '1. I ___ a student.', a: 'am', opts: ['am', 'is'] },
+      { q: '2. Are you from Mexico? Yes, I ___.', a: 'am', opts: ['am', 'is'] },
+      { q: '3. What ___ your name?', a: 'is', opts: ['is', 'are'] },
+      { q: '4. She ___ a nurse.', a: 'is', opts: ['is', 'are'] },
+      { q: '5. My home ___ in Puebla.', a: 'is', opts: ['is', 'are'] },
+      { q: '6. He is ___ teacher.', a: 'a', opts: ['a', 'an'] },
+      { q: '7. Who is she? She ___ Rosa.', a: 'is', opts: ['is', 'are'] },
+      { q: '8. This is ___ bag.', a: 'my', opts: ['my', 'I'] },
+      { q: "9. Whose is this? It is ___ key.", a: "Rosa's", opts: ["Rosa's", 'Rosa'] },
+      { q: '10. She ___ a blue bag.', a: 'has', opts: ['has', 'is'] },
+      { q: '11. He is kind ___ quiet.', a: 'and', opts: ['and', 'a'] },
+      { q: '12. Is this your pen? Yes, it ___.', a: 'is', opts: ['is', 'are'] },
+      { q: '13. There ___ a park.', a: 'is', opts: ['is', 'are'] },
+      { q: '14. The pharmacy is ___ the bank.', a: 'next to', opts: ['next to', 'under'] },
+      { q: '15. The key is ___ the bag.', a: 'under', opts: ['under', 'next to'] },
+      { q: '16. ___ is a cafe. It is here.', a: 'This', opts: ['This', 'That'] },
+      { q: '17. ___ is a park. It is over there.', a: 'That', opts: ['That', 'This'] },
+      { q: '18. There ___ two shops.', a: 'are', opts: ['are', 'is'] },
+      { q: '19. The pen is ___ the desk.', a: 'on', opts: ['on', 'under'] },
+      { q: '20. Is there a bank? Yes, there ___.', a: 'is', opts: ['is', 'are'] },
+      { q: '21. Is there a pharmacy near here? Yes, there ___.', a: 'is', opts: ['is', 'are'] },
+      { q: '22. Is there a hotel near here? No, there ___.', a: "isn't", opts: ["isn't", 'is'] },
+      { q: '23. ___ to Casa Azul.', a: 'Welcome', opts: ['Welcome', 'Hello name'] },
+      { q: '24. The key, ___.', a: 'please', opts: ['please', 'here'] },
+      { q: '25. A pen, ___.', a: 'please', opts: ['please', 'name'] },
+      { q: '26. Welcome ___ the Studio.', a: 'to', opts: ['to', 'in'] },
+      { q: '27. Is there an ATM near here? Yes, there is.', a: 'Yes, there is.', opts: ['Yes, there is.', "No, there isn't."] },
+      { q: '28. She is ___ nurse.', a: 'a', opts: ['a', 'an'] },
+      { q: '29. ___ home is in Puebla.', a: 'My', opts: ['My', 'I'] },
+      { q: '30. Is there a cafe near here? Yes, there is. It is next to the park.', a: 'Yes, there is.', opts: ['Yes, there is.', "No, there isn't."] }
+    ];
+    const list = document.getElementById('diagList');
+    items.forEach((item, i) => {
+      const card = document.createElement('div');
+      card.className = 'diag-item';
+      card.innerHTML = `<div class="quiz-q">${item.q}</div><div class="btn-row">${item.opts.map(o => `<button type="button" class="choice-btn" data-diag="${i}" data-val="${o}">${o}</button>`).join('')}</div>`;
+      list.appendChild(card);
+    });
+    list.addEventListener('click', e => {
+      const btn = e.target.closest('[data-diag]');
+      if (!btn) return;
+      const i = btn.dataset.diag;
+      list.querySelectorAll(`[data-diag="${i}"]`).forEach(b => b.classList.remove('is-selected'));
+      btn.classList.add('is-selected');
+    });
+    document.getElementById('diagCheck').addEventListener('click', () => {
+      let score = 0;
+      items.forEach((item, i) => {
+        const chosen = list.querySelector(`[data-diag="${i}"].is-selected`);
+        const ok = chosen && chosen.dataset.val === item.a;
+        if (ok) score += 1;
+        list.querySelectorAll(`[data-diag="${i}"]`).forEach(b => {
+          b.classList.remove('is-ok', 'is-err');
+          if (b.classList.contains('is-selected')) b.classList.add(ok ? 'is-ok' : 'is-err');
+        });
+      });
+      const box = document.getElementById('diagScore');
+      box.style.display = 'block';
+      box.textContent = 'Score: ' + score + ' / 30';
+      box.dataset.score = String(score);
+    });
+    document.getElementById('diagReset').addEventListener('click', () => {
+      list.querySelectorAll('.choice-btn').forEach(b => b.classList.remove('is-selected', 'is-ok', 'is-err'));
+      document.getElementById('diagScore').style.display = 'none';
+    });
+    document.getElementById('diagKey').innerHTML = '<strong>Clave diagn&oacute;stico:</strong> ' + items.map((it, i) => (i + 1) + ') ' + it.a).join(' &middot; ');
+  </script>
+</body>
+</html>

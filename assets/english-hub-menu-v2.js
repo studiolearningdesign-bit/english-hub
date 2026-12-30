@@ -209,15 +209,15 @@
         "unit": "A11-U04",
         "tag": "A11-U04 · 3 planned",
         "title": "Welcoming & Information Messages",
-        "photo": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80",
-        "tagline": "The Disappearing Corner Shop (part) · Assignment 2 — Welcoming & Information Messages · The Unsung Hero Profile",
+        "photo": "A1.1/u04/img/hero.jpg",
+        "tagline": "The Disappearing Corner Shop · The Guest at the Front Desk · The Unsung Hero Profile",
         "pill1": "3 planned",
-        "pill2": "0 available",
+        "pill2": "3 available",
         "action": "Open Unit",
         "url": "./A1.1/u04/index.html",
         "live": true,
         "v2Menu": true,
-        "available": 0
+        "available": 3
       }
     ],
     "labs": [
@@ -267,15 +267,15 @@
         "unit": "A11-U04",
         "tag": "A11-U04 · 3 planned",
         "title": "Welcoming & Information Messages",
-        "photo": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80",
-        "tagline": "The Disappearing Corner Shop (part) · Assignment 2 — Welcoming & Information Messages · The Unsung Hero Profile",
+        "photo": "A1.1/u04/img/hero.jpg",
+        "tagline": "The Disappearing Corner Shop · The Guest at the Front Desk · The Unsung Hero Profile",
         "pill1": "3 planned",
-        "pill2": "0 available",
+        "pill2": "3 available",
         "action": "Open Explore",
         "url": "./A1.1/u04/index.html?mode=explore",
         "live": true,
         "v2Menu": true,
-        "available": 0
+        "available": 3
       }
     ]
   },

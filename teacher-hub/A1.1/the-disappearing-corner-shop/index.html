@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher Guide &middot; A11-U04-L01 The Disappearing Corner Shop | Learning &amp; Development Studio</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="../../../assets/favicon.png">
+  <style>
+    @font-face { font-family: 'Plus Jakarta Sans'; src: url('../../../A1.1/u04/fonts/PlusJakartaSans-Variable.ttf') format('truetype'); font-weight: 300 800; font-display: swap; }
+    @font-face { font-family: 'IBM Plex Mono'; src: url('../../../A1.1/u04/fonts/IBMPlexMono-Regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+    :root { --navy-950:#071527; --navy-900:#001F54; --teal-700:#007A87; --teal-50:#F0FDFA; --gold-600:#B57C00; --gold-500:#D4A843; --gold-100:#FEF8EB; --gold-border:rgba(212,168,67,.35); --white:#fff; --slate-50:#F8FAFC; --slate-100:#F1F5F9; --slate-200:#E2E8F0; --slate-300:#CBD5E1; --slate-600:#475569; --slate-900:#0A192F; --danger-600:#DC2626; --danger-50:#FEF2F2; --radius-sm:8px; --radius-lg:16px; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Plus Jakarta Sans',system-ui,sans-serif; background:var(--slate-50); color:var(--slate-900); line-height:1.55; }
+    .font-mono { font-family:'IBM Plex Mono',monospace; }
+    .teacher-gate { position:fixed; inset:0; background:var(--navy-950); display:flex; align-items:center; justify-content:center; padding:20px; z-index:1000; }
+    body.auth-unlocked .teacher-gate { display:none; }
+    .gate-card { background:var(--white); border-radius:var(--radius-lg); padding:32px; width:100%; max-width:400px; border:1px solid var(--gold-border); }
+    .gate-input { width:100%; padding:11px 12px; border:1px solid var(--slate-300); border-radius:var(--radius-sm); margin:12px 0; }
+    .gate-err { color:var(--danger-600); font-size:.8rem; font-weight:700; min-height:18px; }
+    .gate-btn { width:100%; background:var(--navy-900); color:#fff; border:none; border-radius:var(--radius-sm); padding:11px; font-weight:700; cursor:pointer; }
+    .portal-shell { display:none; } body.auth-unlocked .portal-shell { display:block; }
+    .portal-header { background:var(--navy-950); color:#fff; padding:14px 24px; }
+    .header-inner { max-width:1060px; margin:0 auto; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; align-items:center; }
+    .brand-logo-white { height:78px; margin:-18px 0; }
+    .btn { display:inline-flex; padding:8px 14px; border-radius:var(--radius-sm); font-weight:700; text-decoration:none; border:1px solid transparent; font-size:.82rem; }
+    .btn-gold { background:var(--gold-500); color:var(--navy-950); }
+    .btn-outline-light { color:#fff; border-color:rgba(255,255,255,.28); }
+    .container { max-width:1060px; margin:0 auto; padding:28px 24px 60px; }
+    .doc-hero, .section { background:#fff; border:1px solid var(--slate-200); border-radius:var(--radius-lg); padding:22px 26px; margin-bottom:18px; }
+    .doc-kicker, .sec-num { font-family:'IBM Plex Mono',monospace; font-size:.74rem; font-weight:700; color:var(--teal-700); }
+    .sec-title { font-size:1.1rem; font-weight:800; color:var(--navy-900); margin-bottom:12px; padding-bottom:8px; border-bottom:1px solid var(--slate-200); }
+    .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:14px; }
+    .box { background:var(--slate-50); border:1px solid var(--slate-200); border-radius:var(--radius-sm); padding:14px 16px; font-size:.86rem; }
+    .box-warn { background:var(--danger-50); } .box-gold { background:var(--gold-100); } .box-teal { background:var(--teal-50); }
+    table { width:100%; border-collapse:collapse; font-size:.83rem; margin-top:8px; }
+    th, td { border:1px solid var(--slate-200); padding:8px 10px; text-align:left; vertical-align:top; }
+    th { background:var(--navy-950); color:#fff; font-size:.72rem; }
+    ul { padding-left:18px; } li { margin-bottom:4px; font-size:.86rem; }
+    table { display:block; overflow-x:auto; }
+    @media (max-width:720px) { .header-inner, .container { padding-left:16px; padding-right:16px; } }
+    @media print { .portal-header, .no-print { display:none !important; } }
+  </style>
+</head>
+<body>
+  <div class="teacher-gate">
+    <div class="gate-card">
+      <h1>Teacher's Portal</h1>
+      <p>A11-U04-L01 &middot; The Disappearing Corner Shop &middot; Faculty PIN required.</p>
+      <form onsubmit="unlockGuide(event)">
+        <input type="password" id="gatePin" class="gate-input" placeholder="Faculty PIN" required>
+        <div class="gate-err" id="gateErr"></div>
+        <button type="submit" class="gate-btn">Unlock Lesson Plan</button>
+      </form>
+    </div>
+  </div>
+  <div class="portal-shell">
+    <header class="portal-header no-print">
+      <div class="header-inner">
+        <a href="../../../A1.1/u04/index.html" style="display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none;">
+          <img src="../../../assets/logo-white-lockup.webp" alt="Learning &amp; Development Studio" class="brand-logo-white">
+          <span class="font-mono" style="font-size:.78rem;color:var(--gold-500);">Teacher's Portal &middot; A1.1</span>
+        </a>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn btn-outline-light" href="../../../A1.1/u04/the-disappearing-corner-shop/index.html">&larr; Experience</a>
+          <a class="btn btn-outline-light" href="../../../A1.1/u04/the-disappearing-corner-shop/explore.html">Explore</a>
+          <button type="button" class="btn btn-gold" onclick="window.print()">Print Lesson Plan</button>
+        </div>
+      </div>
+    </header>
+    <main class="container">
+      <section class="doc-hero">
+        <div class="doc-kicker">Documento rector docente &middot; Curriculum V2</div>
+        <h1>A11-U04-L01 &mdash; The Disappearing Corner Shop</h1>
+        <p><strong>Unidad:</strong> A11-U04 &mdash; Welcoming &amp; Information Messages &middot; <strong>Escucha:</strong> lectura en vivo, sin archivos de audio y sin s&iacute;ntesis de voz.</p>
+      </section>
+      <section class="section">
+        <h2 class="sec-title"><span class="sec-num">00</span> Preparaci&oacute;n r&aacute;pida y matriz cerrada P/N/F</h2>
+        <div class="grid-2">
+          <div class="box box-teal"><h4>Qu&eacute; proyectar</h4><ul><li>Experience y Explore de <code>the-disappearing-corner-shop</code>.</li><li>Fotos locales: corner shop, pharmacy, bank, caf&eacute;, park, bus stop, ATM, big store.</li></ul></div>
+          <div class="box box-gold"><h4>Dilema y resultado</h4><ul><li>La tiendita de Rosa est&aacute; cerrada. Un visitante necesita una farmacia.</li><li>Resultado: preguntar y responder <em>Is there a&hellip; near here?</em> en singular.</li></ul></div>
+        </div>
+        <div class="grid-2" style="margin-top:14px;">
+          <div class="box"><h4>[P]</h4><p>be, This is, Where is, there is, in/on/under/next to, the, this/that singular.</p></div>
+          <div class="box"><h4>[N]</h4><p>Is there a&hellip; near here? Yes, there is. / No, there isn&rsquo;t. 8 lugares: corner shop, pharmacy, bank, caf&eacute;, park, bus stop, ATM, big store.</p></div>
+        </div>
+        <div class="box box-warn" style="margin-top:14px;"><h4>[F] Stop List</h4><p>Preguntas plurales de existencia no ense&ntilde;adas hoy; &oacute;rdenes de ruta; demostrativos plurales; posesivo de nosotros; have/has negativo; Present Simple; pasado; behind/between/in front of; can; comparativos; because.</p></div>
+      </section>
+      <section class="section">
+        <h2 class="sec-title"><span class="sec-num">01</span> Plan de clase paso a paso</h2>
+        <table>
+          <thead><tr><th>M&oacute;dulo</th><th>Acci&oacute;n docente / guion literal</th><th>Alumno + turno</th><th>Errores L1 + clave + A/B/C</th></tr></thead>
+          <tbody>
+            <tr><td><strong>01</strong> Warm-Up</td><td>&laquo;Look at the street. This is a shop. The shop is small. Where is the shop? It is on the street.&raquo; Sin <em>near here</em> y sin <em>Welcome</em>.</td><td>Toca una foto y dice una oraci&oacute;n con This is / It is / Where is.</td><td>&laquo;This shop small&raquo; &rarr; &laquo;This shop is small.&raquo; A: modela. B: espera. C: a&ntilde;ade color.</td></tr>
+            <tr><td><strong>02</strong> Vocabulary</td><td>&laquo;Listen and repeat. Corner shop. Pharmacy. Bank. Caf&eacute;. Park. Bus stop. ATM. Big store.&raquo;</td><td>Eco y mapa de 8 lugares.</td><td>Clave: cada foto con su nombre.</td></tr>
+            <tr><td><strong>03</strong> Listening</td><td>&laquo;First listen: who is on the street? Second listen: yes or no for each place.&raquo; Lee el guion de la secci&oacute;n 04.</td><td>Responde 1&ndash;5 y abre la transcripci&oacute;n.</td><td>1 Rosa &middot; 2 Yes, there is. &middot; 3 next to the bank &middot; 4 Yes, there is. &middot; 5 No, there isn&rsquo;t.</td></tr>
+            <tr><td><strong>04</strong> Reading</td><td>&laquo;Read the note. Find the question with near here.&raquo;</td><td>Lee la nota y elige pregunta y respuesta.</td><td>Is there a pharmacy near here? Yes, there is. It is next to the bank.</td></tr>
+            <tr><td><strong>05</strong> Grammar</td><td>&laquo;One place. Is there a pharmacy near here? Yes, there is. No, there isn&rsquo;t.&raquo;</td><td>Descubre, ve la tabla, completa 4 &iacute;tems y arma la pregunta.</td><td>1 Yes &middot; 2 No &middot; 3 next to the caf&eacute; &middot; 4 Is there a bank near here? Fichas: Is there a pharmacy near here?</td></tr>
+            <tr><td><strong>06</strong> Speaking</td><td>&laquo;You are the visitor. Ask about one place. Then answer with yes or no.&raquo;</td><td>Pregunta, responde y cambia de rol.</td><td>A: lee la tarjeta. B: sin leer. C: segundo lugar.</td></tr>
+            <tr><td><strong>07</strong> Exit Ticket</td><td>&laquo;Think about your street. Write one question and two true answers.&raquo;</td><td>Escribe 3 l&iacute;neas reales y marca el Can-Do.</td><td>Observa pregunta singular, respuesta corta y un lugar.</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section class="section">
+        <h2 class="sec-title"><span class="sec-num">02</span> Board Plan y Stop List [F]</h2>
+        <div class="grid-2">
+          <div class="box box-teal"><h4>S&iacute; escribir hoy</h4><ul><li>Is there a + place + near here?</li><li>Yes, there is. / No, there isn&rsquo;t.</li><li>next to the bank / next to the caf&eacute;</li><li>8 nombres de lugar</li></ul></div>
+          <div class="box box-warn"><h4>No escribir hoy</h4><ul><li>Welcome (L02)</li><li>A pen, please. (L02)</li><li>&Oacute;rdenes de ruta</li><li>Present Simple</li></ul></div>
+        </div>
+      </section>
+      <section class="section">
+        <h2 class="sec-title"><span class="sec-num">03</span> Claves completas Experience + Explore</h2>
+        <div class="grid-2">
+          <div class="box"><h4>Experience</h4><ul><li>Warm-Up: sin clave &uacute;nica.</li><li>Listening: Rosa; Yes; next to the bank; Yes; No.</li><li>Reading: Is there a pharmacy near here? / Yes, there is. It is next to the bank.</li><li>Grammar: Yes; No; next to the caf&eacute;; Is there a bank near here?</li><li>Build: Is there a pharmacy near here?</li></ul></div>
+          <div class="box"><h4>Explore</h4><ul><li>Part 01: pharmacy, bank, caf&eacute;, park, ATM, bus stop.</li><li>Part 02: Yes; No; Yes.</li><li>Part 03: Is; a; next to.</li></ul></div>
+        </div>
+      </section>
+      <section class="section">
+        <h2 class="sec-title"><span class="sec-num">04</span> Guion maestro de lectura en vivo</h2>
+        <p>Lee palabra por palabra. No uses s&iacute;ntesis de voz.</p>
+        <table>
+          <thead><tr><th>#</th><th>Uso</th><th>Guion literal</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Vocabulary</td><td>Corner shop. Pharmacy. Bank. Caf&eacute;. Park. Bus stop. ATM. Big store.</td></tr>
+            <tr><td>2</td><td>Listening 1</td><td>Rosa is at the corner shop. The door is closed. A visitor is on the street.</td></tr>
+            <tr><td>3</td><td>Listening 2</td><td>Visitor: Is there a pharmacy near here? Rosa: Yes, there is. It is next to the bank.</td></tr>
+            <tr><td>4</td><td>Listening 3</td><td>Visitor: Is there a park near here? Rosa: Yes, there is. It is next to the caf&eacute;.</td></tr>
+            <tr><td>5</td><td>Listening 4</td><td>Visitor: Is there a hotel near here? Rosa: No, there isn&rsquo;t.</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section class="section">
+        <h2 class="sec-title"><span class="sec-num">05</span> Hoja imprimible de observaci&oacute;n</h2>
+        <p>Alumno: ___________________________ Fecha: _______________</p>
+        <p>NO (no observado) no es E0. El apoyo A/B/C se registra aparte.</p>
+        <table>
+          <thead><tr><th>Dimensi&oacute;n</th><th>Evidencia</th><th>Nivel</th><th>Apoyo</th></tr></thead>
+          <tbody>
+            <tr><td>D1 Vocabulario</td><td>Nombra los 8 lugares.</td><td>&#9744; E0 &#9744; E1 &#9744; E2 &#9744; E3 &#9744; NO</td><td>&#9744; A &#9744; B &#9744; C</td></tr>
+            <tr><td>D2 Pregunta</td><td>Usa Is there a&hellip; near here?</td><td>&#9744; E0 &#9744; E1 &#9744; E2 &#9744; E3 &#9744; NO</td><td>&#9744; A &#9744; B &#9744; C</td></tr>
+            <tr><td>D3 Respuesta corta</td><td>Usa Yes, there is. / No, there isn&rsquo;t.</td><td>&#9744; E0 &#9744; E1 &#9744; E2 &#9744; E3 &#9744; NO</td><td>&#9744; A &#9744; B &#9744; C</td></tr>
+            <tr><td>D4 Lugar</td><td>Usa next to / on / in + the.</td><td>&#9744; E0 &#9744; E1 &#9744; E2 &#9744; E3 &#9744; NO</td><td>&#9744; A &#9744; B &#9744; C</td></tr>
+            <tr><td>D5 Speaking</td><td>Pregunta y responde en pareja.</td><td>&#9744; E0 &#9744; E1 &#9744; E2 &#9744; E3 &#9744; NO</td><td>&#9744; A &#9744; B &#9744; C</td></tr>
+            <tr><td>D6 Exit Ticket</td><td>Escribe 3 l&iacute;neas verdaderas de su calle.</td><td>&#9744; E0 &#9744; E1 &#9744; E2 &#9744; E3 &#9744; NO</td><td>&#9744; A &#9744; B &#9744; C</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+  <script>
+    function isValidTeacherPin(pin){let h=2166136261;for(let i=0;i<pin.length;i++){h^=pin.charCodeAt(i);h=Math.imul(h,16777619);}return ['d21f960d','745058e0'].includes((h>>>0).toString(16));}
+    window.unlockGuide=function(e){e.preventDefault();const val=(document.getElementById('gatePin').value||'').trim();if(isValidTeacherPin(val)){try{sessionStorage.setItem('ld-coordinator-auth','granted');}catch(_){}document.body.classList.add('auth-unlocked');}else{document.getElementById('gateErr').textContent='PIN incorrecto.';}};
+    try{if(sessionStorage.getItem('ld-coordinator-auth')==='granted')document.body.classList.add('auth-unlocked');}catch(_){}
+  </script>
+</body>
+</html>
