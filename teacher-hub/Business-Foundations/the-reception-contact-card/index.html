@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher's Portal · BF-U04-L04 The Reception Contact Card | L&amp;D Studio</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="../../../assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --navy-950:#071527; --navy-800:#0B2545; --teal-800:#0F766E; --gold-600:#B57C00; --gold-500:#D4A843; --gold-100:#FEF8EB; --slate-50:#F8FAFC; --slate-100:#F1F5F9; --slate-200:#E2E8F0; --slate-600:#475569; --slate-900:#0A192F; --err-50:#FEF2F2; --err-700:#B91C1C; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Plus Jakarta Sans',system-ui,sans-serif; background:var(--slate-50); color:var(--slate-900); line-height:1.5; font-size:13.5px; }
+    .font-mono { font-family:'IBM Plex Mono',monospace; }
+    #teacherGate { min-height:100vh; display:flex; align-items:center; justify-content:center; background:var(--navy-950); padding:20px; }
+    .gate-card { background:#fff; border-radius:16px; padding:28px; width:100%; max-width:360px; text-align:center; border:1px solid rgba(212,168,67,.4); }
+    .gate-card h1 { font-size:18px; color:var(--navy-800); margin-bottom:6px; }
+    .gate-card input { width:160px; padding:9px 12px; border:1px solid #CBD5E1; border-radius:8px; text-align:center; font-size:15px; margin:12px 0; }
+    .gate-card button { padding:8px 18px; border-radius:999px; border:none; background:var(--navy-800); color:#fff; font-weight:700; cursor:pointer; }
+    #teacherContent { display:none; max-width:980px; margin:0 auto; padding:24px 24px 56px; }
+    body.auth-unlocked #teacherGate { display:none; }
+    body.auth-unlocked #teacherContent { display:block; }
+    .doc-head { background:var(--navy-950); color:#fff; padding:22px 26px; border-radius:14px; margin-bottom:18px; display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; }
+    .doc-head h1 { font-size:20px; font-weight:800; }
+    .print-btn { padding:7px 14px; border-radius:999px; border:1px solid rgba(212,168,67,.6); background:transparent; color:var(--gold-500); font-weight:700; cursor:pointer; font-family:inherit; }
+    h2 { font-size:15px; color:var(--navy-800); margin:20px 0 8px; padding-bottom:5px; border-bottom:1px solid var(--slate-200); }
+    .callout { background:var(--gold-100); border:1px solid rgba(212,168,67,.4); border-radius:10px; padding:11px 14px; margin:8px 0; font-size:12.5px; }
+    table { width:100%; border-collapse:collapse; margin:8px 0 12px; font-size:12px; background:#fff; }
+    th, td { border:1px solid var(--slate-200); padding:7px 9px; text-align:left; vertical-align:top; }
+    th { background:var(--navy-800); color:#fff; font-weight:700; }
+    a { color:var(--teal-800); }
+    code { font-family:'IBM Plex Mono',monospace; font-size:.92em; }
+    .dialogue-line { margin:0 0 6px; line-height:1.45; }
+    .dialogue-line:last-child { margin-bottom:0; }
+    @media print {
+      body:not(.auth-unlocked) #teacherContent, #teacherGate, .print-btn { display:none !important; }
+      body.auth-unlocked #teacherContent { display:block !important; padding:0; }
+      body { background:#fff; font-size:11pt; }
+      .doc-head { background:#fff; color:var(--navy-800); border:1px solid var(--slate-200); }
+    }
+  </style>
+</head>
+<body>
+  <div id="teacherGate">
+    <div class="gate-card">
+      <h1>Teacher’s Portal</h1>
+      <p style="font-size:12px;color:#475569;">BF-U04-L04 · The Reception Contact Card</p>
+      <input id="gatePin" type="password" inputmode="numeric" placeholder="PIN" autocomplete="off">
+      <div><button id="gateBtn" type="button">Entrar</button></div>
+      <p id="gateErr" style="display:none;color:#B91C1C;font-size:12px;margin-top:8px;">PIN incorrecto</p>
+      <p style="margin-top:12px;"><a href="../../../Business-Foundations/u04/the-reception-contact-card/index.html">← Volver a la lección</a></p>
+    </div>
+  </div>
+  <main id="teacherContent">
+    <div class="doc-head">
+      <div>
+        <div class="font-mono" style="font-size:11px;color:var(--gold-500);">LEARNING &amp; DEVELOPMENT STUDIO · EDUCATE • DESIGN • GROW</div>
+        <h1>BF-U04-L04 · The Reception Contact Card — Guía Docente</h1>
+      </div>
+      <button class="print-btn" type="button" onclick="window.print()">Imprimir</button>
+    </div>
+    <div class="callout">Outcome: recibir a un cliente o contacto en recepción y confirmar sus datos de contacto, con registro escrito breve de la tarjeta de contacto (nombre, correo deletreado y teléfono) derivado de la tarjeta fuente.</div>
+    <h2>00 · Preparación rápida</h2>
+    <p>Fotos editoriales de Celaya. Retratos de Listening en 4:5, <code>object-position: center 18%</code>. Transcripción bloqueada hasta Submit o PIN. Can-Do se abre después de la tarea oral y del registro. Israel produce los MP3. Ninguna voz sintética del navegador. Rutas cableadas en <code>Business-Foundations/u04/the-reception-contact-card/audio/</code>.</p>
+    <p>Lección: <a href="../../../Business-Foundations/u04/the-reception-contact-card/index.html">Experience</a> · <a href="../../../Business-Foundations/u04/the-reception-contact-card/index.html#explore">Explore</a></p>
+    <h2>01 · Plan de clase paso a paso</h2>
+    <p><strong>M01</strong> Fernanda's Appointment, solo [P]: tarjeta de la cita de L03, día, hora, lugar, anfitriona. <strong>M02</strong> 6 Flip Cards + mapa de la tarjeta de contacto con 6 + Listen and build the contact card. <strong>M03</strong> 03A/03B/03C, Diego y Fernanda, un MP3 por diálogo. <strong>M04</strong> Reception Line + Echo Check. <strong>M05</strong> fórmulas de contacto + Look at the contact card. Spell and check. + calibración oral + Sound Focus de letras, símbolos y dígitos. <strong>M06</strong> Live Reception Desk &amp; Visitor Contact Card, 6 visitantes, fricción en 2–6. <strong>M07</strong> Exit oral + registro de la tarjeta + Can-Do.</p>
+    <p><strong>Do / Say / Check / Transition</strong> van en línea en Teacher's Version, detrás de PIN.</p>
+    <h2>02 · Guardias</h2>
+    <div class="callout">No explicar <em>fill in</em>, <em>sign in</em> ni <em>take a seat</em> como phrasal verbs. No abrir gramática nueva: el contacto se trabaja como fórmulas. No abrir <em>Could you…? / Would you…?</em> como sistema, <em>can</em> de habilidad, Present Continuous, pasado, <em>some/any</em>, meses, fechas u ordinales como sistema, ni llamadas telefónicas intermedias. <em>You can reach me at…</em> es un bloque fijo. El alfabeto es herramienta; no se enseña como sistema. Speaking sin tarjetas de rol. Ningún dato de contacto real del alumno. Ningún nombre, correo o teléfono ficticio se escribe de oído sin deletreo: siempre hay tarjeta fuente o deletreo declarado y confirmado.</div>
+    <p>Reparación fosilizada, solo guía:</p>
+    <ul>
+      <li>“arroba” → <em>at</em></li>
+      <li>“punto” → <em>dot</em></li>
+      <li>“guion bajo” → <em>underscore</em></li>
+      <li>“My phone number is four hundred sixty-one…” → <em>four six one…</em></li>
+      <li>“I am spell Ríos” → <em>R-I-O-S</em></li>
+      <li>“How you spell your last name?” → <em>How do you spell your last name?</em></li>
+      <li><em>E</em> dicho como la <em>i</em> española → <em>E</em> /iː/; <em>I</em> /aɪ/</li>
+    </ul>
+    <p><strong>No evaluar:</strong> <em>Could you…? / Would you…?</em> como sistema, <em>can</em> de habilidad, Present Continuous, pasado, <em>some/any</em>, ordinales, llamadas telefónicas intermedias.</p>
+    <p><strong>Speaking:</strong> recepción en vivo con tarjeta de contacto del visitante y fricciones de recepción. No usar tarjetas de rol. No repetir el spinner ni el estante de L01, ni la mesa de L02, ni el tablero semanal de L03.</p>
+    <p><strong>Registro:</strong> nombre, apellido, correo y teléfono, derivados de la tarjeta fuente.</p>
+    <h2>03 · Claves completas (Experience + Explore)</h2>
+    <p>Warm-up: Wednesday / Wednesday, May 13 · At 10:00 · In the meeting room · Lucía Herrera.</p>
+    <p>Vocabulary (Listen and build the contact card): V1 persona al mostrador · V2 raya baja · V3 personas · V4 punto · V5 sillones · V6 raya corta · V7 firma · V8 dos dígitos iguales · V9 persona · V10 @ · V11 hoja.</p>
+    <p>Listening: Lucía Herrera · 10:00 · Please sign in at reception. · R-I-O-S · E · underscore · hyphen · 461 208 7365 · 461 208 7355 · in the waiting area.</p>
+    <p>Key Formulas: S1 registro · S2 tarjeta · S3 contacto · S4 asiento. Echo: Please sign in at reception. · Please fill in the form. · You can reach me at four six one. · Please take a seat.</p>
+    <p>Language Practice: G1 That's correct. R-I-O-S. · G2 No. It's E. B-E-A-T-R-I-Z. · G3 No. It's dot, not underscore. · G4 No. It's V. V-E-G-A. · G5 No. Five, not six. Four six one, two zero eight, seven three five five. · G6 No. Double five. Four seven seven, three zero five, double five, two one.</p>
+    <p>Speaking esperado: 1 Fernanda Ríos · fernanda_rios@transportes-bajio.com · 461 208 7355 · 2 Vega, V-E-G-A · beatriz.vega@empaquesvega.com · 461 317 2840 · 3 ivan.reyes@reyesyasociados.com, con dot · 477 520 9136 · 4 Gil, J-I-L · jimena.gil@grupogil.com · 461 802 4471 · 5 oscar_benitez@benitez-logistica.com · 415 633 2085, con el 5 final · 6 Valeria, V · Jiménez, I · valeria.jimenez@jimenez-transportes.com · 461 955 0138.</p>
+    <p>Exit Ticket: gabriela_pineda@pineda-express.com, con underscore · 461 770 3826, con double seven. Registro: Gabriela Pineda · gabriela_pineda@pineda-express.com · 461 770 3826.</p>
+    <p>Explore: receptionist · form · signature · waiting area · underscore · double · Please sign in at reception. · Please fill in the form. · You can reach me at four six one, two zero eight, seven three five five. · Please take a seat in the waiting area. · How do you spell your last name? · R-I-O-S · It's E. · fernanda, underscore, rios, at, transportes, hyphen, bajio, dot, com · No. It's underscore, not dot. · What's your phone number? · four six one, two zero eight, seven three five five · No. Five, not six. · four six one, eight zero two, double four, seven one · Fernanda Ríos · fernanda_rios@transportes-bajio.com · 461 208 7355.</p>
+    <h2>04 · Ejemplos Flip Cards (solo docente) y guion de audios</h2>
+    <p><strong>Flip Cards, ejemplo solo docente:</strong> receptionist — Diego is the receptionist. · form — Please fill in the form. · first name — Fernanda is her first name. · last name — Ríos is her last name. · signature — Her signature is on the form. · waiting area — Please take a seat in the waiting area. Mapa: at (@) · dot (.) · underscore (_) · hyphen (-) · double · contact details.</p>
+    <p><strong>Guion de audios.</strong> Israel produce todos los MP3. Este portal no genera ningún archivo de audio.</p>
+    <p><strong>Conteo exacto cerrado:</strong> <strong>29 archivos MP3 únicos</strong> en <code>Business-Foundations/u04/the-reception-contact-card/audio/</code>. 12 vocab + 3 diálogos continuos + 4 line + 4 echo + 6 sound focus = 29. Cada diálogo de Listening es un solo MP3, con Diego y Fernanda juntos. Las 11 líneas de Listen and build the contact card reutilizan el MP3 de vocabulario.</p>
+    <table>
+      <thead><tr><th>Archivo MP3</th><th>Voz / Personaje</th><th>Línea literal exacta</th></tr></thead>
+      <tbody>
+        <tr><td><code>bf_u04_l04_vocab_01.mp3</code></td><td>Narrador</td><td>receptionist</td></tr>
+        <tr><td><code>bf_u04_l04_vocab_02.mp3</code></td><td>Narrador</td><td>form</td></tr>
+        <tr><td><code>bf_u04_l04_vocab_03.mp3</code></td><td>Narrador</td><td>first name</td></tr>
+        <tr><td><code>bf_u04_l04_vocab_04.mp3</code></td><td>Narrador</td><td>last name</td></tr>
+        <tr><td><code>bf_u04_l04_vocab_05.mp3</code></td><td>Narrador</td><td>signature</td></tr>
+        <tr><td><code>bf_u04_l04_vocab_06.mp3</code></td><td>Narrador</td><td>waiting area</td></tr>
+        <tr><td><code>bf_u04_l04_vocab_07.mp3</code></td><td>Narrador</td><td>at</td></tr>
+        <tr><td><code>bf_u04_l04_vocab_08.mp3</code></td><td>Narrador</td><td>dot</td></tr>
+        <tr><td><code>bf_u04_l04_vocab_09.mp3</code></td><td>Narrador</td><td>underscore</td></tr>
+        <tr><td><code>bf_u04_l04_vocab_10.mp3</code></td><td>Narrador</td><td>hyphen</td></tr>
+        <tr><td><code>bf_u04_l04_vocab_11.mp3</code></td><td>Narrador</td><td>double</td></tr>
+        <tr><td><code>bf_u04_l04_vocab_12.mp3</code></td><td>Narrador</td><td>contact details</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Listening · un MP3 por diálogo</strong></p>
+    <table>
+      <thead><tr><th>Archivo MP3</th><th>Voces</th><th>Diálogo literal</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><code>bf_u04_l04_03a.mp3</code></td>
+          <td>Diego Morales + Fernanda Ríos</td>
+          <td>
+            <p class="dialogue-line"><strong>Diego:</strong> Good morning. Welcome to NorteBajío Logística.</p>
+            <p class="dialogue-line"><strong>Fernanda:</strong> Good morning. I'm Fernanda Ríos. I have an appointment with Lucía Herrera at 10:00.</p>
+            <p class="dialogue-line"><strong>Diego:</strong> Yes, Ms. Ríos. Please sign in at reception.</p>
+            <p class="dialogue-line"><strong>Fernanda:</strong> Of course.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><code>bf_u04_l04_03b.mp3</code></td>
+          <td>Diego Morales + Fernanda Ríos</td>
+          <td>
+            <p class="dialogue-line"><strong>Diego:</strong> Please fill in the form. How do you spell your last name?</p>
+            <p class="dialogue-line"><strong>Fernanda:</strong> Ríos. R-I-O-S.</p>
+            <p class="dialogue-line"><strong>Diego:</strong> R-I-O-S. And your email?</p>
+            <p class="dialogue-line"><strong>Fernanda:</strong> fernanda_rios@transportes-bajio.com</p>
+            <p class="dialogue-line"><strong>Diego:</strong> Please spell your email.</p>
+            <p class="dialogue-line"><strong>Fernanda:</strong> F-E-R-N-A-N-D-A, underscore, R-I-O-S, at, T-R-A-N-S-P-O-R-T-E-S, hyphen, B-A-J-I-O, dot, C-O-M.</p>
+            <p class="dialogue-line"><strong>Diego:</strong> Is that E or I in Fernanda?</p>
+            <p class="dialogue-line"><strong>Fernanda:</strong> It's E. F-E-R-N-A-N-D-A.</p>
+            <p class="dialogue-line"><strong>Diego:</strong> Thank you. That's correct.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><code>bf_u04_l04_03c.mp3</code></td>
+          <td>Diego Morales + Fernanda Ríos</td>
+          <td>
+            <p class="dialogue-line"><strong>Diego:</strong> What's your phone number?</p>
+            <p class="dialogue-line"><strong>Fernanda:</strong> Four six one, two zero eight, seven three five five.</p>
+            <p class="dialogue-line"><strong>Diego:</strong> Four six one, two zero eight, seven three six five?</p>
+            <p class="dialogue-line"><strong>Fernanda:</strong> No. Seven three five five. Five, not six.</p>
+            <p class="dialogue-line"><strong>Diego:</strong> Four six one, two zero eight, seven three five five. That's correct.</p>
+            <p class="dialogue-line"><strong>Fernanda:</strong> Yes. You can reach me at four six one, two zero eight, seven three five five.</p>
+            <p class="dialogue-line"><strong>Diego:</strong> Thank you. Please take a seat in the waiting area. Lucía Herrera is in the meeting room.</p>
+            <p class="dialogue-line"><strong>Fernanda:</strong> Thank you.</p>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <table>
+      <thead><tr><th>Archivo MP3</th><th>Voz / Personaje</th><th>Línea literal exacta</th></tr></thead>
+      <tbody>
+        <tr><td><code>bf_u04_l04_line_01.mp3</code></td><td>Diego Morales · hombre, inglés mexicano claro</td><td>Please sign in at reception.</td></tr>
+        <tr><td><code>bf_u04_l04_line_02.mp3</code></td><td>Diego Morales · hombre, inglés mexicano claro</td><td>Please fill in the form.</td></tr>
+        <tr><td><code>bf_u04_l04_line_03.mp3</code></td><td>Fernanda Ríos · mujer, inglés mexicano claro</td><td>You can reach me at four six one, two zero eight, seven three five five.</td></tr>
+        <tr><td><code>bf_u04_l04_line_04.mp3</code></td><td>Diego Morales · hombre, inglés mexicano claro</td><td>Please take a seat in the waiting area.</td></tr>
+        <tr><td><code>bf_u04_l04_echo_01.mp3</code></td><td>Diego Morales · hombre, inglés mexicano claro</td><td>Please sign in at reception?</td></tr>
+        <tr><td><code>bf_u04_l04_echo_02.mp3</code></td><td>Diego Morales · hombre, inglés mexicano claro</td><td>Please fill in the form?</td></tr>
+        <tr><td><code>bf_u04_l04_echo_03.mp3</code></td><td>Fernanda Ríos · mujer, inglés mexicano claro</td><td>You can reach me at four six one?</td></tr>
+        <tr><td><code>bf_u04_l04_echo_04.mp3</code></td><td>Diego Morales · hombre, inglés mexicano claro</td><td>Please take a seat?</td></tr>
+        <tr><td><code>bf_u04_l04_sf_01.mp3</code></td><td>Narrador · voz neutra</td><td>A. E. I.</td></tr>
+        <tr><td><code>bf_u04_l04_sf_02.mp3</code></td><td>Narrador · voz neutra</td><td>B. V.</td></tr>
+        <tr><td><code>bf_u04_l04_sf_03.mp3</code></td><td>Narrador · voz neutra</td><td>G. J.</td></tr>
+        <tr><td><code>bf_u04_l04_sf_04.mp3</code></td><td>Narrador · voz neutra</td><td>at, dot, underscore, hyphen</td></tr>
+        <tr><td><code>bf_u04_l04_sf_05.mp3</code></td><td>Narrador · voz neutra</td><td>zero, oh, double five</td></tr>
+        <tr><td><code>bf_u04_l04_sf_06.mp3</code></td><td>Narrador · voz neutra</td><td>Is that E or I?</td></tr>
+      </tbody>
+    </table>
+    <p>Los ecos van en entonación de pregunta y no dicen una corrección. En los deletreos, cada letra se dice con su nombre en inglés.</p>
+    <p><strong>Listen and build the contact card · 11 líneas reutilizadas (no suman archivos nuevos)</strong></p>
+    <table>
+      <thead><tr><th>#</th><th>Archivo MP3</th><th>Voz</th><th>Línea literal exacta</th></tr></thead>
+      <tbody>
+        <tr><td>V1</td><td><code>bf_u04_l04_vocab_01.mp3</code></td><td>Narrador</td><td>receptionist</td></tr>
+        <tr><td>V2</td><td><code>bf_u04_l04_vocab_09.mp3</code></td><td>Narrador</td><td>underscore</td></tr>
+        <tr><td>V3</td><td><code>bf_u04_l04_vocab_04.mp3</code></td><td>Narrador</td><td>last name</td></tr>
+        <tr><td>V4</td><td><code>bf_u04_l04_vocab_08.mp3</code></td><td>Narrador</td><td>dot</td></tr>
+        <tr><td>V5</td><td><code>bf_u04_l04_vocab_06.mp3</code></td><td>Narrador</td><td>waiting area</td></tr>
+        <tr><td>V6</td><td><code>bf_u04_l04_vocab_10.mp3</code></td><td>Narrador</td><td>hyphen</td></tr>
+        <tr><td>V7</td><td><code>bf_u04_l04_vocab_05.mp3</code></td><td>Narrador</td><td>signature</td></tr>
+        <tr><td>V8</td><td><code>bf_u04_l04_vocab_11.mp3</code></td><td>Narrador</td><td>double</td></tr>
+        <tr><td>V9</td><td><code>bf_u04_l04_vocab_03.mp3</code></td><td>Narrador</td><td>first name</td></tr>
+        <tr><td>V10</td><td><code>bf_u04_l04_vocab_07.mp3</code></td><td>Narrador</td><td>at</td></tr>
+        <tr><td>V11</td><td><code>bf_u04_l04_vocab_02.mp3</code></td><td>Narrador</td><td>form</td></tr>
+      </tbody>
+    </table>
+    <h2>05 · Rúbrica</h2>
+    <table>
+      <thead><tr><th>Dimensión</th><th>E0</th><th>E1</th><th>E2</th><th>E3</th><th>NO</th></tr></thead>
+      <tbody>
+        <tr><td>Recibir y pedir el registro</td><td>No recibe</td><td>Imita la bienvenida o un chunk</td><td>Da la bienvenida y pide sign in at reception y fill in the form</td><td>Encadena bienvenida, registro, tarjeta y asiento con naturalidad</td><td>Sin oportunidad</td></tr>
+        <tr><td>Deletrear y verificar nombre y correo</td><td>No deletrea</td><td>Deletrea con letras en español o dice los símbolos en español</td><td>Pide el deletreo, deletrea y dice at, dot, underscore, hyphen</td><td>Verifica además una letra confusa (Is that E or I?) y corrige contra la fuente</td><td>Sin oportunidad</td></tr>
+        <tr><td>Verificar el teléfono</td><td>No dice el teléfono</td><td>Lee el teléfono como número grande u omite un dígito</td><td>Dice y verifica el teléfono dígito por dígito</td><td>Usa double o oh cuando corresponde y corrige un dígito</td><td>Sin oportunidad</td></tr>
+        <tr><td>Registrar la tarjeta y cerrar</td><td>No registra</td><td>Omite nombre, correo o teléfono, o registra un dato distinto de la fuente</td><td>Registra nombre, correo y teléfono iguales a la tarjeta fuente y dice Please take a seat.</td><td>Registra la tarjeta completa y resuelve la fricción antes de registrar</td><td>Sin oportunidad</td></tr>
+      </tbody>
+    </table>
+    <p>Escala: NO / E0 / E1 / E2 / E3. A/B/C de apoyo, aparte. NO = no observado. NO no es E0.</p>
+  </main>
+  <script>
+    (function () {
+      const TEACHER_PIN_HASHES = ['d21f960d', '745058e0'], KEY = 'ld-coordinator-auth';
+      function isValidTeacherPin(pin) {
+        let h = 2166136261;
+        for (let i = 0; i < pin.length; i++) { h ^= pin.charCodeAt(i); h = Math.imul(h, 16777619); }
+        return TEACHER_PIN_HASHES.includes((h >>> 0).toString(16));
+      }
+      if (sessionStorage.getItem(KEY) === 'granted') document.body.classList.add('auth-unlocked');
+      document.getElementById('gateBtn').addEventListener('click', () => {
+        if (isValidTeacherPin((document.getElementById('gatePin').value || '').trim())) {
+          sessionStorage.setItem(KEY, 'granted');
+          document.body.classList.add('auth-unlocked');
+        } else {
+          document.getElementById('gateErr').style.display = 'block';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
