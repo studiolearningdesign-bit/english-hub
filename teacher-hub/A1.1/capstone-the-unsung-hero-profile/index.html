@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher Guide &middot; A11-U04-CAPSTONE The Unsung Hero Profile | Learning &amp; Development Studio</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="../../../assets/favicon.png">
+  <style>
+    @font-face { font-family: 'Plus Jakarta Sans'; src: url('../../../A1.1/u04/fonts/PlusJakartaSans-Variable.ttf') format('truetype'); font-weight: 300 800; font-display: swap; }
+    :root { --navy-950:#071527; --navy-900:#001F54; --teal-50:#F0FDFA; --gold-500:#D4A843; --gold-100:#FEF8EB; --gold-border:rgba(212,168,67,.35); --slate-50:#F8FAFC; --slate-200:#E2E8F0; --slate-300:#CBD5E1; --danger-50:#FEF2F2; --danger-600:#DC2626; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Plus Jakarta Sans',system-ui,sans-serif; background:var(--slate-50); color:#0A192F; line-height:1.55; }
+    .teacher-gate { position:fixed; inset:0; background:var(--navy-950); display:flex; align-items:center; justify-content:center; padding:20px; z-index:1000; }
+    body.auth-unlocked .teacher-gate { display:none; }
+    .gate-card { background:#fff; border-radius:16px; padding:32px; width:100%; max-width:400px; border:1px solid var(--gold-border); }
+    .gate-input { width:100%; padding:11px 12px; border:1px solid var(--slate-300); border-radius:8px; margin:12px 0; }
+    .gate-err { color:var(--danger-600); min-height:18px; }
+    .gate-btn { width:100%; background:var(--navy-900); color:#fff; border:none; border-radius:8px; padding:11px; font-weight:700; cursor:pointer; }
+    .portal-shell { display:none; } body.auth-unlocked .portal-shell { display:block; }
+    .portal-header { background:var(--navy-950); color:#fff; padding:14px 24px; }
+    .header-inner { max-width:1060px; margin:0 auto; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; align-items:center; }
+    .brand-logo-white { height:78px; margin:-18px 0; }
+    .btn { display:inline-flex; padding:8px 14px; border-radius:8px; font-weight:700; text-decoration:none; border:1px solid transparent; font-size:.82rem; }
+    .btn-gold { background:var(--gold-500); color:var(--navy-950); }
+    .btn-outline-light { color:#fff; border-color:rgba(255,255,255,.28); }
+    .container { max-width:1060px; margin:0 auto; padding:28px 24px 60px; }
+    .doc-hero, .section { background:#fff; border:1px solid var(--slate-200); border-radius:16px; padding:22px 26px; margin-bottom:18px; }
+    .sec-title { font-size:1.1rem; font-weight:800; color:var(--navy-900); margin-bottom:12px; padding-bottom:8px; border-bottom:1px solid var(--slate-200); }
+    .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:14px; }
+    .box { background:var(--slate-50); border:1px solid var(--slate-200); border-radius:8px; padding:14px 16px; font-size:.86rem; }
+    .box-warn { background:var(--danger-50); } .box-gold { background:var(--gold-100); } .box-teal { background:var(--teal-50); }
+    table { width:100%; border-collapse:collapse; font-size:.83rem; margin-top:8px; }
+    th, td { border:1px solid var(--slate-200); padding:8px 10px; text-align:left; vertical-align:top; }
+    th { background:var(--navy-950); color:#fff; font-size:.72rem; }
+    table { display:block; overflow-x:auto; }
+    @media (max-width:720px) { .header-inner, .container { padding-left:16px; padding-right:16px; } .container { overflow-x:hidden; } }
+    @media print { .portal-header { display:none !important; } }
+  </style>
+</head>
+<body>
+  <div class="teacher-gate">
+    <div class="gate-card">
+      <h1>Teacher's Portal</h1>
+      <p>A11-U04-CAPSTONE &middot; The Unsung Hero Profile &middot; Faculty PIN required.</p>
+      <form onsubmit="unlockGuide(event)">
+        <input type="password" id="gatePin" class="gate-input" placeholder="Faculty PIN" required>
+        <div class="gate-err" id="gateErr"></div>
+        <button type="submit" class="gate-btn">Unlock Lesson Plan</button>
+      </form>
+    </div>
+  </div>
+  <div class="portal-shell">
+    <header class="portal-header">
+      <div class="header-inner">
+        <a href="../../../A1.1/u04/index.html" style="display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none;">
+          <img src="../../../assets/logo-white-lockup.webp" alt="Learning &amp; Development Studio" class="brand-logo-white">
+          <span>Teacher's Portal &middot; A1.1</span>
+        </a>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn btn-outline-light" href="../../../A1.1/u04/capstone-the-unsung-hero-profile/index.html">&larr; Experience</a>
+          <a class="btn btn-outline-light" href="../../../A1.1/u04/capstone-the-unsung-hero-profile/explore.html">Explore</a>
+          <button type="button" class="btn btn-gold" onclick="window.print()">Print Lesson Plan</button>
+        </div>
+      </div>
+    </header>
+    <main class="container">
+      <section class="doc-hero">
+        <div>Documento rector docente &middot; Curriculum V2</div>
+        <h1>A11-U04-CAPSTONE &mdash; The Unsung Hero Profile</h1>
+        <p>Integra A1.1. No abre A1.2. Sin Present Simple. Lectura en vivo si hace falta un modelo oral.</p>
+      </section>
+      <section class="section">
+        <h2 class="sec-title">00 Preparaci&oacute;n r&aacute;pida y matriz cerrada P/N/F</h2>
+        <div class="grid-2">
+          <div class="box box-teal"><h4>Qu&eacute; proyectar</h4><p>Case Studio y Explore con el diagn&oacute;stico de 30 &iacute;tems.</p></div>
+          <div class="box box-gold"><h4>Mode A / Mode B</h4><p>Mode A: Rosa, claves cerradas. Mode B: h&eacute;roe propio, real o ficticio.</p></div>
+        </div>
+        <div class="box box-warn" style="margin-top:14px;"><h4>[F]</h4><p>Sin Present Simple, sin rutinas, sin plural de existencia no ense&ntilde;ado, sin demostrativos plurales, sin posesivo de nosotros, sin have/has negativo, sin can, sin because.</p></div>
+      </section>
+      <section class="section">
+        <h2 class="sec-title">01 Plan de clase paso a paso</h2>
+        <table>
+          <thead><tr><th>Etapa</th><th>Guion literal</th><th>Alumno</th><th>Clave</th></tr></thead>
+          <tbody>
+            <tr><td>01 Brief</td><td>&laquo;Choose your mode. Mode A is Rosa. Mode B is your own hero. Both are valid.&raquo;</td><td>Elige modo.</td><td>Mode A o Mode B.</td></tr>
+            <tr><td>02 Toolkit</td><td>&laquo;This is Rosa. She is a shopkeeper. Her home is in Mexico City. She has a small shop. She is kind and quiet.&raquo;</td><td>Lee las l&iacute;neas.</td><td>Solo A1.1.</td></tr>
+            <tr><td>03 Case File</td><td>&laquo;Read Rosa&rsquo;s file. Then answer the four checks.&raquo;</td><td>Responde 4 &iacute;tems.</td><td>shopkeeper; Mexico City; has a small shop; kind and quiet.</td></tr>
+            <tr><td>04 Studio Live</td><td>&laquo;Present your hero. Name, job, home, one has line, two adjectives, and one place near here.&raquo;</td><td>Presenta en voz alta.</td><td>Checklist de 4 criterios.</td></tr>
+            <tr><td>05 Deliverable</td><td>&laquo;Write six lines. Name, job, home, has, adjectives, and one place near here.&raquo;</td><td>Escribe y abre Explore.</td><td>Mode A: This is Rosa. She is a shopkeeper. Her home is in Mexico City. She has a small shop. She is kind and quiet. There is a pharmacy near here.</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section class="section">
+        <h2 class="sec-title">02 Board Plan y Stop List [F]</h2>
+        <div class="grid-2">
+          <div class="box box-teal"><h4>S&iacute; usar</h4><p>be, job, origin, My home is in, possessives, has, adjectives + and, There is a&hellip; near here, this/that, Welcome, please.</p></div>
+          <div class="box box-warn"><h4>No usar</h4><p>Present Simple, rutinas, A1.2.</p></div>
+        </div>
+      </section>
+      <section class="section">
+        <h2 class="sec-title">03 Claves completas Experience + Explore + Diagnostic</h2>
+        <p>Explore Part 01: a &middot; has.</p>
+        <p><strong>Diagn&oacute;stico 1&ndash;30:</strong> 1 am &middot; 2 am &middot; 3 is &middot; 4 is &middot; 5 is &middot; 6 a &middot; 7 is &middot; 8 my &middot; 9 Rosa&rsquo;s &middot; 10 has &middot; 11 and &middot; 12 is &middot; 13 is &middot; 14 next to &middot; 15 under &middot; 16 This &middot; 17 That &middot; 18 are &middot; 19 on &middot; 20 is &middot; 21 is &middot; 22 isn&rsquo;t &middot; 23 Welcome &middot; 24 please &middot; 25 please &middot; 26 to &middot; 27 Yes, there is. &middot; 28 a &middot; 29 My &middot; 30 Yes, there is.</p>
+      </section>
+      <section class="section">
+        <h2 class="sec-title">04 Guion maestro de lectura en vivo</h2>
+        <p>Modelo oral Mode A: &laquo;This is Rosa. She is a shopkeeper. She is from Mexico. Her home is in Mexico City. She has a small shop. She is kind and quiet. There is a pharmacy near here. It is next to the bank. This is her shop. That is the big store.&raquo;</p>
+      </section>
+      <section class="section">
+        <h2 class="sec-title">05 Hoja imprimible de observaci&oacute;n</h2>
+        <p>Alumno: ___________________________ Fecha: _______________ &middot; NO &ne; E0</p>
+        <table>
+          <thead><tr><th>Dimensi&oacute;n</th><th>Evidencia</th><th>Nivel</th><th>Apoyo</th></tr></thead>
+          <tbody>
+            <tr><td>D1 Identidad</td><td>Nombre, job con a/an, origen y home.</td><td>E0 E1 E2 E3 NO</td><td>A B C</td></tr>
+            <tr><td>D2 Posesi&oacute;n</td><td>Usa has en afirmativo y un posesivo.</td><td>E0 E1 E2 E3 NO</td><td>A B C</td></tr>
+            <tr><td>D3 Adjetivos</td><td>Dos adjetivos con and.</td><td>E0 E1 E2 E3 NO</td><td>A B C</td></tr>
+            <tr><td>D4 Near here</td><td>There is a&hellip; near here.</td><td>E0 E1 E2 E3 NO</td><td>A B C</td></tr>
+            <tr><td>D5 this / that</td><td>Usa this o that en singular.</td><td>E0 E1 E2 E3 NO</td><td>A B C</td></tr>
+            <tr><td>D6 Diagnostic</td><td>Completa los 30 &iacute;tems cerrados.</td><td>E0 E1 E2 E3 NO</td><td>A B C</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+  <script>
+    function isValidTeacherPin(pin){let h=2166136261;for(let i=0;i<pin.length;i++){h^=pin.charCodeAt(i);h=Math.imul(h,16777619);}return ['d21f960d','745058e0'].includes((h>>>0).toString(16));}
+    window.unlockGuide=function(e){e.preventDefault();const val=(document.getElementById('gatePin').value||'').trim();if(isValidTeacherPin(val)){try{sessionStorage.setItem('ld-coordinator-auth','granted');}catch(_){}document.body.classList.add('auth-unlocked');}else{document.getElementById('gateErr').textContent='PIN incorrecto.';}};
+    try{if(sessionStorage.getItem('ld-coordinator-auth')==='granted')document.body.classList.add('auth-unlocked');}catch(_){}
+  </script>
+</body>
+</html>
